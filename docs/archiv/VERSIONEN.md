@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.60.3 – Tobias' Antworten zur Recherche Alchemy Factory (29.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten auf die Vorschläge aus v0.60.2 festhalten (Chat 34) und seine Frage beantworten, ob das Baumenü das Wichtigste ist.
+
+**Fragen, die wir uns gestellt haben:**
+- Was gilt jetzt? → keine Stockwerke, Katapulte, Schienen; Aufträge am Anfang klein; ab Level 20 Techbaum des Magiers; Tagesauftrag ja; kein Wunschzettel, kein Großhandel; zuerst das Baumenü.
+- Was ist mit „5 Slots statt 3“ gemeint? → Claudes Lesart: der Vorrat der Rohstoff-Gebäude (heute 3) oder die Fächer im Lagerhaus – Rückfrage an Tobias.
+
+**Gemacht:**
+- `PLAENE.md` (Antworten), `ENTSCHEIDUNGEN.md` (7 Zeilen), `AUSBLICK.md`, `STAND.md`, Archiv. Versionsnummer 0.60.3, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 523 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.60.2 – Recherche Alchemy Factory (29.11.2026, nur Doku)
 
 **Vorgenommen:**
