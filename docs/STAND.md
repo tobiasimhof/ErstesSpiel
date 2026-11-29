@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | **Aktuelle Version** | v0.63.0 – Level 20 „Der Zauberturm“ (Kunstschreinerei, Elixierküche, Bereich „Zauberei“, sieben neue Produkte) |
-| **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
+| **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–20 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias testet v0.62.0** (Leiste nur mit „🏭 Gebäude“, Laden-Lager bis 3.000). Als Nächstes **v0.63.0 Level 20 „Der Zauberturm“** (angenommen: Kunstschreinerei, Elixierküche, 7 Produkte, neuer Bereich „Zauberei“), dann der **Entwurf v0.64.0** zum Techbaum des Magiers (Knopf, 4 Elemente, mehr Vorrat, mit Waren bezahlt); später ein Tagesauftrag. |
+| **Nächster Schritt** | **Tobias testet Level 20** und das Lager bis 3.000. Dann der **Entwurf v0.64.0** zum Techbaum des Magiers (Knopf statt Gebäude, 4 Elemente, Vorrat 3 → 6, mit Waren bezahlt); später ein Tagesauftrag und wieder ein, zwei Stein-Gebäude. |
 
 **Tobias' Fabrik (3D) – Level 19, 60.463 Gold** (Chat 34, Bild: fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte). Level 19 „deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss“; macht gerade den Laternen-Auftrag. Laden-Lager 2.000 reicht „fast nicht“. Neue Bauübersicht „besser“, aber ohne „Zuletzt gebaut“.
 
@@ -18,14 +18,14 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 | | Meilenstein | Inhalt |
 |---|---|---|
 | M0, M1 | Planung, Fabrik-Grundgerüst | erledigt |
-| **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (Level 19 im Spiel) |
+| **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (Level 19 und 20 im Spiel) |
 | M3 | Wirtschaft & Fortschritt | Nachfrage und Trends, Laden-Ausbau mit Waren, evtl. Freischaltpunkte |
 | M4 | Optik & Gefühl | vorerst abgeschlossen (Chat 30): 3D, Häuser, Waren, Oberfläche, Ladebildschirm, Schriftrolle, Einführung; offen: Klänge, Animationen, Rückseiten, Stadt |
 | M5–M7 | Online, Clans & Handel, App | Spielerkonto, Schwarzmarkt, Clans, Android und iOS |
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–19 im Spiel (v0.55.0, v0.57.0, v0.58.0, v0.59.0, v0.60.0), Browser-Test parallel (v0.56.2), neues Baumenü mit Katalog (v0.61.0); als Nächstes der Entwurf Level 20.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0); als Nächstes der Techbaum des Magiers.
 1. **Tränke-Kapitel** (angenommen, Chat 27; seit v0.59.0 ganz im Spiel; Tabelle in `docs/inhalte/AUSBLICK.md`): 14 Die Tinktur (Mörser, Tinktur), 15 Der alte Magier (Zauberkessel, Traumtrank), 16 Die Kräutermühle (Heilpuder, Heiltrank), 17 Die Sternwarte (Linse, Fernrohr, Sternensand), 18 Die Zauberei (Farn, Lebens- und Manatrank). Feuer im Kessel von Hand (A); mehr Fläche ab Level 15; einzige Rezeptänderung: Mörser aus 5 Holzstäben (Tobias, Chat 31). Gemahlenes Glas: **Kristallsand** (Tobias), im Steinmetz. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude (fertig, Möglichkeit B: Mittelalter mit ein paar Technik-Teilen; Tobias, Chat 27: „sieht sehr gut aus“). **Waren auf dem Band** (v0.46.0): eigene kleine 3D-Formen. **Für später – Rückseiten** (Tobias, Chat 27, „nur eine kleine Anmerkung für später“): Erkennungszeichen und bewegte Teile sitzen vorn; baut man links und rechts einer Straße, sieht man eine Seite immer von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -57,19 +57,14 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.63.0 – Level 20 „Der Zauberturm“ (29.11.2026)
+
+- **Warum (Tobias, Chat 34):** Entwurf angenommen – „Neue Maschinen passen“, „Neuer Bereich Zauberei wäre gut“, „Aufträge und Aufsteig passen“.
+- **Umgesetzt:** Kunstschreinerei (Standuhr, Spieluhr), Elixierküche (Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke), Tinte, Landkarte; Bereich „Zauberei“ mit Zauberkessel; 5 Aufträge (33.281 Gold), Aufstieg 27.500.
+- **Offen:** Tobias' Test; dann Entwurf Techbaum.
+
 ### v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 (29.11.2026)
 
 - **Warum (Tobias, Chat 34):** „Zuletzt gebaut“ irritiert; Lager 2.000 reicht auf Level 19 „fast nicht“. Entwurf angenommen: „Fang gerne an“.
 - **Umgesetzt:** Leiste nur Werkzeuge und „🏭 Gebäude“; nach 10 × 100 Plätzen 4 Ausbauten × 250 bis 3.000 (30.000 / 40.000 / 50.000 / 60.000 Gold). Spielstand unverändert.
 - **Offen:** Tobias' Test; dann Level 20.
-
-### v0.61.1 – Entwurf Level 20 (29.11.2026, nur Doku)
-
-- **Tobias (Chat 34):** Level 19 anspruchsvoller; „Zuletzt gebaut“ weg, nur „🏭 Gebäude“; Techbaum je Element (Holz, Stein, Eisen, Pflanzen); Lager über 2.000.
-- **Claude:** Entwurf in `PLAENE.md` (v0.62.0 Leiste und Lager bis 3.000; v0.63.0 Level 20 mit Kunstschreinerei, Elixierküche, 7 Produkten, 33.281 Gold; v0.64.0 Techbaum). **Offen:** 5 Fragen.
-
-### v0.61.0 – Neues Baumenü (29.11.2026)
-
-- **Warum (Tobias, Chat 33/34):** alle 5 Reiter voll; „das neue Baumenu ist das wichtigste“ – mehr Maschinen und Kombinationen. Möglichkeit A, Skizze gesehen: „danach los legen“.
-- **Umgesetzt:** Leiste mit Werkzeugen, 3 zuletzt gebauten (schmales Handy 2) und „🏭 Gebäude“; Katalog mit Bereichen links, Kacheln mit Kosten und „stellt her“ rechts; keine Grenze von 4 je Bereich. Spielstand unverändert.
-- **Offen:** Tobias' Test; danach Entwurf Level 20.
