@@ -80,7 +80,7 @@ test('Heiltrank: 1 Tinktur + 2 Heilpuder, Feuer 5 Holzkohle, 60 s, 600 Gold – 
   assert.equal(isRecipeUnlocked(levelGame(16), 'heiltrank'), true);
 });
 
-test('Kräutermühle: Reiter „Stein“ (jetzt voll), 2 × 2 mit 1 Eingang, 10 Mörser + 4 Räderwerke, ab Level 16', () => {
+test('Kräutermühle: Reiter „Stein“, 2 × 2 mit 1 Eingang, 10 Mörser + 4 Räderwerke, ab Level 16', () => {
   const def = BUILDINGS.kraeutermuehle;
   assert.equal(def.level, 16);
   assert.deepEqual(def.cost, { moerser: 10, raederwerk: 4 });
@@ -88,7 +88,8 @@ test('Kräutermühle: Reiter „Stein“ (jetzt voll), 2 × 2 mit 1 Eingang, 10 
   assert.deepEqual(def.size, [2, 2]);
   assert.deepEqual(def.ports.map((p) => p.kind), ['in', 'out']);
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['heilpuder'] });
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'zauberkessel', 'kraeutermuehle']);
+  // v0.63.0: der Zauberkessel ist in den Bereich „Zauberei“ umgezogen
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle']);
   assert.equal(isBuildingUnlocked(levelGame(15), 'kraeutermuehle'), false);
   assert.equal(isBuildingUnlocked(levelGame(16), 'kraeutermuehle'), true);
   assert.deepEqual(unlocksOf(16), { buildings: ['kraeutermuehle'], raws: [], recipes: ['heiltrank'] });

@@ -12,10 +12,11 @@ import { buildingProducts } from '../src/ui/buildbar.js';
 
 // v0.19.0 (Tobias): Der Reiter „Kräuter“ heißt „Erde“.
 // v0.26.0: dazu „Werkstatt“ für die Werkzeug-Maschinen ab Level 9.
-test('Reiter: Holz, Stein, Eisen, Erde, Werkstatt – in dieser Reihenfolge', () => {
+// v0.63.0: dazu „Zauberei“ (Tobias, Chat 34) für die Maschinen des Magiers.
+test('Bereiche: Holz, Stein, Eisen, Erde, Werkstatt, Zauberei – in dieser Reihenfolge', () => {
   assert.deepEqual(
     BUILD_TABS.map((t) => t.name),
-    ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt'],
+    ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt', 'Zauberei'],
   );
   assert.equal(new Set(BUILD_TABS.map((t) => t.id)).size, BUILD_TABS.length, 'Reiter-Kennungen sind eindeutig');
   for (const tab of BUILD_TABS) assert.ok(ITEMS[tab.item], `Warenbild ${tab.item} des Reiters ${tab.name} gibt es`);
@@ -34,14 +35,18 @@ test('Immer sichtbar: Lagerhaus und Versandportal', () => {
 
 test('Einteilung der Reiter (Tobias): Kombi-Maschinen beim Stoff, zu dem sie passen', () => {
   const tabOf = Object.fromEntries(BUILD_TABS.flatMap((t) => t.buildings.map((b) => [b, t.id])));
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler']);
+  // v0.63.0: dazu die Kunstschreinerei (Level 20)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
   // v0.55.0: der Zauberkessel (Level 15) im Reiter „Stein“ (Tobias, Chat 27: „mehr mit stein arbeiten“)
-  // v0.57.0: dazu die Kräutermühle (Level 16, Mahlstein) – damit ist der Reiter voll (4)
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'zauberkessel', 'kraeutermuehle']);
+  // v0.57.0: dazu die Kräutermühle (Level 16, Mahlstein)
+  // v0.63.0: der Zauberkessel zieht in den Bereich „Zauberei“ (Tobias, Chat 34)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle']);
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei']);
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube']);
   // v0.60.0: dazu der Instrumentenbau (Level 19) – der Reiter ist voll
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
+  // v0.63.0: Bereich „Zauberei“ mit Zauberkessel und Elixierküche
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'zauberei').buildings, ['zauberkessel', 'elixierkueche']);
   assert.equal(tabOf.zimmerei, 'holz');
   assert.equal(tabOf.schlosserei, 'eisen');
 });

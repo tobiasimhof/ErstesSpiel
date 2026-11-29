@@ -119,5 +119,17 @@ export const RECIPES = {
   heilertasche: { building: 'kraeuterstube', label: 'Heilertaschen', inputs: { heilpaeckchen: 1, moerser: 2 }, output: 'heilertasche', amount: 1, time: 30, level: 19 },
   schatztruhe: { building: 'schlosserei', label: 'Schatztruhen', inputs: { kastenschloss: 1, verstaerkteholzplatte: 5 }, output: 'schatztruhe', amount: 1, time: 60, level: 19 },
   laterne: { building: 'feinschmiede', label: 'Laternen', inputs: { eisenblech: 5, glas: 5 }, output: 'laterne', amount: 1, time: 20, level: 19 },
+  // v0.63.0: Level 20 „Der Zauberturm“ (Entwurf v0.61.1, Tobias, Chat 34) –
+  // sieben neue Produkte: Endprodukte verlängert (Standuhr, Landkarte), das
+  // Uhrwerk weiterverarbeitet (Spieluhr, Tobias' Hinweis), zwei Endprodukte
+  // verbunden (Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke), ein neues
+  // Zwischenprodukt (Tinte).
+  standuhr: { building: 'kunstschreinerei', label: 'Standuhren', inputs: { raederuhr: 1, verstaerkteholzplatte: 3 }, output: 'standuhr', amount: 1, time: 90 },
+  spieluhr: { building: 'kunstschreinerei', label: 'Spieluhren', inputs: { uhrwerk: 1, holzplatte: 5 }, output: 'spieluhr', amount: 1, time: 45 },
+  jugendtrank: { building: 'elixierkueche', label: 'Tränke der Jugend', inputs: { lebenstrank: 1, manatrank: 1 }, output: 'jugendtrank', amount: 1, time: 90 },
+  gutenachtkorb: { building: 'elixierkueche', label: 'Gute-Nacht-Körbe', inputs: { kamillenkissen: 1, traumtrank: 1 }, output: 'gutenachtkorb', amount: 1, time: 60 },
+  reiseapotheke: { building: 'elixierkueche', label: 'Reiseapotheken', inputs: { heilertasche: 1, lebenstrank: 1 }, output: 'reiseapotheke', amount: 1, time: 60 },
+  tinte: { building: 'schreibstube', label: 'Tinte', inputs: { flaeschchen: 1, holzkohle: 10 }, output: 'tinte', amount: 1, time: 20, level: 20 },
+  landkarte: { building: 'instrumentenbau', label: 'Landkarten', inputs: { messtisch: 1, tinte: 2 }, output: 'landkarte', amount: 1, time: 90, level: 20 },
   traumtrank: { building: 'zauberkessel', label: 'Traumtränke', inputs: { tinktur: 1, kamillenbluete: 5 }, fuel: 5, output: 'traumtrank', amount: 1, time: 60, level: 15 },
 };

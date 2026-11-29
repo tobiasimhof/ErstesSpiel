@@ -311,6 +311,25 @@ export const LEVELS = {
       { from: 'Händlerin Marta', text: 'Seit so viele Reisende kommen, klingelt meine Kasse. Ich brauche Truhen mit einem richtigen Kastenschloss!', items: { schatztruhe: 2 } },
     ],
   },
+  // v0.63.0: Level 20 (Entwurf v0.61.1, Tobias, Chat 34: „Neue Maschinen
+  // passen“, „Aufträge und Aufsteig passen“). Zwei neue Maschinen
+  // (Kunstschreinerei, Elixierküche im neuen Bereich „Zauberei“), sieben neue
+  // Produkte. Aufträge zusammen 33.281 Gold. Aufstieg 27.500 Gold, kein
+  // Geschenk, keine neue Fläche. Ab hier verzaubert Ambrosius gegen Waren die
+  // Werkstätten (Techbaum des Magiers, eigener Schritt).
+  20: {
+    name: 'Der Zauberturm',
+    story:
+      'Magier Ambrosius baut am Ortsrand einen Turm, und der ganze Ort feiert mit. Kaspar baut Uhren fürs Rathaus und Spieluhren für den Jahrmarkt, Wirt Hannes will seine Gäste gut schlafen lassen, Heilerin Agnes geht auf Reisen, und Anton zeichnet aus seinen Messungen die erste Landkarte des Tals. Ambrosius selbst sucht den Trank der Jugend – und verspricht, bald eure Werkstätten zu verzaubern.',
+    cost: 27500,
+    quests: [
+      { from: 'Uhrmacher Kaspar', text: 'Das Rathaus bekommt Standuhren, so hoch wie ein Mann! Und aus meinen Uhrwerken werden Spieluhren für den Jahrmarkt.', items: { standuhr: 2, spieluhr: 6 } },
+      { from: 'Wirt Hannes', text: 'Meine Gäste sollen schlafen wie die Murmeltiere: ein Kamillenkissen und ein Traumtrank in einem Korb, auf jedes Zimmer einer.', items: { gutenachtkorb: 5 } },
+      { from: 'Magier Ambrosius', text: 'Lebenstrank und Manatrank, in einem Glas vereint – das ist der Trank der Jugend! Ich brauche ihn für meinen Turm.', items: { jugendtrank: 3 } },
+      { from: 'Heilerin Agnes', text: 'Ich reise jetzt in die Nachbardörfer. In eine Reiseapotheke passen meine Heilertasche und ein Lebenstrank für den Notfall.', items: { reiseapotheke: 3 } },
+      { from: 'Baumeister Anton', text: 'Aus meinen Messungen wird endlich eine Landkarte des ganzen Tals – dafür brauche ich Messtische und viel Tinte.', items: { landkarte: 3, tinte: 20 } },
+    ],
+  },
 };
 
 export const MAX_LEVEL = Math.max(...Object.keys(LEVELS).map(Number));

@@ -48,7 +48,7 @@ const NEW = ['astrolabium', 'messtisch', 'lupe', 'heilertasche', 'schatztruhe', 
 // ---------- Datentabellen ----------
 
 test('Level 19 „Die Landvermessung“: Geschichte mit Anton und Kaspar, Laden wie auf Level 18, Aufstieg 25.000 Gold ohne Geschenk', () => {
-  assert.equal(MAX_LEVEL, 19);
+  assert.ok(MAX_LEVEL >= 19, 'v0.63.0: danach Level 20');
   const def = LEVELS[19];
   assert.equal(def.name, 'Die Landvermessung');
   for (const word of ['Anton', 'Kaspar', 'Messinstrumente', 'Laternen', 'Truhen', 'Heilerin']) assert.ok(def.story.includes(word), word);
@@ -66,10 +66,10 @@ test('Instrumentenbau: Reiter „Werkstatt“ (damit voll), 2 × 2 mit 2 Eingän
   assert.equal(worth(def.cost), 950);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe'] });
+  // v0.63.0: ab Level 20 dazu Landkarten
+  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe', 'landkarte'] });
   const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
   assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
-  for (const tab of BUILD_TABS) assert.equal(tab.buildings.length, 4, `${tab.name}: voll (höchstens 4 aufs Handy)`);
   assert.equal(isBuildingUnlocked(levelGame(18), 'instrumentenbau'), false);
   assert.equal(isBuildingUnlocked(levelGame(19), 'instrumentenbau'), true);
 });
@@ -131,16 +131,13 @@ test('Aufträge auf Level 19: Kaspar, Anton, Ulrich, Agnes, Marta – zusammen 3
   assert.ok(ratio > 1.15 && ratio < 1.3, `Sprung zu Level 18: ×${ratio.toFixed(2)}`);
 });
 
-test('Aufstieg auf Level 19: 25.000 Gold, keine neue Fläche; danach ist Level 19 das höchste', () => {
+test('Aufstieg auf Level 19: 25.000 Gold, keine neue Fläche (v0.63.0: danach kommt Level 20)', () => {
   const state = levelGame(18, 30000);
   const before = { ...state.world };
   state.quest.index = levelQuests(18).length;
   assert.deepEqual(levelUp(state), { level: 19, gift: {}, cost: 25000, moreLand: false });
   assert.equal(state.gold, 5000);
   assert.deepEqual(state.world, before);
-  state.gold = 100000;
-  state.quest.index = levelQuests(19).length;
-  assert.equal(levelUp(state), null);
 });
 
 // ---------- In der Fabrik ----------

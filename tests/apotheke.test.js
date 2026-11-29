@@ -71,7 +71,8 @@ test('Apotheke: 2 × 2, zwei Eingänge, Kräutermischung, Kamillenkissen und Hei
 });
 
 test('Reißbrett: 3. Einstellung der Schreibstube, 1 Zeichenbrett + 1 Reißzeug, 60 s, erst ab Level 12', () => {
-  assert.deepEqual(BUILDINGS.schreibstube.production.recipes, ['zeichenbrett', 'reisszeug', 'reissbrett']);
+  // v0.63.0: ab Level 20 dazu Tinte (4. Einstellung)
+  assert.deepEqual(BUILDINGS.schreibstube.production.recipes, ['zeichenbrett', 'reisszeug', 'reissbrett', 'tinte']);
   const r = RECIPES.reissbrett;
   assert.deepEqual([r.building, r.inputs, r.output, r.amount, r.time], ['schreibstube', { zeichenbrett: 1, reisszeug: 1 }, 'reissbrett', 1, 60]);
   assert.equal(recipeLevel('reissbrett'), 12);
@@ -102,8 +103,8 @@ test('Bauleiste: Apotheke im Reiter „Werkstatt“ (Tobias: „weil die Tränke
   const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
   // v0.60.0: dazu der Instrumentenbau (Level 19) – der Reiter ist voll
   assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
-  assert.equal(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings.length, 4, '„Erde“ ist voll');
-  for (const tab of BUILD_TABS) assert.ok(tab.buildings.length <= 4, `${tab.name}: höchstens 4 Gebäude`);
+  assert.equal(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings.length, 4, '„Erde“ hat 4 Gebäude');
+  // v0.61.0: Seit dem Katalog „🏭 Gebäude“ gibt es keine Grenze von 4 Gebäuden je Bereich mehr.
 });
 
 test('Baukosten: 1 Verstärkte Holzplatte + 1 Gewichtstein (432 Gold, nur Werkzeug-Waren, unter 480)', () => {

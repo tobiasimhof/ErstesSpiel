@@ -185,4 +185,21 @@ export const ITEMS = {
   heilertasche: { name: 'Heilertasche', plural: 'Heilertaschen', price: 708, color: '#8a5a2b', shape: 'healerbag' },
   schatztruhe: { name: 'Schatztruhe', plural: 'Schatztruhen', price: 2851, color: '#8a5a2b', metal: '#9aa3ad', shape: 'chest' },
   laterne: { name: 'Laterne', plural: 'Laternen', price: 216, color: '#5b6169', glow: '#ffd27a', shape: 'lantern' },
+  // v0.63.0: Level 20 „Der Zauberturm“ (Entwurf v0.61.1, Tobias, Chat 34: „Neue
+  // Maschinen passen“). Wert = Zutaten × 1,2:
+  // Standuhr: 1 Räderuhr + 3 Verstärkte Holzplatten = 1.218 → 1.462 – hohes
+  // Holzgehäuse mit Zifferblatt und Pendel. Spieluhr: 1 Uhrwerk + 5 Holzplatten
+  // = 289 → 347 – Holzkästchen mit Kurbel. Gute-Nacht-Korb: 1 Kamillenkissen +
+  // 1 Traumtrank = 763 → 916. Trank der Jugend: 1 Lebenstrank + 1 Manatrank =
+  // 1.717 → 2.060 – goldener Trank. Reiseapotheke: 1 Heilertasche + 1
+  // Lebenstrank = 1.584 → 1.901 – Holzkasten mit rotem Kreuz. Tinte: 1
+  // Fläschchen + 10 Holzkohle = 92 → 110. Landkarte: 1 Messtisch + 2 Tinte =
+  // 2.670 → 3.204 – gerollte Karte mit Siegel.
+  standuhr: { name: 'Standuhr', plural: 'Standuhren', price: 1462, color: '#7a4a26', face: '#f3e6c4', shape: 'grandclock' },
+  spieluhr: { name: 'Spieluhr', plural: 'Spieluhren', price: 347, color: '#b07a45', shape: 'musicbox' },
+  gutenachtkorb: { name: 'Gute-Nacht-Korb', plural: 'Gute-Nacht-Körbe', price: 916, color: '#c49a5a', shape: 'basket' },
+  jugendtrank: { name: 'Trank der Jugend', plural: 'Tränke der Jugend', price: 2060, color: '#e0a92e', glow: '#ffe9a3', shape: 'potion' },
+  reiseapotheke: { name: 'Reiseapotheke', plural: 'Reiseapotheken', price: 1901, color: '#efe6cf', wood: '#8a5a2b', shape: 'medicinechest' },
+  tinte: { name: 'Tinte', plural: 'Tinte', price: 110, color: '#1f2a44', shape: 'inkpot' },
+  landkarte: { name: 'Landkarte', plural: 'Landkarten', price: 3204, color: '#efe0b8', seal: '#b3362b', shape: 'map' },
 };

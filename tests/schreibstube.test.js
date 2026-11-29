@@ -56,8 +56,8 @@ test('Schreibstube: 2 × 2, zwei Eingänge (Tobias: es bleibt bei 2), Zeichenbre
   const def = BUILDINGS.schreibstube;
   assert.deepEqual([def.level, def.size, def.color], [9, [2, 2], TAB_COLORS.werkstatt]);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2);
-  // v0.29.0: dazu das Reißbrett (erst ab Level 12)
-  assert.deepEqual(def.production.recipes, ['zeichenbrett', 'reisszeug', 'reissbrett']);
+  // v0.29.0: dazu das Reißbrett (erst ab Level 12), v0.63.0 die Tinte (Level 20)
+  assert.deepEqual(def.production.recipes, ['zeichenbrett', 'reisszeug', 'reissbrett', 'tinte']);
   assert.deepEqual(RECIPES.zeichenbrett.inputs, { verstaerkteholzplatte: 1, flachsfaser: 10 });
   assert.deepEqual(RECIPES.reisszeug.inputs, { zirkel: 1, holzkohle: 10 });
   assert.deepEqual([RECIPES.zeichenbrett.time, RECIPES.reisszeug.time], [20, 30]);
@@ -88,10 +88,11 @@ test('Die neuen Stufen verarbeiten Werkzeug-Waren weiter, die bisher Endprodukte
 
 test('Bauleiste: Kohlenmeiler im Reiter „Holz“, Schreibstube im neuen Reiter „Werkstatt“', () => {
   const tab = (id) => BUILD_TABS.find((t) => t.id === id);
-  assert.deepEqual(tab('holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler']);
+  // v0.63.0: dahinter die Kunstschreinerei; dazu der Bereich „Zauberei“
+  assert.deepEqual(tab('holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
   assert.deepEqual(
     BUILD_TABS.map((t) => t.name),
-    ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt'],
+    ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt', 'Zauberei'],
   );
   // v0.28.0: dazu die Uhrmacherei (Level 11), v0.29.0 die Apotheke (Level 12)
   // v0.60.0: dazu der Instrumentenbau (Level 19) – der Reiter ist voll

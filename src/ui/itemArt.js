@@ -1680,11 +1680,234 @@ export function drawItem(ctx, type, cx, cy, size) {
       ctx.stroke();
       break;
     }
+    case 'grandclock': {
+      // v0.63.0 Standuhr: hohes Holzgehäuse mit Giebel, rundem Zifferblatt
+      // oben und goldenem Pendel im Fenster darunter
+      ctx.translate(cx, cy);
+      ctx.fillStyle = def.color;
+      roundRect(ctx, -s * 0.24, -s * 0.36, s * 0.48, s * 0.88, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.3, -s * 0.34);
+      ctx.lineTo(0, -s * 0.56);
+      ctx.lineTo(s * 0.3, -s * 0.34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.face ?? '#f3e6c4';
+      ctx.beginPath();
+      ctx.arc(0, -s * 0.16, s * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.16);
+      ctx.lineTo(0, -s * 0.27);
+      ctx.moveTo(0, -s * 0.16);
+      ctx.lineTo(s * 0.08, -s * 0.12);
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = shade(def.color, -0.25);
+      roundRect(ctx, -s * 0.13, s * 0.06, s * 0.26, s * 0.38, s * 0.04);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#c9a23c';
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.08);
+      ctx.lineTo(s * 0.03, s * 0.3);
+      ctx.stroke();
+      ctx.fillStyle = '#e0c060';
+      ctx.beginPath();
+      ctx.arc(s * 0.035, s * 0.32, s * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'musicbox': {
+      // v0.63.0 Spieluhr: Holzkästchen mit offenem Deckel, innen eine goldene
+      // Walze, seitlich die Kurbel und eine kleine Note darüber
+      ctx.translate(cx, cy);
+      ctx.fillStyle = shade(def.color, 0.15);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.44, -s * 0.06);
+      ctx.lineTo(-s * 0.36, -s * 0.42);
+      ctx.lineTo(s * 0.36, -s * 0.42);
+      ctx.lineTo(s * 0.44, -s * 0.06);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      roundRect(ctx, -s * 0.46, -s * 0.06, s * 0.92, s * 0.44, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e0c060';
+      roundRect(ctx, -s * 0.28, -s * 0.02, s * 0.56, s * 0.12, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.beginPath();
+      ctx.moveTo(s * 0.46, s * 0.14);
+      ctx.lineTo(s * 0.6, s * 0.14);
+      ctx.lineTo(s * 0.6, s * 0.3);
+      ctx.stroke();
+      ctx.fillStyle = OUTLINE;
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.14, -s * 0.5, s * 0.06, s * 0.045, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.09, -s * 0.5);
+      ctx.lineTo(-s * 0.09, -s * 0.66);
+      ctx.lineTo(s * 0.02, -s * 0.6);
+      ctx.stroke();
+      break;
+    }
+    case 'basket': {
+      // v0.63.0 Gute-Nacht-Korb: Weidenkorb mit Henkel, darin ein helles
+      // Kamillenkissen und ein lila Traumtrank
+      ctx.translate(cx, cy);
+      ctx.lineWidth = Math.max(1.5, s * 0.08);
+      ctx.beginPath();
+      ctx.arc(0, -s * 0.02, s * 0.36, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = '#e9dcc0';
+      roundRect(ctx, -s * 0.38, -s * 0.16, s * 0.42, s * 0.24, s * 0.08);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#8a4fd1';
+      ctx.beginPath();
+      ctx.arc(s * 0.18, -s * 0.06, s * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.5, -s * 0.02);
+      ctx.lineTo(s * 0.5, -s * 0.02);
+      ctx.lineTo(s * 0.38, s * 0.42);
+      ctx.lineTo(-s * 0.38, s * 0.42);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = shade(def.color, -0.3);
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      for (const y of [0.12, 0.26]) {
+        ctx.moveTo(-s * 0.46 + y * s * 0.2, y * s);
+        ctx.lineTo(s * 0.46 - y * s * 0.2, y * s);
+      }
+      for (const x of [-0.2, 0, 0.2]) {
+        ctx.moveTo(x * s, s * 0.0);
+        ctx.lineTo(x * s * 0.9, s * 0.4);
+      }
+      ctx.stroke();
+      break;
+    }
+    case 'medicinechest': {
+      // v0.63.0 Reiseapotheke: heller Holzkasten mit Tragegriff, rotem Kreuz
+      // und einem grünen Fläschchen an der Seite
+      ctx.translate(cx, cy);
+      ctx.lineWidth = Math.max(1.5, s * 0.08);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.16, -s * 0.28);
+      ctx.lineTo(-s * 0.16, -s * 0.42);
+      ctx.lineTo(s * 0.16, -s * 0.42);
+      ctx.lineTo(s * 0.16, -s * 0.28);
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = def.color;
+      roundRect(ctx, -s * 0.48, -s * 0.28, s * 0.96, s * 0.66, s * 0.08);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.wood ?? '#8a5a2b';
+      ctx.fillRect(-s * 0.48, -s * 0.28, s * 0.96, s * 0.1);
+      ctx.strokeRect(-s * 0.48, -s * 0.28, s * 0.96, s * 0.1);
+      ctx.fillStyle = '#c0392b';
+      ctx.fillRect(-s * 0.06, -s * 0.12, s * 0.12, s * 0.38);
+      ctx.fillRect(-s * 0.19, 0.01 * s, s * 0.38, s * 0.12);
+      ctx.fillStyle = '#2b9a48';
+      roundRect(ctx, s * 0.3, -s * 0.06, s * 0.12, s * 0.22, s * 0.03);
+      ctx.fill();
+      break;
+    }
+    case 'inkpot': {
+      // v0.63.0 Tinte: dunkles Tintenfass mit breitem Fuß und einer weißen
+      // Feder darin
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = OUTLINE;
+      ctx.fillStyle = '#f3efe2';
+      ctx.beginPath();
+      ctx.moveTo(s * 0.02, -s * 0.06);
+      ctx.quadraticCurveTo(s * 0.32, -s * 0.36, s * 0.42, -s * 0.6);
+      ctx.quadraticCurveTo(s * 0.18, -s * 0.44, -s * 0.04, -s * 0.08);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.16, -s * 0.12);
+      ctx.lineTo(s * 0.16, -s * 0.12);
+      ctx.lineTo(s * 0.36, s * 0.38);
+      ctx.lineTo(-s * 0.36, s * 0.38);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, 0.25);
+      roundRect(ctx, -s * 0.18, -s * 0.2, s * 0.36, s * 0.1, s * 0.03);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.fillRect(-s * 0.22, s * 0.04, s * 0.08, s * 0.24);
+      break;
+    }
+    case 'map': {
+      // v0.63.0 Landkarte: ausgebreitetes Pergament mit eingerollten Enden,
+      // darauf ein Weg, ein Fluss und rotes Siegel
+      ctx.translate(cx, cy);
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.42, -s * 0.34);
+      ctx.lineTo(s * 0.42, -s * 0.34);
+      ctx.lineTo(s * 0.42, s * 0.34);
+      ctx.lineTo(-s * 0.42, s * 0.34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.12);
+      for (const x of [-0.48, 0.48]) {
+        roundRect(ctx, x * s - s * 0.07, -s * 0.4, s * 0.14, s * 0.8, s * 0.07);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#3b7fc4';
+      ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.34, -s * 0.2);
+      ctx.quadraticCurveTo(-s * 0.05, -s * 0.05, -s * 0.12, s * 0.28);
+      ctx.stroke();
+      ctx.strokeStyle = '#8a5a2b';
+      ctx.setLineDash([s * 0.06, s * 0.05]);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.3, s * 0.18);
+      ctx.quadraticCurveTo(s * 0.1, s * 0.05, s * 0.3, -s * 0.22);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = def.seal ?? '#b3362b';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.beginPath();
+      ctx.arc(s * 0.22, s * 0.18, s * 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      break;
+    }
     case 'potion': {
       // v0.55.0 Traumtrank: bauchiges Fläschchen mit lila Trank, Korken und
       // einem kleinen Glanz – der Trank leuchtet von innen heller; v0.57.0 auch
       // der Heiltrank (rot), v0.59.0 Lebenstrank (grün) und Manatrank (blau),
-      // Farben aus color und glow
+      // v0.63.0 der Trank der Jugend (gold), Farben aus color und glow
       const r = s * 0.34;
       const by = cy + s * 0.14;
       ctx.fillStyle = '#cfe9ee';

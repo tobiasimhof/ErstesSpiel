@@ -1,6 +1,6 @@
 // Browser-Test „Fabrik“: spielt in Tablet- und Handygröße per Touch die
 // Bauleiste, Bauen, Bänder, Fläche, Bereiche, Speichern, Laden, Theken,
-// Aufträge und Aufstiege bis Level 14, dazu Hochformat und ein schmales Handy.
+// Aufträge und Aufstiege bis Level 20, dazu Hochformat und ein schmales Handy.
 // Gestartet von smoke.cjs (ONLY=fabrik: nur dieser Teil). Bis v0.53.0 lief er
 // in der 2D-Welt; seit v0.54.0 im 3D-Spiel – Felder, die verdeckt oder nicht
 // im Bild sind, holt tapTile vorher in die Mitte (helpers.cjs).
@@ -246,13 +246,13 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(await page.isVisible('#modal:not([hidden]) #catalog'), '„🏭 Gebäude“ öffnet den Katalog');
   const areaNames = await page.locator('#catalog .catalog-area').allTextContents();
   check(
-    areaNames.length === 5 && ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt'].every((n, i) => areaNames[i].includes(n)),
-    `Katalog hat die Bereiche Holz, Stein, Eisen, Erde, Werkstatt (${areaNames.join(', ')})`,
+    areaNames.length === 6 && ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt', 'Zauberei'].every((n, i) => areaNames[i].includes(n)),
+    `Katalog hat die Bereiche Holz, Stein, Eisen, Erde, Werkstatt, Zauberei (${areaNames.join(', ')})`,
   );
   check((await catalogArea()) === 'holz', 'Bereich „Holz“ ist zu Beginn offen');
   check(
-    (await catalogTiles(page)).join() === 'holzfaeller,saegewerk,zimmerei,kohlenmeiler',
-    `Bereich „Holz“: Holzfällerlager, Sägewerk, dahinter die gesperrten Zimmerei und Ofen (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles(page)).join() === 'holzfaeller,saegewerk,zimmerei,kohlenmeiler,kunstschreinerei',
+    `Bereich „Holz“: Holzfällerlager, Sägewerk, dahinter die gesperrten Zimmerei, Ofen und Kunstschreinerei (${(await catalogTiles(page)).join(', ')})`,
   );
   check(
     (await page.locator('#catalog .catalog-area[data-tab="stein"]').evaluate((b) => b.classList.contains('locked'))) &&
@@ -3232,6 +3232,135 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     await page.tap('#info-close');
   }
 
+  // ---------- Level 20: Der Zauberturm (v0.63.0) ----------
+  await page.tap('#btn-level');
+  await sleep(150);
+  for (let i = 0; i < 5; i++) {
+    await page.locator('#modal-content button', { hasText: '🧪 Test: Auftrag erledigen' }).tap();
+    await sleep(200);
+  }
+  const l19done = await page.textContent('#modal-content');
+  check(
+    l19done.includes('5 von 5') &&
+      l19done.includes('Nächstes Level: Level 20 · Der Zauberturm') &&
+      l19done.includes('Kunstschreinerei') &&
+      l19done.includes('Elixierküche') &&
+      l19done.includes('Schreibstube: Tinte') &&
+      l19done.includes('Instrumentenbau: Landkarte') &&
+      !l19done.includes('🎁'),
+    `Level 19 erledigt; Level 20 kündigt Kunstschreinerei, Elixierküche, Tinte und Landkarte an, ohne Geschenk („${l19done.slice(0, 300)}“)`,
+  );
+  await game(page, () => (window.__game.state.gold += 27500));
+  await sleep(450);
+  await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 20 · 27.500' }).tap();
+  await sleep(150);
+  const letter20 = await readLetter(page);
+  check((await game(page, () => window.__game.state.shopLevel)) === 20, 'Aufstieg auf Level 20 für 27.500 Gold');
+  const lvl20Text = await page.textContent('#modal-content');
+  check(
+    lvl20Text.includes('Level 20 erreicht!') && lvl20Text.includes('Der Zauberturm') && lvl20Text.includes('2 Standuhren') && lvl20Text.includes('6 Spieluhren') && lvl20Text.includes('0 von 5'),
+    'Level 20: Kaspar möchte 2 Standuhren und 6 Spieluhren, Aufträge 0 von 5',
+  );
+  check(letter20.includes('Laden-Level 20!') && letter20.includes('Zauberturm') && letter20.includes('Ambrosius'), `Schriftrolle: Zauberturm und Ambrosius (${letter20.slice(0, 200)})`);
+  await shot('31a-level-20');
+  await page.tap('#modal-close');
+  await sleep(120);
+  // Bereich „Zauberei“ im Katalog: Zauberkessel und Elixierküche; Elixierküche bauen
+  await game(page, () => {
+    const st = window.__game.state.storage;
+    st.steinplatte = (st.steinplatte ?? 0) + 10;
+    st.glas = (st.glas ?? 0) + 20;
+    st.linse = (st.linse ?? 0) + 2;
+  });
+  await page.tap('#btn-build');
+  await sleep(120);
+  await openCatalog(page, 'zauberei');
+  check((await catalogTiles(page)).join() === 'zauberkessel,elixierkueche', `Bereich „Zauberei“: Zauberkessel und Elixierküche (${(await catalogTiles(page)).join(', ')})`);
+  await shot('31b-katalog-zauberei');
+  await tapBuild(page, 'elixierkueche');
+  await sleep(150);
+  if (!(await game(page, () => window.__game.ui.ghost?.valid === true))) {
+    const spot = await game(page, () => {
+      const g = window.__game;
+      const p = g.state.plot;
+      for (let y = p.y; y < p.y + p.height - 1; y++) {
+        for (let x = p.x; x < p.x + p.width - 1; x++) {
+          if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) return [x, y];
+        }
+      }
+      return null;
+    });
+    const ghostAt = await game(page, () => ({ ...window.__game.ui.ghost }));
+    if (spot) {
+      await showTiles(page, [[ghostAt.x, ghostAt.y], spot], 2);
+      await touchDragTiles(page, cdp, [[ghostAt.x, ghostAt.y], spot]);
+      await sleep(150);
+    }
+  }
+  check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Elixierküche wählen: Vorschau auf freier Fläche');
+  await page.tap('#tool-confirm');
+  await sleep(150);
+  await page.tap('#build-close').catch(() => {});
+  await sleep(100);
+  const elixir = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'elixierkueche');
+    return b && { x: b.x, y: b.y, paid: b.paid, recipe: b.prod.recipe };
+  });
+  check(
+    Boolean(elixir) && elixir.recipe === 'jugendtrank' && elixir.paid?.steinplatte === 10 && elixir.paid?.glas === 20 && elixir.paid?.linse === 2,
+    `Elixierküche gebaut für 10 Steinplatten + 20 Glas + 2 Linsen (${JSON.stringify(elixir)})`,
+  );
+  await tapTile(page, elixir.x, elixir.y);
+  await sleep(450);
+  check((await page.textContent('#info-title')) === 'Elixierküche', 'Elixierküche antippen zeigt Infofenster');
+  check((await page.locator('#info-body .recipe-option').count()) === 2, 'Elixierküche: 2 andere Einstellungen zur Auswahl');
+  check((await recipeOption(page, 'gutenachtkorb').getAttribute('aria-label')) === 'Umstellen auf Gute-Nacht-Korb: 1 Kamillenkissen + 1 Traumtrank', 'Umstellen auf Gute-Nacht-Korb: 1 Kamillenkissen + 1 Traumtrank');
+  check((await recipeOption(page, 'reiseapotheke').getAttribute('aria-label')) === 'Umstellen auf Reiseapotheke: 1 Heilertasche + 1 Lebenstrank', 'Umstellen auf Reiseapotheke: 1 Heilertasche + 1 Lebenstrank');
+  check((await infoFits(page)).length === 0, `Infofenster der Elixierküche: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31c-elixierkueche');
+  await page.tap('#info-close');
+  await sleep(100);
+  // Alle neuen Einstellungen arbeiten (gezählt über „hergestellt“); die
+  // Kunstschreinerei und die Schreibstube werden dazu auf freie Fläche gesetzt
+  const made20 = await game(page, () => {
+    const g = window.__game;
+    const find = (type) => {
+      let b = g.state.buildings.find((x) => x.type === type);
+      const p = g.state.plot;
+      for (let y = p.y; y < p.y + p.height - 1 && !b; y++) {
+        for (let x = p.x; x < p.x + p.width - 1 && !b; x++) {
+          if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) {
+            const id = g.place(type, x, y, 0);
+            if (id !== null) b = g.state.buildings.find((item) => item.id === id);
+          }
+        }
+      }
+      return b;
+    };
+    const result = {};
+    for (const [type, recipe, stock, time] of [
+      ['elixierkueche', 'jugendtrank', { lebenstrank: 1, manatrank: 1 }, 91],
+      ['elixierkueche', 'gutenachtkorb', { kamillenkissen: 1, traumtrank: 1 }, 61],
+      ['elixierkueche', 'reiseapotheke', { heilertasche: 1, lebenstrank: 1 }, 61],
+      ['kunstschreinerei', 'standuhr', { raederuhr: 1, verstaerkteholzplatte: 3 }, 91],
+      ['kunstschreinerei', 'spieluhr', { uhrwerk: 1, holzplatte: 5 }, 46],
+      ['schreibstube', 'tinte', { flaeschchen: 1, holzkohle: 10 }, 21],
+      ['instrumentenbau', 'landkarte', { messtisch: 1, tinte: 2 }, 91],
+    ]) {
+      const b = find(type);
+      if (!b) continue;
+      const before = g.state.produced?.[recipe] ?? 0;
+      Object.assign(b.prod, { recipe, stock, out: null, busy: false, timer: 0 });
+      g.simulate(time);
+      result[recipe] = (g.state.produced?.[recipe] ?? 0) - before;
+    }
+    return result;
+  });
+  check(
+    ['jugendtrank', 'gutenachtkorb', 'reiseapotheke', 'standuhr', 'spieluhr', 'tinte', 'landkarte'].every((k) => made20[k] === 1),
+    `Elixierküche, Kunstschreinerei, Schreibstube und Instrumentenbau stellen die sieben neuen Waren her (${JSON.stringify(made20)})`,
+  );
+
   await tapTile(page, 3, 3); // Auswahl aufheben (gesperrte Fläche, kein Angebot)
   await page.tap('#info-close').catch(() => {});
   await shot('17-fabrik');
@@ -3636,7 +3765,7 @@ async function runNarrowPhone(browser, baseUrl) {
   outside = await barFits();
   check(outside.length === 0, `Level 19: alle Knöpfe der Leiste passen${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
   await page.screenshot({ path: path.join(OUT, 'handy-schmal-level19.png') });
-  for (const tab of ['holz', 'stein', 'eisen', 'kraeuter', 'werkstatt']) {
+  for (const tab of ['holz', 'stein', 'eisen', 'kraeuter', 'werkstatt', 'zauberei']) {
     await openCatalog(page, tab);
     const cat = await page.evaluate(() => {
       const box = document.querySelector('#modal .modal-box').getBoundingClientRect();

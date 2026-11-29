@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 |
+| **Aktuelle Version** | v0.63.0 – Level 20 „Der Zauberturm“ (Kunstschreinerei, Elixierküche, Bereich „Zauberei“, sieben neue Produkte) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
 | **Nächster Schritt** | **Tobias testet v0.62.0** (Leiste nur mit „🏭 Gebäude“, Laden-Lager bis 3.000). Als Nächstes **v0.63.0 Level 20 „Der Zauberturm“** (angenommen: Kunstschreinerei, Elixierküche, 7 Produkte, neuer Bereich „Zauberei“), dann der **Entwurf v0.64.0** zum Techbaum des Magiers (Knopf, 4 Elemente, mehr Vorrat, mit Waren bezahlt); später ein Tagesauftrag. |
