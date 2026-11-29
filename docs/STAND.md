@@ -7,7 +7,7 @@
 | **Aktuelle Version** | v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias beantwortet die 5 Fragen zum Entwurf** (`PLAENE.md`, Chat 34). Vorschlag: v0.62.0 Leiste ohne „Zuletzt gebaut“ und Laden-Lager bis 3.000; v0.63.0 Level 20 „Der Zauberturm“ (Kunstschreinerei, Elixierküche, 7 Produkte); v0.64.0 Techbaum des Magiers (4 Elemente, Vorrat 3 → 6, mit Waren bezahlt); später ein Tagesauftrag. |
+| **Nächster Schritt** | **Tobias testet v0.62.0** (Leiste nur mit „🏭 Gebäude“, Laden-Lager bis 3.000). Als Nächstes **v0.63.0 Level 20 „Der Zauberturm“** (angenommen: Kunstschreinerei, Elixierküche, 7 Produkte, neuer Bereich „Zauberei“), dann der **Entwurf v0.64.0** zum Techbaum des Magiers (Knopf, 4 Elemente, mehr Vorrat, mit Waren bezahlt); später ein Tagesauftrag. |
 
 **Tobias' Fabrik (3D) – Level 19, 60.463 Gold** (Chat 34, Bild: fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte). Level 19 „deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss“; macht gerade den Laternen-Auftrag. Laden-Lager 2.000 reicht „fast nicht“. Neue Bauübersicht „besser“, aber ohne „Zuletzt gebaut“.
 
@@ -57,6 +57,12 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 (29.11.2026)
+
+- **Warum (Tobias, Chat 34):** „Zuletzt gebaut“ irritiert; Lager 2.000 reicht auf Level 19 „fast nicht“. Entwurf angenommen: „Fang gerne an“.
+- **Umgesetzt:** Leiste nur Werkzeuge und „🏭 Gebäude“; nach 10 × 100 Plätzen 4 Ausbauten × 250 bis 3.000 (30.000 / 40.000 / 50.000 / 60.000 Gold). Spielstand unverändert.
+- **Offen:** Tobias' Test; dann Level 20.
+
 ### v0.61.1 – Entwurf Level 20 (29.11.2026, nur Doku)
 
 - **Tobias (Chat 34):** Level 19 anspruchsvoller; „Zuletzt gebaut“ weg, nur „🏭 Gebäude“; Techbaum je Element (Holz, Stein, Eisen, Pflanzen); Lager über 2.000.
@@ -67,8 +73,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 - **Warum (Tobias, Chat 33/34):** alle 5 Reiter voll; „das neue Baumenu ist das wichtigste“ – mehr Maschinen und Kombinationen. Möglichkeit A, Skizze gesehen: „danach los legen“.
 - **Umgesetzt:** Leiste mit Werkzeugen, 3 zuletzt gebauten (schmales Handy 2) und „🏭 Gebäude“; Katalog mit Bereichen links, Kacheln mit Kosten und „stellt her“ rechts; keine Grenze von 4 je Bereich. Spielstand unverändert.
 - **Offen:** Tobias' Test; danach Entwurf Level 20.
-
-### v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (29.11.2026, nur Doku)
-
-- **Tobias (Chat 34):** Aufträge ab 1–2 Fertigungsstätten langsam steigern; Vorrat der Rohstoff-Gebäude 3 → 4 → 5 → 6; den Magier mit Waren bezahlen; Baumenü-Skizze sehen, „danach los legen“.
-- **Claude:** Skizze im echten Spiel (Tablet, Handy). **Offen:** Zauber für eine Art oder ein Gebäude?

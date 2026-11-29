@@ -4,6 +4,25 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 (29.11.2026)
+
+**Vorgenommen:**
+- Die ersten beiden Wünsche aus dem Entwurf v0.61.1 (Tobias, Chat 34: „Ja, erst Lager und Leiste“, „250+ passt auch“, „Fang gerne an“).
+
+**Fragen, die wir uns gestellt haben:**
+- Was bleibt in der Leiste? → Förderband, Lagerhaus, Portal, Verschieben, Abreißen, „🏭 Gebäude“ und ✕ rechts; das Schild „Zuletzt gebaut“ und das Merken auf dem Gerät fallen weg (`recentBuildTypes`, `rememberBuild`, `onBuilt`).
+- Wie wachsen die Ausbauten weiter, ohne Tobias' Spielstand umzuwandeln? → Es bleibt die Zahl der Ausbauten (`storageUpgrades`); die Reihe `STORAGE_STEPS` hat jetzt 14 Schritte (10 × 100, dann 4 × 250 mit eigenen Preisen aus `STORAGE_UPGRADE_MORE`). Ein Spielstand mit 10 Ausbauten hat weiter 2.000 Plätze; gültig sind jetzt bis 14.
+- Ab wann? → sobald die ersten 10 gekauft sind, ohne eigene Level-Grenze (Tobias braucht sie auf Level 19).
+
+**Gemacht:**
+- `data/shop.js` (`STORAGE_UPGRADE_MORE`), `core/shop.js` (`STORAGE_STEPS`, `STORAGE_UPGRADE_COUNT`, Größe und Preis je Schritt), `save.js` (bis 14 Ausbauten gültig), `ui/shop.js` („Ausbau … von 14“), `tools/zahlen.mjs` (neue Zeile „Laden-Lager weiter vergrößern“, `ZAHLEN.md` neu geschrieben); `buildbar.js`, `main.js`, `controller.js`, `index.html`, `style.css` ohne „Zuletzt gebaut“.
+- Tests: `lager.test.js` (große Ausbauten, 3.000 Plätze, Tobias mit 10 Ausbauten und 60.463 Gold, Spielstand mit 12 Ausbauten, bis 14 gültig), `bauleiste.test.js`; Browser-Test: Leiste ohne Gebäude, gesperrte und ausgegraute Gebäude im Katalog (`catalogItem`, `closeCatalog`, `tabOf` aus der Datentabelle), Lager „Ausbau 11 von 14: +250 Plätze“, „Ganz ausgebaut (14 von 14)“.
+- Doku: `STAND.md`, `SPIEL.md`, `BEDIENUNG.md`, `TECHNIK.md`, `ZAHLEN.md`, Archiv.
+
+**Geprüft:**
+- `npm test`: 526 Prüfungen bestanden.
+- Browser-Test: PRUEFUNG_LAEUFT
+
 ### v0.61.1 – Entwurf Level 20 „Der Zauberturm“, Techbaum des Magiers, größeres Lager, Leiste ohne „Zuletzt gebaut“ (29.11.2026, nur Doku)
 
 **Vorgenommen:**
