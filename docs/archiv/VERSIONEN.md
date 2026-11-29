@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (29.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten festhalten (Chat 34) und ihm das neue Baumenü zeigen, bevor es programmiert wird.
+
+**Fragen, die wir uns gestellt haben:**
+- Was sind die „Slots“? → der Vorrat der Rohstoff-Gebäude, in Stufen 3 → 4 → 5 → 6.
+- Womit bezahlt man den Magier? → mit Waren (Fokus auf Produkte).
+- Wie zeigt man das Baumenü ohne Programmieren? → Skizze im echten Spiel: Playwright-Skript im Scratchpad baut Leiste und Katalog nur fürs Bild nach (Tablet, Handy); am Spiel ändert sich nichts.
+
+**Gemacht:**
+- `PLAENE.md`, `ENTSCHEIDUNGEN.md` (3 Zeilen), `AUSBLICK.md`, `STAND.md`, Archiv. Versionsnummer 0.60.4, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 523 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.60.3 – Tobias' Antworten zur Recherche Alchemy Factory (29.11.2026, nur Doku)
 
 **Vorgenommen:**
