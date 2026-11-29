@@ -4,6 +4,27 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.61.0 – Neues Baumenü: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ (29.11.2026)
+
+**Vorgenommen:**
+- Das Baumenü nach Möglichkeit A (Tobias, Chat 33: „weil man kann mit verschieben ja bestimmte stätten einfach nachbauen ohne ins menu zu gucken“; Chat 34: „Ich glaube das neue Baumenu ist das wichtigste, weil wir damit viel mehr maschinen und Kombinationen zum produzieren einfügen können“; nach der Skizze: „danach los legen“).
+
+**Fragen, die wir uns gestellt haben:**
+- Woher kommen die „3 zuletzt gebauten“? → gemerkt auf dem Gerät (Einstellungen `recentBuilds`, wie der zuletzt offene Reiter), neues Spielstand-Format nicht nötig. Fehlen welche (neues Spiel, Tobias' Fabrik beim ersten Öffnen), füllen die zuletzt gesetzten Gebäude der Fabrik (höchste Nummer) und die zuletzt freigeschalteten auf; nur freigeschaltete, Lagerhaus und Portal stehen ohnehin links.
+- Passt das aufs Handy? → Tablet und Handy (844) 3, schmales Handy (740) 2 zuletzt gebaute; lange Namen („Instrumentenbau“, „Holzfällerlager“) werden in den Knöpfen kleiner geschrieben (`fitNames`). Das Schild „Zuletzt gebaut“ ragt oben aus der Leiste wie früher die Reiter – die Karte lässt sich so weit schieben, dass nichts verdeckt bleibt.
+- Was zeigt eine Kachel? → Name, Baukosten bzw. „🔒 Level …“ und kleine Bilder dessen, was das Gebäude herstellt – bis zum aktuellen Level, bei gesperrten bis zu ihrem eigenen Level (keine Vorschau auf spätere Einstellungen).
+- Was passiert beim Antippen eines gesperrten oder zu teuren Gebäudes im Katalog? → Der Katalog geht zu, die Meldung erscheint wie bisher über der Leiste (die Meldungen liegen unter den Fenstern).
+- Bleibt die Grenze von 4 Gebäuden je Reiter? → Nein, der Katalog fasst beliebig viele; die Grenze von 4 Einstellungen je Maschine bleibt.
+
+**Gemacht:**
+- `src/ui/buildbar.js`: Leiste mit `#build-recent` und `#build-catalog`, Katalog im großen Fenster (`openCatalog`, Bereiche, Kacheln), reine Hilfen `recentBuildTypes`, `rememberBuild`, `buildingProducts`; `panels.showModal(build, { className })` für das breite Fenster; `controller.js` meldet neu gebaute Gebäude (`onBuilt`), `main.js` merkt sie; `index.html` (Leiste ohne Reiter), `style.css` (Schild, grüner Knopf, Katalog, Handy, schmales Handy; alte Reiter-Regeln entfernt).
+- Tests: `bauleiste.test.js` (zuletzt gebaut, merken, „stellt her“ statt „höchstens 4 je Reiter“); Browser-Test: `tapBuild` nimmt die Leiste oder den Katalog (`openCatalog`, `catalogTiles`, `tabOf` in `helpers.cjs`), `fabrik.cjs` (Leiste, Katalog mit Bereichen, „stellt her“, Bereich gemerkt, Level 9/11/12 im Bereich „Werkstatt“, schmales Handy Level 1 und 19), `spiel3d.cjs` (Aussehen von Leiste und Katalog).
+- Doku: `STAND.md`, `SPIEL.md`, `BEDIENUNG.md`, `GEBAEUDE.md`, `AUSBLICK.md`, `TECHNIK.md`, `CLAUDE.md`, Archiv.
+
+**Geprüft:**
+- `npm test`: 525 Prüfungen bestanden.
+- Browser-Test: PRUEFUNG_LAEUFT
+
 ### v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (29.11.2026, nur Doku)
 
 **Vorgenommen:**

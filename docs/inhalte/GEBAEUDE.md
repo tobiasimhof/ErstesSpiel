@@ -2,7 +2,7 @@
 
 > Gehört zu `docs/SPIEL.md`. Nur lesen, wenn wir an Inhalten arbeiten (neues Level, Preise, Baukosten, Rezepte). Alle Zahlen sind Platzhalter – maßgeblich sind die Datentabellen in `src/core/data/`. Bei jeder Änderung den Text **ersetzen**, nicht ergänzen.
 
-| Gebäude | Reiter | Größe | Was es tut | ab Level | Baukosten |
+| Gebäude | Bereich | Größe | Was es tut | ab Level | Baukosten |
 |---|---|---|---|---|---|
 | 🪓 Holzfällerlager | Holz | 2 × 2 | 1 Holzstamm → 200 Holzblöcke (15 min), Vorrat 3 | 1 | 10 Holzplatten + 10 Holzstäbe |
 | 🪚 Sägewerk | Holz | 2 × 2 | „Platten“ oder „Stäbe“: 5 Holzblöcke → 1 Holzplatte bzw. Holzstab | 1 | 40 Holzblöcke |
