@@ -61,6 +61,40 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Recherche Alchemy Factory – was wir für die Handy-Nische lernen können (Chat 34, v0.60.2; Vorschläge, noch nichts entschieden)
+
+**Tobias (Chat 34):** „Ich sehe online immer wieder, dass Menschen mehr Lets Play von Alchemy Facotry sehen wollen und genau diese Nische möchte ich bin allerdings nur mit einer Mobile Version. … ich möchte auch, dass du dich intensiv mit Alchemy Factory auseinandersetzt, damit wir dieses Spiel etwas mehr fokussieren können, nicht um es 1:1 zu kopieren, sondern im Zeitalter von KI-Codierung mithalten zu können, um ein sinniges Spiel zu erschaffen. Schau dir bei Alchemy Factory an, wie die Story aufgebaut, wie sieht der Techbaum aus, wie verdient man als Spieler Geld, welche Missionen gibt es und wie funktioniert allgemein das Spiel. … Ich denke das adaptieren an dieses erfolgreiche Spiel wird ebenfalls ein wichtiger Schritt sein.“
+
+**Quellen:** Websuche (Steam, Fan-Wikis und Guides wie alchemyfactoryrecipes.com, alchemyfactory.space, dq7reimagined.com, alchemy-factory-codex.com, Steam-Diskussionen, Steamcharts). Die Seiten selbst sind aus Claudes Umgebung gesperrt; die Zahlen stammen aus Zusammenfassungen von Fan-Seiten und schwanken je Spielversion (1.0/1.1).
+
+**Eckdaten:** Entwickler D5 Copperhead, Verlag Gamirror Games; nur PC (Steam, dazu Cloud über GeForce NOW), **keine Handy-Version**. Early Access ab 11.12.2025, Version 1.0 am 07.09.2026. Etwa 90 % positive Steam-Bewertungen (rund 2.400), geschätzt rund 80.000 verkaufte Exemplare; bis etwa 7.000 Spieler gleichzeitig, zuletzt im Schnitt rund 460. Auf dem Handy gibt es Fabrikspiele (Builderment, Shapez, Bleentoro), aber abstrakt – keines mit Mittelalter, Laden und Geschichte.
+
+**Story:** praktisch keine – nur ein Bogen „vom Zauberlehrling zum Alchemie-Magnaten“: Eine Alchemisten-Vereinigung prüft den Spieler Stufe für Stufe. Rezensionen bemängeln die fehlende Geschichte. (Ein anderes Spiel, „Liz and Rose's Alchemy Factory“, ist ein Abenteuer mit Geschichte – nicht gemeint.)
+
+**Wie das Spiel funktioniert:** Rohstoffe kaufen (Holzstämme), Grundstück, erst von Hand, dann alles mit Förderbändern automatisieren. Etwa 45 Maschinen, 160 Waren, 150 Rezepte; Maschinen z. B. Tischsäge, Mühle, Verarbeiter, Montierer, Steinofen, Tiegel, Athanor (Alchemistenofen), Kessel, Former (für Relikte), Gärtnerei mit Dünger. Öfen brauchen **Hitze aus Brennstoff** (Bretter, Holz, Kohle) und verbrennen sie auch im Leerlauf. Bauen in **Stockwerken** (Plattformen, Treppen – billiger als Land), **Katapulte und Kanonen** werfen Waren (auch in die Regale), **Blaupausen** (kopieren und speichern), Teleport, ab 1.0 Schienen mit Wagen; Mehrspieler zusammen.
+
+**Techbaum:** 10 Alchemie-Level (I–X), Forschung in Stufen; die nächste Stufe öffnet erst die Hauptprüfung. Reihenfolge grob: Holz → Flachs (Faser, Faden, Seil, Leinen) → Heiltränke → Kessel → Stahl und Koks → Relikte (mit Planetennamen) → Weltenbaum. Ab 1.0 eine Werkbank für Geräte und persönliche Verbesserungen. Dazu ein **Wissensaltar:** Waren zerlegen gibt Erfahrung → Punkte für 10 Bereiche (Bandtempo, Maschinentempo, Werfen, Alchemie, Brennstoff, Dünger, Ladengewinn, Verhandeln, Auftragslohn, Relikte).
+
+**Geld:** Laden mit Regalen; jeder Kunde hat einen **versteckten Einkaufszettel** aus allem, was freigeschaltet ist – fehlt eine Ware, ist er verärgert, der Ruf sinkt (seit 1.0 „Laden-Anerkennungen“ wie Lizenzen; manche Waren und Kunden nur mit Lizenz). **Münzen sind echte Gegenstände** auf dem Band (Kupfer, Silber, Gold 1 : 100 : 100.000, eine Bank tauscht), eine automatische Kasse ab Level 4. Aufträge zahlen 130 % (zufällig), 160 % (Großauftrag) oder 200 % (Eilauftrag) des Marktwerts. **Verträge der Handelsgilde:** ein Versandportal verkauft im Großhandel unter Ladenpreis (etwa 69 %), ohne Kunden; ein Handelsportal kauft mit Münzen automatisch Rohstoffe – ein ganz automatischer Kreislauf ist möglich. Ausgaben: Forschung, Land, Maschinen.
+
+**Missionen:** Hauptprüfungen der Vereinigung, z. B. 20 große Holzzahnräder → 50 Leinenseile → 100 Heiltränke (Belohnung: Kasse) → … → 100 Vitalitätstränke → je 100 Verwandlungs-, Wachstums-, Spreng- und Allheiltränke (Level VI–IX) → ein letztes Meisterstück (Level X, „Alchemie-Meister“). Dazu **jeden Spieltag um 6 Uhr ein Auftrag im Briefkasten**; Musteraufträge schalten Verträge frei.
+
+**Kritik der Spieler:** wenig Geschichte, Laden flach, die Automatisierung kommt erst spät, Grind, Ruckler, Bänder nicht durch Stockwerke, Umbauen beim Brennstoff mühsam.
+
+**Vergleich mit unserem Spiel:** *Gleich:* Bänder, ein Rohstoff verzweigt sich, Laden mit Theken, Aufträge, Beete, Kessel mit Feuer, Bereich kopieren, Fläche kaufen. *Unser Vorteil:* fürs Handy gebaut (Touch, Querformat), Geschichte mit Bewohnern, die Fabrik läuft weiter, wenn das Spiel zu ist. *Bei uns fehlt:* eine Ausgabe für Gold und Waren im späten Spiel (Skill-Punkte), ein täglicher Grund zurückzukommen, Nachfrage im Laden, ein Weg für Überschuss.
+
+**Claudes Vorschläge (Mechaniken übernehmen, eigene Namen und Rezepte; jeder nur nach Tobias' OK):**
+
+1. **Zauber des Magiers mit Wissen** (ab Level 20, passt zu Ideen von früher): Ambrosius nimmt Gold **und Waren** und schaltet Verbesserungen frei – schnellere Maschinen, schnellere Bänder, mehr Kundschaft, größerer Vorrat. Löst „nichts mehr zu kaufen“ und schluckt Überschuss.
+2. **Täglicher Brief** (Tagesauftrag mit Aufschlag, z. B. 130–200 %): ein Grund, jeden Tag reinzuschauen – passt zum Handy und zu Hay Day und Clash of Clans.
+3. **Wunschzettel der Kunden** (Meilenstein M3 „Nachfrage“): Kunden wünschen bestimmte Waren; viele verschiedene Waren auf den Theken lohnen sich.
+4. **Großhandel über das Versandportal** (Vertrag): Überschuss automatisch unter Ladenpreis verkaufen.
+5. **Große Zunftprüfung** am Ende eines Kapitels (z. B. 100 Stück eines Endprodukts) als besonderer Meilenstein.
+6. **Später Automatik als Belohnung** (z. B. Theke füllt sich selbst) – widerspricht bisher „Nachlegen ist Handarbeit“ (Tobias, Chat 10), daher nur als Frage.
+7. **Lieber nicht fürs Handy:** Stockwerke, Katapulte, Schienen, Münzen auf dem Band, Mehrspieler im selben Spiel – auf dem Touchscreen zu fummelig oder zu viel auf einmal; Brennstoff für alle Öfen (Spieler finden das Umbauen mühsam).
+
+**Fragen an Tobias:** Welche Vorschläge (1–6) sollen in den Plan, in welcher Reihenfolge? Bleibt das Baumenü (v0.61.0) der nächste Schritt?
+
 ### Zwischenfazit aus technischer Sicht – wo wir stehen, große Meilensteine (Chat 34, v0.60.1; nur Rückblick, keine Entscheidung)
 
 **Tobias (Chat 34):** „Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
