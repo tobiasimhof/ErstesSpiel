@@ -141,8 +141,6 @@ export function createController({
   // v0.52.0: meldet Hildes Einführung, was getan wurde („einlegen:holzfaeller“,
   // „verschieben:versandportal“, „kaufen:holzstamm“)
   onEvent = () => {},
-  // v0.61.0: ein Gebäude wurde neu gebaut (für „Zuletzt gebaut“)
-  onBuilt = () => {},
 }) {
   let mode = 'normal';
   let drag = null;
@@ -774,7 +772,6 @@ export function createController({
       if (result === 'cost') return toastMissing(BUILDINGS[g.type].cost);
       if (!result) return;
       ui.ghost = null;
-      onBuilt(g.type);
       changed();
       setMode('menu');
       buildBar.updateCosts(state);

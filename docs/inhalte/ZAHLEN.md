@@ -62,6 +62,7 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 |---|---|---|---|
 | Theken 3–6 | 1, 13 | 15.000 / 35.000 / 70.000 / 150.000 | 270.000 |
 | Laden-Lager vergrößern (10 × 100 Plätze) | 7 | 5.000 bis 27.500 | 162.500 |
+| Laden-Lager weiter vergrößern (4 × 250 Plätze, nach den ersten 10) | 7 | 30.000 / 40.000 / 50.000 / 60.000 | 180.000 |
 | Fläche (je Seite 2 Streifen, 4 Seiten) | 1 | 170 / 500 je Streifen | 2.680 |
 | mehr Fläche (je Seite 1 Streifen) | 10 | 2.000 je Streifen | 8.000 |
 | mehr Fläche (je Seite 1 Streifen) | 15 | 10.000 je Streifen | 40.000 |

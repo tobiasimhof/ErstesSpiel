@@ -811,25 +811,25 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await page.tap('#modal-close');
   await sleep(150);
   // v0.49.0: Bauleiste und Leisten im selben Stil – Holzknöpfe, ✕ rot.
-  // v0.61.0: „🏭 Gebäude“ grün, das Schild „Zuletzt gebaut“ im Bild; im Katalog
-  // der offene Bereich dunkles Holz, die anderen hell.
+  // v0.61.0: „🏭 Gebäude“ grün; im Katalog der offene Bereich dunkles Holz, die
+  // anderen hell.
   await page.tap('#btn-build');
   await sleep(300);
   const barLook = await page.evaluate(() => {
     const src = (sel) => getComputedStyle(document.querySelector(sel)).borderImageSource.split('/').pop().replace(/["')]/g, '');
-    const label = document.getElementById('build-recent-label').getBoundingClientRect();
+    const bar = [...document.querySelectorAll('#build-bar button')].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
     return {
       catalog: src('#build-catalog'),
       tool: src('#build-bar .build-item[data-tool="belt"]'),
       close: src('#build-close'),
       menu: src('#btn-menu'),
       shop: src('#btn-shop'),
-      labelFits: label.left >= 0 && label.top >= 0 && label.right <= innerWidth,
+      barFits: bar.every((r) => r.left >= 0 && r.right <= innerWidth),
     };
   });
   check(
-    barLook.catalog === 'button_green.png' && barLook.tool === 'button_brown.png' && barLook.close === 'button_red.png' && barLook.menu === 'button_brown.png' && barLook.shop === 'button_brown.png' && barLook.labelFits,
-    `Bauleiste und Leisten: Holzknöpfe, „Gebäude“ grün, ✕ rot, Schild „Zuletzt gebaut“ im Bild (${JSON.stringify(barLook)})`,
+    barLook.catalog === 'button_green.png' && barLook.tool === 'button_brown.png' && barLook.close === 'button_red.png' && barLook.menu === 'button_brown.png' && barLook.shop === 'button_brown.png' && barLook.barFits,
+    `Bauleiste und Leisten: Holzknöpfe, „Gebäude“ grün, ✕ rot, alles im Bild (${JSON.stringify(barLook)})`,
   );
   await shot('3d-11g-bauleiste');
   await openCatalog(page, 'stein');

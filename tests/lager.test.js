@@ -2,14 +2,16 @@
 // um 100 vergrößert für einen bestimmten Preis, sodass man sein Gold auch für
 // das Lager ausgeben kann.“) – je Ausbau +100 Plätze, der erste 5.000 Gold,
 // jeder weitere 2.500 mehr, 10-mal (das Lager verdoppelt sich), ab Level 7.
+// v0.62.0 (Tobias, Chat 34): danach 4 große Ausbauten × 250 Plätze bis 3.000.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { placeBuilding } from '../src/core/buildings.js';
-import { SHOP_LEVELS, STORAGE_UPGRADE } from '../src/core/data/shop.js';
+import { SHOP_LEVELS, STORAGE_UPGRADE, STORAGE_UPGRADE_MORE } from '../src/core/data/shop.js';
 import { buyRaw } from '../src/core/market.js';
 import { SAVE_VERSION, deserializeGame, isValidState, serializeGame } from '../src/core/save.js';
 import {
+  STORAGE_UPGRADE_COUNT,
   buyStorageUpgrade,
   nextStorageUpgrade,
   storageCapacity,
@@ -86,15 +88,47 @@ test('Ohne genug Gold kein Ausbau, nichts ändert sich', () => {
   assert.equal(storageUpgrades(state), 0);
 });
 
-test('Alle 10 Ausbauten: 2.000 Plätze für 162.500 Gold, danach ist Schluss', () => {
+test('Alle 10 kleinen Ausbauten: 2.000 Plätze für 162.500 Gold, danach kommen die großen', () => {
   const state = levelGame(12, 200000);
   for (let i = 0; i < 10; i++) assert.equal(buyStorageUpgrade(state), 'ok', `Ausbau ${i + 1}`);
   assert.equal(storageCapacity(state), 2000);
   assert.equal(state.gold, 200000 - 162500);
+  assert.deepEqual(nextStorageUpgrade(state), { number: 11, price: 30000, size: 250, from: 2000, to: 2250 });
+  assert.equal(storageUpgradeBlocker(state), null);
+});
+
+// ---------- v0.62.0: 4 große Ausbauten (Tobias, Chat 34: „250+ passt auch“) ----------
+
+test('Große Ausbauten: 4 × 250 Plätze für 30.000 / 40.000 / 50.000 / 60.000 Gold – zusammen 180.000', () => {
+  assert.deepEqual(STORAGE_UPGRADE_MORE, { size: 250, prices: [30000, 40000, 50000, 60000] });
+  assert.equal(STORAGE_UPGRADE_COUNT, 14);
+  assert.deepEqual([10, 11, 12, 13].map((i) => storageUpgradePrice(i)), [30000, 40000, 50000, 60000]);
+  assert.equal(storageUpgradePrice(14), null);
+});
+
+test('Ganz ausgebaut: 3.000 Plätze nach 14 Ausbauten für 342.500 Gold, danach ist Schluss', () => {
+  const state = levelGame(19, 400000);
+  for (let i = 0; i < 14; i++) assert.equal(buyStorageUpgrade(state), 'ok', `Ausbau ${i + 1}`);
+  assert.equal(storageCapacity(state), 3000);
+  assert.equal(state.gold, 400000 - 342500);
   assert.equal(nextStorageUpgrade(state), null);
   assert.equal(storageUpgradeBlocker(state), 'max');
   assert.equal(buyStorageUpgrade(state), 'max');
-  assert.equal(state.gold, 37500);
+  assert.equal(state.gold, 57500);
+});
+
+test('Tobias auf Level 19 mit 10 Ausbauten und 60.463 Gold: der 11. Ausbau geht (2.000 → 2.250)', () => {
+  const state = levelGame(19, 60463);
+  state.storageUpgrades = 10;
+  assert.equal(storageCapacity(state), 2000);
+  assert.equal(buyStorageUpgrade(state), 'ok');
+  assert.equal(storageCapacity(state), 2250);
+  assert.equal(state.gold, 30463);
+  // ein Spielstand mit 12 Ausbauten bleibt beim Laden erhalten
+  state.storageUpgrades = 12;
+  const loaded = deserializeGame(serializeGame(state, 0));
+  assert.equal(loaded.state.storageUpgrades, 12);
+  assert.equal(storageCapacity(loaded.state), 2500);
 });
 
 test('Tobias’ Lager mit 950+ Waren: nach dem Ausbau ist wieder Platz', () => {
@@ -158,7 +192,8 @@ test('Ungültige Ausbauten werden erkannt', () => {
   };
   assert.equal(bad(0), true);
   assert.equal(bad(10), true);
-  assert.equal(bad(11), false);
+  assert.equal(bad(14), true);
+  assert.equal(bad(15), false);
   assert.equal(bad(-1), false);
   assert.equal(bad(1.5), false);
   assert.equal(bad(undefined), false);

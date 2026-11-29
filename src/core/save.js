@@ -66,14 +66,14 @@ import { BUILDINGS } from './data/buildings.js';
 import { ITEMS } from './data/items.js';
 import { RECIPES } from './data/recipes.js';
 import { MAX_LEVEL } from './data/levels.js';
-import { COUNTERS, SALES_LOG_SIZE, START_STORAGE, STORAGE_UPGRADE } from './data/shop.js';
+import { COUNTERS, SALES_LOG_SIZE, START_STORAGE } from './data/shop.js';
 import { canPlaceBuilding, findFreeSpot } from './buildings.js';
 import { isDir, sortDirs } from './dirs.js';
 import { footprintSize, rotateLocal } from './geometry.js';
 import { buildingContents, createProductionState, productionOf, sourceInputTypes, sourceInputs } from './production.js';
 import { createCounters, createMarket, syncCustomerTimers } from './market.js';
 import { createQuestState } from './quests.js';
-import { addAllToStorage, counterSizeFor, fitCounters } from './shop.js';
+import { STORAGE_UPGRADE_COUNT, addAllToStorage, counterSizeFor, fitCounters } from './shop.js';
 import { fitWorldToLevel } from './land.js';
 import { START_PLOT, WORLD, parseTileKey } from './state.js';
 import { isValidPlayerName } from './player.js';
@@ -571,7 +571,8 @@ export function isValidState(s) {
   if (!isObj(s.produced) || !Object.entries(s.produced).every(([t, n]) => isItem(t) && isCount(n))) return false;
   if (!isCount(s.landBought)) return false;
   // v0.30.0: Ausbauten des Laden-Lagers
-  if (!isCount(s.storageUpgrades) || s.storageUpgrades > STORAGE_UPGRADE.max) return false;
+  // v0.62.0: dazu 4 große Ausbauten (14 zusammen)
+  if (!isCount(s.storageUpgrades) || s.storageUpgrades > STORAGE_UPGRADE_COUNT) return false;
   // v0.50.0: Name des Spielers (leer = noch nicht gefragt)
   if (!isValidPlayerName(s.playerName)) return false;
   // v0.52.0: Einführung (null = keine)

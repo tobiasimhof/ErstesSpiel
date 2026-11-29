@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20 (ab v0.60.1)
+### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager (ab v0.60.1)
 
 **Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
 
@@ -25,6 +25,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias** (mit einem Bild seiner Fabrik auf Level 19, 60.463 Gold): „Du kannst jetzt gerne den Entwurf schreiben. Ich bin auf level 19. Level 19 ist deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss um neue Dinge zu produzieren. Ich hab dir mal eine Übersicht über meine aktuelle Produktion gemacht. Ich glaube Uhrwerke sind das einzige Produkt, welches wir jetzt noch nicht weiter verarbeiten. Ich mache gerade den laternen auftrag. Ich finde die neue Bauübersicht besser, aber ich würde die letzten 3 gebauten Sachen wegmachen weil das irgendwie irritiert. Ich würde bauen unten links lassen und dann die gewohnte zeile öffnen mit Abreißen etc und dann nur nochmal einen Button mit Gebäude und dann kommt eben die Gebäudeliste. Ich finde man sollte jedes Gebäude einzeln upgraden können also Holz seperat, Stein, Eisen und Pflanzen damit wir quasi "4 elemente" haben und dann kann man das Pro Produktionsstück verbessern. Auf level 19 reicht mir der Lagerplatz von 2000 auch fast nicht, das sollten wir auch in Angriff nehmen, das man das Lager weiter vergrößern kann.“
 
 **Claude:** Entwurf in `PLAENE.md` (v0.61.1): erst v0.62.0 – Leiste nur mit Werkzeugen und „🏭 Gebäude“, Laden-Lager mit 4 Ausbauten × 250 bis 3.000 (30.000 bis 60.000 Gold); dann v0.63.0 – Level 20 „Der Zauberturm“ mit Kunstschreinerei (Standuhr, Spieluhr – das Uhrwerk wird weiterverarbeitet) und Elixierküche (Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke), dazu Tinte (Schreibstube) und Landkarte (Instrumentenbau), 5 Aufträge (33.281 Gold), Aufstieg 27.500; dann v0.64.0 – Techbaum des Magiers mit 4 Elementen, je 3 Stufen Vorrat (4 / 5 / 6), bezahlt mit Waren, Zauberturm als Gebäude (Empfehlung) oder Fenster. 5 Fragen offen.
+
+**Tobias:** „Laden-Lager ist eine gute Idee. Der Entwurf sieht auch gut aus, damit hat man dann erstmal zu tun. Ich finde die Ideen gut, aber der "Zauberturm" sollte ein Button sein und kein Gebäude, damit die Fläche für die Produktion frei bleibt. Ja, erst Lager und Leiste. Neue Maschinen passen. Neuer Bereich Zauberei wäre gut, dann können wir den Hexenkessel auch dort hinschieben, weil wir ja nicht mehr die Begrenzung haben und können zukünftig darauf achten, dass wir wieder ein, zwei Stein gebäude schaffen. Aufträge und Aufsteig passen. Ja, jetzt können wir die Schritte größer machen von daher 250+ passt auch. Ja, ich meinte das gilt dann für alle Holzfällerlager. Wir fangen erstmal an mit mehr Kapazität und dann können wir schauen, was wir noch mehr brauchen. Fang gerne an“
+
+**Claude:** hat v0.62.0 umgesetzt: Leiste nur mit Werkzeugen und „🏭 Gebäude“, Laden-Lager nach den 10 kleinen Ausbauten mit 4 großen × 250 Plätzen bis 3.000 (30.000 / 40.000 / 50.000 / 60.000 Gold). Als Nächstes Level 20 mit dem neuen Bereich „Zauberei“; der Techbaum kommt als Knopf, Entwurf danach.
 
 ### 27.11.2026 – Chat 33: Level 18 „Die Zauberei“, Entwurf Level 19, Baumenü, Level 19 (v0.59.0, v0.59.1, v0.59.2, v0.60.0)
 
