@@ -61,6 +61,63 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf Level 20 „Der Zauberturm“, Techbaum des Magiers, größeres Lager, Leiste ohne „Zuletzt gebaut“ (Chat 34, v0.61.1; offen – Fragen unten)
+
+**Tobias (Chat 34, mit einem Bild seiner Fabrik auf Level 19, 60.463 Gold):** „Du kannst jetzt gerne den Entwurf schreiben. Ich bin auf level 19. Level 19 ist deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss um neue Dinge zu produzieren. Ich hab dir mal eine Übersicht über meine aktuelle Produktion gemacht. Ich glaube Uhrwerke sind das einzige Produkt, welches wir jetzt noch nicht weiter verarbeiten. Ich mache gerade den laternen auftrag. Ich finde die neue Bauübersicht besser, aber ich würde die letzten 3 gebauten Sachen wegmachen weil das irgendwie irritiert. Ich würde bauen unten links lassen und dann die gewohnte zeile öffnen mit Abreißen etc und dann nur nochmal einen Button mit Gebäude und dann kommt eben die Gebäudeliste. Ich finde man sollte jedes Gebäude einzeln upgraden können also Holz seperat, Stein, Eisen und Pflanzen damit wir quasi "4 elemente" haben und dann kann man das Pro Produktionsstück verbessern. Auf level 19 reicht mir der Lagerplatz von 2000 auch fast nicht, das sollten wir auch in Angriff nehmen, das man das Lager weiter vergrößern kann.“
+
+**Was heute nicht weiterverarbeitet wird** (aus den Datentabellen): Räderuhr, Kamillenkissen, Lebenstrank, Manatrank, Astrolabium, Messtisch, Lupe, Heilertasche, Schatztruhe, Laterne. Uhrwerke gehen in Räderuhr und Sternenuhr (Uhrmacherei) – in Tobias' Fabrik laufen sie offenbar nur in den Verkauf. Freie Plätze: Schreibstube 1, Instrumentenbau 1 (je 2 Eingänge); Sägewerk 2, Schmiede 1, Webstube 3, Kräutermühle 3 (je 1 Eingang). Alle übrigen Maschinen sind voll – Level 20 braucht neue Maschinen.
+
+**Vorschlag: drei Schritte**
+
+1. **v0.62.0 – Leiste ohne „Zuletzt gebaut“ und größeres Laden-Lager** (beides von Tobias gewünscht, klein, gleich nutzbar auf Level 19):
+   - Leiste: Förderband, Lagerhaus, Portal, Verschieben, Abreißen, dann nur **„🏭 Gebäude“** und ✕ – das Schild und die 3 zuletzt gebauten fallen weg. „🔨 Bauen“ bleibt, wo es ist.
+   - Laden-Lager: heute 10 Ausbauten × 100 Plätze bis 2.000 (5.000 bis 27.500 Gold). Dazu **4 große Ausbauten × 250 Plätze bis 3.000** für **30.000 / 40.000 / 50.000 / 60.000 Gold** (zusammen 180.000) – sobald die ersten 10 gekauft sind, ohne Level-Grenze. Eine neue Ausgabe fürs Gold (Tobias hat 60.463).
+2. **v0.63.0 – Level 20 „Der Zauberturm“** (Inhalte, siehe unten).
+3. **v0.64.0 – Techbaum des Magiers** (neue Spielregel, neues Spielstand-Format; siehe unten).
+
+**Level 20 „Der Zauberturm“ – Geschichte:** Magier Ambrosius baut am Ortsrand seinen Turm. Im Ort wird gefeiert: Kaspar baut Uhren fürs Rathaus und Spieluhren für den Jahrmarkt, Wirt Hannes will Gute-Nacht-Körbe für seine Gäste, Heilerin Agnes geht auf Reisen, Baumeister Anton zeichnet aus den Messungen die erste Landkarte, und Ambrosius sucht den Trank der Jugend. Ab Level 20 verzaubert er gegen Waren die Werkstätten (Techbaum, v0.64.0).
+
+**Zwei neue Maschinen** (2 Eingänge, je bis zu 4 Einstellungen):
+
+| Maschine | Bereich | Baukosten | Einstellungen |
+|---|---|---|---|
+| **Kunstschreinerei** (Uhrgehäuse, Kästchen) | Holz | 3 Verstärkte Holzplatten + 1 Uhrwerk (907 Gold) | Standuhr, Spieluhr |
+| **Elixierküche** (Ambrosius' zweite Zaubermaschine, ohne Feuer) | Stein – oder ein neuer Bereich „Zauberei“ mit Zauberkessel und Elixierküche (Frage 2) | 10 Steinplatten + 20 Glas + 2 Linsen (588 Gold) | Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke |
+
+**Sieben neue Produkte** (Wert: Zutaten × 1,2 wie bisher):
+
+| Produkt | Zutaten | Wo | Zeit | Wert | Art |
+|---|---|---|---|---|---|
+| Standuhr | 1 Räderuhr + 3 Verstärkte Holzplatten | Kunstschreinerei | 90 s | 1.462 | Endprodukt verlängert |
+| Spieluhr | 1 Uhrwerk + 5 Holzplatten | Kunstschreinerei | 45 s | 347 | Uhrwerk weiterverarbeitet (Tobias' Hinweis) |
+| Gute-Nacht-Korb | 1 Kamillenkissen + 1 Traumtrank | Elixierküche | 60 s | 916 | zwei Endprodukte verbunden |
+| Trank der Jugend | 1 Lebenstrank + 1 Manatrank | Elixierküche | 90 s | 2.060 | zwei Endprodukte verbunden |
+| Reiseapotheke | 1 Heilertasche + 1 Lebenstrank | Elixierküche | 60 s | 1.901 | zwei Endprodukte verbunden |
+| Tinte | 1 Fläschchen + 10 Holzkohle | Schreibstube (4. Platz) | 20 s | 110 | neues Zwischenprodukt |
+| Landkarte | 1 Messtisch + 2 Tinte | Instrumentenbau (4. Platz) | 90 s | 3.204 | Endprodukt + neues Zwischenprodukt |
+
+**Aufträge Level 20** (5 Bewohner, je 1–2 Waren, kleine Mengen): Uhrmacher Kaspar: 2 Standuhren + 6 Spieluhren (5.006) · Wirt Hannes: 5 Gute-Nacht-Körbe (4.580) · Magier Ambrosius: 3 Tränke der Jugend (6.180) · Heilerin Agnes: 3 Reiseapotheken (5.703) · Baumeister Anton: 3 Landkarten + 20 Tinte (11.812) – zusammen **33.281 Gold** (Level 19: 33.501). **Aufstieg auf Level 20:** 27.500 Gold (wie bisher +2.500 je Level), keine neue Fläche, Theken wie Level 19. Danach ist Level 20 das letzte Level.
+
+**Techbaum des Magiers (v0.64.0) – „4 Elemente“** (Tobias: „Holz seperat, Stein, Eisen und Pflanzen“):
+
+| Element | Was verzaubert wird | Stufe 1 / 2 / 3 |
+|---|---|---|
+| 🪵 Holz | Holzfällerlager und Ofen | Vorrat 4 / 5 / 6 Rohstoffe |
+| 🪨 Stein | Steinbruch | Vorrat 4 / 5 / 6 |
+| ⛓️ Eisen | Schmelzhütte | Vorrat 4 / 5 / 6 |
+| 🌿 Pflanzen | Erntebank (und das Beet: schneller reif, z. B. 30 → 25 → 20 → 15 min?) | Vorrat 4 / 5 / 6 |
+
+- **Bezahlt mit Waren** aus dem Laden-Lager (Tobias: „den Magier mit Waren bezahlt … Fokus dann wieder auf Produkte“), passend zum Element und mit jeder Stufe wertvoller – so bekommen auch die Endprodukte eine Aufgabe. *Beispiele, genaue Mengen mit dem Rechenwerkzeug im Entwurf v0.64.0:* Holz 1: 10 Verstärkte Holzplatten + 10 Räderwerke · Holz 3: 2 Standuhren + 5 Spieluhren; Eisen 1: 5 Scharniere + 5 Schlüssel · Eisen 3: 1 Schatztruhe + 2 Kastenschlösser; Pflanzen 2: 10 Kamillenkissen + 5 Heilertaschen · Pflanzen 3: 3 Reiseapotheken + 3 Gute-Nacht-Körbe.
+- **Wo:** A (Empfehlung) – der **Zauberturm** als eigenes Gebäude (einmal je Fabrik, ab Level 20): antippen → Fenster „✨ Zauber des Magiers“ mit den 4 Elementen; verzauberte Gebäude schimmern leicht violett. B – nur ein Fenster (z. B. im Level-Fenster), ohne Gebäude.
+- **Spielstand:** neues Format (welche Stufe je Element); Tobias' Fabrik wird umgewandelt, nichts geht verloren.
+
+**Fragen an Tobias:**
+1. Reihenfolge: erst v0.62.0 (Leiste ohne „Zuletzt gebaut“, Lager bis 3.000), dann Level 20, dann der Techbaum – passt das?
+2. Level 20: Passen die zwei neuen Maschinen (Kunstschreinerei, Elixierküche) und die sieben Produkte? Elixierküche in „Stein“ neben dem Zauberkessel – oder ein neuer Bereich „Zauberei“ für beide?
+3. Passen Aufträge (33.281 Gold) und Aufstieg (27.500)?
+4. Lager: 4 Ausbauten × 250 Plätze bis 3.000 für 30.000 bis 60.000 Gold – passt das?
+5. Techbaum: Claudes Lesart – ein Zauber gilt für **alle Gebäude seines Elements** (z. B. alle Holzfällerlager), 3 Stufen Vorrat (4 / 5 / 6). Stimmt das, oder meinst du mit „pro Produktionsstück“ jedes einzelne Gebäude? Soll es neben dem Vorrat auch „schneller arbeiten“ geben? Zauberturm als Gebäude (A) oder nur ein Fenster (B)?
+
 ### Recherche Alchemy Factory – was wir für die Handy-Nische lernen können (Chat 34, v0.60.2; Vorschläge, noch nichts entschieden)
 
 **Tobias (Chat 34):** „Ich sehe online immer wieder, dass Menschen mehr Lets Play von Alchemy Facotry sehen wollen und genau diese Nische möchte ich bin allerdings nur mit einer Mobile Version. … ich möchte auch, dass du dich intensiv mit Alchemy Factory auseinandersetzt, damit wir dieses Spiel etwas mehr fokussieren können, nicht um es 1:1 zu kopieren, sondern im Zeitalter von KI-Codierung mithalten zu können, um ein sinniges Spiel zu erschaffen. Schau dir bei Alchemy Factory an, wie die Story aufgebaut, wie sieht der Techbaum aus, wie verdient man als Spieler Geld, welche Missionen gibt es und wie funktioniert allgemein das Spiel. … Ich denke das adaptieren an dieses erfolgreiche Spiel wird ebenfalls ein wichtiger Schritt sein.“
