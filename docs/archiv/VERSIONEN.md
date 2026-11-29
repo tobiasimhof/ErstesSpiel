@@ -23,7 +23,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
 **Geprüft:**
 - `npm test`: 525 Prüfungen bestanden.
-- Browser-Test: PRUEFUNG_LAEUFT
+- Browser-Test (parallel, 24,6 Minuten): 1.464 Prüfungen bestanden (Durchspielen Handy 578, Tablet 570; 3D je 108; Einführung 100). Screenshots angesehen: Leiste mit Schild „Zuletzt gebaut“ und grünem „🏭 Gebäude“ auf Tablet, Handy und schmalem Handy (dort 2 Gebäude, lange Namen kleiner); Katalog mit Bereichen, gesperrten Kacheln („🔒 Level …“) und „stellt her“; alles passt aufs Bild.
 
 ### v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (29.11.2026, nur Doku)
 
