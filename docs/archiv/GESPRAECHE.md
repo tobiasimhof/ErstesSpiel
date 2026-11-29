@@ -4,11 +4,15 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht (v0.60.1)
+### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory (v0.60.1, v0.60.2)
 
 **Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
 
 **Claude:** Rückblick mit Zahlen (135 Versionen, 33 Chats, 523 + 1.446 Prüfungen, Format 21 ohne verlorene Fabrik), 9 Meilensteinen (Fundament mit getrennten Regeln, Weiterlaufen der Fabrik, Datentabellen, sicherer Spielstand, Sprung nach 3D, Leistung, eigene Welt und erster Eindruck, ein Spiel, Werkzeuge für Planung und Tempo) und Einschätzung, wo es eng wird (Bauleiste, Maschinen, Belastungstest auf Level-13-Fläche, große Dateien, Dauer des Browser-Tests; später Server und Start ohne Internet). Ausführlich in `PLAENE.md`. Festgehalten als v0.60.1 (nur Doku).
+
+**Tobias:** „Okay, danke. Ich sehe online immer wieder, dass Menschen mehr Lets Play von Alchemy Facotry sehen wollen und genau diese Nische möchte ich bin allerdings nur mit einer Mobile Version. Kannst du mir ganz kurz sagen, was wir für Level 20 vorbereitet haben? Ich weiß noch, dass wir neue Maschinen einführen wollten und die Bauleiste geändert werden muss, damit es auf Handy und Tablet weiterhin übersichtlich bleibt. Als nächstes möchte ich, dass du mir kurz zusammenfasst was als nächstes geplant ist und ich möchte auch, dass du dich intensiv mit Alchemy Factory auseinandersetzt, damit wir dieses Spiel etwas mehr fokussieren können, nicht um es 1:1 zu kopieren, sondern im Zeitalter von KI-Codierung mithalten zu können, um ein sinniges Spiel zu erschaffen. Schau dir bei Alchemy Factory an, wie die Story aufgebaut, wie sieht der Techbaum aus, wie verdient man als Spieler Geld, welche Missionen gibt es und wie funktioniert allgemein das Spiel. Wir haben jetzt ein guten Grundstein gelegt und haben ein solides Fundament. Ich denke das adaptieren an dieses erfolgreiche Spiel wird ebenfalls ein wichtiger Schritt sein.“
+
+**Claude:** Für Level 20 gibt es noch keinen Entwurf, nur Vorbereitetes: das Baumenü (Möglichkeit A, angenommen), neue Maschinen (8 Maschinen sind voll), vorgemerkte Produkte (Tinte, Standuhr, Gute-Nacht-Korb, Trank der Jugend) und die „Zauber des Magiers“. Recherche zu Alchemy Factory in `PLAENE.md`: nur PC, kaum Story, 10 Alchemie-Level mit Prüfungen, Wissensaltar mit Punkten, Kunden mit verstecktem Einkaufszettel, Münzen auf dem Band, Tagesaufträge, Großhandel. 6 Vorschläge (Zauber des Magiers mit Waren, täglicher Brief, Wunschzettel, Großhandel, Zunftprüfung, später Automatik als Frage) und 5 Dinge lieber nicht fürs Handy. Festgehalten als v0.60.2 (nur Doku).
 
 ### 27.11.2026 – Chat 33: Level 18 „Die Zauberei“, Entwurf Level 19, Baumenü, Level 19 (v0.59.0, v0.59.1, v0.59.2, v0.60.0)
 

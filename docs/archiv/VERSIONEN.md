@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.60.2 – Recherche Alchemy Factory (29.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Wunsch (Chat 34): kurz zusammenfassen, was für Level 20 vorbereitet und was als Nächstes geplant ist; Alchemy Factory gründlich ansehen (Story, Techbaum, Geld, Missionen, Spielweise), um die Nische als Handy-Spiel zu besetzen – Mechaniken übernehmen, nicht kopieren.
+
+**Fragen, die wir uns gestellt haben:**
+- Gibt es Alchemy Factory fürs Handy? → nein, nur PC (Steam) und Cloud; die Handy-Fabrikspiele sind abstrakt, ohne Mittelalter, Laden und Geschichte.
+- Wie gut ist die Quellenlage? → Die Seiten selbst sind aus der Arbeitsumgebung gesperrt; die Websuche fasst Fan-Wikis, Guides und Steam zusammen, Zahlen schwanken je Spielversion.
+- Was passt zu uns? → 6 Vorschläge, 5 Dinge lieber nicht fürs Handy (siehe `PLAENE.md`).
+
+**Gemacht:**
+- `PLAENE.md` (Recherche, Vergleich, Vorschläge, Fragen), `STAND.md` (Status, nächster Schritt, Arbeitsschritt), Archiv. Versionsnummer 0.60.2, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 523 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.60.1 – Zwischenfazit aus technischer Sicht (29.11.2026, nur Doku)
 
 **Vorgenommen:**
