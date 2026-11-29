@@ -151,19 +151,33 @@ async function touchDragTiles(page, cdp, tiles) {
 
 const game = (page, fn, arg) => page.evaluate(fn, arg);
 
-// v0.18.0: Gebäude in der Bauleiste antippen – steht es in einem anderen
-// Reiter, wird zuerst dieser Reiter geöffnet.
-async function tapBuild(page, tool) {
-  const item = page.locator(`.build-item[data-tool="${tool}"]`);
-  if (!(await item.isVisible())) {
-    const tab = await item.getAttribute('data-tab');
-    if (tab) {
-      await page.tap(`.build-tab[data-tab="${tab}"]`);
-      await sleep(60);
-    }
+// v0.18.0: Gebäude in der Bauleiste antippen. v0.61.0: Steht es nicht unter
+// „Zuletzt gebaut“, über den Katalog „🏭 Gebäude“ – Bereich wählen, Kachel
+// antippen (ist der Katalog schon offen, gleich dort).
+async function openCatalog(page, tab) {
+  if (!(await page.isVisible('#modal:not([hidden]) #catalog'))) {
+    await page.tap('#build-catalog');
+    await page.waitForSelector('#modal:not([hidden]) #catalog', { timeout: 5000 });
   }
-  await item.tap();
+  if (tab && (await page.getAttribute(`#catalog .catalog-area[data-tab="${tab}"]`, 'aria-selected')) !== 'true') {
+    await page.tap(`#catalog .catalog-area[data-tab="${tab}"]`);
+    await sleep(60);
+  }
 }
+async function tapBuild(page, tool) {
+  const inBar = page.locator(`#build-bar .build-item[data-tool="${tool}"]`);
+  const catalogOpen = await page.isVisible('#modal:not([hidden]) #catalog');
+  if (!catalogOpen && (await inBar.isVisible())) {
+    await inBar.tap();
+    return;
+  }
+  await openCatalog(page, await inBar.getAttribute('data-tab'));
+  await page.tap(`#catalog .build-item[data-tool="${tool}"]`);
+}
+// v0.61.0: was der Katalog im offenen Bereich zeigt (Reihenfolge der Kacheln)
+const catalogTiles = (page) => page.evaluate(() => [...document.querySelectorAll('#catalog .catalog-grid .build-item')].map((b) => b.dataset.tool));
+// v0.61.0: Bereich eines Gebäudes (steht an seinem Knopf in der Leiste)
+const tabOf = (page, tool) => page.getAttribute(`#build-bar .build-item[data-tool="${tool}"]`, 'data-tab');
 // v0.19.0: Infofenster mit Warenbildern – Knöpfe über ihren Schlüssel, Text
 // aus Statuszeile (unter dem Namen), Inhalt und Textzeilen zusammen.
 const infoButton = (page, key) => page.locator(`#info-panel button[data-key="${key}"]`);
@@ -295,6 +309,9 @@ module.exports = {
   touchDragTiles,
   game,
   tapBuild,
+  openCatalog,
+  catalogTiles,
+  tabOf,
   infoButton,
   recipeOption,
   infoText,

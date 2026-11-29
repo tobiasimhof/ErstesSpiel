@@ -22,6 +22,9 @@ const {
   touchDragTiles,
   game,
   tapBuild,
+  openCatalog,
+  catalogTiles,
+  tabOf,
   infoButton,
   recipeOption,
   infoText,
@@ -212,67 +215,94 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   icons = await costIcons();
   check(icons.painted === icons.total, `Zurück ins Spiel: Warenbilder wieder da (${icons.painted}/${icons.total})`);
-  const quarryItem = page.locator('.build-item[data-tool="steinbruch"]');
+  const quarryItem = page.locator('#build-bar .build-item[data-tool="steinbruch"]');
   check(
     (await quarryItem.evaluate((b) => b.classList.contains('locked'))) && (await quarryItem.textContent()).includes('Level 2'),
     'Steinbruch in der Bauleiste gesperrt (🔒 Level 2)',
   );
   await shot('4-bauleiste');
 
-  // ---------- v0.18.0: Reiter, Werkzeuge immer sichtbar, Platz unter der Karte ----------
+  // ---------- v0.61.0: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ (Tobias, Chat 33: Möglichkeit A) ----------
   const shownTools = () =>
-    page.evaluate(() => [...document.querySelectorAll('#build-bar .build-item')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.tool));
-  const tabActive = (tab) => page.locator(`.build-tab[data-tab="${tab}"]`).evaluate((b) => b.classList.contains('active'));
-  const tabNames = await page.locator('.build-tab').allTextContents();
-  // v0.26.0: dazu „Werkstatt“ (ab Level 9)
-  check(
-    tabNames.length === 5 && ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt'].every((n, i) => tabNames[i].includes(n)),
-    `Bauleiste hat die Reiter Holz, Stein, Eisen, Erde, Werkstatt (${tabNames.join(', ')})`,
-  );
-  check(await tabActive('holz'), 'Reiter „Holz“ ist zu Beginn offen');
+    page.evaluate(() => [...document.querySelectorAll('#build-bar .build-item')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.tool ?? b.id));
+  const catalogArea = () => page.evaluate(() => document.querySelector('#catalog .catalog-area.active')?.dataset.tab ?? null);
   let shown = await shownTools();
   check(
-    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase,holzfaeller,saegewerk,zimmerei,kohlenmeiler',
-    `Links immer Förderband, Lagerhaus, Portal, Verschieben, Abreißen; rechts die Holz-Gebäude (${shown.join(', ')})`,
+    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase,holzfaeller,saegewerk,build-catalog',
+    `Leiste: Förderband, Lagerhaus, Portal, Verschieben, Abreißen; zuletzt gebaut Holzfällerlager und Sägewerk; „🏭 Gebäude“ (${shown.join(', ')})`,
   );
   check(
-    (await page.locator('.build-tab[data-tab="stein"]').evaluate((b) => b.classList.contains('locked'))) &&
-      !(await page.locator('.build-tab[data-tab="holz"]').evaluate((b) => b.classList.contains('locked'))),
-    'Reiter „Stein“ trägt auf Level 1 ein Schloss, „Holz“ nicht',
+    (await page.isVisible('#build-recent-label')) && (await page.textContent('#build-recent-label')).includes('Zuletzt gebaut'),
+    'Schild „Zuletzt gebaut“ über den Gebäuden',
   );
-  await page.tap('.build-tab[data-tab="eisen"]');
+  check(!(await page.isVisible('#build-tabs')), 'Keine Reiter mehr über der Leiste');
+  const fitsBar = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('#build-bar button')]
+        .filter((b) => b.offsetParent !== null)
+        .filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.left < 0 || r.right > window.innerWidth + 0.5 || b.scrollWidth > b.clientWidth + 1;
+        })
+        .map((b) => b.dataset.tool ?? b.id),
+    );
+  const fits = await fitsBar();
+  check(fits.length === 0, `Alle Knöpfe passen auf den Bildschirm, kein Name ragt heraus${fits.length ? ': ' + fits.join(', ') : ''}`);
+  await page.tap('#build-catalog');
+  await sleep(150);
+  check(await page.isVisible('#modal:not([hidden]) #catalog'), '„🏭 Gebäude“ öffnet den Katalog');
+  const areaNames = await page.locator('#catalog .catalog-area').allTextContents();
+  check(
+    areaNames.length === 5 && ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt'].every((n, i) => areaNames[i].includes(n)),
+    `Katalog hat die Bereiche Holz, Stein, Eisen, Erde, Werkstatt (${areaNames.join(', ')})`,
+  );
+  check((await catalogArea()) === 'holz', 'Bereich „Holz“ ist zu Beginn offen');
+  check(
+    (await catalogTiles(page)).join() === 'holzfaeller,saegewerk,zimmerei,kohlenmeiler',
+    `Bereich „Holz“: Holzfällerlager, Sägewerk, dahinter die gesperrten Zimmerei und Ofen (${(await catalogTiles(page)).join(', ')})`,
+  );
+  check(
+    (await page.locator('#catalog .catalog-area[data-tab="stein"]').evaluate((b) => b.classList.contains('locked'))) &&
+      !(await page.locator('#catalog .catalog-area[data-tab="holz"]').evaluate((b) => b.classList.contains('locked'))),
+    'Bereich „Stein“ trägt auf Level 1 ein Schloss, „Holz“ nicht',
+  );
+  const makesOf = (tool) => page.evaluate((t) => [...document.querySelectorAll(`#catalog .build-item[data-tool="${t}"] .catalog-makes canvas`)].map((c) => c.dataset.item), tool);
+  check((await makesOf('saegewerk')).join() === 'holzplatte,holzstab', `Kachel Sägewerk zeigt, was es herstellt: Platten und Stäbe (${(await makesOf('saegewerk')).join(', ')})`);
+  await page.tap('#catalog .catalog-area[data-tab="eisen"]');
   await sleep(80);
-  shown = await shownTools();
   check(
-    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase,schmelzhuette,schmiede,feinschmiede,schlosserei',
-    `Reiter „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei – die Werkzeuge bleiben (${shown.join(', ')})`,
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei',
+    `Bereich „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei (${(await catalogTiles(page)).join(', ')})`,
   );
-  const fits = await page.evaluate(() =>
-    [...document.querySelectorAll('#build-bar button')]
-      .filter((b) => b.offsetParent !== null)
-      .filter((b) => {
+  check((await makesOf('schmiede')).join() === 'eisenblech,eisenstange', `Kachel Schmiede: Bleche und Stangen – Fläschchen erst ab Level 13 (${(await makesOf('schmiede')).join(', ')})`);
+  const catalogFits = () =>
+    page.evaluate(() => {
+      const box = document.querySelector('#modal .modal-box').getBoundingClientRect();
+      const outside = [...document.querySelectorAll('#catalog button')].filter((b) => {
         const r = b.getBoundingClientRect();
-        return r.left < 0 || r.right > window.innerWidth + 0.5 || b.scrollWidth > b.clientWidth + 1;
-      })
-      .map((b) => b.dataset.tool ?? b.dataset.tab ?? b.id),
-  );
-  check(fits.length === 0, `Alle Knöpfe und Reiter passen auf den Bildschirm, kein Name ragt heraus${fits.length ? ': ' + fits.join(', ') : ''}`);
-  const itemsScroll = await page.evaluate(() => {
-    const el = document.getElementById('build-items');
-    return el.scrollWidth - el.clientWidth;
-  });
-  check(itemsScroll <= 1, `Die 4 Eisen-Gebäude passen nebeneinander (Überstand ${itemsScroll} px)`);
-  await shot('4b-reiter-eisen');
+        return r.left < box.left - 0.5 || r.right > box.right + 0.5 || b.scrollWidth > b.clientWidth + 1;
+      });
+      return { inView: box.left >= 0 && box.top >= 0 && box.right <= innerWidth + 0.5 && box.bottom <= innerHeight + 0.5, outside: outside.map((b) => b.dataset.tool ?? b.dataset.tab) };
+    });
+  const cat = await catalogFits();
+  check(cat.inView && cat.outside.length === 0, `Katalog passt auf den Bildschirm, keine Kachel ragt heraus (${JSON.stringify(cat)})`);
+  await shot('4b-katalog-eisen');
+  await page.tap('#modal-close');
+  await sleep(80);
   await page.tap('#build-close');
   await sleep(80);
   await page.tap('#btn-build');
   await sleep(80);
-  check(await tabActive('eisen'), 'Bauleiste merkt sich den zuletzt geöffneten Reiter');
+  await page.tap('#build-catalog');
+  await sleep(120);
+  check((await catalogArea()) === 'eisen', 'Katalog merkt sich den zuletzt geöffneten Bereich');
+  await page.tap('#modal-close');
+  await sleep(80);
   check(
     await page.evaluate(() => getComputedStyle(document.getElementById('hint')).opacity === '0'),
     'Hinweis „Ziehen: verschieben …“ liegt nicht über der Bauleiste',
   );
-  // Ganz nach unten schieben: Die unterste Reihe der Welt liegt über Leiste und Reitern.
+  // Ganz nach unten schieben: Die unterste Reihe der Welt liegt über Leiste und Schild.
   const stageBox = await page.locator('#game').boundingBox();
   for (let i = 0; i < 8; i++) {
     const x = stageBox.x + stageBox.width / 2;
@@ -284,18 +314,18 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   }
   await sleep(80);
-  // v0.54.0: in 3D – die Mitte der untersten Reihe liegt über den Reitern
+  // v0.54.0: in 3D – die Mitte der untersten Reihe liegt über dem Schild „Zuletzt gebaut“
   const edge = await page.evaluate(() => {
     const { state, view3d } = window.__game;
     const w = state.world;
     return {
       worldBottom: view3d.tile(Math.floor(w.x + w.width / 2), w.y + w.height - 1).y,
-      tabsTop: document.getElementById('build-tabs').getBoundingClientRect().top,
+      labelTop: document.getElementById('build-recent-label').getBoundingClientRect().top,
     };
   });
   check(
-    edge.worldBottom <= edge.tabsTop,
-    `Ganz nach unten geschoben: Die unterste Reihe liegt über der Bauleiste samt Reitern (Reihe ${Math.round(edge.worldBottom)}, Reiter ${Math.round(edge.tabsTop)})`,
+    edge.worldBottom <= edge.labelTop,
+    `Ganz nach unten geschoben: Die unterste Reihe liegt über der Bauleiste samt Schild (Reihe ${Math.round(edge.worldBottom)}, Schild ${Math.round(edge.labelTop)})`,
   );
   await shot('4c-ganz-unten');
   await showTiles(page, [
@@ -305,11 +335,12 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
 
   await tapBuild(page, 'steinbruch');
   await sleep(80);
-  check((await mode(page)) === 'menu' && (await page.textContent('#toast')).includes('ab Level 2'), 'Gesperrtes Gebäude antippen sagt, ab welchem Level');
+  check((await mode(page)) === 'menu' && (await page.textContent('#toast')).includes('ab Level 2'), 'Gesperrtes Gebäude im Katalog antippen sagt, ab welchem Level');
+  check(!(await page.isVisible('#modal:not([hidden])')), 'Der Katalog geht dabei zu, die Meldung ist zu sehen');
   const toastAbove = await page.evaluate(
-    () => document.getElementById('toast').getBoundingClientRect().bottom <= document.getElementById('build-tabs').getBoundingClientRect().top,
+    () => document.getElementById('toast').getBoundingClientRect().bottom <= document.getElementById('build-recent-label').getBoundingClientRect().top,
   );
-  check(toastAbove, 'Die Meldung erscheint über der Bauleiste samt Reitern (nicht darauf)');
+  check(toastAbove, 'Die Meldung erscheint über der Bauleiste samt Schild (nicht darauf)');
   await tapBuild(page, 'saegewerk');
   await sleep(80);
   check((await mode(page)) === 'place', 'Sägewerk wählen startet die Vorschau');
@@ -621,7 +652,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#btn-build');
   await sleep(80);
   check(
-    await page.locator('.build-item[data-tool="saegewerk"]').evaluate((b) => b.classList.contains('short')),
+    await page.locator('#build-bar .build-item[data-tool="saegewerk"]').evaluate((b) => b.classList.contains('short')),
     'Sägewerk ausgegraut (zu wenig Holzblöcke)',
   );
   await tapBuild(page, 'saegewerk');
@@ -1025,11 +1056,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   check(
-    !(await page.locator('.build-item[data-tool="zimmerei"]').evaluate((b) => b.classList.contains('locked'))),
+    !(await page.locator('#build-bar .build-item[data-tool="zimmerei"]').evaluate((b) => b.classList.contains('locked'))),
     'Zimmerei in der Bauleiste freigeschaltet',
   );
   check(
-    await page.locator('.build-item[data-tool="feinschmiede"]').evaluate((b) => b.classList.contains('locked')),
+    await page.locator('#build-bar .build-item[data-tool="feinschmiede"]').evaluate((b) => b.classList.contains('locked')),
     'Feinschmiede noch gesperrt (Level 5)',
   );
   await buildAt('zimmerei', 26, 13);
@@ -1537,7 +1568,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   check(
-    !(await page.locator('.build-item[data-tool="beet"]').evaluate((b) => b.classList.contains('locked'))),
+    !(await page.locator('#build-bar .build-item[data-tool="beet"]').evaluate((b) => b.classList.contains('locked'))),
     'Beet in der Bauleiste freigeschaltet (Level 7)',
   );
   await buildAt('beet', bx, by);
@@ -1864,17 +1895,19 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   await buildAt('kohlenmeiler', mx, my);
-  check(await tabActive('holz'), 'Ofen steht im Reiter „Holz“');
+  check((await tabOf(page, 'kohlenmeiler')) === 'holz', 'Ofen steht im Bereich „Holz“');
+  const barFits9 = await page.evaluate(() =>
+    [...document.querySelectorAll('#build-bar .build-item')]
+      .filter((e) => e.offsetParent)
+      .every((e) => e.getBoundingClientRect().right <= innerWidth + 1 && e.scrollWidth <= e.clientWidth + 1),
+  );
+  check(barFits9, 'Level 9: Leiste mit den zuletzt gebauten Gebäuden passt auf den Bildschirm');
+  await openCatalog(page, 'werkstatt');
+  check((await catalogTiles(page))[0] === 'schreibstube', `Level 9: Schreibstube vorn im neuen Bereich „Werkstatt“ (${(await catalogTiles(page)).join(', ')})`);
+  await shot('19f-katalog-werkstatt');
   await tapBuild(page, 'schreibstube');
   await sleep(80);
-  check(await tabActive('werkstatt'), 'Schreibstube öffnet den neuen Reiter „Werkstatt“');
-  const barFits9 = await page.evaluate(() =>
-    [...document.querySelectorAll('.build-tab, .build-item')]
-      .filter((e) => e.offsetParent)
-      .every((e) => e.getBoundingClientRect().right <= innerWidth + 1),
-  );
-  check(barFits9, 'Fünf Reiter und ihre Gebäude passen auf den Bildschirm');
-  await shot('19f-reiter-werkstatt');
+  check((await mode(page)) === 'place' && (await tabOf(page, 'schreibstube')) === 'werkstatt', 'Schreibstube aus dem Bereich „Werkstatt“ gewählt');
   const g9 = await game(page, () => ({ ...window.__game.ui.ghost }));
   await touchDragTiles(page, cdp, [
     [g9.x, g9.y],
@@ -2176,27 +2209,22 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   await sleep(80);
-  await page.tap('.build-tab[data-tab="werkstatt"]');
-  await sleep(80);
-  const werkstatt11 = await shownTools();
+  await openCatalog(page, 'werkstatt');
+  const werkstatt11 = await catalogTiles(page);
   // v0.29.0: dahinter die Apotheke, auf Level 11 noch mit Schloss
-  const apoLocked11 = await page.locator('.build-item[data-tool="apotheke"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 12'));
+  const apoLocked11 = await page.locator('#catalog .build-item[data-tool="apotheke"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 12'));
   // v0.60.0: ganz hinten der Instrumentenbau (Level 19)
-  const instLocked11 = await page.locator('.build-item[data-tool="instrumentenbau"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 19'));
+  const instLocked11 = await page.locator('#catalog .build-item[data-tool="instrumentenbau"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 19'));
   check(
-    werkstatt11.slice(-4).join() === 'schreibstube,uhrmacherei,apotheke,instrumentenbau' && apoLocked11 && instLocked11,
-    `Reiter „Werkstatt“: Schreibstube und Uhrmacherei, dahinter Apotheke („🔒 Level 12“) und Instrumentenbau („🔒 Level 19“) (${werkstatt11.join(', ')})`,
+    werkstatt11.join() === 'schreibstube,uhrmacherei,apotheke,instrumentenbau' && apoLocked11 && instLocked11,
+    `Bereich „Werkstatt“: Schreibstube und Uhrmacherei, dahinter Apotheke („🔒 Level 12“) und Instrumentenbau („🔒 Level 19“) (${werkstatt11.join(', ')})`,
   );
-  const barFits11 = await page.evaluate(() =>
-    [...document.querySelectorAll('.build-tab, .build-item')]
-      .filter((e) => e.offsetParent)
-      .every((e) => e.getBoundingClientRect().right <= innerWidth + 1),
-  );
-  check(barFits11, 'Reiter „Werkstatt“ mit zwei Gebäuden passt auf den Bildschirm');
+  const catFits11 = await catalogFits();
+  check(catFits11.inView && catFits11.outside.length === 0, `Katalog „Werkstatt“ passt auf den Bildschirm (${JSON.stringify(catFits11)})`);
   await shot('19r-werkstatt-uhrmacherei');
   await tapBuild(page, 'uhrmacherei');
   await sleep(80);
-  check(await tabActive('werkstatt'), 'Uhrmacherei steht im Reiter „Werkstatt“');
+  check((await mode(page)) === 'place' && (await tabOf(page, 'uhrmacherei')) === 'werkstatt', 'Uhrmacherei steht im Bereich „Werkstatt“');
   const g11 = await game(page, () => ({ ...window.__game.ui.ghost }));
   await touchDragTiles(page, cdp, [
     [g11.x, g11.y],
@@ -2294,20 +2322,15 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   await sleep(80);
-  await page.tap('.build-tab[data-tab="werkstatt"]');
-  await sleep(80);
-  const werkstatt12 = await shownTools();
-  check(werkstatt12.slice(-4).join() === 'schreibstube,uhrmacherei,apotheke,instrumentenbau', `Reiter „Werkstatt“: Schreibstube, Uhrmacherei, Apotheke, Instrumentenbau (${werkstatt12.join(', ')})`);
-  const barFits12 = await page.evaluate(() =>
-    [...document.querySelectorAll('.build-tab, .build-item')]
-      .filter((e) => e.offsetParent)
-      .every((e) => e.getBoundingClientRect().right <= innerWidth + 1),
-  );
-  check(barFits12, 'Reiter „Werkstatt“ mit drei Gebäuden passt auf den Bildschirm');
+  await openCatalog(page, 'werkstatt');
+  const werkstatt12 = await catalogTiles(page);
+  check(werkstatt12.join() === 'schreibstube,uhrmacherei,apotheke,instrumentenbau', `Bereich „Werkstatt“: Schreibstube, Uhrmacherei, Apotheke, Instrumentenbau (${werkstatt12.join(', ')})`);
+  const catFits12 = await catalogFits();
+  check(catFits12.inView && catFits12.outside.length === 0, `Katalog „Werkstatt“ mit drei offenen Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits12)})`);
   await shot('19u-werkstatt-apotheke');
   await tapBuild(page, 'apotheke');
   await sleep(80);
-  check(await tabActive('werkstatt'), 'Apotheke steht im Reiter „Werkstatt“');
+  check((await mode(page)) === 'place' && (await tabOf(page, 'apotheke')) === 'werkstatt', 'Apotheke steht im Bereich „Werkstatt“');
   const g12 = await game(page, () => ({ ...window.__game.ui.ghost }));
   await touchDragTiles(page, cdp, [
     [g12.x, g12.y],
@@ -3546,8 +3569,8 @@ async function runPortrait(browser, baseUrl) {
 }
 
 // v0.29.0: Schmales Handy quer (740 × 360): Auf so einem Bildschirm ragte der
-// Reiter „Werkstatt“ über den Rand. Geprüft werden nur die Reiter – auf
-// Level 1 (vier gesperrt) und Level 12 (alle offen, jeder einmal geöffnet).
+// Reiter „Werkstatt“ über den Rand. v0.61.0: geprüft werden die Leiste (Level 1
+// und 19, nur 2 zuletzt gebaute) und jeder Bereich des Katalogs.
 async function runNarrowPhone(browser, baseUrl) {
   setDevice('handy-schmal');
   console.log('\nhandy-schmal (740×360)');
@@ -3560,37 +3583,48 @@ async function runNarrowPhone(browser, baseUrl) {
   const page = await context.newPage();
   await page.goto(baseUrl);
   await waitForGame(page);
-  const tabsFit = () =>
+  // v0.61.0: Leiste und Katalog passen; unter 820 px nur 2 zuletzt gebaute
+  const barFits = () =>
     page.evaluate(() =>
-      [...document.querySelectorAll('.build-tab')]
+      [...document.querySelectorAll('#build-bar button')]
+        .filter((b) => b.offsetParent)
         .filter((b) => {
           const r = b.getBoundingClientRect();
           return r.left < 0 || r.right > innerWidth + 0.5 || b.scrollWidth > b.clientWidth + 1;
         })
-        .map((b) => b.dataset.tab),
+        .map((b) => b.dataset.tool ?? b.id),
     );
+  const recentShown = () => page.evaluate(() => [...document.querySelectorAll('#build-recent .build-item')].filter((b) => b.offsetParent).map((b) => b.dataset.tool));
   await page.tap('#btn-build');
   await sleep(150);
-  let outside = await tabsFit();
-  check(outside.length === 0, `Level 1: alle 5 Reiter passen auf den Bildschirm${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
-  const names1 = await page.evaluate(() => [...document.querySelectorAll('.build-tab-name')].filter((n) => n.offsetParent).map((n) => n.textContent));
-  check(names1.join() === 'Holz', `Nur der geöffnete Reiter zeigt seinen Namen (${names1.join(', ')})`);
+  let outside = await barFits();
+  check(outside.length === 0, `Level 1: alle Knöpfe der Leiste passen auf den Bildschirm${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
   await page.screenshot({ path: path.join(OUT, 'handy-schmal-level1.png') });
   await page.evaluate(() => {
-    window.__game.state.shopLevel = 12;
+    window.__game.state.shopLevel = 19;
     window.__game.saveNow();
   });
   await page.reload();
   await waitForGame(page);
   await page.tap('#btn-build');
   await sleep(150);
+  outside = await barFits();
+  const recent19 = await recentShown();
+  check(outside.length === 0 && recent19.length === 2, `Level 19: 2 zuletzt gebaute (${recent19.join(', ')}), alles passt${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
+  await page.screenshot({ path: path.join(OUT, 'handy-schmal-level19.png') });
   for (const tab of ['holz', 'stein', 'eisen', 'kraeuter', 'werkstatt']) {
-    await page.tap(`.build-tab[data-tab="${tab}"]`);
-    await sleep(80);
-    outside = await tabsFit();
-    check(outside.length === 0, `Level 12, Reiter „${tab}“ offen: alle Reiter passen${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
+    await openCatalog(page, tab);
+    const cat = await page.evaluate(() => {
+      const box = document.querySelector('#modal .modal-box').getBoundingClientRect();
+      const out = [...document.querySelectorAll('#catalog button')].filter((b) => {
+        const r = b.getBoundingClientRect();
+        return r.left < box.left - 0.5 || r.right > box.right + 0.5 || b.scrollWidth > b.clientWidth + 1;
+      });
+      return { inView: box.left >= 0 && box.top >= 0 && box.right <= innerWidth + 0.5 && box.bottom <= innerHeight + 0.5, out: out.map((b) => b.dataset.tool ?? b.dataset.tab) };
+    });
+    check(cat.inView && cat.out.length === 0, `Level 19, Katalog „${tab}“: passt auf den Bildschirm${cat.out.length ? ' – ragt heraus: ' + cat.out.join(', ') : ''}`);
   }
-  await page.screenshot({ path: path.join(OUT, 'handy-schmal-level12-werkstatt.png') });
+  await page.screenshot({ path: path.join(OUT, 'handy-schmal-level19-werkstatt.png') });
   await context.close();
 }
 

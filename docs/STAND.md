@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (nur Doku; im Spiel Level 1–19) |
+| **Aktuelle Version** | v0.61.0 – Neues Baumenü: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
 | **Nächster Schritt** | **Tobias testet Level 17 bis 19.** Als Nächstes das **neue Baumenü** (v0.61.0, Möglichkeit A: Werkzeuge und die 3 zuletzt gebauten Gebäude in der Leiste, alle Gebäude im Katalog „🏭 Gebäude“), dann Level 20 mit neuen Maschinen (alles mit allem mischen, Chat 33); ab Level 20 der **Techbaum des Magiers** (mit Waren bezahlt, Vorrat 3 → 6), später ein **Tagesauftrag** (Chat 34). |

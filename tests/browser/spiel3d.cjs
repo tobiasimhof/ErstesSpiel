@@ -16,6 +16,7 @@ const {
   touchDragTiles,
   game,
   tapBuild,
+  openCatalog,
   infoButton,
   recipeOption,
   infoText,
@@ -809,27 +810,40 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   check(JSON.parse(await game(page, () => localStorage.getItem('erstesspiel-audio'))).on === false, 'Audio: wieder aus');
   await page.tap('#modal-close');
   await sleep(150);
-  // v0.49.0: Bauleiste und Leisten im selben Stil – offener Reiter dunkles Holz,
-  // Knöpfe oben und unten Holzknöpfe, alle Reiter auf dem Bildschirm
+  // v0.49.0: Bauleiste und Leisten im selben Stil – Holzknöpfe, ✕ rot.
+  // v0.61.0: „🏭 Gebäude“ grün, das Schild „Zuletzt gebaut“ im Bild; im Katalog
+  // der offene Bereich dunkles Holz, die anderen hell.
   await page.tap('#btn-build');
   await sleep(300);
   const barLook = await page.evaluate(() => {
     const src = (sel) => getComputedStyle(document.querySelector(sel)).borderImageSource.split('/').pop().replace(/["')]/g, '');
-    const tabs = [...document.querySelectorAll('#build-tabs .build-tab')].map((t) => t.getBoundingClientRect());
+    const label = document.getElementById('build-recent-label').getBoundingClientRect();
     return {
-      active: src('#build-tabs .build-tab.active'),
-      other: src('#build-tabs .build-tab:not(.active)'),
+      catalog: src('#build-catalog'),
+      tool: src('#build-bar .build-item[data-tool="belt"]'),
       close: src('#build-close'),
       menu: src('#btn-menu'),
       shop: src('#btn-shop'),
-      tabsFit: tabs.every((r) => r.left >= 0 && r.right <= innerWidth),
+      labelFits: label.left >= 0 && label.top >= 0 && label.right <= innerWidth,
     };
   });
   check(
-    barLook.active === 'button_dark.png' && barLook.other === 'button_brown.png' && barLook.close === 'button_red.png' && barLook.menu === 'button_brown.png' && barLook.shop === 'button_brown.png' && barLook.tabsFit,
-    `Bauleiste und Leisten: offener Reiter dunkel, Holzknöpfe, ✕ rot, alle Reiter passen (${JSON.stringify(barLook)})`,
+    barLook.catalog === 'button_green.png' && barLook.tool === 'button_brown.png' && barLook.close === 'button_red.png' && barLook.menu === 'button_brown.png' && barLook.shop === 'button_brown.png' && barLook.labelFits,
+    `Bauleiste und Leisten: Holzknöpfe, „Gebäude“ grün, ✕ rot, Schild „Zuletzt gebaut“ im Bild (${JSON.stringify(barLook)})`,
   );
   await shot('3d-11g-bauleiste');
+  await openCatalog(page, 'stein');
+  const catLook = await page.evaluate(() => {
+    const src = (sel) => getComputedStyle(document.querySelector(sel)).borderImageSource.split('/').pop().replace(/["')]/g, '');
+    return { active: src('#catalog .catalog-area.active'), other: src('#catalog .catalog-area:not(.active)'), tile: src('#catalog .catalog-grid .build-item') };
+  });
+  check(
+    catLook.active === 'button_dark.png' && catLook.other === 'button_brown.png' && catLook.tile === 'button_brown.png',
+    `Katalog: offener Bereich dunkles Holz, die anderen und die Kacheln Holzknöpfe (${JSON.stringify(catLook)})`,
+  );
+  await shot('3d-11h-katalog');
+  await page.tap('#modal-close');
+  await sleep(150);
   await page.tap('#build-close');
   await sleep(200);
 
