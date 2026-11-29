@@ -31,7 +31,7 @@ import { ITEMS } from '../src/core/data/items.js';
 import { RECIPES } from '../src/core/data/recipes.js';
 import { BUILDINGS } from '../src/core/data/buildings.js';
 import { LEVELS, MAX_LEVEL } from '../src/core/data/levels.js';
-import { SHOP_LEVELS, COUNTERS, STORAGE_UPGRADE } from '../src/core/data/shop.js';
+import { SHOP_LEVELS, COUNTERS, STORAGE_UPGRADE, STORAGE_UPGRADE_MORE } from '../src/core/data/shop.js';
 import { LAND, LAND_MORE } from '../src/core/data/land.js';
 import { questValue, questReward, xpOfLevel } from '../src/core/quests.js';
 import { itemLevel, recipeLevel } from '../src/core/levels.js';
@@ -277,6 +277,9 @@ function spendTable() {
   const rows = ['| Wofür | ab Level | Preise | zusammen |', '|---|---|---|---|'];
   rows.push(`| Theken ${COUNTERS.start + 1}–${COUNTERS.max} | ${[...new Set(COUNTERS.levels)].join(', ')} | ${COUNTERS.prices.map((p) => num(p)).join(' / ')} | ${num(COUNTERS.prices.reduce((a, b) => a + b, 0))} |`);
   rows.push(`| Laden-Lager vergrößern (${STORAGE_UPGRADE.max} × ${STORAGE_UPGRADE.size} Plätze) | ${STORAGE_UPGRADE.level} | ${num(storage[0])} bis ${num(storage.at(-1))} | ${num(storage.reduce((a, b) => a + b, 0))} |`);
+  // v0.62.0: danach die großen Ausbauten
+  const big = STORAGE_UPGRADE_MORE.prices;
+  rows.push(`| Laden-Lager weiter vergrößern (${big.length} × ${STORAGE_UPGRADE_MORE.size} Plätze, nach den ersten ${STORAGE_UPGRADE.max}) | ${STORAGE_UPGRADE.level} | ${big.map((p) => num(p)).join(' / ')} | ${num(big.reduce((a, b) => a + b, 0))} |`);
   rows.push(`| Fläche (je Seite ${LAND.prices.length} Streifen, ${sides} Seiten) | 1 | ${LAND.prices.map((p) => num(p)).join(' / ')} je Streifen | ${num(land.reduce((a, b) => a + b, 0))} |`);
   for (const m of more) rows.push(`| mehr Fläche (je Seite ${m.strips} Streifen) | ${m.level} | ${num(m.price)} je Streifen | ${num(m.total)} |`);
   return rows.join('\n');

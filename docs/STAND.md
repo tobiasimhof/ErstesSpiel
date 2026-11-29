@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.61.1 – Entwurf Level 20, Techbaum, Lager, Leiste (nur Doku; im Spiel v0.61.0 mit Baumenü) |
+| **Aktuelle Version** | v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
 | **Nächster Schritt** | **Tobias beantwortet die 5 Fragen zum Entwurf** (`PLAENE.md`, Chat 34). Vorschlag: v0.62.0 Leiste ohne „Zuletzt gebaut“ und Laden-Lager bis 3.000; v0.63.0 Level 20 „Der Zauberturm“ (Kunstschreinerei, Elixierküche, 7 Produkte); v0.64.0 Techbaum des Magiers (4 Elemente, Vorrat 3 → 6, mit Waren bezahlt); später ein Tagesauftrag. |

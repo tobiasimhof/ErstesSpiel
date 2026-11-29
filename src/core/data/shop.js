@@ -74,6 +74,12 @@ export const COUNTERS = { start: 2, prices: [15000, 35000, 70000, 150000], level
 // `level` – „ab Level 7 beginnen, wenn wir auch mit Kräutern anfangen“.
 export const STORAGE_UPGRADE = { size: 100, firstPrice: 5000, priceStep: 2500, max: 10, level: 7 };
 
+// v0.62.0 (Tobias, Chat 34: „Auf level 19 reicht mir der Lagerplatz von 2000
+// auch fast nicht“; „jetzt können wir die Schritte größer machen von daher
+// 250+ passt auch“): nach den 10 kleinen Ausbauten 4 große mit je `size`
+// Plätzen zu diesen Preisen (2.000 → 3.000).
+export const STORAGE_UPGRADE_MORE = { size: 250, prices: [30000, 40000, 50000, 60000] };
+
 // Kunden (v0.24.0): Jede Theke hat ihre eigenen Kunden (wie oft: oben,
 // customerSeconds). Jeder kauft minItems–maxItems Stück.
 export const CUSTOMERS = { minItems: 1, maxItems: 1 };

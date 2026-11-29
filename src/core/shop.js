@@ -1,11 +1,22 @@
 // Laden-Lager: hier landen Waren aus dem Versandportal und gekaufte Rohstoffe.
 
-import { SHOP_LEVELS, STORAGE_UPGRADE } from './data/shop.js';
+import { SHOP_LEVELS, STORAGE_UPGRADE, STORAGE_UPGRADE_MORE } from './data/shop.js';
+
+// v0.62.0: alle Ausbauten der Reihe nach – erst 10 × 100 Plätze (5.000 …
+// 27.500 Gold), dann 4 × 250 Plätze (30.000 … 60.000 Gold).
+export const STORAGE_STEPS = [
+  ...Array.from({ length: STORAGE_UPGRADE.max }, (_, i) => ({
+    size: STORAGE_UPGRADE.size,
+    price: STORAGE_UPGRADE.firstPrice + i * STORAGE_UPGRADE.priceStep,
+  })),
+  ...STORAGE_UPGRADE_MORE.prices.map((price) => ({ size: STORAGE_UPGRADE_MORE.size, price })),
+];
+export const STORAGE_UPGRADE_COUNT = STORAGE_STEPS.length;
 
 // Plätze im Laden-Lager: je Level (SHOP_LEVELS) plus die gekauften Ausbauten.
 export function storageCapacity(state) {
   const base = SHOP_LEVELS[state.shopLevel]?.storage ?? SHOP_LEVELS[1].storage;
-  return base + storageUpgrades(state) * STORAGE_UPGRADE.size;
+  return base + STORAGE_STEPS.slice(0, storageUpgrades(state)).reduce((sum, step) => sum + step.size, 0);
 }
 
 // ---------- Laden-Lager vergrößern (v0.30.0, Tobias) ----------
@@ -16,17 +27,19 @@ export function storageUpgrades(state) {
 }
 
 // Preis des Ausbaus Nummer index (0 = der erste): 5.000, 7.500, 10.000 …
+// 27.500, dann 30.000, 40.000, 50.000, 60.000.
 export function storageUpgradePrice(index) {
-  return STORAGE_UPGRADE.firstPrice + index * STORAGE_UPGRADE.priceStep;
+  return STORAGE_STEPS[index]?.price ?? null;
 }
 
-// Der nächste Ausbau: { number (1–max), price, size, from, to } oder null,
+// Der nächste Ausbau: { number (1–14), price, size, from, to } oder null,
 // wenn das Lager schon ganz ausgebaut ist.
 export function nextStorageUpgrade(state) {
   const done = storageUpgrades(state);
-  if (done >= STORAGE_UPGRADE.max) return null;
+  if (done >= STORAGE_UPGRADE_COUNT) return null;
+  const step = STORAGE_STEPS[done];
   const from = storageCapacity(state);
-  return { number: done + 1, price: storageUpgradePrice(done), size: STORAGE_UPGRADE.size, from, to: from + STORAGE_UPGRADE.size };
+  return { number: done + 1, price: step.price, size: step.size, from, to: from + step.size };
 }
 
 // Was hindert am nächsten Ausbau? 'max' (ganz ausgebaut), 'level' (erst ab

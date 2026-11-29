@@ -8,7 +8,7 @@ import { BUILDINGS, BUILD_ALWAYS, BUILD_MENU, BUILD_TABS } from '../src/core/dat
 import { ITEMS } from '../src/core/data/items.js';
 import { unlocksOf } from '../src/core/levels.js';
 import { createNewGame } from '../src/core/state.js';
-import { RECENT_COUNT, buildingProducts, recentBuildTypes, rememberBuild } from '../src/ui/buildbar.js';
+import { buildingProducts } from '../src/ui/buildbar.js';
 
 // v0.19.0 (Tobias): Der Reiter „Kräuter“ heißt „Erde“.
 // v0.26.0: dazu „Werkstatt“ für die Werkzeug-Maschinen ab Level 9.
@@ -47,29 +47,8 @@ test('Einteilung der Reiter (Tobias): Kombi-Maschinen beim Stoff, zu dem sie pas
 });
 
 // v0.61.0 (Tobias, Chat 33, Möglichkeit A): Die Leiste zeigt nur noch die
-// Werkzeuge, die 3 zuletzt gebauten Gebäude und „🏭 Gebäude“; alle Gebäude
+// Werkzeuge und „🏭 Gebäude“ (v0.62.0 ohne „Zuletzt gebaut“); alle Gebäude
 // stehen im Katalog. Die Grenze von 4 Gebäuden je Reiter fällt damit weg.
-test('Zuletzt gebaut: neuestes zuerst, jedes einmal, nur freigeschaltete', () => {
-  const state = createNewGame(1);
-  state.shopLevel = 19;
-  // Startfabrik: Holzfällerlager (und Versandportal, das immer in der Leiste steht)
-  assert.deepEqual(recentBuildTypes(state), ['holzfaeller', 'instrumentenbau', 'kraeutermuehle'], 'leer gemerkt: Fabrik, dann die zuletzt freigeschalteten');
-  state.buildings.push({ id: 900, type: 'saegewerk' }, { id: 901, type: 'steinmetz' }, { id: 902, type: 'saegewerk' });
-  assert.deepEqual(recentBuildTypes(state), ['saegewerk', 'steinmetz', 'holzfaeller'], 'zuletzt gesetzte Gebäude der Fabrik (höchste Nummer zuerst)');
-  assert.deepEqual(recentBuildTypes(state, ['apotheke', 'versandportal', 'saegewerk']), ['apotheke', 'saegewerk', 'steinmetz'], 'gemerkte zuerst; Portal und Lagerhaus stehen ohnehin in der Leiste');
-  assert.deepEqual(recentBuildTypes(state, ['apotheke'], 2), ['apotheke', 'saegewerk'], 'auf schmalen Handys nur 2');
-  state.shopLevel = 1;
-  assert.deepEqual(recentBuildTypes(state, ['apotheke']), ['saegewerk', 'holzfaeller'], 'gesperrte Gebäude (z. B. aus einem anderen Spiel) fallen weg');
-  assert.equal(RECENT_COUNT, 3);
-});
-
-test('Zuletzt gebaut merken: vorn, ohne Doppelte, höchstens 6', () => {
-  assert.deepEqual(rememberBuild([], 'saegewerk'), ['saegewerk']);
-  assert.deepEqual(rememberBuild(['steinmetz', 'saegewerk'], 'saegewerk'), ['saegewerk', 'steinmetz']);
-  assert.deepEqual(rememberBuild(undefined, 'beet'), ['beet']);
-  assert.equal(rememberBuild(['a', 'b', 'c', 'd', 'e', 'f'], 'g').length, 6);
-});
-
 test('Katalog: Jedes Gebäude zeigt, was es herstellt – bis zum aktuellen Level', () => {
   const state = createNewGame(1);
   state.shopLevel = 19;

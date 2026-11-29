@@ -36,6 +36,7 @@ import {
   storageCount,
   storageFree,
   storageTotal,
+  STORAGE_UPGRADE_COUNT,
   storageUpgradeBlocker,
   storageUpgrades,
 } from '../core/shop.js';
@@ -95,7 +96,7 @@ export function createShopView({ state, panels, onChange, onRename, onEvent = ()
     const f = (n) => numberFormat.format(n);
     const ok = await panels.confirm({
       title: 'Laden-Lager vergrößern?',
-      text: `Für ${f(next.price)} Gold bekommt dein Laden-Lager ${f(next.size)} Plätze mehr: ${f(next.from)} → ${f(next.to)} (Ausbau ${next.number} von ${STORAGE_UPGRADE.max}).\nDanach hast du noch ${f(Math.max(0, state.gold - next.price))} Gold.`,
+      text: `Für ${f(next.price)} Gold bekommt dein Laden-Lager ${f(next.size)} Plätze mehr: ${f(next.from)} → ${f(next.to)} (Ausbau ${next.number} von ${STORAGE_UPGRADE_COUNT}).\nDanach hast du noch ${f(Math.max(0, state.gold - next.price))} Gold.`,
       okLabel: `📦 Vergrößern · ${f(next.price)} 🪙`,
     });
     if (!ok) return;
@@ -116,7 +117,7 @@ export function createShopView({ state, panels, onChange, onRename, onEvent = ()
     body.append(box);
     const next = nextStorageUpgrade(state);
     if (!next) {
-      text.textContent = `Ganz ausgebaut (${STORAGE_UPGRADE.max} von ${STORAGE_UPGRADE.max} Ausbauten).`;
+      text.textContent = `Ganz ausgebaut (${STORAGE_UPGRADE_COUNT} von ${STORAGE_UPGRADE_COUNT} Ausbauten).`;
       return () => {};
     }
     if (state.shopLevel < STORAGE_UPGRADE.level) {
@@ -124,7 +125,7 @@ export function createShopView({ state, panels, onChange, onRename, onEvent = ()
       text.textContent = `🔒 Ab Level ${STORAGE_UPGRADE.level} kannst du es vergrößern: je +${f(next.size)} Plätze, der erste Ausbau kostet ${f(next.price)} 🪙.`;
       return () => {};
     }
-    text.textContent = `Ausbau ${next.number} von ${STORAGE_UPGRADE.max}: +${f(next.size)} Plätze (${f(next.from)} → ${f(next.to)})`;
+    text.textContent = `Ausbau ${next.number} von ${STORAGE_UPGRADE_COUNT}: +${f(next.size)} Plätze (${f(next.from)} → ${f(next.to)})`;
     const missing = el('div', 'counter-missing');
     const button = makeButton({ label: `📦 Vergrößern · ${f(next.price)} 🪙`, primary: true, onClick: askStorageUpgrade });
     button.dataset.storageAction = 'vergroessern';

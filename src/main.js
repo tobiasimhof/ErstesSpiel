@@ -10,7 +10,7 @@ import { attachInput } from './ui/input.js';
 import { createHud } from './ui/hud.js';
 import { createAudioWindow } from './ui/audio.js';
 import { createPanels } from './ui/panels.js';
-import { createBuildBar, rememberBuild } from './ui/buildbar.js';
+import { createBuildBar } from './ui/buildbar.js';
 import { createController } from './ui/controller.js';
 import { createShopView } from './ui/shop.js';
 import { createWarehouseView } from './ui/warehouse.js';
@@ -325,8 +325,6 @@ const buildBar = createBuildBar({
     settings.buildTab = tab;
     saveSettings(settings);
   },
-  // v0.61.0: die zuletzt gebauten Gebäude (auf dem Gerät gemerkt)
-  getRemembered: () => (Array.isArray(settings.recentBuilds) ? settings.recentBuilds : []),
 });
 const shopView = createShopView({
   state,
@@ -362,11 +360,6 @@ controller = createController({
   tileAt: (x, y) => view3d.cam.tileAt(x, y),
   panScreen: (dx, dy) => view3d.cam.panBy(dx, dy),
   onEvent: (event) => tutorial.note(event),
-  // v0.61.0: neu gebaut – vorn in „Zuletzt gebaut“
-  onBuilt(type) {
-    settings.recentBuilds = rememberBuild(settings.recentBuilds, type);
-    saveSettings(settings);
-  },
 });
 buildBar.setMode('normal');
 

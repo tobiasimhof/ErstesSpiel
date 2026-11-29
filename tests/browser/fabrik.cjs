@@ -25,6 +25,8 @@ const {
   openCatalog,
   catalogTiles,
   tabOf,
+  catalogItem,
+  closeCatalog,
   infoButton,
   recipeOption,
   infoText,
@@ -202,7 +204,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
       for (const c of document.querySelectorAll('canvas.item-icon')) c.width = c.width; // leert die Zeichnung
     });
   let icons = await costIcons();
-  check(icons.total >= 8 && icons.painted === icons.total, `Bauleiste zeigt die Warenbilder der Baukosten (${icons.painted}/${icons.total})`);
+  check(icons.total >= 3 && icons.painted === icons.total, `Bauleiste zeigt die Warenbilder der Baukosten (${icons.painted}/${icons.total})`);
   await wipeIcons();
   check((await costIcons()).painted === 0, 'Warenbilder absichtlich gelöscht (wie beim Minimieren)');
   await page.tap('#build-close');
@@ -215,27 +217,18 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   icons = await costIcons();
   check(icons.painted === icons.total, `Zurück ins Spiel: Warenbilder wieder da (${icons.painted}/${icons.total})`);
-  const quarryItem = page.locator('#build-bar .build-item[data-tool="steinbruch"]');
-  check(
-    (await quarryItem.evaluate((b) => b.classList.contains('locked'))) && (await quarryItem.textContent()).includes('Level 2'),
-    'Steinbruch in der Bauleiste gesperrt (🔒 Level 2)',
-  );
   await shot('4-bauleiste');
 
-  // ---------- v0.61.0: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ (Tobias, Chat 33: Möglichkeit A) ----------
+  // ---------- v0.61.0: Werkzeuge und Katalog „🏭 Gebäude“ (Tobias, Chat 33: Möglichkeit A; v0.62.0 ohne „Zuletzt gebaut“) ----------
   const shownTools = () =>
     page.evaluate(() => [...document.querySelectorAll('#build-bar .build-item')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.tool ?? b.id));
   const catalogArea = () => page.evaluate(() => document.querySelector('#catalog .catalog-area.active')?.dataset.tab ?? null);
   let shown = await shownTools();
   check(
-    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase,holzfaeller,saegewerk,build-catalog',
-    `Leiste: Förderband, Lagerhaus, Portal, Verschieben, Abreißen; zuletzt gebaut Holzfällerlager und Sägewerk; „🏭 Gebäude“ (${shown.join(', ')})`,
+    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase,build-catalog',
+    `Leiste: Förderband, Lagerhaus, Portal, Verschieben, Abreißen und „🏭 Gebäude“ – sonst kein Gebäude (${shown.join(', ')})`,
   );
-  check(
-    (await page.isVisible('#build-recent-label')) && (await page.textContent('#build-recent-label')).includes('Zuletzt gebaut'),
-    'Schild „Zuletzt gebaut“ über den Gebäuden',
-  );
-  check(!(await page.isVisible('#build-tabs')), 'Keine Reiter mehr über der Leiste');
+  check(!(await page.isVisible('#build-tabs')) && !(await page.isVisible('#build-recent-label')), 'Keine Reiter und kein „Zuletzt gebaut“ über der Leiste');
   const fitsBar = () =>
     page.evaluate(() =>
       [...document.querySelectorAll('#build-bar button')]
@@ -268,6 +261,13 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   );
   const makesOf = (tool) => page.evaluate((t) => [...document.querySelectorAll(`#catalog .build-item[data-tool="${t}"] .catalog-makes canvas`)].map((c) => c.dataset.item), tool);
   check((await makesOf('saegewerk')).join() === 'holzplatte,holzstab', `Kachel Sägewerk zeigt, was es herstellt: Platten und Stäbe (${(await makesOf('saegewerk')).join(', ')})`);
+  await page.tap('#catalog .catalog-area[data-tab="stein"]');
+  await sleep(80);
+  const quarryItem = page.locator('#catalog .build-item[data-tool="steinbruch"]');
+  check(
+    (await quarryItem.evaluate((b) => b.classList.contains('locked'))) && (await quarryItem.textContent()).includes('Level 2'),
+    'Steinbruch im Katalog gesperrt (🔒 Level 2)',
+  );
   await page.tap('#catalog .catalog-area[data-tab="eisen"]');
   await sleep(80);
   check(
@@ -302,7 +302,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     await page.evaluate(() => getComputedStyle(document.getElementById('hint')).opacity === '0'),
     'Hinweis „Ziehen: verschieben …“ liegt nicht über der Bauleiste',
   );
-  // Ganz nach unten schieben: Die unterste Reihe der Welt liegt über Leiste und Schild.
+  // Ganz nach unten schieben: Die unterste Reihe der Welt liegt über der Leiste.
   const stageBox = await page.locator('#game').boundingBox();
   for (let i = 0; i < 8; i++) {
     const x = stageBox.x + stageBox.width / 2;
@@ -314,18 +314,18 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   }
   await sleep(80);
-  // v0.54.0: in 3D – die Mitte der untersten Reihe liegt über dem Schild „Zuletzt gebaut“
+  // v0.54.0: in 3D – die Mitte der untersten Reihe liegt über der Bauleiste
   const edge = await page.evaluate(() => {
     const { state, view3d } = window.__game;
     const w = state.world;
     return {
       worldBottom: view3d.tile(Math.floor(w.x + w.width / 2), w.y + w.height - 1).y,
-      labelTop: document.getElementById('build-recent-label').getBoundingClientRect().top,
+      barTop: document.getElementById('build-bar').getBoundingClientRect().top,
     };
   });
   check(
-    edge.worldBottom <= edge.labelTop,
-    `Ganz nach unten geschoben: Die unterste Reihe liegt über der Bauleiste samt Schild (Reihe ${Math.round(edge.worldBottom)}, Schild ${Math.round(edge.labelTop)})`,
+    edge.worldBottom <= edge.barTop,
+    `Ganz nach unten geschoben: Die unterste Reihe liegt über der Bauleiste (Reihe ${Math.round(edge.worldBottom)}, Leiste ${Math.round(edge.barTop)})`,
   );
   await shot('4c-ganz-unten');
   await showTiles(page, [
@@ -338,9 +338,9 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check((await mode(page)) === 'menu' && (await page.textContent('#toast')).includes('ab Level 2'), 'Gesperrtes Gebäude im Katalog antippen sagt, ab welchem Level');
   check(!(await page.isVisible('#modal:not([hidden])')), 'Der Katalog geht dabei zu, die Meldung ist zu sehen');
   const toastAbove = await page.evaluate(
-    () => document.getElementById('toast').getBoundingClientRect().bottom <= document.getElementById('build-recent-label').getBoundingClientRect().top,
+    () => document.getElementById('toast').getBoundingClientRect().bottom <= document.getElementById('build-bar').getBoundingClientRect().top,
   );
-  check(toastAbove, 'Die Meldung erscheint über der Bauleiste samt Schild (nicht darauf)');
+  check(toastAbove, 'Die Meldung erscheint über der Bauleiste (nicht darauf)');
   await tapBuild(page, 'saegewerk');
   await sleep(80);
   check((await mode(page)) === 'place', 'Sägewerk wählen startet die Vorschau');
@@ -652,8 +652,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#btn-build');
   await sleep(80);
   check(
-    await page.locator('#build-bar .build-item[data-tool="saegewerk"]').evaluate((b) => b.classList.contains('short')),
-    'Sägewerk ausgegraut (zu wenig Holzblöcke)',
+    await (await catalogItem(page, 'saegewerk')).evaluate((b) => b.classList.contains('short')),
+    'Sägewerk im Katalog ausgegraut (zu wenig Holzblöcke)',
   );
   await tapBuild(page, 'saegewerk');
   await sleep(80);
@@ -1056,13 +1056,14 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   check(
-    !(await page.locator('#build-bar .build-item[data-tool="zimmerei"]').evaluate((b) => b.classList.contains('locked'))),
-    'Zimmerei in der Bauleiste freigeschaltet',
+    !(await (await catalogItem(page, 'zimmerei')).evaluate((b) => b.classList.contains('locked'))),
+    'Zimmerei im Katalog freigeschaltet',
   );
   check(
-    await page.locator('#build-bar .build-item[data-tool="feinschmiede"]').evaluate((b) => b.classList.contains('locked')),
+    await (await catalogItem(page, 'feinschmiede')).evaluate((b) => b.classList.contains('locked')),
     'Feinschmiede noch gesperrt (Level 5)',
   );
+  await closeCatalog(page);
   await buildAt('zimmerei', 26, 13);
   await page.tap('#build-close');
   await sleep(80);
@@ -1568,9 +1569,10 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   check(
-    !(await page.locator('#build-bar .build-item[data-tool="beet"]').evaluate((b) => b.classList.contains('locked'))),
-    'Beet in der Bauleiste freigeschaltet (Level 7)',
+    !(await (await catalogItem(page, 'beet')).evaluate((b) => b.classList.contains('locked'))),
+    'Beet im Katalog freigeschaltet (Level 7)',
   );
+  await closeCatalog(page);
   await buildAt('beet', bx, by);
   await buildAt('flachsbreche', bx + 4, by);
   await buildAt('webstube', bx + 4, by + 3);
@@ -1901,7 +1903,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
       .filter((e) => e.offsetParent)
       .every((e) => e.getBoundingClientRect().right <= innerWidth + 1 && e.scrollWidth <= e.clientWidth + 1),
   );
-  check(barFits9, 'Level 9: Leiste mit den zuletzt gebauten Gebäuden passt auf den Bildschirm');
+  check(barFits9, 'Level 9: Leiste passt auf den Bildschirm');
   await openCatalog(page, 'werkstatt');
   check((await catalogTiles(page))[0] === 'schreibstube', `Level 9: Schreibstube vorn im neuen Bereich „Werkstatt“ (${(await catalogTiles(page)).join(', ')})`);
   await shot('19f-katalog-werkstatt');
@@ -2431,10 +2433,10 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   const upgradePoor = await page.textContent('#modal-content .storage-upgrade');
   check(
     upgradePoor.includes('Laden-Lager: 1.000 Plätze') &&
-      upgradePoor.includes('Ausbau 1 von 10: +100 Plätze (1.000 → 1.100)') &&
+      upgradePoor.includes('Ausbau 1 von 14: +100 Plätze (1.000 → 1.100)') &&
       upgradePoor.includes('Dir fehlen noch 4.000') &&
       (await upgradeButton.isDisabled()),
-    `Lager auf Level 12: Ausbau 1 von 10 für 5.000, mit 1.000 Gold gesperrt („${upgradePoor}“)`,
+    `Lager auf Level 12: Ausbau 1 von 14 für 5.000, mit 1.000 Gold gesperrt („${upgradePoor}“)`,
   );
   await game(page, () => (window.__game.state.gold = 8000));
   await sleep(1200); // das Laden-Fenster aktualisiert sich von selbst
@@ -2456,11 +2458,35 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(upgraded.up === 1 && upgraded.cap === 1100 && upgraded.gold <= 3000 + 2000, `Ausbau gekauft: 1.100 Plätze (${JSON.stringify(upgraded)})`);
   const upgradeAfter = await page.textContent('#modal-content');
   check(
-    upgradeAfter.includes('Laden-Lager: 1.100 Plätze') && upgradeAfter.includes('Ausbau 2 von 10') && upgradeAfter.includes('Vergrößern · 7.500') && /Lager [\d.]+ \/ 1\.100/.test(upgradeAfter),
+    upgradeAfter.includes('Laden-Lager: 1.100 Plätze') && upgradeAfter.includes('Ausbau 2 von 14') && upgradeAfter.includes('Vergrößern · 7.500') && /Lager [\d.]+ \/ 1\.100/.test(upgradeAfter),
     'Danach: 1.100 Plätze, der nächste Ausbau kostet 7.500, oben „Lager … / 1.100“',
   );
   check((await page.textContent('#toast')).includes('jetzt 1.100 Plätze'), 'Meldung: Laden-Lager vergrößert');
   await shot('23c-lager-1100');
+  // v0.62.0: nach den 10 kleinen Ausbauten die großen (+250 für 30.000) – kurz
+  // nachgestellt und danach wieder zurück
+  const keep = await game(page, () => ({ up: window.__game.state.storageUpgrades, gold: window.__game.state.gold }));
+  await game(page, () => {
+    window.__game.state.storageUpgrades = 10;
+    window.__game.state.gold = 35000;
+  });
+  await sleep(1200);
+  const upgradeBig = await page.textContent('#modal-content .storage-upgrade');
+  check(
+    upgradeBig.includes('Laden-Lager: 2.000 Plätze') && upgradeBig.includes('Ausbau 11 von 14: +250 Plätze (2.000 → 2.250)') && (await upgradeButton.textContent()).includes('Vergrößern · 30.000'),
+    `Nach 10 Ausbauten: der große für 30.000 (+250, 2.000 → 2.250) („${upgradeBig}“)`,
+  );
+  await shot('23d-lager-gross');
+  await game(page, () => {
+    window.__game.state.storageUpgrades = 14;
+  });
+  await sleep(1200);
+  check((await page.textContent('#modal-content .storage-upgrade')).includes('Ganz ausgebaut (14 von 14 Ausbauten)') && (await game(page, () => window.__game.storageCapacity())) === 3000, 'Ganz ausgebaut: 3.000 Plätze, 14 von 14');
+  await game(page, (k) => {
+    window.__game.state.storageUpgrades = k.up;
+    window.__game.state.gold = k.gold;
+  }, keep);
+  await sleep(200);
   await page.tap('#modal-close');
   await sleep(100);
 
@@ -3570,7 +3596,7 @@ async function runPortrait(browser, baseUrl) {
 
 // v0.29.0: Schmales Handy quer (740 × 360): Auf so einem Bildschirm ragte der
 // Reiter „Werkstatt“ über den Rand. v0.61.0: geprüft werden die Leiste (Level 1
-// und 19, nur 2 zuletzt gebaute) und jeder Bereich des Katalogs.
+// und 19) und jeder Bereich des Katalogs.
 async function runNarrowPhone(browser, baseUrl) {
   setDevice('handy-schmal');
   console.log('\nhandy-schmal (740×360)');
@@ -3583,7 +3609,7 @@ async function runNarrowPhone(browser, baseUrl) {
   const page = await context.newPage();
   await page.goto(baseUrl);
   await waitForGame(page);
-  // v0.61.0: Leiste und Katalog passen; unter 820 px nur 2 zuletzt gebaute
+  // v0.61.0: Leiste und Katalog passen
   const barFits = () =>
     page.evaluate(() =>
       [...document.querySelectorAll('#build-bar button')]
@@ -3594,7 +3620,6 @@ async function runNarrowPhone(browser, baseUrl) {
         })
         .map((b) => b.dataset.tool ?? b.id),
     );
-  const recentShown = () => page.evaluate(() => [...document.querySelectorAll('#build-recent .build-item')].filter((b) => b.offsetParent).map((b) => b.dataset.tool));
   await page.tap('#btn-build');
   await sleep(150);
   let outside = await barFits();
@@ -3609,8 +3634,7 @@ async function runNarrowPhone(browser, baseUrl) {
   await page.tap('#btn-build');
   await sleep(150);
   outside = await barFits();
-  const recent19 = await recentShown();
-  check(outside.length === 0 && recent19.length === 2, `Level 19: 2 zuletzt gebaute (${recent19.join(', ')}), alles passt${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
+  check(outside.length === 0, `Level 19: alle Knöpfe der Leiste passen${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
   await page.screenshot({ path: path.join(OUT, 'handy-schmal-level19.png') });
   for (const tab of ['holz', 'stein', 'eisen', 'kraeuter', 'werkstatt']) {
     await openCatalog(page, tab);

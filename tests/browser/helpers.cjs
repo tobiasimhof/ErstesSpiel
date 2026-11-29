@@ -151,9 +151,9 @@ async function touchDragTiles(page, cdp, tiles) {
 
 const game = (page, fn, arg) => page.evaluate(fn, arg);
 
-// v0.18.0: Gebäude in der Bauleiste antippen. v0.61.0: Steht es nicht unter
-// „Zuletzt gebaut“, über den Katalog „🏭 Gebäude“ – Bereich wählen, Kachel
-// antippen (ist der Katalog schon offen, gleich dort).
+// v0.18.0: Gebäude in der Bauleiste antippen. v0.61.0: über den Katalog
+// „🏭 Gebäude“ – Bereich wählen, Kachel antippen (ist der Katalog schon offen,
+// gleich dort); Werkzeuge, Lagerhaus und Portal stehen in der Leiste.
 async function openCatalog(page, tab) {
   if (!(await page.isVisible('#modal:not([hidden]) #catalog'))) {
     await page.tap('#build-catalog');
@@ -171,13 +171,29 @@ async function tapBuild(page, tool) {
     await inBar.tap();
     return;
   }
-  await openCatalog(page, await inBar.getAttribute('data-tab'));
+  await openCatalog(page, await tabOf(page, tool));
   await page.tap(`#catalog .build-item[data-tool="${tool}"]`);
 }
 // v0.61.0: was der Katalog im offenen Bereich zeigt (Reihenfolge der Kacheln)
 const catalogTiles = (page) => page.evaluate(() => [...document.querySelectorAll('#catalog .catalog-grid .build-item')].map((b) => b.dataset.tool));
-// v0.61.0: Bereich eines Gebäudes (steht an seinem Knopf in der Leiste)
-const tabOf = (page, tool) => page.getAttribute(`#build-bar .build-item[data-tool="${tool}"]`, 'data-tab');
+// v0.61.0: Bereich eines Gebäudes im Katalog (aus der Datentabelle)
+const tabOf = (page, tool) =>
+  page.evaluate(async (t) => {
+    const { BUILD_TABS } = await import(`./src/core/data/buildings.js?v=${window.__game.VERSION}`);
+    return BUILD_TABS.find((tab) => tab.buildings.includes(t))?.id ?? null;
+  }, tool);
+// v0.62.0: Kachel eines Gebäudes im Katalog (öffnet ihn im passenden Bereich);
+// closeCatalog schließt ihn wieder.
+async function catalogItem(page, tool) {
+  await openCatalog(page, await tabOf(page, tool));
+  return page.locator(`#catalog .build-item[data-tool="${tool}"]`);
+}
+async function closeCatalog(page) {
+  if (await page.isVisible('#modal:not([hidden]) #catalog')) {
+    await page.tap('#modal-close');
+    await sleep(80);
+  }
+}
 // v0.19.0: Infofenster mit Warenbildern – Knöpfe über ihren Schlüssel, Text
 // aus Statuszeile (unter dem Namen), Inhalt und Textzeilen zusammen.
 const infoButton = (page, key) => page.locator(`#info-panel button[data-key="${key}"]`);
@@ -312,6 +328,8 @@ module.exports = {
   openCatalog,
   catalogTiles,
   tabOf,
+  catalogItem,
+  closeCatalog,
   infoButton,
   recipeOption,
   infoText,
