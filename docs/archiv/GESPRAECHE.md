@@ -4,6 +4,12 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht (v0.60.1)
+
+**Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
+
+**Claude:** Rückblick mit Zahlen (135 Versionen, 33 Chats, 523 + 1.446 Prüfungen, Format 21 ohne verlorene Fabrik), 9 Meilensteinen (Fundament mit getrennten Regeln, Weiterlaufen der Fabrik, Datentabellen, sicherer Spielstand, Sprung nach 3D, Leistung, eigene Welt und erster Eindruck, ein Spiel, Werkzeuge für Planung und Tempo) und Einschätzung, wo es eng wird (Bauleiste, Maschinen, Belastungstest auf Level-13-Fläche, große Dateien, Dauer des Browser-Tests; später Server und Start ohne Internet). Ausführlich in `PLAENE.md`. Festgehalten als v0.60.1 (nur Doku).
+
 ### 27.11.2026 – Chat 33: Level 18 „Die Zauberei“, Entwurf Level 19, Baumenü, Level 19 (v0.59.0, v0.59.1, v0.59.2, v0.60.0)
 
 **Tobias:** „Les dir den aktuellen Stand durch und fasse mir kurz zusammen was die nächsten schritte sind“

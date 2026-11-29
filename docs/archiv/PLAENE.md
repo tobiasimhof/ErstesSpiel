@@ -61,6 +61,35 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Zwischenfazit aus technischer Sicht – wo wir stehen, große Meilensteine (Chat 34, v0.60.1; nur Rückblick, keine Entscheidung)
+
+**Tobias (Chat 34):** „Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
+
+**In Zahlen (Stand v0.60.0):** 05.11. bis 27.11.2026, 33 Chats, 135 Versionen (70 mit Änderungen am Spiel, 65 reine Doku), alle live über einen Link. Etwa 19.800 Zeilen Spielcode (Regeln 5.100, Oberfläche 7.200, 3D 3.500, Gerüst und Aussehen 4.100) und 14.400 Zeilen Prüfcode. 19 Level, 22 Gebäude, 69 Waren, 45 Rezepte – alles in Datentabellen. 523 automatische Prüfungen (7 Sekunden) und 1.446 Prüfungen im Browser-Test auf Tablet und Handy (etwa 27 Minuten). Spielstand-Format 21: 20-mal umgestellt, Tobias' Fabrik ist nie verloren gegangen.
+
+**Große Meilensteine:**
+
+1. **Fundament (v0.1.0–v0.5.0, 05.11.):** Projektgedächtnis, eine Version je Schritt mit Zurückgehen, live über GitHub Pages ohne Build-Schritt; Spielfeld per Touch, Bauen, Bänder, Speichern, Simulation in festen Takten mit Stau statt Verlust. Wichtigste Grundentscheidung: Spielregeln getrennt von der Grafik – sie hat sich beim Wechsel nach 3D, bei den Tests ohne Browser und für einen späteren Server ausgezahlt.
+2. **Die Fabrik läuft weiter (v0.14.0, 07.11.):** verpasste Zeit Takt für Takt nachrechnen, bis die Fabrik stillsteht, danach nur die Kunden im Schnelldurchlauf. Einer der anspruchsvollsten Teile; seit drei Wochen im Einsatz, ohne eigene Fehlerkorrektur.
+3. **Inhalte als Datentabellen:** Ein neues Level sind neue Zeilen plus Warenbild, 3D-Form und Prüfungen. Beleg: Level 15–19 kamen in drei Tagen (25.–27.11.).
+4. **Spielstand sicher (ab v0.4.0, v0.22.0):** Prüfung beim Laden, Umwandlung alter Formate, Sichern und Laden als Datei mit Teilen und Sicherheitskopie – so kann Tobias das Spiel auch anderen zeigen.
+5. **Der Sprung nach 3D (v0.32.0–v0.38.0, 20.–22.11.):** Grafik-Probe, Kenneys Modelle, Level 1 in 3D, dann 3D als Start; three.js ohne Build-Schritt. Die Regeln mussten dafür nicht neu geschrieben werden.
+6. **Leistung (v0.39.0–v0.40.0, 22.11.):** Belastungstest mit voll bebauter Fläche; Zeichenaufrufe je Bild von 3.700–6.200 auf 450–730, auf dem Tablet von 40–50 auf 60–80 Bilder pro Sekunde. Ein Takt der Regeln kostet etwa 0,2 ms – gebremst wird nur vom Zeichnen.
+7. **Eigene Welt und erster Eindruck (v0.42.0–v0.53.0, 22.–25.11.):** eigene Häuser mit bewegten Teilen, 3D-Formen aller Waren, wachsende Pflanzen (alles als Daten aus Grundkörpern), Kenney-Oberfläche, Ladebildschirm mit Name, Schriftrolle, Hildes Einführung mit eigenem Browser-Test.
+8. **Ein Spiel (v0.54.0, 25.11.):** die 2D-Welt entfernt, alle Prüfungen auf 3D umgezogen, Tobias' Fabrik ohne Umwandlung erhalten.
+9. **Werkzeuge für Planung und Tempo:** Rechenwerkzeug `ZAHLEN.md` (v0.44.0), neue Doku-Ordnung (v0.37.0: zu Beginn jedes Chats 22 statt 62 KB lesen), Browser-Test parallel (v0.56.2: 66 → etwa 22–27 Minuten).
+
+**Wo es eng wird (Claudes Einschätzung, Vorschläge – jeder nur nach Tobias' OK):**
+
+- **Bauleiste voll** (5 Reiter × 4 Gebäude): das neue Baumenü (v0.61.0) ist auch technisch der richtige nächste Schritt.
+- **Einstellungen der Maschinen:** 8 Maschinen haben die Grenze von 4 erreicht – ab Level 20 braucht es neue Maschinen (so geplant).
+- **Belastungstest misst noch Level 13** (46 × 38 Felder, 52 Straßen); seit Level 15 ist die Welt bis 54 × 46 groß (etwa 40 % mehr Fläche), die Straßen werden länger. Vorschlag: vor Level 20 den Belastungstest auf die größte Fläche bringen und auf dem Tablet neu messen.
+- **Einige Dateien sind groß geworden** (Warenbilder etwa 1.800 Zeilen, 3D-Welt 1.240, Steuerung 1.200, Aussehen 3.100): Die „gründliche Durchsicht des Codes“ steht schon im Plan; sinnvoll vor M3 oder M5, damit spätere Änderungen sicher und schnell bleiben.
+- **Browser-Test wächst mit jedem Level** (Durchspielen bis Level 19) – er bleibt die größte Bremse für „schneller live“.
+- **Für später (M5–M7):** Ein Konto oder Server gibt es noch nicht, gespeichert wird im Browser oder als Datei – gute Ausgangslage, weil die Regeln ohne Grafik laufen und der Spielstand schon Text mit Formatnummer ist. Für eine App gibt es Symbol, Vollbild und Querformat; ohne Internet startet das Spiel noch nicht.
+
+**Fazit:** Das technische Grundgerüst trägt – Regeln, Spielstand, Leistung, Prüfnetz und Datentabellen. Neue Inhalte kommen schnell und sicher dazu; die Grenzen, die jetzt sichtbar werden (Bauleiste, Maschinen, größere Welt), sind erwartbar und schon im Plan.
+
 ### Entwurf v0.60.0 – Level 19 „Die Landvermessung“, 2. Fassung: sechs neue Produkte; dazu Entwurf Baumenü (Chat 33, v0.59.2; angenommen – umgesetzt in v0.60.0, Baumenü: Möglichkeit A)
 
 **Tobias' Antworten (Chat 33):** „Die neuen Produkte passen. Ja, die Geschichte soll ja nur ein grober Leitfeiden sein. Den können wir später nochmal überarbeiten, damit alles sinnig ist. Personen können ja mehrmals in der Geschichte auftauchen, dann wird die Geschichte auch schlanker. Aufträge passen auch. Ich finde opition A auch am besten, weil man kann mit verschieben ja bestimmte stätten einfach nachbauen ohne ins menu zu gucken, deswegen ist das glaub ich besser.“ – umgesetzt wie in der 2. Fassung; statt des neuen Lehrlings Emil gibt Uhrmacher Kaspar den ersten Auftrag (Personen dürfen mehrmals vorkommen). Zur Reihenfolge kam keine Antwort – wie vorgeschlagen erst Level 19, dann das Baumenü.

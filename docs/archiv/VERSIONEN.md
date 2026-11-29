@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.60.1 – Zwischenfazit aus technischer Sicht (29.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Wunsch (Chat 34): ein erstes Zwischenfazit aus technischer Sicht – wo wir stehen und welche großen Meilensteine erreicht sind. Tobias spielt gerade Level 18.
+
+**Fragen, die wir uns gestellt haben:**
+- Was haben wir gebaut? → gezählt: 135 Versionen in 33 Chats, etwa 19.800 Zeilen Spielcode und 14.400 Zeilen Prüfcode, 19 Level, 22 Gebäude, 69 Waren, 45 Rezepte, Spielstand-Format 21.
+- Welche Meilensteine? → 9, von Fundament und Weiterlaufen der Fabrik über Datentabellen, Spielstand, 3D und Leistung bis zu einem Spiel und schnellerem Prüfen (siehe `PLAENE.md`).
+- Wo wird es eng? → Bauleiste und Maschinen-Einstellungen voll (beides schon geplant), Belastungstest noch auf der Fläche von Level 13, einige große Dateien, Dauer des Browser-Tests; für später kein Server und kein Start ohne Internet.
+
+**Gemacht:**
+- `PLAENE.md` (Zwischenfazit), `STAND.md` (Status, Tobias' Fabrik, Arbeitsschritt), `SPIEL.md` (Tobias' Fabrik), Archiv. Versionsnummer 0.60.1, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 523 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.60.0 – Level 19 „Die Landvermessung“: Instrumentenbau, sechs neue Produkte (27.11.2026)
 
 **Vorgenommen:**
