@@ -442,3 +442,6 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 29.11.2026 | Kein Wunschzettel, der verlangt, alles anzubieten: Kunden kaufen, was auf der Theke liegt; vorerst höchstens 6 Theken | Tobias (Chat 34): „immer 10 Holzstäbe anbieten zu müssen finde ich Schwachsinn“ |
 | 29.11.2026 | Kein Großhandel über das Versandportal | Tobias (Chat 34): „Großhandel fand ich jetzt nicht so gut“ |
 | 29.11.2026 | Das neue Baumenü (v0.61.0) ist der wichtigste nächste Schritt | Tobias (Chat 34): „weil wir damit viel mehr maschinen und Kombinationen zum produzieren einfügen können“ |
+| 29.11.2026 | Aufträge: Einstieg einfach, ab 1–2 Fertigungsstätten langsam steigern | Tobias (Chat 34): „sobald man schon 1,2 Produktionsstätten hat. Kann man dei Aufträge langsam anpassen und steigern“ |
+| 29.11.2026 | Techbaum des Magiers: mehr Vorrat der Rohstoff-Gebäude in Stufen (3 → 4 → 5 → 6), bezahlt mit Waren statt Gold; der Magier schaltet die Zauberei frei bzw. verzaubert das Gebäude | Tobias (Chat 34): „dass man den Magier mit Waren bezahlt … So kann man den Fokus dann wieder auf Produkte legen“ |
+| 29.11.2026 | Tagesauftrag als Belohnung | Tobias (Chat 34): „Belohnung für Tagesauftrag und dann hat man immer Zeit neue Produktionen zu bauen“ |

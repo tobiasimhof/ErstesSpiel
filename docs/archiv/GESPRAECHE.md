@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten (v0.60.1, v0.60.2, v0.60.3)
+### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü (ab v0.60.1)
 
 **Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
 
@@ -17,6 +17,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Die Stockwerke, Katapulte etc wollte ich auch nicht reinbauen, das fand ich zu unsinnig. ICh wollte später die Aufträge auch noch erhöhen, aber gerade für den Anfang finde ich es angenehmer 5 oder 10 zu produzieren, statt 50 oder 100 um Schneller voran zu kommen. Mit Level 20 können wir einen weiteren Techbaum freischalten vom Magier, damit wir dort schnellere Maschinen oder Bänder bekommen im Gegenzug auch mehr Platz für die Maschinen z.b. 5 Slots statt 3. Den Tagesauftrag finde ich auch gut. Ja, aber weiß nicht wie man die vielen Theken einbindet, deswegen wollte ich erstmal nur 6 Theken haben, weil wenn man alles anbieten muss, dann muss man für jede Kleinigkeit eine Produktion haben und dann deswegen immer 10 Holzstäbe anbieten zu müssen finde ich Schwachsinn. Deswegen dachte ich, dass man am Anfang erstmal schaut, dass man das verkauft was man auf der Theke hat. Großhandel fand ich jetzt nicht so gut gut. Ich glaube das neue Baumenu ist das wichtigste, weil wir damit viel mehr maschinen und Kombinationen zum produzieren einfügen können. Was denkst du ?“
 
 **Claude:** Stimmt zu: zuerst das Baumenü – ohne es passt keine neue Maschine mehr hinein, und Level 20 und der Techbaum des Magiers bauen darauf auf. Kleine Aufträge passen zum Handy (kurze Runden), Alchemy Factorys 100er-Prüfungen gelten dort als Grind. Den Wunsch nach bestimmten Waren lieber im Tagesauftrag (nur Bonus, keine Strafe). Rückfrage: Was genau ist mit „5 Slots statt 3“ gemeint? Festgehalten als v0.60.3 (nur Doku).
+
+**Tobias:** „Ich würde den Einstieg wie gesagt einfach halten, aber sobald man schon 1,2 Produktionsstätten hat. Kann man dei Aufträge langsam anpassen und steigern. Ja, finde ich auch - Belohnung für Tagesauftrag und dann hat man immer Zeit neue Produktionen zu bauen. Ich meine, dass die Rohstoffgebäude dann mehr lagern können. Standard 3, dann 4 dann 5 dann 6 oder so, damit sich das Gold auch lohnt für den neuen Techbaum. Ich würde das mit Produkten machen, dass man den Magier mit Waren bezahlt und dann schaltet er diese zauberei frei bzw. verzaubert das Gebäude. So kann man den Fokus dann wieder auf Produkte legen, weil wir ja jetzt ab level 20 sehr viele verschiedene Produkte herstellen können. Kannst du mir kurz nochmal zeigen, wie das neue Baumenü aussehen soll ? Wenn ich das kurz gesehen habe, kannst du danach los legen“
+
+**Claude:** hat die Antworten festgehalten (v0.60.4) und eine Skizze des Baumenüs im echten Spiel gezeigt (Tablet und Handy: Leiste mit Werkzeugen, 3 zuletzt gebauten Gebäuden und „🏭 Gebäude“; Katalog mit Bereichen links und Kacheln mit „stellt her“ rechts); danach mit v0.61.0 begonnen.
 
 ### 27.11.2026 – Chat 33: Level 18 „Die Zauberei“, Entwurf Level 19, Baumenü, Level 19 (v0.59.0, v0.59.1, v0.59.2, v0.60.0)
 

@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.60.3 – Tobias' Antworten zur Recherche Alchemy Factory (nur Doku; im Spiel Level 1–19) |
+| **Aktuelle Version** | v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (nur Doku; im Spiel Level 1–19) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias testet Level 17 bis 19.** Als Nächstes das **neue Baumenü** (v0.61.0, Möglichkeit A: Werkzeuge und die 3 zuletzt gebauten Gebäude in der Leiste, alle Gebäude im Katalog „🏭 Gebäude“), dann Level 20 mit neuen Maschinen (alles mit allem mischen, Chat 33); ab Level 20 der **Techbaum des Magiers**, später ein **Tagesauftrag** (Chat 34). |
+| **Nächster Schritt** | **Tobias testet Level 17 bis 19.** Als Nächstes das **neue Baumenü** (v0.61.0, Möglichkeit A: Werkzeuge und die 3 zuletzt gebauten Gebäude in der Leiste, alle Gebäude im Katalog „🏭 Gebäude“), dann Level 20 mit neuen Maschinen (alles mit allem mischen, Chat 33); ab Level 20 der **Techbaum des Magiers** (mit Waren bezahlt, Vorrat 3 → 6), später ein **Tagesauftrag** (Chat 34). |
 
 **Tobias' Fabrik (3D) – spielt Level 18** (Chat 34). Zuletzt mit Bild: Level 16 (Chat 32, 22.768 Gold; unten links viel freie Fläche durch die neuen Streifen). Level 15 ging „etwas schnell“ – Auftragsmengen lassen sich später anpassen; „Ich finde die neuen Produkte gut, so entstehen wieder neue Straßen“. Die Fabrik steht bewusst still (kein Gold mehr verdienen, daher die roten Lichter), das Lager ist übervoll vom Strecke-Leeren. Die 2D-Welt ist seit v0.54.0 entfernt (Tobias: „das 3D game, das eigentliche Game“).
 
@@ -57,6 +57,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (29.11.2026, nur Doku)
+
+- **Tobias (Chat 34):** Aufträge ab 1–2 Fertigungsstätten langsam steigern; Vorrat der Rohstoff-Gebäude 3 → 4 → 5 → 6; den Magier mit Waren bezahlen; Baumenü-Skizze sehen, „danach los legen“.
+- **Claude:** Skizze im echten Spiel (Tablet, Handy). **Offen:** Zauber für eine Art oder ein Gebäude?
+
 ### v0.60.3 – Tobias' Antworten zur Recherche (29.11.2026, nur Doku)
 
 - **Tobias (Chat 34):** keine Stockwerke und Katapulte; Aufträge am Anfang 5–10 Stück; ab Level 20 ein Techbaum des Magiers (schneller, mehr Platz, z. B. 5 statt 3); Tagesauftrag ja; kein Wunschzettel, kein Großhandel; das Baumenü ist das Wichtigste.
@@ -66,8 +71,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 34):** Viele wollen mehr Alchemy Factory sehen – „genau diese Nische“, aber als Handy-Spiel; Story, Techbaum, Geld, Missionen und Spielweise ansehen, nicht 1:1 kopieren.
 - **Claude:** Recherche in `PLAENE.md` (nur PC, keine Handy-Version; kaum Story; 10 Alchemie-Level mit Prüfungen; Wissensaltar; Kunden mit Wunschliste; Tagesaufträge, Großhandel) und 6 Vorschläge, z. B. Zauber des Magiers mit Waren, täglicher Brief. **Offen:** Tobias' Auswahl.
-
-### v0.60.1 – Zwischenfazit aus technischer Sicht (29.11.2026, nur Doku)
-
-- **Tobias (Chat 34):** spielt Level 18; wünscht ein erstes Zwischenfazit aus technischer Sicht: wo wir stehen, welche großen Meilensteine erreicht sind.
-- **Claude:** Rückblick in `PLAENE.md` (Zahlen, 9 Meilensteine, wo es eng wird: Bauleiste, Maschinen, Belastungstest auf Level-13-Fläche, große Dateien, Browser-Test). **Offen:** Tobias' Rückmeldung.
