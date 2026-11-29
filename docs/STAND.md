@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.61.0 – Neues Baumenü: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ |
+| **Aktuelle Version** | v0.61.1 – Entwurf Level 20, Techbaum, Lager, Leiste (nur Doku; im Spiel v0.61.0 mit Baumenü) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias testet das neue Baumenü** (v0.61.0) und Level 17 bis 19. Dann der **Entwurf Level 20** mit neuen Maschinen (alles mit allem mischen, Chat 33); ab Level 20 der **Techbaum des Magiers** (mit Waren bezahlt, Vorrat 3 → 6), später ein **Tagesauftrag** (Chat 34). |
+| **Nächster Schritt** | **Tobias beantwortet die 5 Fragen zum Entwurf** (`PLAENE.md`, Chat 34). Vorschlag: v0.62.0 Leiste ohne „Zuletzt gebaut“ und Laden-Lager bis 3.000; v0.63.0 Level 20 „Der Zauberturm“ (Kunstschreinerei, Elixierküche, 7 Produkte); v0.64.0 Techbaum des Magiers (4 Elemente, Vorrat 3 → 6, mit Waren bezahlt); später ein Tagesauftrag. |
 
-**Tobias' Fabrik (3D) – spielt Level 18** (Chat 34). Zuletzt mit Bild: Level 16 (Chat 32, 22.768 Gold; unten links viel freie Fläche durch die neuen Streifen). Level 15 ging „etwas schnell“ – Auftragsmengen lassen sich später anpassen; „Ich finde die neuen Produkte gut, so entstehen wieder neue Straßen“. Die Fabrik steht bewusst still (kein Gold mehr verdienen, daher die roten Lichter), das Lager ist übervoll vom Strecke-Leeren. Die 2D-Welt ist seit v0.54.0 entfernt (Tobias: „das 3D game, das eigentliche Game“).
+**Tobias' Fabrik (3D) – Level 19, 60.463 Gold** (Chat 34, Bild: fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte). Level 19 „deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss“; macht gerade den Laternen-Auftrag. Laden-Lager 2.000 reicht „fast nicht“. Neue Bauübersicht „besser“, aber ohne „Zuletzt gebaut“.
 
 Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus Chat 27) in `docs/archiv/STAND-LANGFASSUNG.md`.
 
@@ -57,6 +57,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.61.1 – Entwurf Level 20 (29.11.2026, nur Doku)
+
+- **Tobias (Chat 34):** Level 19 anspruchsvoller; „Zuletzt gebaut“ weg, nur „🏭 Gebäude“; Techbaum je Element (Holz, Stein, Eisen, Pflanzen); Lager über 2.000.
+- **Claude:** Entwurf in `PLAENE.md` (v0.62.0 Leiste und Lager bis 3.000; v0.63.0 Level 20 mit Kunstschreinerei, Elixierküche, 7 Produkten, 33.281 Gold; v0.64.0 Techbaum). **Offen:** 5 Fragen.
+
 ### v0.61.0 – Neues Baumenü (29.11.2026)
 
 - **Warum (Tobias, Chat 33/34):** alle 5 Reiter voll; „das neue Baumenu ist das wichtigste“ – mehr Maschinen und Kombinationen. Möglichkeit A, Skizze gesehen: „danach los legen“.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 34):** Aufträge ab 1–2 Fertigungsstätten langsam steigern; Vorrat der Rohstoff-Gebäude 3 → 4 → 5 → 6; den Magier mit Waren bezahlen; Baumenü-Skizze sehen, „danach los legen“.
 - **Claude:** Skizze im echten Spiel (Tablet, Handy). **Offen:** Zauber für eine Art oder ein Gebäude?
-
-### v0.60.3 – Tobias' Antworten zur Recherche (29.11.2026, nur Doku)
-
-- **Tobias (Chat 34):** keine Stockwerke und Katapulte; Aufträge am Anfang 5–10 Stück; ab Level 20 ein Techbaum des Magiers (schneller, mehr Platz, z. B. 5 statt 3); Tagesauftrag ja; kein Wunschzettel, kein Großhandel; das Baumenü ist das Wichtigste.
-- **Offen:** Tobias' OK für das Baumenü (v0.61.0); „5 statt 3“ – was genau?

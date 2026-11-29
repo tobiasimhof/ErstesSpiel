@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.61.1 – Entwurf Level 20 „Der Zauberturm“, Techbaum des Magiers, größeres Lager, Leiste ohne „Zuletzt gebaut“ (29.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Rückmeldung zu v0.61.0 und Level 19 festhalten (Chat 34, mit Bild seiner Fabrik) und den Entwurf für Level 20 schreiben.
+
+**Fragen, die wir uns gestellt haben:**
+- Was wird noch nicht weiterverarbeitet? → aus den Tabellen: Räderuhr, Kamillenkissen, Lebens- und Manatrank, Astrolabium, Messtisch, Lupe, Heilertasche, Schatztruhe, Laterne; Uhrwerke gehen in Räder- und Sternenuhr.
+- Welche Plätze sind frei? → Schreibstube und Instrumentenbau je 1 (2 Eingänge), sonst nur Maschinen mit 1 Eingang – daher zwei neue Maschinen.
+- Wie wird das Lager größer? → 4 Ausbauten × 250 Plätze bis 3.000 für 30.000 bis 60.000 Gold.
+- Wie sieht der Techbaum aus? → 4 Elemente (Holz, Stein, Eisen, Pflanzen), je 3 Stufen Vorrat 4 / 5 / 6, mit Waren bezahlt; Zauberturm als Gebäude oder nur ein Fenster.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf mit 5 Fragen), `STAND.md`, `SPIEL.md` (Tobias' Fabrik), `ENTSCHEIDUNGEN.md`, Archiv. Versionsnummer 0.61.1, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 525 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.61.0 – Neues Baumenü: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ (29.11.2026)
 
 **Vorgenommen:**
