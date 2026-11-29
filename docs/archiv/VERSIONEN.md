@@ -21,7 +21,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
 **Geprüft:**
 - `npm test`: 526 Prüfungen bestanden.
-- Browser-Test: PRUEFUNG_LAEUFT
+- Browser-Test (parallel, 25 Minuten): 1.466 Prüfungen bestanden (Durchspielen Handy 579, Tablet 571; 3D je 108; Einführung 100). Screenshots angesehen: Leiste nur mit Werkzeugen, grünem „🏭 Gebäude“ und ✕ rechts (Tablet, Handy, schmales Handy); Laden-Lager „Ausbau 11 von 14: +250 Plätze (2.000 → 2.250)“ mit „Vergrößern · 30.000“.
 
 ### v0.61.1 – Entwurf Level 20 „Der Zauberturm“, Techbaum des Magiers, größeres Lager, Leiste ohne „Zuletzt gebaut“ (29.11.2026, nur Doku)
 
