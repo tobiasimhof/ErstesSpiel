@@ -47,6 +47,7 @@ export function createPanels() {
 
   const modal = document.getElementById('modal');
   const modalContent = document.getElementById('modal-content');
+  const modalBox = modal.querySelector('.modal-box');
   onPress(document.getElementById('modal-close'), () => hideModal());
   onBackdropPress(modal, () => hideModal());
 
@@ -129,8 +130,10 @@ export function createPanels() {
       info.hidden = true;
     },
 
-    // build(container, helpers) füllt das Fenster.
-    showModal(build) {
+    // build(container, helpers) füllt das Fenster. v0.61.0: className gibt
+    // dem Fenster eine eigene Form (z. B. der breite Katalog „🏭 Gebäude“).
+    showModal(build, { className = '' } = {}) {
+      modalBox.className = ['modal-box', className].filter(Boolean).join(' ');
       modalContent.replaceChildren();
       build(modalContent, { el, makeButton });
       modal.hidden = false;

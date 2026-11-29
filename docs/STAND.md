@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (nur Doku; im Spiel Level 1–19) |
+| **Aktuelle Version** | v0.61.0 – Neues Baumenü: Werkzeuge, zuletzt gebaut, Katalog „🏭 Gebäude“ |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–19 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias testet Level 17 bis 19.** Als Nächstes das **neue Baumenü** (v0.61.0, Möglichkeit A: Werkzeuge und die 3 zuletzt gebauten Gebäude in der Leiste, alle Gebäude im Katalog „🏭 Gebäude“), dann Level 20 mit neuen Maschinen (alles mit allem mischen, Chat 33); ab Level 20 der **Techbaum des Magiers** (mit Waren bezahlt, Vorrat 3 → 6), später ein **Tagesauftrag** (Chat 34). |
+| **Nächster Schritt** | **Tobias testet das neue Baumenü** (v0.61.0) und Level 17 bis 19. Dann der **Entwurf Level 20** mit neuen Maschinen (alles mit allem mischen, Chat 33); ab Level 20 der **Techbaum des Magiers** (mit Waren bezahlt, Vorrat 3 → 6), später ein **Tagesauftrag** (Chat 34). |
 
 **Tobias' Fabrik (3D) – spielt Level 18** (Chat 34). Zuletzt mit Bild: Level 16 (Chat 32, 22.768 Gold; unten links viel freie Fläche durch die neuen Streifen). Level 15 ging „etwas schnell“ – Auftragsmengen lassen sich später anpassen; „Ich finde die neuen Produkte gut, so entstehen wieder neue Straßen“. Die Fabrik steht bewusst still (kein Gold mehr verdienen, daher die roten Lichter), das Lager ist übervoll vom Strecke-Leeren. Die 2D-Welt ist seit v0.54.0 entfernt (Tobias: „das 3D game, das eigentliche Game“).
 
@@ -25,7 +25,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–19 im Spiel (v0.55.0, v0.57.0, v0.58.0, v0.59.0, v0.60.0), Browser-Test parallel (v0.56.2); als Nächstes das Baumenü (Möglichkeit A, Chat 33).
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–19 im Spiel (v0.55.0, v0.57.0, v0.58.0, v0.59.0, v0.60.0), Browser-Test parallel (v0.56.2), neues Baumenü mit Katalog (v0.61.0); als Nächstes der Entwurf Level 20.
 1. **Tränke-Kapitel** (angenommen, Chat 27; seit v0.59.0 ganz im Spiel; Tabelle in `docs/inhalte/AUSBLICK.md`): 14 Die Tinktur (Mörser, Tinktur), 15 Der alte Magier (Zauberkessel, Traumtrank), 16 Die Kräutermühle (Heilpuder, Heiltrank), 17 Die Sternwarte (Linse, Fernrohr, Sternensand), 18 Die Zauberei (Farn, Lebens- und Manatrank). Feuer im Kessel von Hand (A); mehr Fläche ab Level 15; einzige Rezeptänderung: Mörser aus 5 Holzstäben (Tobias, Chat 31). Gemahlenes Glas: **Kristallsand** (Tobias), im Steinmetz. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude (fertig, Möglichkeit B: Mittelalter mit ein paar Technik-Teilen; Tobias, Chat 27: „sieht sehr gut aus“). **Waren auf dem Band** (v0.46.0): eigene kleine 3D-Formen. **Für später – Rückseiten** (Tobias, Chat 27, „nur eine kleine Anmerkung für später“): Erkennungszeichen und bewegte Teile sitzen vorn; baut man links und rechts einer Straße, sieht man eine Seite immer von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -57,6 +57,12 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.61.0 – Neues Baumenü (29.11.2026)
+
+- **Warum (Tobias, Chat 33/34):** alle 5 Reiter voll; „das neue Baumenu ist das wichtigste“ – mehr Maschinen und Kombinationen. Möglichkeit A, Skizze gesehen: „danach los legen“.
+- **Umgesetzt:** Leiste mit Werkzeugen, 3 zuletzt gebauten (schmales Handy 2) und „🏭 Gebäude“; Katalog mit Bereichen links, Kacheln mit Kosten und „stellt her“ rechts; keine Grenze von 4 je Bereich. Spielstand unverändert.
+- **Offen:** Tobias' Test; danach Entwurf Level 20.
+
 ### v0.60.4 – Techbaum des Magiers mit Waren, Skizze Baumenü (29.11.2026, nur Doku)
 
 - **Tobias (Chat 34):** Aufträge ab 1–2 Fertigungsstätten langsam steigern; Vorrat der Rohstoff-Gebäude 3 → 4 → 5 → 6; den Magier mit Waren bezahlen; Baumenü-Skizze sehen, „danach los legen“.
@@ -66,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 34):** keine Stockwerke und Katapulte; Aufträge am Anfang 5–10 Stück; ab Level 20 ein Techbaum des Magiers (schneller, mehr Platz, z. B. 5 statt 3); Tagesauftrag ja; kein Wunschzettel, kein Großhandel; das Baumenü ist das Wichtigste.
 - **Offen:** Tobias' OK für das Baumenü (v0.61.0); „5 statt 3“ – was genau?
-
-### v0.60.2 – Recherche Alchemy Factory (29.11.2026, nur Doku)
-
-- **Tobias (Chat 34):** Viele wollen mehr Alchemy Factory sehen – „genau diese Nische“, aber als Handy-Spiel; Story, Techbaum, Geld, Missionen und Spielweise ansehen, nicht 1:1 kopieren.
-- **Claude:** Recherche in `PLAENE.md` (nur PC, keine Handy-Version; kaum Story; 10 Alchemie-Level mit Prüfungen; Wissensaltar; Kunden mit Wunschliste; Tagesaufträge, Großhandel) und 6 Vorschläge, z. B. Zauber des Magiers mit Waren, täglicher Brief. **Offen:** Tobias' Auswahl.

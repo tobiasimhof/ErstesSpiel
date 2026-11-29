@@ -173,7 +173,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Für Level 20 und später:** Fast alle Maschinen mit 2 Eingängen sind dann voll (frei bleiben Sägewerk 2, Schmiede 1, Webstube 3, Kräutermühle 3 – alle mit nur einem Eingang –, Schreibstube 1, Instrumentenbau 1). Mehr Mischen braucht also **neue Maschinen** – und dafür ein neues Baumenü. Ideen aus der 1. Fassung (Tinte, Standuhr, Gute-Nacht-Korb, Trank der Jugend …) bleiben vorgemerkt.
 
-#### Entwurf Baumenü (v0.61.0, vor Level 20)
+#### Entwurf Baumenü (v0.61.0, vor Level 20; Möglichkeit A angenommen, Skizze in Chat 34 gezeigt – umgesetzt in v0.61.0, Einzelheiten in `VERSIONEN.md`)
 
 **Heute:** Die Bauleiste zeigt links immer Förderband, Lagerhaus, Portal, Verschieben, Abreißen, rechts die Gebäude des gewählten Reiters; darüber 5 Reiter. Auf dem Handy ist die Breite ausgereizt – daher „höchstens 4 Gebäude je Reiter“ und keine weiteren Reiter.
 
