@@ -52,7 +52,7 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 13. **Techbaum:** Werkzeuge, Kräuter und Tränke wachsen parallel; höchstens 2 Eingänge und **höchstens 4 Einstellungen je Maschine** (Tobias, Chat 32: „damit wir wissen, ab wann wir neue maschinen einführen müssen“); jedes Produkt entsteht logisch aus seinen Zutaten. Ab Level 19 alles mit allem mischen: mehr neue Produkte je Level, Abwechslung vor Gold (Chat 33).
 14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klänge: Das Paket gefällt Tobias nicht, er spielt mit Sound auf 0 (Chat 29) – andere Klänge oder Fabrik-Geräusche, später.
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
-16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 120) – die größte Welt (62 × 54, seit v0.64.0) passt aufs Tablet und knapp aufs Handy. **Belastungstest** jetzt auf dieser Fläche (270 Gebäude, etwa 1.400 Zeichenaufrufe herausgezoomt statt 730): Tobias liest die Bilder/s ab; ruckelt es, kommt eine Version, die weniger zeichnet.
+16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 120) – die größte Welt (62 × 54, seit v0.64.0) passt aufs Tablet und knapp aufs Handy. **Belastungstest** jetzt auf dieser Fläche (270 Gebäude, etwa 1.400 Zeichenaufrufe herausgezoomt): auf dem Tablet heraus und nah 60 Bilder/s, Verschieben ruckelfrei (Tobias, Chat 35).
 17. **Neue Ausgaben fürs Gold:** „Zauber des Magiers“ (`AUSBLICK.md`) erst ab Level 20, „wenn wir mit allen grundlegenden Sachen fertig sind und wir auch lange Produktionsstraßen haben“ (Tobias, Chat 32).
 
 ## Die letzten 3 Arbeitsschritte
@@ -61,7 +61,7 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Warum (Tobias, Chat 34/35):** „so langsam wird es ziemlich eng in der Produktion“; zur 2. Fassung: „die 25.000 passen so“, Zauberbeet richtig verstanden, „reihenfolge passt“.
 - **Umgesetzt:** je Seite ein 5. Streifen ab Level 20 für 25.000 Gold (bis 62 × 54); wer schon auf Level 20 ist, bekommt die Fläche beim Öffnen mit Schriftrolle „Neuigkeiten“; Herauszoomen bis 120; Belastungstest auf 62 × 54 (90 Straßen).
-- **Offen:** Tobias liest die Bilder/s im Belastungstest ab; danach v0.65.0 Techbaum.
+- **Tobias (mit Bild, Belastungstest ganz herausgezoomt):** „Ich hatte bei beidem 60 fps und konnte auch ruckelfrei sachen verschieben.“
 
 ### v0.63.2 – Entwurf mehr Fläche und Zauberbeet (30.11.2026, nur Doku)
 
