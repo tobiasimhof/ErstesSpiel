@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.63.2 – Entwurf mehr Fläche ab Level 20 und Techbaum mit Zauberbeet, 2. Fassung (30.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten zur 1. Fassung festhalten (Chat 34) und den Entwurf anpassen: mehr Fläche, Beete wie eine Erntebank.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie wird die Welt größer? → wie auf Level 10 und 15 ein weiterer Streifen je Seite (`LAND_MORE`), ab Level 20: 54 × 46 → 62 × 54; die Welt passt sich beim Laden an (`fitWorldToLevel`), die Kamera muss weiter herauszoomen, der Belastungstest soll die größte Fläche zeigen.
+- Wie wird ein Beet zur Erntebank? → mit dem ersten Pflanzen-Zauber bekommen alle Beete einen Ausgang und verarbeiten die reife Pflanze selbst (10 min, 50 Stück); Stufe 2 und 3: 2 bzw. 3 Samen Vorrat; Erntebank-Vorrat steigt mit.
+
+**Gemacht:**
+- `PLAENE.md` (2. Fassung mit 3 Fragen), `STAND.md` (Status, Tobias' Fabrik, Arbeitsschritt), `SPIEL.md` (Tobias' Fabrik), `ENTSCHEIDUNGEN.md`, Archiv. Versionsnummer 0.63.2, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 539 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.63.1 – Entwurf Techbaum des Magiers (30.11.2026, nur Doku)
 
 **Vorgenommen:**

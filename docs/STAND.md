@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.63.1 – Entwurf Techbaum des Magiers (nur Doku; im Spiel Level 1–20) |
+| **Aktuelle Version** | v0.63.2 – Entwurf mehr Fläche und Techbaum mit Zauberbeet (nur Doku; im Spiel Level 1–20) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–20 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias testet Level 20** und das Lager bis 3.000 und beantwortet die 4 Fragen zum **Entwurf v0.64.0** (`PLAENE.md`): Knopf „✨“ statt Gebäude, 4 Elemente, Vorrat 3 → 6, mit Waren bezahlt. Später ein Tagesauftrag und wieder ein, zwei Stein-Gebäude. |
+| **Nächster Schritt** | **Tobias beantwortet 3 Fragen** zur 2. Fassung (`PLAENE.md`): v0.64.0 mehr Fläche ab Level 20 (5. Streifen je Seite, 25.000, bis 62 × 54), dann v0.65.0 Techbaum (Knopf „✨“, Vorrat 3 → 6, Zauberbeete statt Erntebank, mit Waren bezahlt). Später ein Tagesauftrag und wieder ein, zwei Stein-Gebäude. |
 
-**Tobias' Fabrik (3D) – Level 19, 60.463 Gold** (Chat 34, Bild: fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte). Level 19 „deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss“; macht gerade den Laternen-Auftrag. Laden-Lager 2.000 reicht „fast nicht“. Neue Bauübersicht „besser“, aber ohne „Zuletzt gebaut“.
+**Tobias' Fabrik (3D) – Level 20** (Chat 34: „direkt in Level 20 rein gestartet“; „so langsam wird es ziemlich eng in der Produktion“). Zuletzt mit Bild: Level 19, 60.463 Gold (fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte).
 
 Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus Chat 27) in `docs/archiv/STAND-LANGFASSUNG.md`.
 
@@ -57,6 +57,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.63.2 – Entwurf mehr Fläche und Zauberbeet (30.11.2026, nur Doku)
+
+- **Tobias (Chat 34):** auf Level 20; „ziemlich eng“ – mehr Fläche; Knopf „✨“ ja, Waren passen, Ofen zu Holz, Beete sollen wie eine Erntebank arbeiten, kein Schimmer.
+- **Claude:** 2. Fassung in `PLAENE.md`: v0.64.0 5. Streifen ab Level 20 (25.000, bis 62 × 54), v0.65.0 Techbaum mit Zauberbeeten. **Offen:** 3 Fragen.
+
 ### v0.63.1 – Entwurf Techbaum des Magiers (30.11.2026, nur Doku)
 
 - **Tobias (Chat 34):** „Mach gerne weiter.“
@@ -66,4 +71,4 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Warum (Tobias, Chat 34):** Entwurf angenommen – „Neue Maschinen passen“, „Neuer Bereich Zauberei wäre gut“, „Aufträge und Aufsteig passen“.
 - **Umgesetzt:** Kunstschreinerei (Standuhr, Spieluhr), Elixierküche (Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke), Tinte, Landkarte; Bereich „Zauberei“ mit Zauberkessel; 5 Aufträge (33.281 Gold), Aufstieg 27.500.
-- **Offen:** Tobias' Test; dann Entwurf Techbaum.
+- **Tobias:** „direkt in Level 20 rein gestartet“.
