@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 29.–30.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager, Level 20, Entwurf Techbaum (v0.60.1 bis v0.63.1)
+### 29.–30.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager, Level 20, Entwurf Techbaum (v0.60.1 bis v0.63.2)
 
 **Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
 
@@ -33,6 +33,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias** (nachdem die Arbeit wegen des Nutzungslimits kurz unterbrochen war): „Mach gerne weiter. Limit ist wieder da“
 
 **Claude:** hat v0.63.0 nach dem grünen Browser-Test gemergt (Level 20 live) und den Entwurf v0.64.0 für den Techbaum des Magiers geschrieben (`PLAENE.md`, v0.63.1): Knopf „✨“ ab Level 20, Fenster „✨ Zauberturm“, vier Elemente mit je drei Stufen Vorrat (4 / 5 / 6), bezahlt mit Waren des Elements; 4 Fragen offen.
+
+**Tobias:** „Vielen Dank. Ich bin direkt in Level 20 rein gestartet. WIr sollten auch überlegen, ob wir zusätzlich zu level 20 nochmal neue felder aufmachen, damit das Spielfeld nochmal größer wird, weil so langsam wird es ziemlich eng in der Produktion. 1. Ja können wir so machen. 2. Die waren passen erstmal. 3. Der Ofen gehört zum Holz und ich finde die beete könnte man so verbessern, dass die beete automatisch zu einer erntebank werden bzw. dass die Beete nachdem wachsen, wie eine Erntebank fungieren. So kann man Platz sparen und kann auch die Pflanzen intelligent weiter verbessern. 4. Verbesserte Gebäude müssen eigentlich gar nicht schimmern.“
+
+**Claude:** 2. Fassung in `PLAENE.md` (v0.63.2): erst v0.64.0 – je Seite ein 5. Streifen ab Level 20 für 25.000 Gold (bis 62 × 54), weiter herauszoomen, Belastungstest auf der größten Fläche; dann v0.65.0 – Techbaum mit Knopf „✨“, Holz (mit Ofen), Stein, Eisen: Vorrat 4 / 5 / 6; Pflanzen: Stufe 1 macht alle Beete zu Zauberbeeten mit Ausgang (sie arbeiten wie eine Erntebank), Stufe 2 und 3 geben 2 bzw. 3 Samen Vorrat; kein Schimmer. 3 Fragen offen.
 
 ### 27.11.2026 – Chat 33: Level 18 „Die Zauberei“, Entwurf Level 19, Baumenü, Level 19 (v0.59.0, v0.59.1, v0.59.2, v0.60.0)
 
