@@ -3262,6 +3262,20 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     'Level 20: Kaspar möchte 2 Standuhren und 6 Spieluhren, Aufträge 0 von 5',
   );
   check(letter20.includes('Laden-Level 20!') && letter20.includes('Zauberturm') && letter20.includes('Ambrosius'), `Schriftrolle: Zauberturm und Ambrosius (${letter20.slice(0, 200)})`);
+  // v0.64.0: Level 20 bringt mehr Fläche (Tobias, Chat 34/35) – die Welt wächst
+  // auf 62 × 54, die Kamera zeigt die ganze Welt (auf dem Tablet ganz)
+  const lvl20World = await game(page, () => ({ ...window.__game.state.world }));
+  check(
+    letter20.includes('Mehr Fläche') && lvl20World.width === 62 && lvl20World.height === 54,
+    `Aufstieg auf Level 20: mehr Fläche, die Welt wächst auf 62 × 54 (${lvl20World.width} × ${lvl20World.height})`,
+  );
+  check(l19done.includes('Mehr Fläche: jede Seite noch einmal erweitern (je 25.000 Gold)'), 'Level-Fenster kündigt an: „🗺️ Mehr Fläche … je 25.000 Gold“');
+  await sleep(300);
+  const fit20 = await fitsWorld();
+  check(
+    fit20.ok || device.viewport.width < 1000,
+    `Nach dem Aufstieg auf Level 20: ganze Welt ${fit20.ok ? 'im Bild' : 'fast im Bild (Handy)'} (Abstand ${fit20.distance}, Ecken ${fit20.box} auf ${fit20.view})`,
+  );
   await shot('31a-level-20');
   await page.tap('#modal-close');
   await sleep(120);
@@ -3760,6 +3774,10 @@ async function runNarrowPhone(browser, baseUrl) {
   });
   await page.reload();
   await waitForGame(page);
+  // v0.64.0: Die Welt wächst beim Öffnen auf die Größe von Level 19 – das sagt
+  // eine Schriftrolle „Neuigkeiten – Mehr Fläche“
+  const grewLetter = await readLetter(page);
+  check(grewLetter.includes('Neuigkeiten') && grewLetter.includes('Mehr Fläche'), `Sprung auf Level 19: Schriftrolle „Mehr Fläche“ (${grewLetter.slice(0, 120)})`);
   await page.tap('#btn-build');
   await sleep(150);
   outside = await barFits();

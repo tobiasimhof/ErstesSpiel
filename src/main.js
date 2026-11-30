@@ -43,7 +43,7 @@ import { createOfflineView } from './ui/offline.js';
 import { onPress } from './ui/press.js';
 import { createLoadingScreen } from './ui/loading.js';
 import { createLetterView } from './ui/letter.js';
-import { bailoutLetter, brokenSaveLetter, levelUpLetter, newsLetter } from './ui/letters.js';
+import { bailoutLetter, brokenSaveLetter, levelUpLetter, moreLandNote, newsLetter } from './ui/letters.js';
 import { openNameWindow } from './ui/name.js';
 import { hasPlayerName, setPlayerName } from './core/player.js';
 import { createTutorialView } from './ui/tutorial.js';
@@ -497,12 +497,16 @@ function showStartToasts() {
         : '',
       from < 19 ? 'Neu: Dein Name steht über deinem Laden – ändern kannst du ihn im Laden mit ✏️.' : '',
       ...(loaded.notes ?? []),
+      loaded.worldGrew ? moreLandNote(state.shopLevel) : '',
       loaded.counterNote ?? '',
     ].filter(Boolean);
     // v0.51.0: Neues nach einem Update als Schriftrolle – bleibt, bis man es gelesen hat
     letters.show(newsLetter({ notes, loadedFile, migrated: true }));
-  } else if (loaded.status === 'ok' && loaded.counterNote) letters.show(newsLetter({ notes: [loaded.counterNote], loadedFile }));
-  else if (loadedFile) panels.toast(`Spielstand „${loadedFile}“ geladen.`, 5000);
+  } else if (loaded.status === 'ok' && (loaded.counterNote || loaded.worldGrew)) {
+    // v0.64.0: auch, wenn die Welt gewachsen ist (z. B. Level 20: 5. Streifen je Seite)
+    const notes = [loaded.worldGrew ? moreLandNote(state.shopLevel) : '', loaded.counterNote ?? ''].filter(Boolean);
+    letters.show(newsLetter({ notes, loadedFile }));
+  } else if (loadedFile) panels.toast(`Spielstand „${loadedFile}“ geladen.`, 5000);
   else if (loaded.status === 'ok') panels.toast('Spielstand geladen.', 1600);
   else if (loaded.status === 'invalid') letters.show(brokenSaveLetter());
 }

@@ -4,6 +4,14 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20 (v0.64.0)
+
+**Tobias:** „Im letzten chat gab es noch drei fragen: 1. Passen 25.000 Gold je neuem Streifen? 2. Habe ich das Zauberbeet so verstanden, wie du es meinst? 3. Ist die Reihenfolge richtig: erst die Fläche, dann der Techbaum? die 25.000 passen so. zauberbeet hast du auch richtig verstanden und reihenfolge passt für mich auch“
+
+**Claude** hat die Antworten als Zustimmung zum Entwurf genommen (wie bei Level 18 und 19: alle Fragen mit Ja beantwortet) und v0.64.0 umgesetzt: je Seite ein 5. Streifen ab Level 20 für 25.000 Gold (bis 62 × 54), Herauszoomen bis 120, Belastungstest auf der größten Fläche (90 Straßen, 270 Gebäude). Dazu, weil Tobias schon auf Level 20 ist: Beim nächsten Öffnen rückt der Rand nach außen, und eine Schriftrolle „Neuigkeiten – Mehr Fläche … je 25.000 Gold“ sagt es. Gemessen: Der Belastungstest braucht jetzt herausgezoomt etwa 1.400 statt 730 Zeichenaufrufe – Tobias soll die Bilder/s auf dem Tablet ablesen. Als Nächstes v0.65.0, der Techbaum.
+
+**Umgesetzt:** v0.64.0.
+
 ### 29.–30.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager, Level 20, Entwurf Techbaum (v0.60.1 bis v0.63.2)
 
 **Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“

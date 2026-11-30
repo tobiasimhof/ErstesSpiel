@@ -458,3 +458,6 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 30.11.2026 | Techbaum: Knopf „✨“ oben neben dem Laden-Level; Waren je Stufe wie im Entwurf v0.63.1; der Ofen gehört zum Element Holz; verzauberte Gebäude schimmern nicht | Tobias (Chat 34): „Ja können wir so machen“, „Die waren passen erstmal“, „Der Ofen gehört zum Holz“, „müssen eigentlich gar nicht schimmern“ |
 | 30.11.2026 | Pflanzen-Zauber: Beete sollen nach dem Wachsen wie eine Erntebank arbeiten (Platz sparen) | Tobias (Chat 34): „dass die Beete nachdem wachsen, wie eine Erntebank fungieren. So kann man Platz sparen“ |
 | 30.11.2026 | Ab Level 20 soll das Spielfeld noch einmal größer werden (wie genau: Entwurf v0.64.0) | Tobias (Chat 34): „so langsam wird es ziemlich eng in der Produktion“ |
+| 30.11.2026 | Mehr Fläche ab Level 20: je Seite ein 5. Streifen für 25.000 Gold (bis 62 × 54); wer schon auf Level 20 ist, bekommt sie beim Öffnen mit einer Schriftrolle | Tobias (Chat 35): „die 25.000 passen so“ |
+| 30.11.2026 | Zauberbeet wie im Entwurf v0.63.2 (Stufe 1: alle Beete arbeiten wie eine Erntebank mit Ausgang; Stufe 2 und 3: 2 bzw. 3 Samen Vorrat) | Tobias (Chat 35): „zauberbeet hast du auch richtig verstanden“ |
+| 30.11.2026 | Reihenfolge: erst die Fläche (v0.64.0), dann der Techbaum (v0.65.0) | Tobias (Chat 35): „reihenfolge passt für mich auch“ |

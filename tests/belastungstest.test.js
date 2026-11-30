@@ -6,19 +6,23 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { createStressFactory, STRESS_LINES } from '../src/core/belastungstest.js';
+import { createStressFactory, STRESS_LEVEL, STRESS_LINES } from '../src/core/belastungstest.js';
+import { worldForLevel } from '../src/core/land.js';
 import { footprintTiles } from '../src/core/geometry.js';
 import { STRESS_SLOT, GAME_SLOT } from '../src/ui/storage.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('Belastungstest: die ganze Fläche (Level 13, 46 × 38) voller Straßen, alle Haus-Arten', () => {
+// v0.64.0: auf der größten Fläche (Level 20, 62 × 54) statt Level 13 (46 × 38)
+test('Belastungstest: die größte Fläche (Level 20, 62 × 54) voller Straßen, alle Haus-Arten', () => {
   const state = createStressFactory();
-  assert.equal(state.shopLevel, 13);
-  assert.deepEqual([state.plot.width, state.plot.height], [46, 38]);
+  assert.equal(STRESS_LEVEL, 20);
+  assert.equal(state.shopLevel, 20);
+  assert.deepEqual([state.plot.width, state.plot.height], [62, 54]);
   assert.deepEqual(state.plot, state.world);
-  assert.ok(state.buildings.length >= 150, `${state.buildings.length} Gebäude`);
-  assert.ok(Object.keys(state.belts).length >= 300, `${Object.keys(state.belts).length} Bänder`);
+  assert.deepEqual(state.world, worldForLevel(99), 'keine Fläche ist größer');
+  assert.equal(state.buildings.length, 270, '90 Straßen × 3 Gebäude');
+  assert.ok(Object.keys(state.belts).length >= 500, `${Object.keys(state.belts).length} Bänder`);
   const types = new Set(state.buildings.map((b) => b.type));
   for (const line of STRESS_LINES) assert.ok(types.has(line.source) && types.has(line.machine), line.source);
   for (const b of state.buildings) {
