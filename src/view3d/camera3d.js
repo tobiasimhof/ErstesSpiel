@@ -20,7 +20,8 @@ export const MIN_DISTANCE = 6;
 // v0.55.0: weiter heraus (70 → 100), damit auch die Welt von Level 15 (bis
 // 54 × 46) ganz aufs Tablet passt (Tobias, Chat 31: „Die ganze Welt sollte auch
 // aufs Tablet passen“; gemessen: 54 × 46 braucht auf 1280 × 800 etwa 97)
-export const MAX_DISTANCE = 100;
+// v0.64.0: 100 → 120 für die Welt ab Level 20 (bis 62 × 54; 1,85 × 62 ≈ 115)
+export const MAX_DISTANCE = 120;
 // So weit darf man je nach Weltgröße heraus (das Wievielfache der längeren Seite)
 const ZOOM_OUT = 1.85;
 const NEAR_PITCH = 0.74; // Neigung ganz nah (etwa 42°)

@@ -116,8 +116,9 @@ export function serializeGame(state, now = Date.now()) {
   return JSON.stringify({ saveVersion: SAVE_VERSION, savedAt: now, state });
 }
 
-// Gibt { state, savedAt, migratedFrom?, notes? } zurück oder null, wenn der
-// Text kein gültiger Spielstand ist. notes: Hinweise zur Umwandlung (Texte).
+// Gibt { state, savedAt, migratedFrom?, notes?, counterNote?, worldGrew? }
+// zurück oder null, wenn der Text kein gültiger Spielstand ist. notes:
+// Hinweise zur Umwandlung (Texte).
 export function deserializeGame(text) {
   let data;
   try {
@@ -134,12 +135,15 @@ export function deserializeGame(text) {
   for (const belt of Object.values(state.belts)) belt.outs = sortDirs(belt.outs);
   // v0.27.0: Die Welt reicht so weit, wie das Level Fläche erlaubt (ab Level 10
   // ein Streifen mehr je Seite) – kein neues Format, nur nachgezogen.
-  fitWorldToLevel(state);
+  // v0.64.0: Ist sie dabei gewachsen (neue Fläche für ein Level, das man schon
+  // hat – z. B. Level 20), meldet das worldGrew; main.js zeigt eine Schriftrolle.
+  const worldGrew = fitWorldToLevel(state);
   // v0.10.1: Was nicht mehr auf eine Theke passt, kommt ins Laden-Lager.
   const trimmed = fitCounters(state);
   // v0.24.0: Jede Theke hat ihren Kunden-Takt.
   syncCustomerTimers(state);
   const result = { state, savedAt: Number(data.savedAt) || 0 };
+  if (worldGrew) result.worldGrew = true;
   if (from < SAVE_VERSION) {
     result.migratedFrom = from;
     result.notes = [...migrationNotes, ...(from < 3 ? growMachines(state) : [])];

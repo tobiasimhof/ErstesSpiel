@@ -61,7 +61,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.64.0 / v0.65.0 – mehr Fläche ab Level 20, Techbaum des Magiers mit Zauberbeet (2. Fassung; Chat 34, v0.63.2; offen – Fragen unten)
+### Entwurf v0.64.0 / v0.65.0 – mehr Fläche ab Level 20, Techbaum des Magiers mit Zauberbeet (2. Fassung; Chat 34, v0.63.2; angenommen in Chat 35 – v0.64.0 umgesetzt, v0.65.0 als Nächstes)
 
 **Tobias' Antworten (Chat 34, zur 1. Fassung unten):** „Vielen Dank. Ich bin direkt in Level 20 rein gestartet. WIr sollten auch überlegen, ob wir zusätzlich zu level 20 nochmal neue felder aufmachen, damit das Spielfeld nochmal größer wird, weil so langsam wird es ziemlich eng in der Produktion. 1. Ja können wir so machen. 2. Die waren passen erstmal. 3. Der Ofen gehört zum Holz und ich finde die Beete könnte man so verbessern, dass die beete automatisch zu einer erntebank werden bzw. dass die Beete nachdem wachsen, wie eine Erntebank fungieren. So kann man Platz sparen und kann auch die Pflanzen intelligent weiter verbessern. 4. Verbesserte Gebäude müssen eigentlich gar nicht schimmern.“
 
@@ -89,6 +89,14 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 1. Mehr Fläche: 5. Streifen je Seite ab Level 20 für 25.000 Gold (bis 62 × 54) – passt der Preis?
 2. Zauberbeet so richtig verstanden (Stufe 1: Beete werden zur Erntebank mit Ausgang; Stufe 2 und 3: 2 bzw. 3 Samen Vorrat)?
 3. Reihenfolge: erst die Fläche (v0.64.0, klein), dann der Techbaum (v0.65.0)?
+
+**Tobias' Antworten (Chat 35):** „die 25.000 passen so. zauberbeet hast du auch richtig verstanden und reihenfolge passt für mich auch“ – alle drei Fragen mit Ja beantwortet, der Entwurf gilt ohne Änderung.
+
+**Umgesetzt in v0.64.0** (wie geplant, dazu eine Kleinigkeit):
+- `LAND_MORE` bekommt die Zeile Level 20 / 1 Streifen / 25.000 Gold; die Welt wächst beim Aufstieg (`moreLand`) und beim Laden (`fitWorldToLevel`).
+- **Dazu:** Wer schon auf Level 20 ist (Tobias), bekommt beim nächsten Öffnen eine Schriftrolle „Neuigkeiten – Mehr Fläche … je 25.000 Gold. Tippe auf die ＋-Schilder am Rand.“ (`worldGrew` aus `save.js`, Text `moreLandNote` in `letters.js`) – sonst wüchse die Welt stumm.
+- Kamera: höchstens Abstand 120 statt 100 (1,85 × 62 ≈ 115; die ganze Welt braucht auf dem Tablet 104, auf dem Handy 114); Nebel 155–340 statt 130–300.
+- Belastungstest auf dem Level mit der letzten Fläche (`STRESS_LEVEL`, heute 20): 62 × 54, 90 Straßen, 270 Gebäude. Gemessen etwa 1.340–1.400 Zeichenaufrufe herausgezoomt (vorher 730 bei 156 Gebäuden), 740–820 nah; Grenze im Browser-Test 1.000 → 1.600. Ruckelt es auf dem Tablet, wäre der nächste Hebel: Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen.
 
 ### Entwurf v0.64.0 – Techbaum des Magiers: „✨ Zauberturm“ mit 4 Elementen (Chat 34, v0.63.1; 1. Fassung – überholt durch die 2. Fassung oben)
 

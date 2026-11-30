@@ -916,7 +916,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   const before3d = await game(page, () => localStorage.getItem('erstesspiel-spielstand-3d-test'));
   await sleep(1500);
   const stress = await game(page, () => ({ counts: window.__game.view3d.counts(), level: window.__game.state.shopLevel, plot: [window.__game.state.plot.width, window.__game.state.plot.height] }));
-  check(stress.counts.buildings >= 150 && stress.counts.belts >= 300 && stress.level === 13 && stress.plot.join() === '46,38', `Volle Fabrik in 3D (${JSON.stringify(stress)})`);
+  // v0.64.0: auf der größten Fläche (Level 20, 62 × 54, 270 Gebäude) statt Level 13 (46 × 38, 156 Gebäude)
+  check(stress.counts.buildings >= 270 && stress.counts.belts >= 500 && stress.level === 20 && stress.plot.join() === '62,54', `Volle Fabrik in 3D (${JSON.stringify(stress)})`);
   check(await page.isVisible('#stress-banner'), 'Hinweis „Belastungstest … Bilder/s ablesen“ mit „↩ Beenden“');
   // v0.40.0: 3D schneller – weit weg nur Statuslichter, wenige Zeichenaufrufe je Bild (vorher bis 6.200)
   const view = async (d) => {
@@ -930,11 +931,33 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     await sleep(900);
     return game(page, () => ({ calls: window.__game.view3d.drawCalls(), ...window.__game.view3d.farSigns() }));
   };
+  // v0.64.0: Grenze 1.000 → 1.600 – die Fabrik hat jetzt 270 statt 156 Gebäude
+  // (gemessen etwa 1.340 herausgezoomt und 740–820 nah; v0.40.0 kam von 6.200)
   const far = await view(70);
-  check(far.far && far.dots >= 100 && far.signs === 0 && far.calls < 1000, `Herausgezoomt: nur Statuslichter, ${far.calls} Zeichenaufrufe je Bild (${JSON.stringify(far)})`);
+  check(far.far && far.dots >= 180 && far.signs === 0 && far.calls < 1600, `Herausgezoomt: nur Statuslichter, ${far.calls} Zeichenaufrufe je Bild (${JSON.stringify(far)})`);
   await shot('3d-13-belastungstest-weit');
+  // v0.64.0: ganz heraus – die größte Welt (62 × 54) passt ganz ins Bild, auch auf dem Handy
+  const whole = await game(page, () => {
+    const { camera, state } = window.__game;
+    const w = state.world;
+    camera.fitRect(w);
+    const corners = [
+      [w.x, w.y],
+      [w.x + w.width, w.y],
+      [w.x, w.y + w.height],
+      [w.x + w.width, w.y + w.height],
+    ].map(([x, z]) => camera.screenOf(x, 0, z));
+    return {
+      ok: corners.every((p) => p.visible && p.x >= -1 && p.y >= -1 && p.x <= camera.viewWidth + 1 && p.y <= camera.viewHeight + 1),
+      distance: Math.round(camera.distance * 10) / 10,
+    };
+  });
+  await sleep(900);
+  const wholeCalls = await game(page, () => window.__game.view3d.drawCalls());
+  check(whole.ok && whole.distance <= 115 && wholeCalls < 1600, `Ganz herausgezoomt: die ganze Welt 62 × 54 im Bild (Abstand ${whole.distance}, ${wholeCalls} Zeichenaufrufe)`);
+  await shot('3d-13b-belastungstest-ganz');
   const near = await view(20);
-  check(!near.far && near.dots === 0 && near.signs > 0 && near.calls < 1000, `Herangezoomt: Schilder wieder da, ${near.calls} Zeichenaufrufe (${JSON.stringify(near)})`);
+  check(!near.far && near.dots === 0 && near.signs > 0 && near.calls < 1600, `Herangezoomt: Schilder wieder da, ${near.calls} Zeichenaufrufe (${JSON.stringify(near)})`);
   const bannerBox = await page.locator('#stress-banner').boundingBox();
   check(bannerBox.x >= 0 && bannerBox.x + bannerBox.width <= vp.width, `Hinweis passt auf den Bildschirm (${Math.round(bannerBox.x)}–${Math.round(bannerBox.x + bannerBox.width)})`);
   await shot('3d-12-belastungstest');
@@ -1001,6 +1024,61 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await waitForGame(page);
   const back = await game(page, () => ({ gold: window.__game.state.gold, level: window.__game.state.shopLevel, view3d: Boolean(window.__game.view3d), real: localStorage.getItem('erstesspiel-spielstand') }));
   check(back.view3d && back.level === 2 && back.gold !== 4321 && back.real === real, `„?ansicht=2d“ öffnet das Spiel in 3D mit demselben Spielstand (Level ${back.level}, ${back.gold} Gold)`);
+
+  // v0.64.0: Tobias' Fabrik – ein Spielstand auf Level 20 mit der alten größten
+  // Welt (54 × 46, alles gekauft). Beim Öffnen wächst die Welt auf 62 × 54, eine
+  // Schriftrolle „Neuigkeiten“ sagt es, an jeder Seite gibt es Fläche für 25.000.
+  await game(page, () => window.__game.saveNow());
+  await page.close();
+  const page3 = await context.newPage();
+  page3.on('pageerror', (e) => errors.push(e.message));
+  page3.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await page3.goto(`${baseUrl}manifest.webmanifest`);
+  await page3.evaluate(() => {
+    const key = 'erstesspiel-spielstand-3d-test';
+    const data = JSON.parse(localStorage.getItem(key));
+    const w19 = { x: -8, y: -11, width: 54, height: 46 };
+    data.state.shopLevel = 20;
+    data.state.quest = { index: 0, xp: 0 };
+    data.state.world = { ...w19 };
+    data.state.plot = { ...w19 };
+    data.state.gold = 60463;
+    localStorage.setItem(key, JSON.stringify(data));
+  });
+  await page3.goto(baseUrl);
+  await waitForGame(page3);
+  await page3.waitForFunction(() => document.getElementById('letter')?.classList.contains('open'), null, { timeout: 5000 });
+  await sleep(900);
+  const news = await page3.evaluate(() => ({
+    banner: document.getElementById('letter-banner').textContent,
+    text: document.getElementById('letter').textContent,
+    box: document.querySelector('#letter .letter-scroll').getBoundingClientRect().toJSON(),
+  }));
+  check(
+    news.banner === 'Neuigkeiten' && news.text.includes('Mehr Fläche') && news.text.includes('25.000 Gold') && news.text.includes('＋-Schilder') && news.box.bottom <= vp.height,
+    `Level 20 mit 54 × 46: beim Öffnen Schriftrolle „Neuigkeiten – Mehr Fläche … 25.000 Gold“ (${news.text.slice(0, 160)})`,
+  );
+  await page3.screenshot({ path: path.join(OUT, `${device.name}-3d-15-mehr-flaeche-neuigkeiten.png`) });
+  await readLetter(page3);
+  const grown = await game(page3, () => ({ world: { ...window.__game.state.world }, plot: { ...window.__game.state.plot }, signs: window.__game.view3d.landSigns().map((sign) => sign.side).join(',') }));
+  check(
+    grown.world.width === 62 && grown.world.height === 54 && grown.plot.width === 54 && grown.plot.height === 46 && grown.signs.split(',').length === 4,
+    `Die Welt ist 62 × 54, das Grundstück bleibt 54 × 46, an allen 4 Seiten ein Schild (${JSON.stringify(grown)})`,
+  );
+  await tapTile(page3, grown.plot.x + grown.plot.width, grown.plot.y + 5);
+  await sleep(300);
+  const landText20 = (await page3.textContent('#info-title')) + ' | ' + (await page3.textContent('#info-text'));
+  check(
+    landText20.startsWith('Fläche kaufen') && landText20.includes('ab Level 20 der 5. je 25.000 Gold') && landText20.includes('letzte Kauf') && (await page3.locator('#info-actions button', { hasText: 'Kaufen · 25.000' }).count()) === 1,
+    `Fläche rechts: „Kaufen · 25.000“ (${landText20})`,
+  );
+  check((await infoFits(page3)).length === 0, `Infofenster „Fläche kaufen“: nichts ragt heraus (${(await infoFits(page3)).join(' | ')})`);
+  await page3.screenshot({ path: path.join(OUT, `${device.name}-3d-16-flaeche-25000.png`) });
+  await page3.locator('#info-actions button', { hasText: 'Kaufen · 25.000' }).tap();
+  await sleep(200);
+  const bought20 = await game(page3, () => ({ width: window.__game.state.plot.width, gold: window.__game.state.gold }));
+  check(bought20.width === 58 && bought20.gold <= 60463 - 25000 + 200, `5. Streifen rechts für 25.000 Gold gekauft (58 Spalten, ${bought20.gold} Gold)`);
+  check(errors.length === 0, `Keine Fehler in der Konsole${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await context.close();
 }
 

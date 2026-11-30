@@ -4,6 +4,28 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.64.0 – Mehr Fläche ab Level 20 (30.11.2026)
+
+**Vorgenommen:**
+- Entwurf v0.64.0 (2. Fassung, `PLAENE.md`) umsetzen, nachdem Tobias alle drei Fragen mit Ja beantwortet hat (Chat 35): je Seite ein 5. Streifen ab Level 20 für 25.000 Gold, weiter herauszoomen, Belastungstest auf der größten Fläche.
+
+**Fragen, die wir uns gestellt haben:**
+- Tobias ist schon auf Level 20 – bekommt er die Fläche? → Ja: `fitWorldToLevel` rückt den Rand beim Laden nach außen (kein neues Spielstand-Format). Damit er es merkt, meldet `deserializeGame` `worldGrew`, und `main.js` zeigt eine Schriftrolle „Neuigkeiten – Mehr Fläche“ (nur einmal, danach ist die Welt gespeichert).
+- Wie weit muss die Kamera heraus? → Gemessen: die ganze Welt 62 × 54 braucht auf dem Tablet Abstand 104, auf dem Handy 114; erlaubt sind jetzt 1,85 × 62 ≈ 115 (Obergrenze 100 → 120). Der Nebel beginnt später (155 statt 130).
+- Bleibt der Belastungstest aussagekräftig? → Er nimmt jetzt das Level mit der letzten Fläche (`STRESS_LEVEL`): 62 × 54, 90 Straßen, 270 Gebäude. Die Zeichenaufrufe wachsen mit (herausgezoomt etwa 1.340–1.400 statt 730, nah 740–820 statt 450); die Grenze im Browser-Test steigt von 1.000 auf 1.600. Wie flüssig es auf dem Tablet läuft, liest Tobias ab.
+
+**Gemacht:**
+- `data/land.js`: `LAND_MORE` + `{ level: 20, strips: 1, price: 25000 }`.
+- `save.js`: `worldGrew`; `ui/letters.js`: `moreLandNote(level)`; `main.js`: Schriftrolle beim Öffnen (auch zusammen mit „Die Theken fassen jetzt …“ oder nach einer Umwandlung).
+- `view3d/camera3d.js`: `MAX_DISTANCE` 120; `view3d/scene3d.js`: Nebel 155–340.
+- `core/belastungstest.js`: `STRESS_LEVEL` (Level 20, 62 × 54).
+- Tests: `zauberturm.test.js` (Level 20 mit mehr Fläche, Streifen für 25.000, alle vier 100.000, Tobias' Spielstand mit 54 × 46 wächst beim Laden einmal, Schriftrolle), `belastungstest.test.js` (62 × 54, 270 Gebäude), `levels.test.js`, `spital.test.js`; Browser: `fabrik.cjs` (Aufstieg auf Level 20: Welt 62 × 54, ganze Welt im Bild, Ankündigung „je 25.000 Gold“), `spiel3d.cjs` (Belastungstest 62 × 54 mit Grenze 1.600 und ganz herausgezoomt; Spielstand auf Level 20 mit 54 × 46 → Schriftrolle, 4 Schilder, „Kaufen · 25.000“).
+- `ZAHLEN.md` neu geschrieben (Fläche ab Level 20: 100.000 Gold), Doku.
+
+**Geprüft:**
+- `npm test`: 543 Prüfungen bestanden.
+- Browser-Test: 1.510 Prüfungen in 5 Teilen bestanden (Tablet und Handy quer). Abgebrochen war nur das schmale Handy am Ende von „fabrik-handy“: Der Test springt von Level 1 auf 19 und lädt neu – die Welt wächst, und die neue Schriftrolle „Mehr Fläche“ lag über dem Bauen-Knopf (richtiges Verhalten). Der Test erwartet die Schriftrolle jetzt und schließt sie; dieser Teil einzeln wiederholt: 9 Prüfungen bestanden. Gemessen im Belastungstest: 1.341 Zeichenaufrufe herausgezoomt, 1.404 ganz heraus, 739–822 nah; die ganze Welt 62 × 54 passt aufs Tablet (Abstand 104) und aufs Handy (113,6). Screenshots angesehen (Schriftrolle, Fläche kaufen für 25.000, Belastungstest ganz heraus, Level 20).
+
 ### v0.63.2 – Entwurf mehr Fläche ab Level 20 und Techbaum mit Zauberbeet, 2. Fassung (30.11.2026, nur Doku)
 
 **Vorgenommen:**

@@ -4,12 +4,17 @@
 // Grafik (deshalb in node testbar). main.js zeigt sie unter
 // index.html?belastungstest=1 und speichert sie nie.
 //
-// Die ganze Fläche (Level 13, 46 × 38) ist mit Straßen gefüllt, je 11 Felder
-// breit und 3 hoch: Rohstoff-Gebäude → Band → Maschine → Band → Versandportal.
-// Die vier Arten wechseln sich ab, damit alle Haus-Arten vorkommen.
+// Die ganze Fläche ist mit Straßen gefüllt, je 11 Felder breit und 3 hoch:
+// Rohstoff-Gebäude → Band → Maschine → Band → Versandportal. Die vier Arten
+// wechseln sich ab, damit alle Haus-Arten vorkommen.
+//
+// v0.64.0: auf der größten Fläche (Vorschlag aus dem Zwischenfazit, Chat 34) –
+// auf dem Level, das zuletzt Fläche bringt (heute Level 20, 62 × 54 mit
+// 90 Straßen; bis v0.63.x Level 13, 46 × 38 mit 52 Straßen).
 
 import { applyBeltPath, buildBeltPath, extendTrace } from './belts.js';
 import { placeBuilding } from './buildings.js';
+import { LAND_MORE } from './data/land.js';
 import { fitWorldToLevel } from './land.js';
 import { addRawToSource, setRecipe } from './production.js';
 import { simulate } from './sim.js';
@@ -22,10 +27,13 @@ export const STRESS_LINES = [
   { source: 'kohlenmeiler', raw: 'sand', machine: 'schmiede', recipe: 'flaeschchen' },
 ];
 
+// Das Level mit der größten Fläche
+export const STRESS_LEVEL = LAND_MORE.at(-1).level;
+
 // Baut die Fabrik und lässt sie 2 Minuten laufen, damit Waren auf den Bändern liegen.
 export function createStressFactory(seed = 7) {
   const state = createNewGame(seed);
-  state.shopLevel = 13;
+  state.shopLevel = STRESS_LEVEL;
   state.tutorial = null; // v0.52.0: ohne Einführung
   fitWorldToLevel(state);
   state.plot = { ...state.world };

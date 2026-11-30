@@ -34,7 +34,7 @@ Rohstoff kaufen → ins Gebäude legen → über Bänder und Maschinen verarbeit
 
 ## 4. Die Fabrik
 
-- **Grundstück:** Raster mit Zaun, Start 22 × 14 Felder mit Holzfällerlager und Versandportal. Fläche kaufen in Streifen von 4 Reihen: je Seite der erste für 170, der zweite für 500 Gold (bis 38 × 30), ab Level 10 je Seite ein dritter für 2.000 (bis 46 × 38), ab Level 15 ein vierter für 10.000 (bis 54 × 46).
+- **Grundstück:** Raster mit Zaun, Start 22 × 14 Felder mit Holzfällerlager und Versandportal. Fläche kaufen in Streifen von 4 Reihen: je Seite der erste für 170, der zweite für 500 Gold (bis 38 × 30), ab Level 10 je Seite ein dritter für 2.000 (bis 46 × 38), ab Level 15 ein vierter für 10.000 (bis 54 × 46), ab Level 20 ein fünfter für 25.000 (bis 62 × 54).
 - **Förderbänder** (1 Holzblock je Feld) transportieren Stück für Stück; aufteilen (bis 3 Richtungen, abwechselnd) und zusammenführen. Ist ein Band voll, staut sich alles – nichts geht verloren. „🧺 Strecke leeren“ und „🧺 Zulauf leeren“ bringen Waren ins Laden-Lager.
 - **Anschlüsse:** Pfeile blau = Eingang, orange = Ausgang. Maschinen sind 2 × 2, Kombi-Maschinen haben 2 Eingänge (höchstens 2). Statuslicht: grün arbeitet, gelb wartet, rot blockiert.
 - **Rohstoff-Gebäude** (Holzfällerlager, Steinbruch, Schmelzhütte, Ofen, Erntebank): 1 Rohstoff → 200 Blöcke bzw. Barren in 15 Minuten (Ofen 100, Erntebank 50 in 10 Minuten), Vorrat bis 3; „⏫ Auffüllen“ nimmt erst aus dem Laden-Lager, dann vom Händler.

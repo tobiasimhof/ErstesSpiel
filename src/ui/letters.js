@@ -7,13 +7,14 @@
 // icon: { item: 'holzstamm' } (Warenbild) oder { emoji: '🔓' }.
 
 import { BAILOUT_ITEM } from '../core/data/shop.js';
+import { LAND_MORE } from '../core/data/land.js';
 import { BUILDINGS, BUILD_TABS } from '../core/data/buildings.js';
 import { ITEMS } from '../core/data/items.js';
 import { RECIPES } from '../core/data/recipes.js';
 import { TUTORIAL_STEPS } from '../core/tutorial.js';
 import { LEVELS } from '../core/levels.js';
 import { currentQuest } from '../core/quests.js';
-import { costText, fillName, itemCount } from './format.js';
+import { costText, fillName, itemCount, numberFormat } from './format.js';
 import { unlockText } from './levels.js';
 
 const HILDE = { from: 'Bürgermeisterin Hilde', seal: 'H' };
@@ -57,6 +58,14 @@ export function newsLetter({ notes = [], loadedFile = null, migrated = false }) 
       return { icon: { emoji: isNew ? '✨' : '📌' }, label: isNew ? 'Neu' : '', text: isNew ? note.slice(5) : note };
     }),
   };
+}
+
+// v0.64.0: Neue Fläche für ein Level, das man schon hat (Tobias war schon auf
+// Level 20, als dort der 5. Streifen dazukam) – eine Zeile für newsLetter.
+export function moreLandNote(level) {
+  const more = LAND_MORE.filter((m) => m.level <= level).at(-1);
+  const price = more ? ` (je ${numberFormat.format(more.price)} Gold)` : '';
+  return `Neu: Mehr Fläche – jede Seite deines Grundstücks lässt sich noch einmal erweitern${price}. Tippe auf die ＋-Schilder am Rand.`;
 }
 
 export function brokenSaveLetter() {
