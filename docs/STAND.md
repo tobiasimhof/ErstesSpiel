@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.63.0 – Level 20 „Der Zauberturm“ (Kunstschreinerei, Elixierküche, Bereich „Zauberei“, sieben neue Produkte) |
+| **Aktuelle Version** | v0.63.1 – Entwurf Techbaum des Magiers (nur Doku; im Spiel Level 1–20) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–20 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias testet Level 20** und das Lager bis 3.000. Dann der **Entwurf v0.64.0** zum Techbaum des Magiers (Knopf statt Gebäude, 4 Elemente, Vorrat 3 → 6, mit Waren bezahlt); später ein Tagesauftrag und wieder ein, zwei Stein-Gebäude. |
+| **Nächster Schritt** | **Tobias testet Level 20** und das Lager bis 3.000 und beantwortet die 4 Fragen zum **Entwurf v0.64.0** (`PLAENE.md`): Knopf „✨“ statt Gebäude, 4 Elemente, Vorrat 3 → 6, mit Waren bezahlt. Später ein Tagesauftrag und wieder ein, zwei Stein-Gebäude. |
 
 **Tobias' Fabrik (3D) – Level 19, 60.463 Gold** (Chat 34, Bild: fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte). Level 19 „deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss“; macht gerade den Laternen-Auftrag. Laden-Lager 2.000 reicht „fast nicht“. Neue Bauübersicht „besser“, aber ohne „Zuletzt gebaut“.
 
@@ -57,14 +57,13 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.63.1 – Entwurf Techbaum des Magiers (30.11.2026, nur Doku)
+
+- **Tobias (Chat 34):** „Mach gerne weiter.“
+- **Claude:** Entwurf in `PLAENE.md`: Knopf „✨“ ab Level 20, Fenster „✨ Zauberturm“, je Element 3 Stufen Vorrat (4 / 5 / 6), bezahlt mit Waren (je Element etwa 41.000 Warenwert), Spielstand-Format 22. **Offen:** 4 Fragen.
+
 ### v0.63.0 – Level 20 „Der Zauberturm“ (29.11.2026)
 
 - **Warum (Tobias, Chat 34):** Entwurf angenommen – „Neue Maschinen passen“, „Neuer Bereich Zauberei wäre gut“, „Aufträge und Aufsteig passen“.
 - **Umgesetzt:** Kunstschreinerei (Standuhr, Spieluhr), Elixierküche (Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke), Tinte, Landkarte; Bereich „Zauberei“ mit Zauberkessel; 5 Aufträge (33.281 Gold), Aufstieg 27.500.
 - **Offen:** Tobias' Test; dann Entwurf Techbaum.
-
-### v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 (29.11.2026)
-
-- **Warum (Tobias, Chat 34):** „Zuletzt gebaut“ irritiert; Lager 2.000 reicht auf Level 19 „fast nicht“. Entwurf angenommen: „Fang gerne an“.
-- **Umgesetzt:** Leiste nur Werkzeuge und „🏭 Gebäude“; nach 10 × 100 Plätzen 4 Ausbauten × 250 bis 3.000 (30.000 / 40.000 / 50.000 / 60.000 Gold). Spielstand unverändert.
-- **Offen:** Tobias' Test; dann Level 20.

@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 29.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager (ab v0.60.1)
+### 29.–30.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager, Level 20, Entwurf Techbaum (v0.60.1 bis v0.63.1)
 
 **Tobias:** „Grüße, bringe dich auf den aktuellsten Stand der Dinge. Wir sind bei Level 19 und ich selbst spiele gerade Level 18. Ich würde gerne ein erstes Zwischenfazit ziehen aus technologischer Sicht, deswegen schau dir bitte danach an, wo wir stehen und welche große Meilensteine wir erreicht haben.“
 
@@ -29,6 +29,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Laden-Lager ist eine gute Idee. Der Entwurf sieht auch gut aus, damit hat man dann erstmal zu tun. Ich finde die Ideen gut, aber der "Zauberturm" sollte ein Button sein und kein Gebäude, damit die Fläche für die Produktion frei bleibt. Ja, erst Lager und Leiste. Neue Maschinen passen. Neuer Bereich Zauberei wäre gut, dann können wir den Hexenkessel auch dort hinschieben, weil wir ja nicht mehr die Begrenzung haben und können zukünftig darauf achten, dass wir wieder ein, zwei Stein gebäude schaffen. Aufträge und Aufsteig passen. Ja, jetzt können wir die Schritte größer machen von daher 250+ passt auch. Ja, ich meinte das gilt dann für alle Holzfällerlager. Wir fangen erstmal an mit mehr Kapazität und dann können wir schauen, was wir noch mehr brauchen. Fang gerne an“
 
 **Claude:** hat v0.62.0 umgesetzt: Leiste nur mit Werkzeugen und „🏭 Gebäude“, Laden-Lager nach den 10 kleinen Ausbauten mit 4 großen × 250 Plätzen bis 3.000 (30.000 / 40.000 / 50.000 / 60.000 Gold). Danach Level 20 umgesetzt (v0.63.0): Kunstschreinerei (Standuhr, Spieluhr), Elixierküche (Trank der Jugend, Gute-Nacht-Korb, Reiseapotheke), Tinte und Landkarte, neuer Bereich „Zauberei“ mit dem Zauberkessel, 5 Aufträge (33.281 Gold), Aufstieg 27.500. Der Techbaum kommt als Knopf, Entwurf danach.
+
+**Tobias** (nachdem die Arbeit wegen des Nutzungslimits kurz unterbrochen war): „Mach gerne weiter. Limit ist wieder da“
+
+**Claude:** hat v0.63.0 nach dem grünen Browser-Test gemergt (Level 20 live) und den Entwurf v0.64.0 für den Techbaum des Magiers geschrieben (`PLAENE.md`, v0.63.1): Knopf „✨“ ab Level 20, Fenster „✨ Zauberturm“, vier Elemente mit je drei Stufen Vorrat (4 / 5 / 6), bezahlt mit Waren des Elements; 4 Fragen offen.
 
 ### 27.11.2026 – Chat 33: Level 18 „Die Zauberei“, Entwurf Level 19, Baumenü, Level 19 (v0.59.0, v0.59.1, v0.59.2, v0.60.0)
 
