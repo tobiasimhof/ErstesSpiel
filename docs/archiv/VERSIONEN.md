@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.63.1 – Entwurf Techbaum des Magiers (30.11.2026, nur Doku)
+
+**Vorgenommen:**
+- Nach v0.63.0 (Tobias: „Mach gerne weiter“) den Entwurf für den Techbaum des Magiers schreiben, mit seinen Vorgaben aus Chat 34.
+
+**Fragen, die wir uns gestellt haben:**
+- Wo sitzt der Knopf? → Vorschlag A: „✨“ oben neben dem Laden-Level ab Level 20; B: Reiter im Level-Fenster.
+- Was kostet eine Stufe? → Waren des Elements, je Stufe etwa 5.000 / 12.000 / 25.000 Gold Warenwert; Stufe 3 mit Waren von Level 19 und 20.
+- Was ändert sich am Spielstand? → Format 22 mit der Stufe je Element.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf mit 4 Fragen), `STAND.md`, Archiv. Versionsnummer 0.63.1, Spiel unverändert.
+
+**Geprüft:**
+- `npm test`: 539 Prüfungen bestanden (nur Doku und Versionsnummer geändert).
+
 ### v0.63.0 – Level 20 „Der Zauberturm“: Kunstschreinerei, Elixierküche, Bereich „Zauberei“, sieben neue Produkte (29.11.2026)
 
 **Vorgenommen:**

@@ -61,6 +61,34 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf v0.64.0 – Techbaum des Magiers: „✨ Zauberturm“ mit 4 Elementen (Chat 34, v0.63.1; offen – Fragen unten)
+
+**Grundlage (Tobias, Chat 34):** Ab Level 20 schaltet der Magier einen Techbaum frei; der Zauberturm ist „ein Button … und kein Gebäude, damit die Fläche für die Produktion frei bleibt“; „Holz seperat, Stein, Eisen und Pflanzen damit wir quasi "4 elemente" haben“; ein Zauber gilt „für alle Holzfällerlager“; bezahlt wird „mit Waren …, so kann man den Fokus dann wieder auf Produkte legen“; „Wir fangen erstmal an mit mehr Kapazität“ – Vorrat „Standard 3, dann 4 dann 5 dann 6“. Nach v0.63.0: „Mach gerne weiter.“
+
+**Was sich im Spiel ändert:**
+- **Knopf „✨“** (Vorschlag A): oben in der Leiste neben „Laden-Level“, erst ab Level 20 sichtbar. Er öffnet das Fenster **„✨ Zauberturm“** (Holzrahmen wie der Laden) mit vier Karten – je Element: was verzaubert wird, die jetzige Stufe (z. B. „Vorrat 4 von 6“), die Waren für die nächste Stufe mit Warenbildern (grün, was im Laden-Lager reicht, rot, was fehlt) und ein Knopf „✨ Verzaubern“ mit Rückfrage. B: statt eines Knopfs ein dritter Reiter „✨ Zauberturm“ im Level-Fenster.
+- **Wirkung:** Der Vorrat aller Rohstoff-Gebäude des Elements steigt sofort – auch der Gebäude, die schon stehen, und der, die man später baut. Mehr Vorrat heißt: Die Fabrik läuft länger ohne Nachlegen (mit 6 statt 3 Stämmen 90 statt 45 Minuten).
+
+| Element | verzaubert | Stufe 1 (Vorrat 4) | Stufe 2 (Vorrat 5) | Stufe 3 (Vorrat 6) |
+|---|---|---|---|---|
+| 🪵 Holz | Holzfällerlager, Ofen | 10 Verstärkte Holzplatten + 20 Räderwerke (4.320) | 150 Mörser + 25 Verstärkte Holzplatten (11.850) | 10 Standuhren + 30 Spieluhren (25.030) |
+| 🪨 Stein | Steinbruch | 300 Steinplatten + 20 Linsen (4.680) | 100 Kristallsand + 30 Linsen (11.520) | 40 Fernrohre (25.360) |
+| ⛓️ Eisen | Schmelzhütte | 5 Scharniere + 5 Schlüssel (4.320) | 10 Zirkel + 25 Laternen (12.020) | 5 Schatztruhen + 8 Kastenschlösser (24.623) |
+| 🌿 Pflanzen | Erntebank | 50 Verbände + 20 Heilverbände (5.000) | 20 Kamillenkissen + 10 Heilertaschen (11.400) | 6 Reiseapotheken + 15 Gute-Nacht-Körbe (25.146) |
+
+(in Klammern der Warenwert in Gold; je Element etwa 41.000, alle zusammen etwa 165.000 – fast fünfmal die Aufträge von Level 20. Stufe 3 braucht Waren von Level 19 und 20, damit sich die neuen Straßen lohnen.)
+
+- **Bezahlen:** Die Waren kommen aus dem Laden-Lager (wie beim Bauen); fehlt etwas, ist der Knopf aus und das Fenster sagt, was fehlt.
+- **Spielstand:** neues Format 22 mit der Stufe je Element (alte Spielstände: alle Stufe 0, Vorrat 3 wie bisher) – Tobias' Fabrik bleibt erhalten.
+- **Tests:** neue Testdatei (Kosten, Wirkung auf alle Gebäude eines Elements, Spielstand, Umwandlung), Browser-Test (Knopf ab Level 20, Fenster passt auf Tablet und Handy, Verzaubern, Vorrat im Infofenster).
+- Später, wenn gewünscht: weitere Zauber (z. B. schneller arbeiten), ein leichter violetter Schimmer an verzauberten Gebäuden.
+
+**Fragen an Tobias:**
+1. Knopf „✨“ oben neben dem Laden-Level (A, Empfehlung) – oder ein Reiter im Level-Fenster (B)?
+2. Passen die Waren je Stufe (Tabelle)?
+3. Gehört der Ofen zum Element Holz? Das Beet bekommt vorerst nichts (es hat keinen Vorrat) – passt das?
+4. Sollen verzauberte Gebäude schon jetzt leicht violett schimmern, oder erst später?
+
 ### Entwurf Level 20 „Der Zauberturm“, Techbaum des Magiers, größeres Lager, Leiste ohne „Zuletzt gebaut“ (Chat 34, v0.61.1; angenommen – v0.62.0 und v0.63.0 (Level 20) umgesetzt, Antworten unten; Techbaum: eigener Entwurf v0.64.0)
 
 **Tobias (Chat 34, mit einem Bild seiner Fabrik auf Level 19, 60.463 Gold):** „Du kannst jetzt gerne den Entwurf schreiben. Ich bin auf level 19. Level 19 ist deutlich anspruchsvoller, weil man jetzt wieder mehr sachen bauen kann und muss um neue Dinge zu produzieren. Ich hab dir mal eine Übersicht über meine aktuelle Produktion gemacht. Ich glaube Uhrwerke sind das einzige Produkt, welches wir jetzt noch nicht weiter verarbeiten. Ich mache gerade den laternen auftrag. Ich finde die neue Bauübersicht besser, aber ich würde die letzten 3 gebauten Sachen wegmachen weil das irgendwie irritiert. Ich würde bauen unten links lassen und dann die gewohnte zeile öffnen mit Abreißen etc und dann nur nochmal einen Button mit Gebäude und dann kommt eben die Gebäudeliste. Ich finde man sollte jedes Gebäude einzeln upgraden können also Holz seperat, Stein, Eisen und Pflanzen damit wir quasi "4 elemente" haben und dann kann man das Pro Produktionsstück verbessern. Auf level 19 reicht mir der Lagerplatz von 2000 auch fast nicht, das sollten wir auch in Angriff nehmen, das man das Lager weiter vergrößern kann.“
