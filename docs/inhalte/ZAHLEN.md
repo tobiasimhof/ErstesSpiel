@@ -27,6 +27,7 @@
 | 17 Die Sternwarte | 20 Linsen + 13 Fernrohre + 300 Steinplatten + 3 Sternenuhren + 50 Kristallsand + 6 Heiltränke | 23.437 | 7.031 | 1,1 Holzstämme, 8,6 Felsbrocken, 4,8 Eisenerz, 1,2 Ringelblumensamen, 0,6 Schafgarbensamen, 0,6 Kamillensamen, 7,4 Sand | 14.895 | 2,4 | 7,9 h | 2,2 h (Steinbruch: Felsbrocken) | Gold ×1,2, Zeit ×1,7 |
 | 18 Die Zauberei | 100 Farnwedel + 13 Lebenstränke + 13 Manatränke + 5 Fernrohre | 27.891 | 8.367 | 1,3 Eisenerz, 2,6 Ringelblumensamen, 2,6 Schafgarbensamen, 3,9 Kamillensamen, 3,6 Sand, 3,3 Farnsporen | 14.428 | 12,4 | 5,4 h | 2 h (Beet: Kamille) | Gold ×1,2, Zeit ×0,7 |
 | 19 Die Landvermessung | 3 Astrolabien + 10 Lupen + 4 Messtische + 20 Laternen + 6 Heilertaschen + 2 Schatztruhen | 33.501 | 10.050 | 6,8 Holzstämme, 1,9 Felsbrocken, 12,3 Eisenerz, 2,6 Leinsamen, 1,2 Ringelblumensamen, 0,6 Schafgarbensamen, 3,4 Sand | 16.127 | 4,4 | 9,4 h | 3,1 h (Schmelzhütte: Eisenerz) | Gold ×1,2, Zeit ×1,8 |
+| 20 Der Zauberturm | 2 Standuhren + 6 Spieluhren + 5 Gute-Nacht-Körbe + 3 Tränke der Jugend + 3 Reiseapotheken + 3 Landkarten + 20 Tinte | 33.281 | 9.985 | 9,7 Holzstämme, 3,7 Felsbrocken, 3,6 Eisenerz, 2,5 Leinsamen, 1,8 Ringelblumensamen, 1,7 Schafgarbensamen, 2,7 Kamillensamen, 2,9 Sand, 0,6 Farnsporen | 13.940 | 9,3 | 9,6 h | 1,7 h (Holzfällerlager: Holzstamm) | Gold ×1, Zeit ×1 |
 
 ## Aufstieg und Theken
 
@@ -52,7 +53,8 @@
 | 16 | 20.000 | 19.391 | 103 % | 69 | Reißbrett (1.408) | 193.097 / 579.291 Gold/h (6 Theken) | 6,4 Stück/h = 9.011 Gold/h |
 | 17 | 22.500 | 23.437 | 96 % | 69 | Reißbrett (1.408) | 193.097 / 579.291 Gold/h (6 Theken) | 6,4 Stück/h = 9.011 Gold/h |
 | 18 | 25.000 | 27.891 | 90 % | 69 | Reißbrett (1.408) | 193.097 / 579.291 Gold/h (6 Theken) | 6,4 Stück/h = 9.011 Gold/h |
-| 19 | – (letztes Level) | 33.501 | – | 69 | Schatztruhe (2.851) | 390.994 / 1.172.983 Gold/h (6 Theken) | 2,9 Stück/h = 8.294 Gold/h |
+| 19 | 27.500 | 33.501 | 82 % | 69 | Schatztruhe (2.851) | 390.994 / 1.172.983 Gold/h (6 Theken) | 2,9 Stück/h = 8.294 Gold/h |
+| 20 | – (letztes Level) | 33.281 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 
 ## Wofür man Gold ausgibt
 
@@ -93,6 +95,8 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | 15 | Zauberkessel | 30 Steinplatten + 10 Eisenbleche | 420 | 0,75 Felsbrocken, 0,25 Eisenerz (320 Gold) |
 | 16 | Kräutermühle | 10 Mörser + 4 Räderwerke | 862 | 1,8 Holzstämme, 1,3 Felsbrocken (549 Gold) |
 | 19 | Instrumentenbau | 1 Zirkel + 2 Linsen | 950 | 0,5 Eisenerz, 0,2 Sand (586 Gold) |
+| 20 | Kunstschreinerei | 3 Verstärkte Holzplatten + 1 Uhrwerk | 907 | 1,1 Holzstämme, 0,38 Felsbrocken, 0,38 Eisenerz (549 Gold) |
+| 20 | Elixierküche | 10 Steinplatten + 20 Glas + 2 Linsen | 588 | 0,25 Felsbrocken, 0,4 Sand (486 Gold) |
 
 ## Je Ware
 
@@ -155,3 +159,10 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | Astrolabium | 19 | 2.087 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,75 Eisenerz, 0,2 Sand | 906 | +130 % | 2.220 s | 675 s | 11.131 |
 | Messtisch | 19 | 2.450 | 0,35 Holzstämme, 0,88 Eisenerz, 0,2 Leinsamen, 0,2 Sand | 989 | +148 % | 2.017,5 s | 787,5 s | 11.200 |
 | Schatztruhe | 19 | 2.851 | 1,4 Holzstämme, 0,25 Felsbrocken, 1,4 Eisenerz | 1.304 | +119 % | 3.610 s | 1.237,5 s | 8.294 |
+| Tinte | 20 | 110 | 0,1 Holzstämme, 0,05 Sand | 73,3 | +50 % | 185 s | 90 s | 4.400 |
+| Spieluhr | 20 | 347 | 0,5 Holzstämme, 0,38 Felsbrocken | 160 | +117 % | 1.077,5 s | 450 s | 2.776 |
+| Gute-Nacht-Korb | 20 | 916 | 0,2 Leinsamen, 0,1 Schafgarbensamen, 0,3 Kamillensamen, 0,05 Sand | 434 | +111 % | 625 s | 540 s | 6.107 |
+| Standuhr | 20 | 1.462 | 1,1 Holzstämme, 0,63 Felsbrocken, 0,5 Eisenerz | 686 | +113 % | 2.775 s | 1.012,5 s | 5.198 |
+| Reiseapotheke | 20 | 1.901 | 0,25 Holzstämme, 0,05 Felsbrocken, 0,3 Leinsamen, 0,4 Ringelblumensamen, 0,2 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand, 0,1 Farnsporen | 721 | +164 % | 1.505 s | 720 s | 9.505 |
+| Trank der Jugend | 20 | 2.060 | 0,2 Ringelblumensamen, 0,2 Schafgarbensamen, 0,3 Kamillensamen, 0,2 Sand, 0,1 Farnsporen | 801 | +157 % | 1.260 s | 540 s | 13.733 |
+| Landkarte | 20 | 3.204 | 0,55 Holzstämme, 0,88 Eisenerz, 0,2 Leinsamen, 0,3 Sand | 1.135 | +182 % | 2.477,5 s | 787,5 s | 14.647 |

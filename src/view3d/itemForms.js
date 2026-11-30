@@ -396,6 +396,62 @@ export const ITEM_FORMS = {
     cyl('#5b6169', 0.005, 0.09, 0.07, [0, 0.2, 0], [0, Math.PI / 4, 0], 4),
     ring('#5b6169', 0.025, 0.006, [0, 0.25, 0]),
   ),
+
+  // ---------- v0.63.0: Level 20 „Der Zauberturm“ ----------
+  // Standuhr – hohes Holzgehäuse mit Giebel, Zifferblatt und goldenem Pendel
+  standuhr: big(
+    box('#7a4a26', [0.12, 0.3, 0.08], [0, 0.15, 0]),
+    box('#5a3519', [0.14, 0.03, 0.1], [0, 0.015, 0]),
+    cyl('#7a4a26', 0.005, 0.1, 0.06, [0, 0.33, 0], [0, Math.PI / 4, 0], 4),
+    cyl('#f3e6c4', 0.04, 0.04, 0.012, [0, 0.25, 0.042], [QUARTER, 0, 0], 14),
+    box('#5a3519', [0.07, 0.1, 0.006], [0, 0.11, 0.042]),
+    cyl('#e0c060', 0.018, 0.018, 0.008, [0, 0.08, 0.047], [QUARTER, 0, 0], 10),
+  ),
+  // Spieluhr – Holzkästchen mit schrägem Deckel, goldener Walze und Kurbel
+  spieluhr: big(
+    box('#b07a45', [0.2, 0.09, 0.13], [0, 0.045, 0]),
+    box('#c8925a', [0.2, 0.012, 0.13], [0, 0.14, -0.05], [-1.0, 0, 0]),
+    cyl('#e0c060', 0.022, 0.022, 0.13, [0, 0.095, 0.01], [0, 0, QUARTER], 10),
+    cyl('#5b6169', 0.008, 0.008, 0.06, [0.13, 0.05, 0], [0, 0, QUARTER], 6),
+    box('#5b6169', [0.01, 0.04, 0.01], [0.16, 0.07, 0]),
+  ),
+  // Gute-Nacht-Korb – Weidenkorb mit Henkel, Kamillenkissen und Traumtrank
+  gutenachtkorb: big(
+    cyl('#c49a5a', 0.13, 0.1, 0.1, [0, 0.05, 0], null, 14),
+    ring('#9a7440', 0.13, 0.012, [0, 0.1, 0], [QUARTER, 0, 0]),
+    box('#e9dcc0', [0.12, 0.04, 0.09], [-0.04, 0.115, 0]),
+    ball('#8a4fd1', 0.04, [0.06, 0.12, 0.01], 10, 8),
+    ring('#9a7440', 0.11, 0.01, [0, 0.11, 0], null, Math.PI),
+  ),
+  // Trank der Jugend – bauchiges Fläschchen mit goldenem, leuchtendem Trank
+  jugendtrank: big(
+    ball('#e0a92e', 0.105, [0, 0.105, 0], 14, 10),
+    ball('#ffe9a3', 0.05, [0.03, 0.08, 0.06], 8, 6),
+    ball('#fff6d0', 0.025, [-0.05, 0.15, 0.05], 6, 5),
+    cyl('#cfe9ee', 0.034, 0.042, 0.08, [0, 0.235, 0], null, 10),
+    cyl('#b07a45', 0.03, 0.032, 0.05, [0, 0.295, 0], null, 10),
+  ),
+  // Reiseapotheke – heller Kasten mit Holzrand, rotem Kreuz und Griff
+  reiseapotheke: big(
+    box('#efe6cf', [0.24, 0.15, 0.13], [0, 0.075, 0]),
+    box('#8a5a2b', [0.245, 0.025, 0.135], [0, 0.15, 0]),
+    box('#c0392b', [0.025, 0.08, 0.006], [0, 0.075, 0.067]),
+    box('#c0392b', [0.08, 0.025, 0.006], [0, 0.075, 0.067]),
+    ring('#5a3b25', 0.05, 0.01, [0, 0.165, 0], null, Math.PI),
+  ),
+  // Tinte – dunkles Tintenfass mit heller Feder
+  tinte: big(
+    cyl('#1f2a44', 0.05, 0.08, 0.1, [0, 0.05, 0], null, 12),
+    cyl('#3a4766', 0.04, 0.04, 0.025, [0, 0.11, 0], null, 12),
+    cyl('#f3efe2', 0.004, 0.02, 0.18, [0.03, 0.18, 0], [0, 0, -0.5], 6),
+  ),
+  // Landkarte – Pergament mit eingerollten Enden, Fluss und rotem Siegel
+  landkarte: big(
+    box('#efe0b8', [0.26, 0.01, 0.18], [0, 0.03, 0]),
+    ...[-0.13, 0.13].map((x) => cyl('#d9c79c', 0.025, 0.025, 0.19, [x, 0.03, 0], [QUARTER, 0, 0], 10)),
+    box('#3b7fc4', [0.02, 0.004, 0.14], [-0.04, 0.037, 0], [0, 0.5, 0]),
+    cyl('#b3362b', 0.022, 0.022, 0.01, [0.06, 0.04, 0.04], null, 10),
+  ),
 };
 
 // Die Form einer Ware (fehlt eine, eine Kugel in ihrer Farbe)

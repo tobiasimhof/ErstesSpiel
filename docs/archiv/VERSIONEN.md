@@ -4,6 +4,27 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.63.0 – Level 20 „Der Zauberturm“: Kunstschreinerei, Elixierküche, Bereich „Zauberei“, sieben neue Produkte (29.11.2026)
+
+**Vorgenommen:**
+- Level 20 nach dem Entwurf v0.61.1 (Tobias, Chat 34: „Neue Maschinen passen. Neuer Bereich Zauberei wäre gut, dann können wir den Hexenkessel auch dort hinschieben“, „Aufträge und Aufsteig passen“).
+
+**Fragen, die wir uns gestellt haben:**
+- Wohin mit den neuen Maschinen? → Kunstschreinerei in den Bereich „Holz“ (dort jetzt 5 Gebäude – seit dem Katalog geht das), Elixierküche in den neuen Bereich „Zauberei“; der Zauberkessel zieht aus „Stein“ dorthin und bekommt ein violettes Turmdach (`TAB_COLORS.zauberei`). In Tobias' Fabrik ändert sich dadurch nur die Dachfarbe des Kessels.
+- Braucht die Elixierküche Feuer? → Nein, sie verbindet fertige Tränke und Kräuterwaren.
+- Neues Spielstand-Format? → Nein (Format 21), nur neue Gebäude, Waren und Rezepte.
+- Welche alten Prüfungen hängen an „Level 19 ist das letzte“, den 5 Reitern oder den vollen Maschinen? → vor dem langen Lauf gesucht und angepasst (`levels`, `landvermessung`, `quests`, `save`, `bauleiste`, `apotheke`, `glashuette`, `kraeutermuehle`, `magier`, `market`, `schreibstube`, `sternwarte`, `waren3d`; im Browser-Test Bereiche, Holz-Kacheln, Zahl der Waren).
+
+**Gemacht:**
+- Daten: Kunstschreinerei (Level 20, 3 Verstärkte Holzplatten + 1 Uhrwerk) mit Standuhr (1 Räderuhr + 3 Verstärkte Holzplatten, 90 s, 1.462) und Spieluhr (1 Uhrwerk + 5 Holzplatten, 45 s, 347); Elixierküche (Level 20, 10 Steinplatten + 20 Glas + 2 Linsen) mit Trank der Jugend (1 Lebenstrank + 1 Manatrank, 90 s, 2.060), Gute-Nacht-Korb (1 Kamillenkissen + 1 Traumtrank, 60 s, 916), Reiseapotheke (1 Heilertasche + 1 Lebenstrank, 60 s, 1.901); Schreibstube: Tinte (1 Fläschchen + 10 Holzkohle, 20 s, 110); Instrumentenbau: Landkarte (1 Messtisch + 2 Tinte, 90 s, 3.204); Bereich „Zauberei“; Level 20 mit Geschichte und 5 Aufträgen (Kaspar, Hannes, Ambrosius, Agnes, Anton – 33.281 Gold), Aufstieg 27.500, Laden wie Level 19.
+- Aussehen: sieben Warenbilder (Standuhr, Spieluhr, Korb, goldener Trank, Reiseapotheke, Tintenfass, Landkarte) und sieben 3D-Formen fürs Band; 3D-Häuser: Kunstschreinerei (Holzhaus mit Drechselbank, Werkstück dreht sich; Standuhr mit leuchtendem Zifferblatt), Elixierküche (violetter Turm, Tisch mit Kupferschale – der Rührstab kreist –, drei leuchtende Fläschchen).
+- Tests: neue Datei `zauberturm.test.js` (13 Prüfungen: Daten, Werte, Bereich „Zauberei“, Aufträge, Aufstieg, Zeiten, Elixierküche ohne Feuer, Straße Schreibstube → Instrumentenbau → Portal, Testpaket, Spielstand); Browser-Test: Durchspielen bis Level 20 (Aufstieg, Brief, Katalog „Zauberei“, Elixierküche bauen, Infofenster, alle sieben Waren hergestellt), 3D-Häuser mit bewegten Teilen, 62 Waren auf dem Band.
+- Doku: `STAND.md`, `SPIEL.md`, `LEVEL.md`, `GEBAEUDE.md`, `WAREN.md`, `AUSBLICK.md`, `TECHNIK.md`, `ZAHLEN.md` neu geschrieben; Archiv.
+
+**Geprüft:**
+- `npm test`: 539 Prüfungen bestanden.
+- Browser-Test (parallel, 27 Minuten): 1.497 Prüfungen bestanden (Durchspielen Handy 593, Tablet 584; 3D je 110; Einführung 100). Screenshots angesehen: Kunstschreinerei (Holzhaus, Drechselbank, Standuhr) und Elixierküche (violetter Turm, Tisch mit Schale und Fläschchen), Zauberkessel mit violettem Dach, Katalog „Zauberei“, Infofenster der Elixierküche, alle 62 Waren auf dem Band.
+
 ### v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 (29.11.2026)
 
 **Vorgenommen:**

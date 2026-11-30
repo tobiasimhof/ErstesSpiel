@@ -40,6 +40,8 @@ export const TAB_COLORS = {
   kraeuter: '#2f6b4f',
   // v0.26.0: Reiter „Werkstatt“ (ziegelrot) für die Werkzeug-Maschinen ab Level 9
   werkstatt: '#8a3d34',
+  // v0.63.0: Bereich „Zauberei“ (violett) für die Maschinen des Magiers
+  zauberei: '#6a4c93',
 };
 
 export const BUILDINGS = {
@@ -288,7 +290,8 @@ export const BUILDINGS = {
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     // v0.29.0: Level 12 – 3. Einstellung Reißbrett (erst ab Level 12 wählbar)
-    production: { kind: 'workshop', recipes: ['zeichenbrett', 'reisszeug', 'reissbrett'] },
+    // v0.63.0: ab Level 20 dazu Tinte (4 Einstellungen, voll)
+    production: { kind: 'workshop', recipes: ['zeichenbrett', 'reisszeug', 'reissbrett', 'tinte'] },
   },
   // v0.28.0: Level 11 „Die Uhrmacherei“ – im Reiter „Werkstatt“ neben der
   // Schreibstube (Tobias: „Ja, mach das in den Reiter.“; „Eisen“ hat schon 4
@@ -348,7 +351,46 @@ export const BUILDINGS = {
       { kind: 'in', x: 0, y: 1, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
-    production: { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe'] },
+    // v0.63.0: ab Level 20 dazu Landkarten (4 Einstellungen, voll)
+    production: { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe', 'landkarte'] },
+  },
+  // v0.63.0: Level 20 „Der Zauberturm“ (Entwurf v0.61.1, Tobias, Chat 34: „Neue
+  // Maschinen passen“). Die Kunstschreinerei baut Gehäuse für Uhren – Zimmerei
+  // und Uhrmacherei sind voll. Bereich „Holz“. Baukosten 3 Verstärkte
+  // Holzplatten + 1 Uhrwerk (907 Gold).
+  kunstschreinerei: {
+    level: 20,
+    name: 'Kunstschreinerei',
+    cost: { verstaerkteholzplatte: 3, uhrwerk: 1 },
+    icon: '🪑',
+    size: [2, 2],
+    color: TAB_COLORS.holz,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['standuhr', 'spieluhr'] },
+  },
+  // v0.63.0: Level 20 – Ambrosius' zweite Zaubermaschine (der Zauberkessel ist
+  // voll): verbindet fertige Tränke und Kräuterwaren, ohne Feuer. Neuer Bereich
+  // „Zauberei“ (Tobias, Chat 34: „Neuer Bereich Zauberei wäre gut“). Baukosten
+  // 10 Steinplatten + 20 Glas + 2 Linsen (588 Gold).
+  elixierkueche: {
+    level: 20,
+    name: 'Elixierküche',
+    cost: { steinplatte: 10, glas: 20, linse: 2 },
+    icon: '🧪',
+    size: [2, 2],
+    color: TAB_COLORS.zauberei,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['jugendtrank', 'gutenachtkorb', 'reiseapotheke'] },
   },
   // v0.55.0: Level 15 „Der alte Magier“ – Magier Ambrosius bringt den
   // Zauberkessel mit (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“).
@@ -362,7 +404,9 @@ export const BUILDINGS = {
     cost: { steinplatte: 30, eisenblech: 10 },
     icon: '🔮',
     size: [2, 2],
-    color: TAB_COLORS.stein,
+    // v0.63.0: im Bereich „Zauberei“ (Tobias, Chat 34: „dann können wir den
+    // Hexenkessel auch dort hinschieben“) – Turmdach violett
+    color: TAB_COLORS.zauberei,
     tip: 'Zwei Eingänge links für die Zutaten. Das Feuer braucht Holzkohle – nachlegen mit „🔥 Auffüllen“.',
     ports: [
       { kind: 'in', x: 0, y: 0, side: 'W' },
@@ -429,9 +473,12 @@ export const BUILDINGS = {
 export const BUILD_TABS = [
   // v0.26.0: der Kohlenmeiler (Level 9) macht aus Holzstämmen Holzkohle;
   // v0.31.0 heißt er „Ofen“ und bleibt hier (Tobias, Chat 22)
-  { id: 'holz', name: 'Holz', item: 'holzstamm', color: TAB_COLORS.holz, buildings: ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler'] },
+  // v0.63.0: dazu die Kunstschreinerei (Level 20) – seit dem Katalog (v0.61.0)
+  // gibt es keine Grenze von 4 Gebäuden je Bereich mehr
+  { id: 'holz', name: 'Holz', item: 'holzstamm', color: TAB_COLORS.holz, buildings: ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei'] },
   // v0.55.0: dazu der Zauberkessel (Level 15), v0.57.0 die Kräutermühle (Level 16)
-  { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'zauberkessel', 'kraeutermuehle'] },
+  // v0.63.0: der Zauberkessel zieht in den Bereich „Zauberei“ um
+  { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'kraeutermuehle'] },
   { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei'] },
   // v0.19.0 (Tobias): Der Reiter heißt „Erde“ – Holz, Stein, Eisen, Erde. Die
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.
@@ -443,6 +490,10 @@ export const BUILD_TABS = [
   // (Tobias, Chat 21) – die Tränke bekommen später einen eigenen Reiter.
   // v0.60.0: dazu der Instrumentenbau (Level 19) – damit ist der Reiter voll.
   { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau'] },
+  // v0.63.0: Bereich „Zauberei“ (Tobias, Chat 34: „Neuer Bereich Zauberei wäre
+  // gut, dann können wir den Hexenkessel auch dort hinschieben“) – Zauberkessel
+  // und Elixierküche; später auch weitere Maschinen des Magiers
+  { id: 'zauberei', name: 'Zauberei', item: 'traumtrank', color: TAB_COLORS.zauberei, buildings: ['zauberkessel', 'elixierkueche'] },
 ];
 
 // Gebäude, die man oft braucht: stehen immer sichtbar links in der Bauleiste,

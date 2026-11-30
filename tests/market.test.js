@@ -373,7 +373,9 @@ test('Testpaket auf Level 6: Kombi-Teile nur je 5 Stück, alle Gebäude aus frü
   // im Testpaket von Level 6 noch nicht; alle anderen Gebäude kosten frühe Waren
   const late = BUILD_MENU.filter((type) => Object.keys(BUILDINGS[type].cost).some((item) => itemLevel(item) > 6));
   // v0.60.0: der Instrumentenbau (Level 19) kostet Linsen (Level 17)
-  assert.deepEqual(late, ['kraeutermuehle', 'instrumentenbau']);
+  // v0.63.0: die Elixierküche (Level 20) kostet Glas und Linsen; die
+  // Kunstschreinerei (Verstärkte Holzplatten, Uhrwerk) ist schon baubar
+  assert.deepEqual(late.sort(), ['elixierkueche', 'instrumentenbau', 'kraeutermuehle']);
   for (const type of BUILD_MENU.filter((t) => !late.includes(t))) assert.ok(canAfford(state, BUILDINGS[type].cost), `${type} baubar`);
 });
 

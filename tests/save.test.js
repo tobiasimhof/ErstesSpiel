@@ -355,7 +355,8 @@ test('Ungültiges Level, Zähler oder Flächenkäufe werden erkannt', () => {
   assert.equal(bad((s) => (s.shopLevel = 17)), true); // v0.58.0: Level 17 gibt es
   assert.equal(bad((s) => (s.shopLevel = 18)), true); // v0.59.0: Level 18 gibt es
   assert.equal(bad((s) => (s.shopLevel = 19)), true); // v0.60.0: Level 19 gibt es
-  assert.equal(bad((s) => (s.shopLevel = 20)), false);
+  assert.equal(bad((s) => (s.shopLevel = 20)), true); // v0.63.0: Level 20 gibt es
+  assert.equal(bad((s) => (s.shopLevel = 21)), false);
   assert.equal(bad((s) => (s.shopLevel = 0)), false);
   assert.equal(bad((s) => (s.produced = { holzblock: -1 })), false);
   assert.equal(bad((s) => (s.produced = { unbekannt: 1 })), false);

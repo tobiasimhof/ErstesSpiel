@@ -46,14 +46,15 @@ const worth = (items) => Object.entries(items).reduce((sum, [t, n]) => sum + ITE
 
 // v0.59.0: Mit Lebens- und Manatrank ist auch der Zauberkessel voll (Level 18)
 // v0.60.0: dazu Feinschmiede, Schlosserei und Kräuterstube (Level 19)
-test('Tobias (Chat 32): Keine Maschine hat mehr als 4 Einstellungen – Zimmerei, Apotheke, Steinmetz, Uhrmacherei, Zauberkessel, Feinschmiede, Schlosserei und Kräuterstube sind voll', () => {
+// v0.63.0: dazu Schreibstube (Tinte) und Instrumentenbau (Landkarte) (Level 20)
+test('Tobias (Chat 32): Keine Maschine hat mehr als 4 Einstellungen – voll sind Zimmerei, Apotheke, Steinmetz, Uhrmacherei, Zauberkessel, Feinschmiede, Schlosserei, Kräuterstube, Schreibstube und Instrumentenbau', () => {
   const full = [];
   for (const [type, def] of Object.entries(BUILDINGS)) {
     const recipes = def.production?.kind === 'workshop' ? def.production.recipes : [];
     assert.ok(recipes.length <= 4, `${type}: ${recipes.length} Einstellungen`);
     if (recipes.length === 4) full.push(type);
   }
-  assert.deepEqual(full.sort(), ['apotheke', 'feinschmiede', 'kraeuterstube', 'schlosserei', 'steinmetz', 'uhrmacherei', 'zauberkessel', 'zimmerei']);
+  assert.deepEqual(full.sort(), ['apotheke', 'feinschmiede', 'instrumentenbau', 'kraeuterstube', 'schlosserei', 'schreibstube', 'steinmetz', 'uhrmacherei', 'zauberkessel', 'zimmerei']);
 });
 
 // ---------- Datentabellen ----------

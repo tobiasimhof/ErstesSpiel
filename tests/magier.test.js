@@ -81,7 +81,7 @@ test('Traumtrank: 1 Tinktur + 5 Kamillenblüten, Feuer 5 Holzkohle, 60 s, 547 Go
   assert.equal(isRecipeUnlocked(levelGame(15), 'traumtrank'), true);
 });
 
-test('Zauberkessel: Reiter „Stein“, 2 × 2 mit 2 Eingängen, 30 Steinplatten + 10 Eisenbleche, Feuerfach für 100 Holzkohle, ab Level 15', () => {
+test('Zauberkessel: Bereich „Zauberei“ (bis v0.62.0 „Stein“), 2 × 2 mit 2 Eingängen, 30 Steinplatten + 10 Eisenbleche, Feuerfach für 100 Holzkohle, ab Level 15', () => {
   const def = BUILDINGS.zauberkessel;
   assert.equal(def.level, 15);
   assert.deepEqual(def.size, [2, 2]);
@@ -89,7 +89,9 @@ test('Zauberkessel: Reiter „Stein“, 2 × 2 mit 2 Eingängen, 30 Steinplatten
   // v0.57.0: auf Level 16 kommt der Heiltrank dazu, v0.59.0: auf Level 18 Lebens- und Manatrank
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['traumtrank', 'heiltrank', 'lebenstrank', 'manatrank'], fuel: { item: 'holzkohle', capacity: 100 } });
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'Tobias: höchstens 2 Eingänge – das Feuer kommt von Hand');
-  assert.ok(BUILD_TABS.find((t) => t.id === 'stein').buildings.includes('zauberkessel'));
+  // v0.63.0: im neuen Bereich „Zauberei“ (Tobias, Chat 34: „dann können wir den Hexenkessel auch dort hinschieben“)
+  assert.ok(BUILD_TABS.find((t) => t.id === 'zauberei').buildings.includes('zauberkessel'));
+  assert.ok(!BUILD_TABS.find((t) => t.id === 'stein').buildings.includes('zauberkessel'));
   assert.equal(isBuildingUnlocked(levelGame(14), 'zauberkessel'), false);
   assert.equal(isBuildingUnlocked(levelGame(15), 'zauberkessel'), true);
 });

@@ -552,6 +552,100 @@ function medievalBuilding(lib, building) {
       parts.glow = [glowMat];
       break;
     }
+    case 'kunstschreinerei': {
+      // v0.63.0: Kunstschreinerei (Level 20) – Holzhaus mit Glasfenstern und
+      // Satteldach in der Farbe des Bereichs „Holz“; davor eine Drechselbank,
+      // deren Werkstück sich beim Arbeiten dreht, und eine fertige Standuhr mit
+      // Zifferblatt, das beim Arbeiten warm leuchtet.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall-wood', 'wall-wood'],
+          W: ['wall-wood', 'wall-wood-window-glass'],
+          E: ['wall-wood-window-glass', 'wall-wood'],
+          S: ['wall-wood-door', 'wall-wood-window-glass'],
+        },
+      });
+      h.scale.setScalar(0.72);
+      h.position.set(-0.28, 0, -0.3);
+      g.add(h);
+      // Drechselbank: zwei Böcke, Bank, eingespanntes Werkstück
+      const lx = 0.42;
+      const lz = 0.62;
+      for (const dx of [-0.2, 0.2]) g.add(plain(new THREE.BoxGeometry(0.06, 0.3, 0.2), '#6a4527', { x: lx + dx, y: 0.15, z: lz }));
+      g.add(plain(new THREE.BoxGeometry(0.56, 0.05, 0.22), '#8a5a2b', { x: lx, y: 0.32, z: lz }));
+      g.add(plain(new THREE.BoxGeometry(0.06, 0.12, 0.06), '#5b6169', { x: lx - 0.22, y: 0.4, z: lz }));
+      g.add(plain(new THREE.BoxGeometry(0.06, 0.12, 0.06), '#5b6169', { x: lx + 0.22, y: 0.4, z: lz }));
+      const work = new THREE.Group();
+      work.position.set(lx, 0.44, lz);
+      const piece = plain(new THREE.CylinderGeometry(0.05, 0.05, 0.38, 10), '#c8925a');
+      piece.rotation.z = Math.PI / 2;
+      work.add(piece);
+      for (const dx of [-0.1, 0.06]) {
+        const bead = plain(new THREE.CylinderGeometry(0.07, 0.07, 0.04, 10), '#b07a45', { x: dx });
+        bead.rotation.z = Math.PI / 2;
+        work.add(bead);
+      }
+      g.add(work);
+      parts.spin = [{ obj: work, axis: 'x', speed: 4 }];
+      // Standuhr neben dem Haus: Gehäuse, Giebel, leuchtendes Zifferblatt
+      const cx2 = 0.72;
+      const cz2 = -0.12;
+      g.add(plain(new THREE.BoxGeometry(0.2, 0.62, 0.14), '#7a4a26', { x: cx2, y: 0.31, z: cz2 }));
+      g.add(plain(new THREE.ConeGeometry(0.16, 0.12, 4), '#7a4a26', { x: cx2, y: 0.68, z: cz2 }));
+      const faceMat = mat('#f3e6c4', { emissive: '#ffd27a', emissiveIntensity: 1.2 });
+      const face = simpleMesh(new THREE.CylinderGeometry(0.07, 0.07, 0.02, 14), faceMat, { x: cx2, y: 0.5, z: cz2 + 0.075, shadow: false });
+      face.rotation.x = Math.PI / 2;
+      g.add(face);
+      g.add(plain(new THREE.BoxGeometry(0.03, 0.14, 0.01), '#e0c060', { x: cx2, y: 0.26, z: cz2 + 0.075 }));
+      parts.glow = [faceMat];
+      put(lib, g, FT, 'planks', { x: -0.7, z: 0.68, scale: 0.34, ...opts });
+      break;
+    }
+    case 'elixierkueche': {
+      // v0.63.0: Ambrosius' Elixierküche (Level 20, Bereich „Zauberei“) – ein
+      // runder Turm mit violettem Dach; davor ein Tisch mit einer Kupferschale,
+      // in der ein Rührstab beim Arbeiten kreist, und drei Fläschchen (golden,
+      // grün, blau), die beim Arbeiten leuchten.
+      const tx = -0.42;
+      const tz = -0.4;
+      const s = 0.9;
+      put(lib, g, CK, 'tower-hexagon-base', { x: tx, z: tz, scale: s, variant: 'turm', color });
+      put(lib, g, CK, 'tower-hexagon-roof', { x: tx, y: 1.31 * s, z: tz, scale: s, variant: 'turm', color });
+      g.add(plain(new THREE.BoxGeometry(0.24, 0.38, 0.04), '#5a3b25', { x: tx, y: 0.19, z: tz + 0.39 * s + 0.005 }));
+      // Tisch
+      const bx = 0.36;
+      const bz = 0.42;
+      g.add(plain(new THREE.BoxGeometry(0.8, 0.05, 0.5), '#7a5230', { x: bx, y: 0.32, z: bz }));
+      for (const [dx, dz] of [[-0.34, -0.2], [0.34, -0.2], [-0.34, 0.2], [0.34, 0.2]]) {
+        g.add(plain(new THREE.BoxGeometry(0.05, 0.3, 0.05), '#6a4527', { x: bx + dx, y: 0.15, z: bz + dz }));
+      }
+      // Kupferschale mit kreisendem Rührstab
+      const sx = bx - 0.16;
+      g.add(plain(new THREE.CylinderGeometry(0.16, 0.1, 0.1, 14), '#b8733a', { x: sx, y: 0.395, z: bz }));
+      const brewMat = mat('#5a4a2a', { emissive: '#e0a92e', emissiveIntensity: 1.2 });
+      const brew = simpleMesh(new THREE.CircleGeometry(0.14, 16), brewMat, { x: sx, y: 0.44, z: bz, shadow: false });
+      brew.rotation.x = -Math.PI / 2;
+      g.add(brew);
+      const stir = new THREE.Group();
+      stir.position.set(sx, 0.44, bz);
+      const rod = plain(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 6), '#7a5230', { x: 0.07, y: 0.1 });
+      rod.rotation.z = -0.35;
+      stir.add(rod);
+      g.add(stir);
+      parts.spin = [{ obj: stir, axis: 'y', speed: 2 }];
+      // drei Fläschchen
+      const flaskMats = [
+        mat('#6b5418', { emissive: '#ffd24a', emissiveIntensity: 1.2 }),
+        mat('#1e4a2a', { emissive: '#2fd070', emissiveIntensity: 1.2 }),
+        mat('#1a2f5a', { emissive: '#4aa3ff', emissiveIntensity: 1.2 }),
+      ];
+      const flask = new THREE.SphereGeometry(0.05, 10, 8);
+      [[0.1, -0.1], [0.24, 0.04], [0.14, 0.14]].forEach(([dx, dz], i) => {
+        g.add(simpleMesh(flask, flaskMats[i], { x: bx + dx, y: 0.4, z: bz + dz, shadow: false }));
+      });
+      parts.glow = [brewMat, ...flaskMats];
+      break;
+    }
     case 'zauberkessel': {
       // v0.55.0: Magier Ambrosius' Zauberkessel (Level 15) – hinten ein kleiner
       // sechseckiger Turm, vorn ein gemauerter Herd mit dickem Eisenkessel und

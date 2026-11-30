@@ -54,7 +54,8 @@ test('Level 13 gibt es, der Laden bleibt wie auf Level 7 bis 12', () => {
 test('Ofen (bisher Kohlenmeiler): heißt in allen Leveln „Ofen“, ab Level 9, Reiter „Holz“, Holzstamm → Holzkohle und Sand → Glas', () => {
   const def = BUILDINGS.kohlenmeiler;
   assert.deepEqual([def.name, def.level, def.size, def.color], ['Ofen', 9, [2, 2], TAB_COLORS.holz]);
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler']);
+  // v0.63.0: dahinter die Kunstschreinerei (Level 20)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
   // Tobias: „Glas gibt es nur dort, also aus Sand wird dort Glas.“
   assert.deepEqual(def.production.inputs, { holzstamm: 'holzkohle', sand: 'glas' });
   assert.deepEqual([def.production.amount, def.production.duration, def.production.capacity], [100, 900, 3]);
