@@ -3250,6 +3250,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
       !l19done.includes('🎁'),
     `Level 19 erledigt; Level 20 kündigt Kunstschreinerei, Elixierküche, Tinte und Landkarte an, ohne Geschenk („${l19done.slice(0, 300)}“)`,
   );
+  // v0.65.0: den Zauberturm gibt es erst ab Level 20
+  check(!(await page.isVisible('#btn-magic')), 'Level 19: noch kein Knopf „✨“');
   await game(page, () => (window.__game.state.gold += 27500));
   await sleep(450);
   await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 20 · 27.500' }).tap();
@@ -3374,6 +3376,125 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     ['jugendtrank', 'gutenachtkorb', 'reiseapotheke', 'standuhr', 'spieluhr', 'tinte', 'landkarte'].every((k) => made20[k] === 1),
     `Elixierküche, Kunstschreinerei, Schreibstube und Instrumentenbau stellen die sieben neuen Waren her (${JSON.stringify(made20)})`,
   );
+
+  // ---------- v0.65.0: Techbaum des Magiers „✨ Zauberturm“ ----------
+  // Tobias (Chat 34): ein Knopf statt eines Gebäudes, 4 Elemente, mit Waren bezahlt
+  await page.tap('#info-close').catch(() => {});
+  await page.tap('#build-close').catch(() => {});
+  await sleep(150);
+  const magicHud = await page.evaluate(() => {
+    const r = document.getElementById('btn-magic').getBoundingClientRect();
+    const level = document.getElementById('btn-level').getBoundingClientRect();
+    const menu = document.getElementById('btn-menu').getBoundingClientRect();
+    return { shown: r.width > 0, afterLevel: r.left >= level.right - 1, beforeMenu: r.right <= menu.left + 1 };
+  });
+  check(magicHud.shown && magicHud.afterLevel && magicHud.beforeMenu, `Level 20: Knopf „✨“ oben neben dem Laden-Level (${JSON.stringify(magicHud)})`);
+  await game(page, () => {
+    const st = window.__game.state.storage;
+    const add = (t, n) => (st[t] = (st[t] ?? 0) + n);
+    add('verstaerkteholzplatte', 10);
+    add('raederwerk', 20);
+    add('verband', 50);
+    add('heilverband', 20);
+    add('leinsamen', 2);
+  });
+  await page.tap('#btn-magic');
+  await sleep(350);
+  const tower = await page.evaluate(() => {
+    const box = document.querySelector('#modal .modal-box').getBoundingClientRect();
+    return {
+      title: document.querySelector('#modal-content h2')?.textContent,
+      cards: [...document.querySelectorAll('.magic-card')].map((c) => c.dataset.magic).join(),
+      inView: box.left >= 0 && box.top >= 0 && box.right <= innerWidth + 0.5 && box.bottom <= innerHeight + 0.5,
+      ready: [...document.querySelectorAll('[data-magic-action]')].filter((b) => !b.disabled).map((b) => b.dataset.magicAction).join(),
+      text: document.getElementById('modal-content').textContent,
+    };
+  });
+  check(
+    tower.title === '✨ Zauberturm' && tower.cards === 'holz,stein,eisen,pflanzen' && tower.inView && tower.text.includes('Holzfällerlager') && tower.text.includes('Ofen'),
+    `Fenster „✨ Zauberturm“ mit Holz (Holzfällerlager, Ofen), Stein, Eisen, Pflanzen; passt auf den Bildschirm (${tower.cards}, ${tower.inView})`,
+  );
+  check(tower.ready === 'holz,pflanzen', `„✨ Verzaubern“ nur, wo die Waren im Laden-Lager reichen (${tower.ready})`);
+  await shot('31d-zauberturm');
+  await page.locator('[data-magic-action="holz"]').tap();
+  await sleep(200);
+  const magicAsk = await page.textContent('#dialog-text');
+  check(magicAsk.includes('10 Verstärkte Holzplatten + 20 Räderwerke') && magicAsk.includes('Vorrat 4'), `Rückfrage nennt Waren und Wirkung (${magicAsk.replace(/\n/g, ' ')})`);
+  await page.tap('#dialog-ok');
+  await sleep(350);
+  await page.locator('[data-magic-action="pflanzen"]').tap();
+  await sleep(200);
+  await page.tap('#dialog-ok');
+  await sleep(450);
+  const magic20 = await game(page, () => {
+    const g = window.__game;
+    const hf = g.state.buildings.find((b) => b.type === 'holzfaeller');
+    return { magic: { ...g.state.magic }, hf: { x: hf.x, y: hf.y, magic: hf.magic }, raederwerk: g.state.storage.raederwerk ?? 0 };
+  });
+  const towerAfter = await page.textContent('#modal-content');
+  check(
+    magic20.magic.holz === 1 && magic20.magic.pflanzen === 1 && magic20.hf.magic === 1 && towerAfter.includes('Holz · Stufe 1 von 3') && towerAfter.includes('Stufe 2: Vorrat 5'),
+    `Holz und Pflanzen verzaubert: Stufe 1, als Nächstes Vorrat 5 (${JSON.stringify(magic20.magic)})`,
+  );
+  await shot('31e-zauberturm-verzaubert');
+  await page.tap('#modal-close');
+  await sleep(150);
+  await tapTile(page, magic20.hf.x, magic20.hf.y);
+  await sleep(400);
+  const hfInfo = await page.textContent('#info-body');
+  check(/Vorrat \d \/ 4/.test(hfInfo), `Holzfällerlager: Vorrat … / 4 (${hfInfo.slice(0, 120)})`);
+  await page.tap('#info-close').catch(() => {});
+  await sleep(100);
+  // Der Holz-Zauber wird für die Prüfungen weiter unten (Vorrat 3 / 3,
+  // Auffüllen, Willkommen zurück) wieder zurückgenommen
+  await game(page, () => {
+    const s = window.__game.state;
+    s.magic.holz = 0;
+    for (const b of s.buildings) if (b.type === 'holzfaeller' || b.type === 'kohlenmeiler') delete b.magic;
+  });
+  // Zauberbeet: Beet mit Band nach rechts und Versandportal
+  const bedSpot = await game(page, () => {
+    const g = window.__game;
+    const p = g.state.plot;
+    for (let y = p.y; y < p.y + p.height - 1; y++) {
+      for (let x = p.x; x < p.x + p.width - 6; x++) {
+        const tiles = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [3, 0], [4, 0], [5, 0]];
+        if (tiles.every(([dx, dy]) => g.isFree(x + dx, y + dy))) return [x, y];
+      }
+    }
+    return null;
+  });
+  check(Boolean(bedSpot), `Platz für ein Zauberbeet mit Band (${bedSpot})`);
+  const bedId = await game(page, ([x, y]) => {
+    const g = window.__game;
+    const id = g.place('beet', x, y, 0);
+    g.belt([[x + 2, y], [x + 4, y]]);
+    g.place('versandportal', x + 5, y, 0);
+    return id;
+  }, bedSpot);
+  const bedPorts = await game(page, (id) => window.__game.ports(id), bedId);
+  check(bedPorts.length === 1 && bedPorts[0].kind === 'out' && bedPorts[0].side === 'E', `Neues Beet ist ein Zauberbeet mit Ausgang (${JSON.stringify(bedPorts)})`);
+  await centerOn(page, bedSpot[0] + 2, bedSpot[1], 3);
+  await sleep(150);
+  await tapTile(page, bedSpot[0], bedSpot[1]);
+  await sleep(400);
+  check((await page.textContent('#info-title')) === 'Zauberbeet', 'Beet antippen: Infofenster „✨ Zauberbeet“');
+  check((await page.textContent('#info-hint')).includes('orangen Pfeil'), 'Tipp: am orangen Pfeil ein Band');
+  await infoButton(page, 'sow:leinsamen').tap();
+  await sleep(200);
+  const fibersBefore = await game(page, () => window.__game.state.storage.flachsfaser ?? 0);
+  await game(page, () => window.__game.simulate(1801));
+  await sleep(450);
+  const bedInfo = await infoText(page);
+  check(bedInfo.includes('Macht Flachsfasern') && bedInfo.includes('Macht gerade'), `Reif: Das Zauberbeet erntet selbst und macht Flachsfasern (${bedInfo.slice(0, 160)})`);
+  check((await infoFits(page)).length === 0, `Infofenster des Zauberbeets: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31f-zauberbeet');
+  await game(page, () => window.__game.simulate(610));
+  await sleep(200);
+  const fibersAfter = await game(page, () => window.__game.state.storage.flachsfaser ?? 0);
+  check(fibersAfter - fibersBefore >= 48, `In 10 Minuten laufen 50 Flachsfasern übers Band ins Laden-Lager (${fibersBefore} → ${fibersAfter})`);
+  await page.tap('#info-close').catch(() => {});
+  await sleep(100);
 
   await tapTile(page, 3, 3); // Auswahl aufheben (gesperrte Fläche, kein Angebot)
   await page.tap('#info-close').catch(() => {});
@@ -3549,7 +3670,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     localStorage.setItem(key, JSON.stringify(data));
     return data.saveVersion;
   });
-  check(backdated === 21, `Spielstand-Version 21 (${backdated})`); // v0.55.0: Feuerfach
+  check(backdated === 22, `Spielstand-Version 22 (${backdated})`); // v0.65.0: Techbaum des Magiers
   await page2.goto(baseUrl);
   await waitForGame(page2);
   await page2.waitForFunction(() => !window.__game.isCatchingUp(), null, { timeout: 20000 });
@@ -3614,7 +3735,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await download.saveAs(backupPath);
   const backupData = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
   check(
-    backupData.saveVersion === 21 && backupData.state.buildings.length === saved.buildings && Math.abs(Date.now() - backupData.savedAt) < 60000,
+    backupData.saveVersion === 22 && backupData.state.buildings.length === saved.buildings && Math.abs(Date.now() - backupData.savedAt) < 60000,
     `Datei enthält den Spielstand (Format ${backupData.saveVersion}, ${backupData.state.buildings.length} Gebäude)`,
   );
   await sleep(100);
@@ -3796,6 +3917,26 @@ async function runNarrowPhone(browser, baseUrl) {
     check(cat.inView && cat.out.length === 0, `Level 19, Katalog „${tab}“: passt auf den Bildschirm${cat.out.length ? ' – ragt heraus: ' + cat.out.join(', ') : ''}`);
   }
   await page.screenshot({ path: path.join(OUT, 'handy-schmal-level19-werkstatt.png') });
+  // v0.65.0: Level 20 – der Knopf „✨“ passt noch in die Leiste oben, das Fenster aufs Handy
+  await page.tap('#modal-close').catch(() => {});
+  await page.evaluate(() => (window.__game.state.shopLevel = 20));
+  await sleep(550);
+  const hud20 = await page.evaluate(() => {
+    const r = document.getElementById('btn-magic').getBoundingClientRect();
+    const menu = document.getElementById('btn-menu').getBoundingClientRect();
+    const hud = document.getElementById('hud');
+    return { shown: r.width > 0, beforeMenu: r.right <= menu.left + 1, fits: hud.scrollWidth <= hud.clientWidth + 1 };
+  });
+  check(hud20.shown && hud20.beforeMenu && hud20.fits, `Level 20: Knopf „✨“ passt in die Leiste oben (${JSON.stringify(hud20)})`);
+  await page.tap('#btn-magic');
+  await sleep(350);
+  const tower = await page.evaluate(() => {
+    const box = document.querySelector('#modal .modal-box').getBoundingClientRect();
+    const out = [...document.querySelectorAll('.magic-card button, .magic-card .goal-row')].filter((n) => n.scrollWidth > n.clientWidth + 1).length;
+    return { inView: box.left >= 0 && box.top >= 0 && box.right <= innerWidth + 0.5 && box.bottom <= innerHeight + 0.5, cards: document.querySelectorAll('.magic-card').length, out };
+  });
+  check(tower.inView && tower.cards === 4 && tower.out === 0, `Zauberturm passt aufs schmale Handy (${JSON.stringify(tower)})`);
+  await page.screenshot({ path: path.join(OUT, 'handy-schmal-zauberturm.png') });
   await context.close();
 }
 

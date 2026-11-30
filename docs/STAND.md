@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.64.0 – mehr Fläche ab Level 20 (5. Streifen je Seite für 25.000, bis 62 × 54) |
+| **Aktuelle Version** | v0.65.0 – Techbaum des Magiers „✨ Zauberturm“ (Vorrat 3 → 6, Zauberbeete) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–20 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **v0.65.0 Techbaum des Magiers** (angenommen, Chat 35; 2. Fassung in `PLAENE.md`): Knopf „✨“, Vorrat 3 → 6, Zauberbeete statt Erntebank, mit Waren bezahlt. Tobias testet v0.64.0 (mehr Fläche; Bilder/s im neuen Belastungstest auf dem Tablet). Später ein Tagesauftrag und wieder ein, zwei Stein-Gebäude. |
+| **Nächster Schritt** | **Tobias testet den Techbaum** (v0.65.0: Knopf „✨“ ab Level 20, Vorrat 4 / 5 / 6, Zauberbeete) – passen Waren, Wirkung und Fenster? Danach gemeinsam wählen: Tagesauftrag (Chat 34: „finde ich auch gut“), wieder ein, zwei Stein-Gebäude, weitere Zauber (z. B. schneller arbeiten) oder Level 21. |
 
 **Tobias' Fabrik (3D) – Level 20** (Chat 34: „direkt in Level 20 rein gestartet“; „so langsam wird es ziemlich eng in der Produktion“). Zuletzt mit Bild: Level 19, 60.463 Gold (fast die ganze größte Fläche bebaut, viele Straßen, 16 Beete in der Mitte).
 
@@ -25,7 +25,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0); als Nächstes der Techbaum des Magiers (v0.65.0).
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0).
 1. **Tränke-Kapitel** (angenommen, Chat 27; seit v0.59.0 ganz im Spiel; Tabelle in `docs/inhalte/AUSBLICK.md`): 14 Die Tinktur (Mörser, Tinktur), 15 Der alte Magier (Zauberkessel, Traumtrank), 16 Die Kräutermühle (Heilpuder, Heiltrank), 17 Die Sternwarte (Linse, Fernrohr, Sternensand), 18 Die Zauberei (Farn, Lebens- und Manatrank). Feuer im Kessel von Hand (A); mehr Fläche ab Level 15; einzige Rezeptänderung: Mörser aus 5 Holzstäben (Tobias, Chat 31). Gemahlenes Glas: **Kristallsand** (Tobias), im Steinmetz. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude (fertig, Möglichkeit B: Mittelalter mit ein paar Technik-Teilen; Tobias, Chat 27: „sieht sehr gut aus“). **Waren auf dem Band** (v0.46.0): eigene kleine 3D-Formen. **Für später – Rückseiten** (Tobias, Chat 27, „nur eine kleine Anmerkung für später“): Erkennungszeichen und bewegte Teile sitzen vorn; baut man links und rechts einer Straße, sieht man eine Seite immer von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -53,9 +53,15 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klänge: Das Paket gefällt Tobias nicht, er spielt mit Sound auf 0 (Chat 29) – andere Klänge oder Fabrik-Geräusche, später.
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
 16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 120) – die größte Welt (62 × 54, seit v0.64.0) passt aufs Tablet und knapp aufs Handy. **Belastungstest** jetzt auf dieser Fläche (270 Gebäude, etwa 1.400 Zeichenaufrufe herausgezoomt): auf dem Tablet heraus und nah 60 Bilder/s, Verschieben ruckelfrei (Tobias, Chat 35).
-17. **Neue Ausgaben fürs Gold:** „Zauber des Magiers“ (`AUSBLICK.md`) erst ab Level 20, „wenn wir mit allen grundlegenden Sachen fertig sind und wir auch lange Produktionsstraßen haben“ (Tobias, Chat 32).
+17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Tobias prüft, ob Kosten und Wirkung passen. Weitere Zauber (schneller arbeiten, schnellere Bänder) später.
 
 ## Die letzten 3 Arbeitsschritte
+
+### v0.65.0 – Techbaum des Magiers „✨ Zauberturm“ (30.11.2026)
+
+- **Warum (Tobias, Chat 34/35):** ein Knopf statt eines Gebäudes, 4 Elemente, mit Waren bezahlt, Vorrat 3 → 6, Beete „wie eine Erntebank“; Antworten zur 2. Fassung: „zauberbeet hast du auch richtig verstanden“.
+- **Umgesetzt:** Knopf „✨“ ab Level 20, Fenster mit 4 Karten; Holz (mit Ofen), Stein, Eisen: Vorrat 4 / 5 / 6; Pflanzen: Zauberbeete mit Ausgang (erntet selbst aufs Band, 50 Stück in 10 min), 2 bzw. 3 Samen, Erntebank 4 / 5 / 6; Spielstand-Format 22.
+- **Offen:** Tobias testet Kosten, Wirkung und Fenster.
 
 ### v0.64.0 – mehr Fläche ab Level 20 (30.11.2026)
 
@@ -67,8 +73,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 34):** auf Level 20; „ziemlich eng“ – mehr Fläche; Knopf „✨“ ja, Waren passen, Ofen zu Holz, Beete sollen wie eine Erntebank arbeiten, kein Schimmer.
 - **Claude:** 2. Fassung in `PLAENE.md`: v0.64.0 5. Streifen ab Level 20 (25.000, bis 62 × 54), v0.65.0 Techbaum mit Zauberbeeten. **Offen:** 3 Fragen.
-
-### v0.63.1 – Entwurf Techbaum des Magiers (30.11.2026, nur Doku)
-
-- **Tobias (Chat 34):** „Mach gerne weiter.“
-- **Claude:** Entwurf in `PLAENE.md`: Knopf „✨“ ab Level 20, Fenster „✨ Zauberturm“, je Element 3 Stufen Vorrat (4 / 5 / 6), bezahlt mit Waren (je Element etwa 41.000 Warenwert), Spielstand-Format 22. **Offen:** 4 Fragen.

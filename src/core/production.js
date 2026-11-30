@@ -5,7 +5,7 @@ import { BUILDINGS } from './data/buildings.js';
 import { ITEMS } from './data/items.js';
 import { RECIPES } from './data/recipes.js';
 import { step } from './dirs.js';
-import { buildingPorts } from './geometry.js';
+import { buildingPorts, occupies } from './geometry.js';
 import { countProduced, isItemUnlocked } from './levels.js';
 import { addToStorage, storageCount, storageFree, takeFromStorage } from './shop.js';
 
@@ -45,7 +45,10 @@ export function createProductionState(type) {
       return { shipped: 0, recent: [], blocked: false };
     case 'garden':
       // v0.16.0: crop = gesäter Samen (oder null), timer = so lange wächst er schon
-      return { crop: null, timer: 0, blocked: false };
+      // v0.65.0: Zauberbeet – queue = Samen, die danach drankommen; making =
+      // Ware, die es gerade aus der geernteten Pflanze macht (remaining Stück,
+      // work = Takt), out = fertige Ware, die aufs Band will
+      return { crop: null, timer: 0, blocked: false, queue: [], making: null, remaining: 0, work: 0, out: null };
     default:
       return { blocked: false };
   }
@@ -108,7 +111,8 @@ function noteShipped(p, prod, type) {
 export function peekOutput(building) {
   const p = productionOf(building.type);
   const prod = building.prod;
-  if (p?.kind === 'source' || p?.kind === 'workshop') return prod.out?.type ?? null;
+  // v0.65.0: auch das Zauberbeet gibt Waren aus
+  if (p?.kind === 'source' || p?.kind === 'workshop' || p?.kind === 'garden') return prod.out?.type ?? null;
   if (p?.kind === 'storage') return prod.slots[0]?.type ?? null;
   return null;
 }
@@ -116,7 +120,7 @@ export function peekOutput(building) {
 export function takeOutput(building) {
   const p = productionOf(building.type);
   const prod = building.prod;
-  if (p?.kind === 'source' || p?.kind === 'workshop') {
+  if (p?.kind === 'source' || p?.kind === 'workshop' || p?.kind === 'garden') {
     if (!prod.out) return;
     prod.out.count--;
     if (prod.out.count <= 0) prod.out = null;
@@ -183,7 +187,73 @@ export function updateProduction(state, building, dt) {
       // Viele kleine Takte addieren sich nicht ganz genau – reif ist reif.
       if (crop.time - prod.timer < 1e-6) prod.timer = crop.time;
     }
+    if (isMagicBed(building)) updateMagicBed(state, building, dt);
   }
+}
+
+// ---------- Zauberbeet (v0.65.0) ----------
+// Tobias (Chat 34): „dass die Beete nachdem wachsen, wie eine Erntebank
+// fungieren. So kann man Platz sparen“. Ist die Pflanze reif und liegt am
+// Ausgang ein Band (oder eine Maschine mit Eingang), erntet das Zauberbeet sie
+// selbst, sät den nächsten Samen aus seinem Vorrat und macht aus der Pflanze
+// nach und nach 50 Stück wie die Erntebank. Ohne Band wartet die reife Pflanze
+// aufs Ernten von Hand.
+
+export function isMagicBed(building) {
+  return productionOf(building.type)?.kind === 'garden' && Boolean(productionOf(building.type).magic) && (building.magic ?? 0) >= 1;
+}
+
+function updateMagicBed(state, building, dt) {
+  const magic = productionOf(building.type).magic;
+  const prod = building.prod;
+  if (prod.making && !prod.out) {
+    prod.work += dt;
+    const interval = magic.duration / magic.amount;
+    if (prod.work >= interval) {
+      prod.work -= interval;
+      prod.out = { type: prod.making, count: 1 };
+      countProduced(state, prod.making, 1);
+      prod.remaining--;
+      if (prod.remaining <= 0) Object.assign(prod, { making: null, remaining: 0, work: 0 });
+    }
+  }
+  const crop = gardenCrop(building);
+  if (!prod.making && crop && isRipe(building) && outputConnected(state, building)) {
+    countProduced(state, crop.plant, 1);
+    Object.assign(prod, { making: magic.outputs[crop.plant], remaining: magic.amount, work: 0, crop: null, timer: 0 });
+    sowNext(building);
+  }
+}
+
+// Liegt am Ausgang ein Band oder eine Maschine, deren Eingang dorthin zeigt?
+export function outputConnected(state, building) {
+  return buildingPorts(building).some((port) => {
+    if (port.kind !== 'out') return false;
+    if (state.belts[`${port.outside.x},${port.outside.y}`]) return true;
+    const next = state.buildings.find((b) => b !== building && occupies(b, port.outside.x, port.outside.y));
+    return Boolean(next) && buildingPorts(next).some((q) => q.kind === 'in' && q.tile.x === port.outside.x && q.tile.y === port.outside.y && q.outside.x === port.tile.x && q.outside.y === port.tile.y);
+  });
+}
+
+// So viele Samen fasst ein Beet (der wachsende mitgezählt): 1, im Zauberbeet
+// ab Stufe 2 so viele, wie die Stufe sagt (2, 3)
+export function seedCapacity(building) {
+  if (productionOf(building.type)?.kind !== 'garden') return 0;
+  return isMagicBed(building) ? Math.max(1, building.magic) : 1;
+}
+
+// So viele Samen passen noch hinein
+export function seedRoom(building) {
+  const prod = building.prod;
+  return Math.max(0, seedCapacity(building) - (prod?.crop ? 1 : 0) - (prod?.queue?.length ?? 0));
+}
+
+// Nach dem Ernten kommt der nächste Samen aus dem Vorrat dran
+function sowNext(building) {
+  const prod = building.prod;
+  if (prod.crop || !prod.queue?.length) return;
+  prod.crop = prod.queue.shift();
+  prod.timer = 0;
 }
 
 // ---------- Beet (v0.16.0, Tobias: 1 Samen = 1 Pflanze, säen und ernten) ----------
@@ -221,9 +291,14 @@ export function growthLeft(building) {
 
 // Sät einen Samen in ein leeres Beet, ohne ihn aus dem Laden-Lager zu nehmen
 // (z. B. direkt beim Händler gekauft).
+// v0.65.0: Wächst schon etwas, kommt der Samen in den Vorrat (Zauberbeet ab Stufe 2).
 export function plantSeed(building, seed) {
   const p = productionOf(building.type);
-  if (p?.kind !== 'garden' || !p.crops[seed] || building.prod.crop) return false;
+  if (p?.kind !== 'garden' || !p.crops[seed] || seedRoom(building) < 1) return false;
+  if (building.prod.crop) {
+    building.prod.queue = [...(building.prod.queue ?? []), seed];
+    return true;
+  }
   building.prod.crop = seed;
   building.prod.timer = 0;
   return true;
@@ -232,7 +307,7 @@ export function plantSeed(building, seed) {
 // Sät einen Samen aus dem Laden-Lager.
 export function sowFromStorage(state, building, seed) {
   const p = productionOf(building.type);
-  if (p?.kind !== 'garden' || !p.crops[seed] || building.prod.crop) return false;
+  if (p?.kind !== 'garden' || !p.crops[seed] || seedRoom(building) < 1) return false;
   if (!takeFromStorage(state, seed, 1)) return false;
   return plantSeed(building, seed);
 }
@@ -249,6 +324,7 @@ export function harvest(state, building) {
   countProduced(state, crop.plant, 1);
   building.prod.crop = null;
   building.prod.timer = 0;
+  sowNext(building); // v0.65.0: Zauberbeet mit Samen im Vorrat
   return 'ok';
 }
 
@@ -385,9 +461,10 @@ export function returnUnusedStock(state, building) {
 // ---------- Rohstoff-Vorrat (v0.14.0, Tobias: bis zu 3 Rohstoffe) ----------
 
 // So viele Rohstoffe passen in das Gebäude (der laufende mitgezählt).
+// v0.65.0: Der Zauber des Magiers gibt je Stufe einen Platz mehr (3 → 4 → 5 → 6).
 export function sourceCapacity(building) {
   const p = productionOf(building.type);
-  return p?.kind === 'source' ? (p.capacity ?? 1) : 0;
+  return p?.kind === 'source' ? (p.capacity ?? 1) + (building.magic ?? 0) : 0;
 }
 
 // So viele Rohstoffe stecken gerade darin (der laufende mitgezählt).
@@ -489,13 +566,17 @@ export function buildingContents(building) {
     const crop = gardenCrop(building);
     if (crop && isRipe(building)) add(crop.plant, 1);
     else if (crop && prod.timer === 0) add(crop.seed, 1);
+    // v0.65.0: Zauberbeet – Samen im Vorrat und die fertige Ware kommen mit;
+    // eine angefangene Pflanze geht verloren (wie in der Erntebank)
+    for (const seed of prod.queue ?? []) add(seed, 1);
+    if (prod.out) add(prod.out.type, prod.out.count);
   }
   return contents;
 }
 
 export function losesWorkOnRemove(building) {
   const p = productionOf(building.type);
-  if (p?.kind === 'garden') return Boolean(gardenCrop(building)) && building.prod.timer > 0 && !isRipe(building);
+  if (p?.kind === 'garden') return (Boolean(gardenCrop(building)) && building.prod.timer > 0 && !isRipe(building)) || Boolean(building.prod.making);
   return p?.kind === 'source' && building.prod.loaded && building.prod.remaining < p.amount;
 }
 
@@ -560,8 +641,17 @@ export function buildingStatus(state, building) {
   }
   if (p?.kind === 'garden') {
     const crop = gardenCrop(building);
+    // v0.65.0: Zauberbeet – verarbeitet die geerntete Pflanze aufs Band
+    if (prod.out && prod.blocked) return { level: 'blocked', text: 'Ausgang voll – das Band nimmt nichts mehr an.' };
+    if (prod.making) {
+      const growing = crop && !isRipe(building) ? ` ${ITEMS[crop.plant].name} wächst.` : '';
+      return { level: 'work', text: `Macht ${ITEMS[prod.making].plural}: noch ${prod.remaining} von ${p.magic.amount}.${growing}` };
+    }
     if (!crop) return { level: 'idle', text: 'Leer – Samen säen.' };
-    if (isRipe(building)) return { level: 'idle', text: `Reif – ${ITEMS[crop.plant].name} ernten.` };
+    if (isRipe(building)) {
+      if (isMagicBed(building)) return { level: 'idle', text: `Reif – ${ITEMS[crop.plant].name} von Hand ernten oder ein Band an den orangen Pfeil legen.` };
+      return { level: 'idle', text: `Reif – ${ITEMS[crop.plant].name} ernten.` };
+    }
     return { level: 'work', text: `${ITEMS[crop.plant].name} wächst.` };
   }
   return { level: 'idle', text: '' };
@@ -578,7 +668,7 @@ export function buildingProgress(building) {
   const prod = building.prod;
   if (p?.kind === 'source' && prod.loaded) return prod.remaining / p.amount;
   if (p?.kind === 'workshop' && prod.busy) return Math.min(1, prod.timer / RECIPES[prod.recipe].time);
-  if (p?.kind === 'garden') return growth(building);
+  if (p?.kind === 'garden') return growth(building) ?? (prod.making ? prod.remaining / p.magic.amount : null);
   return null;
 }
 

@@ -42,7 +42,9 @@ export function occupies(building, tx, ty) {
 export function buildingPorts(building) {
   const def = BUILDINGS[building.type];
   const [width, height] = def.size;
-  return (def.ports ?? []).map((port) => {
+  // v0.65.0: Ein verzaubertes Beet (Zauberbeet) hat einen Ausgang (magicPorts)
+  const ports = building.magic && def.magicPorts ? def.magicPorts : def.ports;
+  return (ports ?? []).map((port) => {
     const local = rotateLocal(port.x, port.y, width, height, building.rot);
     const side = rotateCW(port.side, building.rot);
     const tile = { x: building.x + local.x, y: building.y + local.y };

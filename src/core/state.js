@@ -11,6 +11,7 @@ import { createCounters, createMarket } from './market.js';
 import { createProductionState } from './production.js';
 import { createQuestState } from './quests.js';
 import { createTutorial } from './tutorial.js';
+import { createMagicState } from './magic.js';
 
 // v0.6.1: Grundstück 22 × 14 (vorher 16 × 10).
 export const START_PLOT = { x: 8, y: 5, width: 22, height: 14 };
@@ -67,6 +68,8 @@ export function createNewGame(seed) {
     playerName: '',
     // v0.52.0: Einführung mit Hilde – bei einem neuen Spiel von Anfang an
     tutorial: createTutorial(),
+    // v0.65.0: Techbaum des Magiers – Stufe je Element (0 = nicht verzaubert)
+    magic: createMagicState(),
   };
   for (const start of START_BUILDINGS) {
     state.buildings.push({

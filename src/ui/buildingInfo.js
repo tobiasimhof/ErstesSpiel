@@ -24,8 +24,10 @@ import {
   gardenSeeds,
   growth,
   growthLeft,
+  isMagicBed,
   isRipe,
   productionOf,
+  seedCapacity,
   sourceCapacity,
   sourceCount,
   sourceInputs,
@@ -229,8 +231,9 @@ function sourceBody(state, building) {
     return open.length > 0 ? open : all.slice(0, 1);
   }
 
+  // v0.65.0: mit der Größe des Vorrats – sie wächst mit dem Zauber des Magiers
   function layoutKey(b) {
-    return `${b.prod.loaded ? 1 : 0}|${shownInputs(b).join(',')}|${sourceSlots(b).join(',')}`;
+    return `${b.prod.loaded ? 1 : 0}|${shownInputs(b).join(',')}|${sourceSlots(b).join(',')}|${sourceCapacity(b)}`;
   }
 
   function render(b) {
@@ -307,7 +310,8 @@ function gardenBody(state, building) {
     return open.length > 0 ? open : all.slice(0, 1);
   }
 
-  const layoutKey = (b) => `${phase(b)}|${shownSeeds(b).join(',')}`;
+  // v0.65.0: Zauberbeet – was es gerade macht und wie viele Samen es fasst
+  const layoutKey = (b) => `${phase(b)}|${shownSeeds(b).join(',')}|${b.prod.making ?? ''}|${seedCapacity(b)}|${b.prod.queue?.join(',') ?? ''}`;
 
   function render(b) {
     const p = productionOf(b.type);
@@ -325,9 +329,38 @@ function gardenBody(state, building) {
     if (bar) main.node.append(bar.node);
     const sub = el('div', 'info-sub');
     main.node.append(sub);
+    const nodes = [main.node];
+    // v0.65.0: Das Zauberbeet macht aus der geernteten Pflanze 50 Stück (wie die Erntebank)
+    let making = null;
+    if (b.prod.making) {
+      const plant = Object.keys(p.magic.outputs).find((t) => p.magic.outputs[t] === b.prod.making);
+      const box = card('Macht gerade');
+      box.node.dataset.making = b.prod.making;
+      const flow = el('div', 'recipe-flow');
+      flow.append(stackedItem(plant, s.input, '1').box, op('→'), outputItem(b.prod.making, p.magic.amount, s.output));
+      const makeBar = fillBar();
+      const makeSub = el('div', 'info-sub');
+      box.node.append(flow, makeBar.node, makeSub);
+      nodes.push(box.node);
+      making = { bar: makeBar, sub: makeSub };
+    }
+    // v0.65.0: ab Stufe 2 fasst das Zauberbeet mehrere Samen (wie der Vorrat der Rohstoff-Gebäude)
+    let seedCap = null;
+    if (seedCapacity(b) > 1) {
+      seedCap = el('div', 'info-cap');
+      const slots = el('div', 'source-slots');
+      const filled = [b.prod.crop, ...(b.prod.queue ?? [])].filter(Boolean);
+      for (let i = 0; i < seedCapacity(b); i++) {
+        const icon = createItemIcon(filled[i] ?? shownSeeds(b)[0], s.slot);
+        icon.classList.add('slot');
+        if (!filled[i]) icon.classList.add('empty');
+        slots.append(icon);
+      }
+      nodes.push(seedCap, slots);
+    }
     const store = el('div', 'info-sub store-line');
-    root.replaceChildren(main.node, store);
-    parts = { bar, sub, store };
+    root.replaceChildren(...nodes, store);
+    parts = { bar, sub, store, making, seedCap };
   }
 
   function update(b) {
@@ -336,12 +369,19 @@ function gardenBody(state, building) {
     const now = phase(b);
     parts.bar?.set(growth(b) ?? 0);
     if (now === 'growing') parts.sub.textContent = `Reif in etwa ${formatDuration(growthLeft(b))}`;
+    else if (now === 'ripe' && isMagicBed(b)) parts.sub.textContent = 'Liegt am orangen Pfeil ein Band, erntet das Zauberbeet selbst. Sonst von Hand ernten.';
     else if (now === 'ripe') parts.sub.textContent = 'Ernten legt sie ins Laden-Lager, danach neu säen.';
     else {
       const times = new Set(shownSeeds(b).map((seed) => p.crops[seed].time));
       const time = times.size === 1 ? `in ${formatDuration([...times][0])} · ` : '';
       parts.sub.textContent = `${time}1 Samen = 1 Pflanze`;
     }
+    if (parts.making && b.prod.making) {
+      const amount = p.magic.amount;
+      parts.making.bar.set(1 - b.prod.remaining / amount);
+      parts.making.sub.textContent = `noch ${b.prod.remaining} von ${amount} · fertig in etwa ${formatDuration((b.prod.remaining * p.magic.duration) / amount)}`;
+    }
+    if (parts.seedCap) parts.seedCap.textContent = `Samen ${[b.prod.crop, ...(b.prod.queue ?? [])].filter(Boolean).length} / ${seedCapacity(b)}`;
     const seeds = gardenSeeds(b.type).filter((t) => isItemUnlocked(state, t));
     parts.store.textContent = `Im Laden-Lager: ${seeds.map((t) => itemCount(t, storageCount(state, t))).join(' · ')}`;
   }

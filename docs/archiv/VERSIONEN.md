@@ -4,6 +4,29 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.0 – Techbaum des Magiers „✨ Zauberturm“ (30.11.2026)
+
+**Vorgenommen:**
+- Entwurf v0.65.0 (2. Fassung, `PLAENE.md`) umsetzen, angenommen in Chat 35 („zauberbeet hast du auch richtig verstanden und reihenfolge passt“); vorher Tobias' Rückmeldung zum Belastungstest (60 Bilder/s, ruckelfrei) festgehalten.
+
+**Fragen, die wir uns gestellt haben:**
+- Woher wissen Vorrat und Anschlüsse eines Gebäudes von der Stufe? → Der Spielstand merkt sich die Stufe je Element; jedes Gebäude trägt sie zusätzlich (`building.magic`), eingetragen beim Bauen, Kopieren, Verzaubern und Laden (`syncMagic`). Der Spielstand prüft Vorrat und Samen mit der Stufe aus `state.magic`.
+- Wann erntet das Zauberbeet selbst? → Nur mit Band oder Maschine am Ausgang; sonst wie bisher von Hand. Danach sät es den nächsten Samen aus dem Vorrat und macht die 50 Stück nebenher.
+- Passt der Knopf „✨“ aufs schmale Handy? → Ja, zwischen Laden-Level und ☰ (Browser-Test 740 × 360).
+
+**Gemacht:**
+- Neu: `core/data/magic.js`, `core/magic.js`, `ui/magic.js` (Fenster mit 4 Karten, Rückfrage), Knopf `#btn-magic` in `index.html`/`hud.js`.
+- `data/buildings.js`: Beet mit `magicPorts`, `magicTip`, `production.magic` (50 Stück in 600 s, gleiche Liste `HARVEST` wie die Erntebank).
+- `production.js`: Vorrat + Stufe, Zauberbeet (`isMagicBed`, `outputConnected`, `seedCapacity`, `seedRoom`, Ausgabe wie Rohstoff-Gebäude), Status, Abreißen; `geometry.js`: Anschlüsse des Zauberbeets; `market.js`: Säen in den Vorrat; `buildings.js`, `area.js`: neue Gebäude und Kopien verzaubert; `state.js`: `magic`.
+- `save.js`: Format 22 mit Umwandlung; Prüfung von Stufe, Vorrat und Samen.
+- `area.js`: Die Vorschau beim Verschieben und Kopieren zeigt den Ausgang des Zauberbeets.
+- Oberfläche: Infofenster „✨ Zauberbeet“ (Macht gerade, Samen-Vorrat), Vorrat der Rohstoff-Gebäude wächst im Infofenster, Schild über dem Zauberbeet; 3D: Pfeil am Zauberbeet (Schlüssel mit Stufe).
+- Tests: `techbaum.test.js` (18 Prüfungen), `magier.test.js` (Format), Browser: `fabrik.cjs` (Knopf erst ab Level 20, Fenster, Verzaubern, Vorrat 4, Zauberbeet mit Band, schmales Handy), `__game.ports`/`belt` für den Test. Doku.
+
+**Geprüft:**
+- `npm test`: 561 Prüfungen bestanden.
+- Browser-Test: 1.548 Prüfungen bestanden (Tablet und Handy quer: Durchspielen 601 + 613 mit Hochformat und schmalem Handy, 3D je 117, Einführung 100). Im ersten Lauf scheiterten auf dem Handy 7 alte Prüfungen, weil der neue Test im Durchspielen das Holz verzaubert (Vorrat 4 statt 3 beim Auffüllen und Nachrechnen) und eine Prüfung noch Format 21 erwartete; der Holz-Zauber wird nach der neuen Prüfung zurückgenommen, die Formatnummer stimmt – beide Durchspiel-Teile danach neu und grün. Screenshots angesehen (Zauberturm auf Tablet, Handy und schmalem Handy, Rückfrage, Zauberbeet mit Pfeil und Schild).
+
 ### v0.64.0 – Mehr Fläche ab Level 20 (30.11.2026)
 
 **Vorgenommen:**

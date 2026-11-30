@@ -15,6 +15,7 @@ import { isBuildingUnlocked } from './levels.js';
 import { buildingContents, createProductionState, losesWorkOnRemove, productionOf } from './production.js';
 import { addAllToStorage, missingFor, payCost } from './shop.js';
 import { beltAt, buildingAt, findBuilding, isOwned, parseTileKey, tileKey } from './state.js';
+import { applyMagic } from './magic.js';
 
 // Alles, was in dem Rechteck zwischen den Feldern a und b liegt.
 export function selectArea(state, a, b) {
@@ -104,7 +105,8 @@ export function planAreaMove(state, sel, x, y, turns = 0, { copy = false } = {})
       [w, h] = [h, w];
       [boxW, boxH] = [boxH, boxW];
     }
-    buildings.push({ id, type: b.type, x: x + lx, y: y + ly, rot: (b.rot + t) % 4, prod: copy ? copiedProd(b) : b.prod });
+    // v0.65.0: mit der Stufe des Zaubers – die Vorschau zeigt den Ausgang des Zauberbeets
+    buildings.push({ id, type: b.type, x: x + lx, y: y + ly, rot: (b.rot + t) % 4, prod: copy ? copiedProd(b) : b.prod, ...(b.magic ? { magic: b.magic } : {}) });
   }
 
   const belts = {};
@@ -240,6 +242,7 @@ export function copyArea(state, sel, x, y, turns = 0) {
   const ids = [];
   for (const b of plan.buildings) {
     const building = { id: state.nextBuildingId++, type: b.type, x: b.x, y: b.y, rot: b.rot, prod: b.prod };
+    applyMagic(state, building); // v0.65.0: die Kopie ist verzaubert wie das Original
     const cost = BUILDINGS[b.type].cost ?? {};
     if (Object.keys(cost).length > 0) building.paid = { ...cost };
     state.buildings.push(building);

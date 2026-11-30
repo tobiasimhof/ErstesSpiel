@@ -14,7 +14,9 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 
 **Tobias** (mit Bild: Belastungstest auf Level 20, ganz herausgezoomt, 60 Bilder/s): „Kurzer zwischenstand bevor wir weitermachen. Ich hatte bei beidem 60 fps und konnte auch ruckelfrei sachen verschieben“
 
-**Claude:** Damit braucht es keine Version, die weniger zeichnet – weiter mit v0.65.0, dem Techbaum des Magiers.
+**Claude:** Damit braucht es keine Version, die weniger zeichnet – weiter mit v0.65.0, dem Techbaum des Magiers. Umgesetzt wie in der 2. Fassung: Knopf „✨“ ab Level 20, Fenster „✨ Zauberturm“ mit vier Karten, Vorrat 4 / 5 / 6 für Holz (mit Ofen), Stein, Eisen und die Erntebank, Zauberbeete (Ausgang wie die Erntebank, ernten selbst aufs Band, wenn dort ein Band liegt; sonst von Hand; ab Stufe 2 mit 2, ab Stufe 3 mit 3 Samen), bezahlt mit Waren, Spielstand-Format 22.
+
+**Umgesetzt:** v0.65.0.
 
 ### 29.–30.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager, Level 20, Entwurf Techbaum (v0.60.1 bis v0.63.2)
 
