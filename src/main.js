@@ -4,6 +4,8 @@
 import { VERSION } from './version.js';
 import { beltAt, buildingAt, createNewGame, isOwned } from './core/state.js';
 import { placeBuilding } from './core/buildings.js';
+import { applyBeltPath, buildBeltPath, extendTrace } from './core/belts.js';
+import { buildingPorts } from './core/geometry.js';
 import { createStressFactory } from './core/belastungstest.js';
 import { TICK, simulate, tick } from './core/sim.js';
 import { attachInput } from './ui/input.js';
@@ -21,6 +23,7 @@ import { LAND } from './core/data/land.js';
 import { currentQuest, levelQuests } from './core/quests.js';
 import { storageCapacity } from './core/shop.js';
 import { createLevelView } from './ui/levels.js';
+import { createMagicView } from './ui/magic.js';
 import { numberFormat } from './ui/format.js';
 import { redrawItemIcons } from './ui/itemArt.js';
 import {
@@ -244,6 +247,12 @@ function openLevel() {
   levelView.open();
   tutorial.note('level'); // v0.52.0: letzter Schritt der Einführung
 }
+// v0.65.0: Techbaum des Magiers – Knopf „✨“ oben ab Level 20 (Tobias, Chat 34)
+const magicView = createMagicView({ state, panels, onChange });
+function openMagic() {
+  controller.closeInfo();
+  magicView.open();
+}
 
 const audioWindow = createAudioWindow({ panels });
 const hud = createHud({
@@ -257,6 +266,7 @@ const hud = createHud({
   onToggleTestMode: toggleTestMode,
   onTestPack: testPack,
   onLevel: () => openLevel(),
+  onMagic: () => openMagic(),
   onSaveFile: () => {
     controller.closeInfo();
     backup.save();
@@ -611,6 +621,7 @@ function frame(now) {
     lastRefresh = now;
     controller.refresh();
     levelView.refresh();
+    magicView.refresh();
     hud.update(state); // Gold ändert sich, wenn Kunden kaufen
     if (!catchUpJob) tutorial.check(); // v0.52.0: angekommen? verkauft?
     // v0.51.0 (Tobias, Chat 29): keine Erinnerungen mehr („Auftrag bereit“,
@@ -711,6 +722,18 @@ window.__game = {
     const b = placeBuilding(state, type, x, y, rot);
     requestDraw();
     return b ? b.id : null;
+  },
+  // v0.65.0: für den Browser-Test – Anschlüsse eines Gebäudes und ein Band
+  // ohne Kosten legen (Punkte wie beim Ziehen mit dem Finger)
+  ports: (id) => {
+    const b = state.buildings.find((item) => item.id === id);
+    return b ? buildingPorts(b) : null;
+  },
+  belt(points) {
+    let trace = [];
+    for (const [x, y] of points) trace = extendTrace(trace, { x, y });
+    applyBeltPath(state, buildBeltPath(state, trace));
+    requestDraw();
   },
   // v0.46.0: für den Browser-Test – ein Feld ist gekauft und frei (kein Gebäude, kein Band)
   isFree: (x, y) => isOwned(state, x, y) && !buildingAt(state, x, y) && !beltAt(state, x, y),

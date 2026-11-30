@@ -29,6 +29,7 @@ import {
   sourceInputTypes,
   sourceRoom,
   sowFromStorage,
+  seedRoom,
 } from './production.js';
 import {
   addToStorage,
@@ -179,7 +180,8 @@ export function defaultSeed(state, building) {
 export function sowPlan(state, building, seed = defaultSeed(state, building)) {
   const plan = { seed, fromStorage: false, buy: false, cost: 0, result: 'invalid' };
   if (!seed || !gardenSeeds(building.type).includes(seed)) return plan;
-  if (gardenCrop(building)) return { ...plan, result: 'busy' };
+  // v0.65.0: Das Zauberbeet fasst ab Stufe 2 mehrere Samen
+  if (seedRoom(building) < 1) return { ...plan, result: 'busy' };
   if (!isItemUnlocked(state, seed)) return { ...plan, result: 'locked' };
   if (storageCount(state, seed) > 0) return { ...plan, fromStorage: true, result: 'ok' };
   const price = ITEMS[seed].buyPrice;
@@ -381,7 +383,7 @@ export function isBroke(state) {
   if (state.gold >= price) return false;
   if (Object.keys(state.storage).some((type) => ITEMS[type]?.raw && state.storage[type] > 0)) return false;
   if (state.buildings.some((b) => productionOf(b.type)?.kind === 'source' && b.prod.loaded)) return false;
-  if (state.buildings.some((b) => gardenCrop(b))) return false; // v0.16.0: im Beet wächst etwas
+  if (state.buildings.some((b) => gardenCrop(b) || b.prod?.making)) return false; // v0.16.0: im Beet wächst etwas (v0.65.0: oder das Zauberbeet arbeitet)
   return state.gold + goodsValue(state) < price;
 }
 

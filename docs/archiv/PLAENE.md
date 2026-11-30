@@ -61,7 +61,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.64.0 / v0.65.0 – mehr Fläche ab Level 20, Techbaum des Magiers mit Zauberbeet (2. Fassung; Chat 34, v0.63.2; angenommen in Chat 35 – v0.64.0 umgesetzt, v0.65.0 als Nächstes)
+### Entwurf v0.64.0 / v0.65.0 – mehr Fläche ab Level 20, Techbaum des Magiers mit Zauberbeet (2. Fassung; Chat 34, v0.63.2; angenommen in Chat 35 – umgesetzt in v0.64.0 und v0.65.0)
 
 **Tobias' Antworten (Chat 34, zur 1. Fassung unten):** „Vielen Dank. Ich bin direkt in Level 20 rein gestartet. WIr sollten auch überlegen, ob wir zusätzlich zu level 20 nochmal neue felder aufmachen, damit das Spielfeld nochmal größer wird, weil so langsam wird es ziemlich eng in der Produktion. 1. Ja können wir so machen. 2. Die waren passen erstmal. 3. Der Ofen gehört zum Holz und ich finde die Beete könnte man so verbessern, dass die beete automatisch zu einer erntebank werden bzw. dass die Beete nachdem wachsen, wie eine Erntebank fungieren. So kann man Platz sparen und kann auch die Pflanzen intelligent weiter verbessern. 4. Verbesserte Gebäude müssen eigentlich gar nicht schimmern.“
 
@@ -96,7 +96,14 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 - `LAND_MORE` bekommt die Zeile Level 20 / 1 Streifen / 25.000 Gold; die Welt wächst beim Aufstieg (`moreLand`) und beim Laden (`fitWorldToLevel`).
 - **Dazu:** Wer schon auf Level 20 ist (Tobias), bekommt beim nächsten Öffnen eine Schriftrolle „Neuigkeiten – Mehr Fläche … je 25.000 Gold. Tippe auf die ＋-Schilder am Rand.“ (`worldGrew` aus `save.js`, Text `moreLandNote` in `letters.js`) – sonst wüchse die Welt stumm.
 - Kamera: höchstens Abstand 120 statt 100 (1,85 × 62 ≈ 115; die ganze Welt braucht auf dem Tablet 104, auf dem Handy 114); Nebel 155–340 statt 130–300.
-- Belastungstest auf dem Level mit der letzten Fläche (`STRESS_LEVEL`, heute 20): 62 × 54, 90 Straßen, 270 Gebäude. Gemessen etwa 1.340–1.400 Zeichenaufrufe herausgezoomt (vorher 730 bei 156 Gebäuden), 740–820 nah; Grenze im Browser-Test 1.000 → 1.600. Ruckelt es auf dem Tablet, wäre der nächste Hebel: Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen.
+- Belastungstest auf dem Level mit der letzten Fläche (`STRESS_LEVEL`, heute 20): 62 × 54, 90 Straßen, 270 Gebäude. Gemessen etwa 1.340–1.400 Zeichenaufrufe herausgezoomt (vorher 730 bei 156 Gebäuden), 740–820 nah; Grenze im Browser-Test 1.000 → 1.600. Ruckelt es auf dem Tablet, wäre der nächste Hebel: Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen. Tobias (Chat 35): „Ich hatte bei beidem 60 fps und konnte auch ruckelfrei sachen verschieben“ – nichts zu tun.
+
+**Umgesetzt in v0.65.0** (wie geplant; Einzelheiten, die der Entwurf offenließ, hat Claude so gelöst):
+- Daten in `data/magic.js` (Elemente, Gebäude, Kosten, Texte), Regeln in `core/magic.js`. Der Spielstand merkt sich die Stufe je Element (`state.magic`); jedes Gebäude eines verzauberten Elements trägt sie zusätzlich (`building.magic`, beim Bauen, Kopieren, Verzaubern und Laden eingetragen) – so kennen Vorrat (`sourceCapacity` + Stufe) und Anschlüsse (`magicPorts`) die Stufe ohne den ganzen Spielstand.
+- **Zauberbeet:** Ausgang an derselben Stelle wie bei der Erntebank (rechts oben, Pfeil nach Osten, dreht mit). Es erntet selbst nur, wenn am Ausgang ein Band liegt oder eine Maschine mit Eingang steht – sonst wartet die reife Pflanze wie bisher aufs Ernten von Hand („Reife Pflanzen von Hand ernten geht weiterhin“). Beim selbst Ernten zählt die Pflanze als hergestellt, der nächste Samen aus dem Vorrat wächst sofort los, während das Beet die 50 Stück macht (alle 12 Sekunden eines). Abreißen: Samen im Vorrat und die wartende Ware kommen zurück, eine angefangene Pflanze geht verloren (wie in der Erntebank).
+- Ab Stufe 2 bleiben die Säen-Knöpfe sichtbar, solange ein Samen hineinpasst; der Samen „liegt im Vorrat“. Das Infofenster heißt „✨ Zauberbeet“, zeigt „Macht gerade“ und „Samen 1 / 2“.
+- Fenster „✨ Zauberturm“ breiter als der Laden (zwei Karten nebeneinander), Waren als Zeilen wie im Auftrag (✅ / ⬜, „120 / 300“).
+- Spielstand-Format 22; alte Spielstände: nichts verzaubert, Beete mit leerem Samen-Vorrat.
 
 ### Entwurf v0.64.0 – Techbaum des Magiers: „✨ Zauberturm“ mit 4 Elementen (Chat 34, v0.63.1; 1. Fassung – überholt durch die 2. Fassung oben)
 

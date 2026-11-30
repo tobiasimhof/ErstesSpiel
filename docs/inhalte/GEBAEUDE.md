@@ -15,7 +15,7 @@
 | 🔨 Schmiede | Eisen | 2 × 2 | „Bleche“ oder „Stangen“: 5 Eisenbarren → 1; „Fläschchen“: 5 Glas → 1 (erst ab Level 13 wählbar) | 3 | 10 Steinplatten + 30 Eisenbarren |
 | ⚙️ Feinschmiede | Eisen | 2 × 2, 2 Eingänge | Scharnier · Schlüssel · Zirkel · ab Level 19 „Laternen“ (5 Eisenbleche + 5 Glas, 20 s) | 5 | 10 Eisenbleche + 2 Räderwerke |
 | 🔐 Schlosserei | Eisen | 2 × 2, 2 Eingänge | Gewichtstein · Uhrwerk · Vorhängeschloss · ab Level 19 „Schatztruhen“ (1 Kastenschloss + 5 Verstärkte Holzplatten, 60 s) | 6 | 1 Scharnier + 2 Verstärkte Holzplatten |
-| 🌱 Beet | Erde | 2 × 2, kein Band | 1 Samen → 1 Pflanze (30 min), säen und ernten von Hand; in 3D wachsen 3 × 3 Pflanzen sichtbar | 7 | 10 Holzplatten + 10 Steinplatten |
+| 🌱 Beet | Erde | 2 × 2, kein Band | 1 Samen → 1 Pflanze (30 min), säen und ernten von Hand; in 3D wachsen 3 × 3 Pflanzen sichtbar. **✨ Zauberbeet** (Pflanzen-Zauber ab Stufe 1): Ausgang rechts oben wie die Erntebank; liegt dort ein Band (oder eine Maschine mit Eingang), erntet es die reife Pflanze selbst und macht 50 Stück in 10 min aufs Band, sonst von Hand ernten; ab Stufe 2 fasst es 2, ab Stufe 3 drei Samen | 7 | 10 Holzplatten + 10 Steinplatten |
 | 🪢 Erntebank | Erde | 2 × 2 | 1 Pflanze → 50 Flachsfasern, Ringelblüten, Schafgarbenblüten, Kamillenblüten bzw. Farnwedel (10 min), Vorrat 3, auch gemischt | 7 | 10 Holzplatten + 2 Zahnradwellen |
 | 🧵 Webstube | Erde | 2 × 2 | 5 Flachsfasern → 1 Verband | 7 | 20 Holzstäbe + 2 Räderwerke |
 | 🌿 Kräuterstube | Erde | 2 × 2, 2 Eingänge | „Heilverbände“ · „Kompressen“ · „Wundverbände“ (erst ab Level 10 wählbar) · „Heilertaschen“ (ab Level 19: 1 Heilpäckchen + 2 Mörser, 30 s) | 8 | 10 Holzplatten + 5 Eisenbleche + 2 Zahnradwellen |
@@ -35,3 +35,14 @@
 **Regeln für Baukosten:** Das Sägewerk kostet nur Holzblöcke (erste Maschine ohne Platten). Jedes Gebäude kostet Waren früherer Stufen, damit sie ihren Wert behalten. Kein Gebäude kostet mehr, als ein Rohstoff seines Levels als Teile einbringt (Holz und Stein 240 Gold, ab Eisen 960; Kräuter-Gebäude höchstens 480, so viel wie ein Leinsamen als Verbände). Kräuter-Gebäude kosten nur Werkzeug-Waren (Tobias: aus Verbänden wird keine Maschine). Ein Test prüft die Grenze.
 
 Intern heißen die Erntebank `flachsbreche` und der Ofen `kohlenmeiler` (alte Namen, damit Spielstände passen).
+
+**Techbaum des Magiers „✨ Zauberturm“ (ab Level 20, `data/magic.js`):** Jede Stufe gilt für alle Gebäude des Elements, auch später gebaute. Warenwert in Klammern.
+
+| Element | verzaubert | Stufe 1 | Stufe 2 | Stufe 3 |
+|---|---|---|---|---|
+| 🪵 Holz | Holzfällerlager, Ofen | Vorrat 4: 10 Verstärkte Holzplatten + 20 Räderwerke (4.320) | Vorrat 5: 150 Mörser + 25 Verstärkte Holzplatten (11.850) | Vorrat 6: 10 Standuhren + 30 Spieluhren (25.030) |
+| 🪨 Stein | Steinbruch | Vorrat 4: 300 Steinplatten + 20 Linsen (4.680) | Vorrat 5: 100 Kristallsand + 30 Linsen (11.520) | Vorrat 6: 40 Fernrohre (25.360) |
+| ⛓️ Eisen | Schmelzhütte | Vorrat 4: 5 Scharniere + 5 Schlüssel (4.320) | Vorrat 5: 10 Zirkel + 25 Laternen (12.020) | Vorrat 6: 5 Schatztruhen + 8 Kastenschlösser (24.623) |
+| 🌿 Pflanzen | Beet, Erntebank | Zauberbeete, Erntebank Vorrat 4: 50 Verbände + 20 Heilverbände (5.000) | 2 Samen, Vorrat 5: 20 Kamillenkissen + 10 Heilertaschen (11.400) | 3 Samen, Vorrat 6: 6 Reiseapotheken + 15 Gute-Nacht-Körbe (25.146) |
+
+Alle 12 Stufen zusammen etwa 165.000 Gold Warenwert.

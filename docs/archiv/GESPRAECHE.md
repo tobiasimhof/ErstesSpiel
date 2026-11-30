@@ -4,13 +4,19 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20 (v0.64.0)
+### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20, 60 Bilder/s im Belastungstest, Techbaum des Magiers (v0.64.0, v0.65.0)
 
 **Tobias:** „Im letzten chat gab es noch drei fragen: 1. Passen 25.000 Gold je neuem Streifen? 2. Habe ich das Zauberbeet so verstanden, wie du es meinst? 3. Ist die Reihenfolge richtig: erst die Fläche, dann der Techbaum? die 25.000 passen so. zauberbeet hast du auch richtig verstanden und reihenfolge passt für mich auch“
 
 **Claude** hat die Antworten als Zustimmung zum Entwurf genommen (wie bei Level 18 und 19: alle Fragen mit Ja beantwortet) und v0.64.0 umgesetzt: je Seite ein 5. Streifen ab Level 20 für 25.000 Gold (bis 62 × 54), Herauszoomen bis 120, Belastungstest auf der größten Fläche (90 Straßen, 270 Gebäude). Dazu, weil Tobias schon auf Level 20 ist: Beim nächsten Öffnen rückt der Rand nach außen, und eine Schriftrolle „Neuigkeiten – Mehr Fläche … je 25.000 Gold“ sagt es. Gemessen: Der Belastungstest braucht jetzt herausgezoomt etwa 1.400 statt 730 Zeichenaufrufe – Tobias soll die Bilder/s auf dem Tablet ablesen. Als Nächstes v0.65.0, der Techbaum.
 
 **Umgesetzt:** v0.64.0.
+
+**Tobias** (mit Bild: Belastungstest auf Level 20, ganz herausgezoomt, 60 Bilder/s): „Kurzer zwischenstand bevor wir weitermachen. Ich hatte bei beidem 60 fps und konnte auch ruckelfrei sachen verschieben“
+
+**Claude:** Damit braucht es keine Version, die weniger zeichnet – weiter mit v0.65.0, dem Techbaum des Magiers. Umgesetzt wie in der 2. Fassung: Knopf „✨“ ab Level 20, Fenster „✨ Zauberturm“ mit vier Karten, Vorrat 4 / 5 / 6 für Holz (mit Ofen), Stein, Eisen und die Erntebank, Zauberbeete (Ausgang wie die Erntebank, ernten selbst aufs Band, wenn dort ein Band liegt; sonst von Hand; ab Stufe 2 mit 2, ab Stufe 3 mit 3 Samen), bezahlt mit Waren, Spielstand-Format 22.
+
+**Umgesetzt:** v0.65.0.
 
 ### 29.–30.11.2026 – Chat 34: Zwischenfazit aus technischer Sicht, Recherche Alchemy Factory, Antworten, Baumenü, Entwurf Level 20, Leiste und Lager, Level 20, Entwurf Techbaum (v0.60.1 bis v0.63.2)
 

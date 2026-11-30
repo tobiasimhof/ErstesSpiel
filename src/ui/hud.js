@@ -4,12 +4,13 @@
 // Buttons weg, die du vorgeschlagen hast“).
 
 import { canLevelUp } from '../core/levels.js';
+import { isMagicOpen } from '../core/magic.js';
 import { canDeliver, levelQuests, questsDone } from '../core/quests.js';
 import { onPress } from './press.js';
 
 const numberFormat = new Intl.NumberFormat('de-DE');
 
-export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, onLevel, onSaveFile, onLoadFile, onStressTest, onAudio, stressTest = false }) {
+export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, onLevel, onMagic, onSaveFile, onLoadFile, onStressTest, onAudio, stressTest = false }) {
   const gold = document.getElementById('hud-gold');
   const goldGain = document.getElementById('hud-gold-gain');
   const testPackButton = document.getElementById('menu-test-pack');
@@ -39,6 +40,12 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
   });
   onPress(menuButton, () => {
     menu.hidden = !menu.hidden;
+  });
+  // v0.65.0: Knopf „✨“ öffnet den Zauberturm (ab Level 20)
+  const magicButton = document.getElementById('btn-magic');
+  onPress(magicButton, () => {
+    closeMenu();
+    onMagic?.();
   });
   document.addEventListener('pointerdown', (event) => {
     if (!menu.hidden && !menu.contains(event.target) && event.target !== menuButton) closeMenu();
@@ -120,6 +127,7 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
       questReady.hidden = ready || !canDeliver(state);
       const total = levelQuests(state.shopLevel).length;
       xpFill.style.width = `${total > 0 ? (questsDone(state) / total) * 100 : 100}%`;
+      magicButton.hidden = !isMagicOpen(state);
       // Neuer Verkauf an einen Kunden: kurz „+36“ neben dem Gold zeigen.
       const sale = state.market.sales[0];
       const id = sale?.id ?? 0;

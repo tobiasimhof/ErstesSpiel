@@ -57,6 +57,7 @@ import {
   gardenSeeds,
   growthLeft,
   harvest,
+  isMagicBed,
   isRipe,
   inputJam,
   loadInput,
@@ -65,6 +66,7 @@ import {
   productionOf,
   refuel,
   returnUnusedStock,
+  seedRoom,
   setRecipe,
   sourceRoom,
   unusedStock,
@@ -235,7 +237,8 @@ export function createController({
         const sow = info.buttons.get(`sow:${seed}`);
         if (!sow) continue;
         const plan = sowPlan(state, b, seed);
-        sow.hidden = Boolean(crop) || !seeds.includes(seed);
+        // v0.65.0: Das Zauberbeet fasst ab Stufe 2 mehrere Samen – säen, solange Platz ist
+        sow.hidden = seedRoom(b) < 1 || !seeds.includes(seed);
         sow.querySelector('.btn-text').textContent = sowLabel(plan);
         sow.disabled = plan.result !== 'ok';
       }
@@ -389,12 +392,15 @@ export function createController({
           onClick: () => {
             const beet = findBuilding(state, b.id);
             if (!beet) return;
+            const growing = gardenCrop(beet);
             const done = sowSeed(state, beet, seed);
             if (done.result === 'ok') {
               changed();
               const crop = gardenCrop(beet);
               const bought = done.buy ? ` (gekauft für ${numberFormat.format(done.cost)} Gold)` : '';
-              panels.toast(`${ITEMS[done.seed].name} gesät${bought}. In ${formatDuration(crop.time)} ist die ${ITEMS[crop.plant].name} reif.`, 4000);
+              // v0.65.0: Wächst schon etwas, liegt der Samen im Vorrat des Zauberbeets
+              if (growing) panels.toast(`${ITEMS[done.seed].name} liegt im Vorrat${bought} – das Zauberbeet sät ihn nach der Ernte selbst.`, 4000);
+              else panels.toast(`${ITEMS[done.seed].name} gesät${bought}. In ${formatDuration(crop.time)} ist die ${ITEMS[crop.plant].name} reif.`, 4000);
             } else if (done.result === 'gold') panels.toast(`Kein ${ITEMS[done.seed].name} im Laden-Lager, und das Gold reicht nicht zum Kaufen.`);
             else if (done.result === 'locked') panels.toast(`${ITEMS[done.seed].name} gibt es erst ab Level ${itemLevel(done.seed)}.`);
             else if (done.result === 'busy') panels.toast('Im Beet wächst schon etwas.');
@@ -413,7 +419,9 @@ export function createController({
             if (result === 'ok') {
               changed();
               // v0.59.0: ohne „sie“ – der Farn ist männlich
-              panels.toast(`${ITEMS[crop.plant].name} geerntet und ins Laden-Lager gelegt. Jetzt das Beet neu säen.`, 4000);
+              // v0.65.0: Das Zauberbeet sät den nächsten Samen aus seinem Vorrat selbst
+              const next = gardenCrop(beet) ? ' Der nächste Samen ist schon gesät.' : ' Jetzt das Beet neu säen.';
+              panels.toast(`${ITEMS[crop.plant].name} geerntet und ins Laden-Lager gelegt.${next}`, 4000);
             } else if (result === 'full') panels.toast('Dein Laden-Lager ist voll – erst Platz schaffen, dann ernten.');
             else if (result === 'unripe') panels.toast(`Noch nicht reif – in etwa ${formatDuration(growthLeft(beet))}.`);
             infoRefresh?.();
@@ -510,11 +518,13 @@ export function createController({
           infoRefresh?.();
         },
       });
+      // v0.65.0: Zauberbeet – eigener Name und Tipp (mit Ausgang)
+      const magicBed = isMagicBed(b);
       info = panels.showInfo({
-        icon: def.icon,
-        title: def.name,
+        icon: magicBed ? '✨' : def.icon,
+        title: magicBed ? 'Zauberbeet' : def.name,
         meta: '',
-        hint: def.tip,
+        hint: magicBed && def.magicTip ? def.magicTip : def.tip,
         body: body?.node,
         actions,
         tools,

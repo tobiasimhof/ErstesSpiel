@@ -6,6 +6,7 @@ import { isBuildingUnlocked } from './levels.js';
 import { buildingContents, createProductionState } from './production.js';
 import { addAllToStorage, payCost, refundCost } from './shop.js';
 import { beltAt, buildingAt, findBuilding, isOwned } from './state.js';
+import { applyMagic } from './magic.js';
 
 // Passt ein Gebäude an diese Stelle? Alle Felder müssen zum eigenen
 // Grundstück gehören und frei sein (kein anderes Gebäude, kein Band).
@@ -24,6 +25,8 @@ export function canPlaceBuilding(state, type, x, y, rot = 0, ignoreId = null) {
 export function placeBuilding(state, type, x, y, rot = 0) {
   if (!canPlaceBuilding(state, type, x, y, rot)) return null;
   const building = { id: state.nextBuildingId++, type, x, y, rot, prod: createProductionState(type) };
+  // v0.65.0: ein neues Gebäude eines verzauberten Elements ist gleich mit verzaubert
+  applyMagic(state, building);
   state.buildings.push(building);
   return building;
 }

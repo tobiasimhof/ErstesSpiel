@@ -61,6 +61,13 @@
 //  21 (v0.55.0): Level 15 – Maschinen mit Feuerfach (Zauberkessel) merken
 //               sich ihre Holzkohle (prod.fuel). Ältere Spielstände haben
 //               noch keinen Kessel; sonst bleibt alles gleich.
+//  22 (v0.65.0): Techbaum des Magiers – Stufe je Element (magic: holz, stein,
+//               eisen, pflanzen); Gebäude eines verzauberten Elements tragen
+//               die Stufe (building.magic, beim Laden neu eingetragen). Beete
+//               merken sich Samen im Vorrat und was das Zauberbeet gerade
+//               verarbeitet (prod.queue, making, remaining, work, out).
+//               Bestehende Spielstände: nichts verzaubert, Beete leer wie
+//               bisher; sonst bleibt alles gleich.
 
 import { BUILDINGS } from './data/buildings.js';
 import { ITEMS } from './data/items.js';
@@ -78,8 +85,9 @@ import { fitWorldToLevel } from './land.js';
 import { START_PLOT, WORLD, parseTileKey } from './state.js';
 import { isValidPlayerName } from './player.js';
 import { isValidTutorial } from './tutorial.js';
+import { MAGIC_IDS, createMagicState, magicOfType, maxStage, syncMagic } from './magic.js';
 
-export const SAVE_VERSION = 21;
+export const SAVE_VERSION = 22;
 
 // v0.13.0 (Tobias): Namen, die zu den Zutaten passen. Rezepte und Werte bleiben.
 const RENAMED_V11 = {
@@ -133,6 +141,8 @@ export function deserializeGame(text) {
   const state = migrate(data.state, from, migrationNotes);
   if (!isValidState(state)) return null;
   for (const belt of Object.values(state.belts)) belt.outs = sortDirs(belt.outs);
+  // v0.65.0: die Stufe des Zaubers in jedes Gebäude eintragen
+  syncMagic(state);
   // v0.27.0: Die Welt reicht so weit, wie das Level Fläche erlaubt (ab Level 10
   // ein Streifen mehr je Seite) – kein neues Format, nur nachgezogen.
   // v0.64.0: Ist sie dabei gewachsen (neue Fläche für ein Level, das man schon
@@ -265,6 +275,14 @@ function migrate(state, from, notes = []) {
   if (from < 21 && Array.isArray(state.buildings)) {
     for (const b of state.buildings) {
       if (isObj(b?.prod) && productionOf(b.type)?.fuel && b.prod.fuel === undefined) b.prod.fuel = 0;
+    }
+  }
+  // v0.64 → v0.65: Techbaum des Magiers – noch nichts verzaubert; Beete
+  // bekommen einen leeren Samen-Vorrat und arbeiten nicht
+  if (from < 22 && isObj(state)) {
+    state.magic = createMagicState();
+    for (const b of Array.isArray(state.buildings) ? state.buildings : []) {
+      if (isObj(b?.prod) && productionOf(b.type)?.kind === 'garden') Object.assign(b.prod, { queue: [], making: null, remaining: 0, work: 0, out: null });
     }
   }
   return state;
@@ -484,7 +502,8 @@ function isValidStack(stack) {
   return stack === null || (isObj(stack) && isItem(stack.type) && isInt(stack.count) && stack.count > 0);
 }
 
-function isValidProduction(b) {
+// magic: Stufe des Zaubers für dieses Gebäude (v0.65.0, aus state.magic)
+function isValidProduction(b, magic = 0) {
   const p = productionOf(b.type);
   const prod = b.prod;
   if (!isObj(prod)) return false;
@@ -498,7 +517,8 @@ function isValidProduction(b) {
         // v0.14.0: wartende Rohstoffe – nur, wenn einer läuft, und höchstens bis zum Rand
         isCount(prod.queued) &&
         (prod.loaded || prod.queued === 0) &&
-        (prod.loaded ? 1 : 0) + prod.queued <= (p.capacity ?? 1) &&
+        // v0.65.0: der Zauber des Magiers gibt je Stufe einen Platz mehr
+        (prod.loaded ? 1 : 0) + prod.queued <= (p.capacity ?? 1) + magic &&
         // v0.17.0: welcher Rohstoff läuft und welche warten
         (prod.loaded ? Boolean(sourceInputs(p)[prod.input]) : prod.input === null) &&
         Array.isArray(prod.queue) &&
@@ -532,10 +552,27 @@ function isValidProduction(b) {
         prod.recent.every(isItem) &&
         new Set(prod.recent).size === prod.recent.length
       );
-    case 'garden':
+    case 'garden': {
+      // v0.65.0: Zauberbeet – Samen im Vorrat (nur, wenn einer wächst; das
+      // Beet fasst ab Stufe 2 so viele, wie die Stufe sagt) und was es gerade
+      // aus der geernteten Pflanze macht
+      const seeds = magic >= 1 && p.magic ? Math.max(1, magic) : 1;
+      const queueOk =
+        Array.isArray(prod.queue) &&
+        prod.queue.every((t) => Boolean(p.crops[t])) &&
+        (prod.crop ? 1 : 0) + prod.queue.length <= seeds &&
+        (prod.crop !== null || prod.queue.length === 0);
+      const makingOk =
+        isValidStack(prod.out) &&
+        isCount(prod.remaining) &&
+        isNum(prod.work) &&
+        prod.work >= 0 &&
+        (prod.making === null ? prod.remaining === 0 : Object.values(p.magic?.outputs ?? {}).includes(prod.making) && prod.remaining > 0 && prod.remaining <= p.magic.amount);
+      if (!queueOk || !makingOk) return false;
       // v0.16.0: leer (crop null, timer 0) oder ein Samen, der wächst
       if (prod.crop === null) return prod.timer === 0;
       return typeof prod.crop === 'string' && Boolean(p.crops[prod.crop]) && isNum(prod.timer) && prod.timer >= 0 && prod.timer <= p.crops[prod.crop].time;
+    }
     default:
       return true;
   }
@@ -581,6 +618,9 @@ export function isValidState(s) {
   if (!isValidPlayerName(s.playerName)) return false;
   // v0.52.0: Einführung (null = keine)
   if (!isValidTutorial(s.tutorial)) return false;
+  // v0.65.0: Techbaum des Magiers – je Element eine Stufe von 0 bis zur höchsten
+  if (!isObj(s.magic) || Object.keys(s.magic).length !== MAGIC_IDS.length) return false;
+  if (!MAGIC_IDS.every((id) => isCount(s.magic[id]) && s.magic[id] <= maxStage(id))) return false;
   // v0.13.0: Aufträge
   if (!isObj(s.quest) || !isCount(s.quest.index) || !isCount(s.quest.xp) || !isCount(s.xpTotal)) return false;
 
@@ -598,7 +638,9 @@ export function isValidState(s) {
     if (!isInt(b.x) || !isInt(b.y) || !isInt(b.rot) || b.rot < 0 || b.rot > 3) return false;
     if (b.id >= s.nextBuildingId) return false;
     if (b.paid !== undefined && !isValidCost(b.paid)) return false;
-    if (!isValidProduction(b)) return false;
+    // v0.65.0: die Stufe am Gebäude trägt syncMagic beim Laden neu ein
+    if (b.magic !== undefined && !(isInt(b.magic) && b.magic >= 1 && b.magic <= 3)) return false;
+    if (!isValidProduction(b, magicOfType(s, b.type))) return false;
     ids.add(b.id);
   }
 

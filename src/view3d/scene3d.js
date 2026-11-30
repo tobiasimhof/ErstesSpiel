@@ -274,6 +274,9 @@ function signFace(building) {
   const face = buildingFace(building);
   if (face.kind === 'garden') {
     const crop = gardenCrop(building);
+    // v0.65.0: Das Zauberbeet zeigt, was es gerade aufs Band schickt
+    const making = building.prod?.making;
+    if (!crop && making) return { ...face, item: making, ring: building.prod.remaining / productionOf(building.type).magic.amount, ringKind: 'supply' };
     return { ...face, item: crop?.plant ?? null, ring: crop ? growth(building) : null, ringKind: 'supply' };
   }
   return face;
@@ -420,8 +423,9 @@ export function createScene3d({ lib }) {
   scene.add(portRoot);
   let buildingsVersion = 0;
 
+  // v0.65.0: mit der Stufe des Zaubers – ein Zauberbeet bekommt einen Ausgang (Pfeil)
   function buildingKey(b) {
-    return `${b.type}|${b.x}|${b.y}|${b.rot ?? 0}`;
+    return `${b.type}|${b.x}|${b.y}|${b.rot ?? 0}|${b.magic ?? 0}`;
   }
 
   function makeView(b) {

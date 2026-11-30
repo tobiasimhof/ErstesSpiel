@@ -169,6 +169,17 @@ button.danger {
   font-size: 18px;
 }
 
+/* v0.65.0: Knopf „✨“ (Zauberturm) neben dem Laden-Level, ab Level 20 */
+#btn-magic {
+  width: 40px;
+  padding: 0;
+  font-size: 18px;
+}
+
+#btn-magic[hidden] {
+  display: none;
+}
+
 .hud-speed {
   padding: 2px 8px;
   border-radius: 999px;
@@ -2255,6 +2266,46 @@ button.quest-skip:active {
    Kacheln mit Kosten und dem, was sie herstellen. */
 .modal-box.catalog-box {
   width: min(1040px, 100%);
+}
+
+/* v0.65.0: Zauberturm – breiter, zwei Karten nebeneinander, Warenzeilen kompakt */
+.modal-box.magic-box {
+  width: min(900px, 100%);
+}
+
+.magic-cards {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.magic-card .goal-row {
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.magic-card .goal-mark {
+  font-size: 15px;
+}
+
+.magic-card .goal-count {
+  white-space: nowrap;
+}
+
+.magic-what,
+.magic-now {
+  font-size: 14px;
+}
+
+.magic-next {
+  font-weight: 700;
+}
+
+.magic-card button {
+  min-height: 40px;
+  font-weight: 700;
+}
+
+.magic-done {
+  opacity: 0.85;
 }
 
 .catalog-body {

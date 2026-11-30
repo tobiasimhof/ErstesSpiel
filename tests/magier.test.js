@@ -210,7 +210,7 @@ test('Abreißen gibt die Holzkohle zurück – auch die eines angefangenen Trank
 // ---------- Spielstand und Willkommen zurück ----------
 
 test(`Spielstand-Format ${SAVE_VERSION}: die Holzkohle im Feuerfach bleibt; nur Kessel haben ein Feuerfach`, () => {
-  assert.equal(SAVE_VERSION, 21);
+  assert.ok(SAVE_VERSION >= 21); // v0.65.0: Format 22 (Techbaum des Magiers)
   const state = levelGame(15);
   const k = kessel(state);
   state.storage.holzkohle = 42;

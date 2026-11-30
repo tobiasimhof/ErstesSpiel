@@ -27,6 +27,9 @@
 //              kommt ins Laden-Lager). Säen und Ernten sind zwei Schritte.
 //              Kein Anschluss ans Band. Im Beet wächst jede Pflanze: crops
 //              sagt, welcher Samen welche Pflanze in welcher Zeit ergibt.
+//              v0.65.0: magic – das Zauberbeet (Pflanzen-Zauber, data/magic.js)
+//              bekommt die Anschlüsse magicPorts und verarbeitet die reife
+//              Pflanze selbst wie die Erntebank (outputs, amount, duration).
 // Alle Zahlen sind Platzhalter. Maschinen sind 2 × 2 (docs/SPIEL.md, Abschnitt 6).
 // color: Farbe auf der Karte. v0.21.0 (Tobias, Chat 16): Seit die Karte statt
 //        des Gebäudebildes das Produkt zeigt, haben alle Gebäude eines Reiters
@@ -43,6 +46,9 @@ export const TAB_COLORS = {
   // v0.63.0: Bereich „Zauberei“ (violett) für die Maschinen des Magiers
   zauberei: '#6a4c93',
 };
+
+// v0.65.0: Was aus einer Pflanze wird – in der Erntebank und im Zauberbeet
+const HARVEST = { flachspflanze: 'flachsfaser', ringelblume: 'ringelbluete', schafgarbe: 'schafgarbenbluete', kamille: 'kamillenbluete', farn: 'farnwedel' };
 
 export const BUILDINGS = {
   holzfaeller: {
@@ -185,6 +191,10 @@ export const BUILDINGS = {
     color: TAB_COLORS.kraeuter,
     tip: 'Säen, warten, bis die Pflanze reif ist (🌾), dann ernten – sie kommt ins Laden-Lager. Kein Anschluss ans Band.',
     ports: [],
+    // v0.65.0 (Tobias, Chat 34: „dass die Beete nachdem wachsen, wie eine
+    // Erntebank fungieren“): Zauberbeet – Ausgang an derselben Stelle wie bei der Erntebank
+    magicPorts: [{ kind: 'out', x: 1, y: 0, side: 'E' }],
+    magicTip: 'Zauberbeet: Liegt am orangen Pfeil ein Band, verarbeitet es die reife Pflanze selbst (wie die Erntebank) und schickt die Waren aufs Band. Ohne Band erntest du von Hand.',
     // v0.17.0: Ringelblumen wachsen im selben Beet, im gleichen Takt (Tobias)
     production: {
       kind: 'garden',
@@ -198,6 +208,8 @@ export const BUILDINGS = {
         // v0.59.0: Level 18 – der Farn auch (Farnsporen statt Samen)
         farnsporen: { plant: 'farn', time: 1800 },
       },
+      // v0.65.0: Zauberbeet – 1 Pflanze → 50 Stück in 10 Minuten, wie die Erntebank
+      magic: { outputs: HARVEST, amount: 50, duration: 600 },
     },
   },
   // v0.17.0 (Tobias): ein Gerät für alle Pflanzen – deshalb heißt die
@@ -213,8 +225,8 @@ export const BUILDINGS = {
     ports: [{ kind: 'out', x: 1, y: 0, side: 'E' }],
     production: {
       kind: 'source',
-      // v0.59.0: dazu der Farn (Level 18)
-      inputs: { flachspflanze: 'flachsfaser', ringelblume: 'ringelbluete', schafgarbe: 'schafgarbenbluete', kamille: 'kamillenbluete', farn: 'farnwedel' },
+      // v0.59.0: dazu der Farn (Level 18); v0.65.0: dieselbe Liste wie das Zauberbeet
+      inputs: HARVEST,
       amount: 50,
       duration: 600,
       capacity: 3,

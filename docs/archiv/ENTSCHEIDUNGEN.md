@@ -461,3 +461,5 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 30.11.2026 | Mehr Fläche ab Level 20: je Seite ein 5. Streifen für 25.000 Gold (bis 62 × 54); wer schon auf Level 20 ist, bekommt sie beim Öffnen mit einer Schriftrolle | Tobias (Chat 35): „die 25.000 passen so“ |
 | 30.11.2026 | Zauberbeet wie im Entwurf v0.63.2 (Stufe 1: alle Beete arbeiten wie eine Erntebank mit Ausgang; Stufe 2 und 3: 2 bzw. 3 Samen Vorrat) | Tobias (Chat 35): „zauberbeet hast du auch richtig verstanden“ |
 | 30.11.2026 | Reihenfolge: erst die Fläche (v0.64.0), dann der Techbaum (v0.65.0) | Tobias (Chat 35): „reihenfolge passt für mich auch“ |
+| 30.11.2026 | Keine Version zum schnelleren Zeichnen nötig: der Belastungstest auf 62 × 54 läuft auf dem Tablet mit 60 Bilder/s | Tobias (Chat 35): „Ich hatte bei beidem 60 fps und konnte auch ruckelfrei sachen verschieben“ |
+| 30.11.2026 | Techbaum umgesetzt (v0.65.0): Zauberbeet erntet selbst nur mit Band oder Maschine am Ausgang, sonst von Hand; der nächste Samen wächst sofort, während es die 50 Stück macht | Claude, nach dem Entwurf v0.63.2 („Reife Pflanzen von Hand ernten geht weiterhin“) |
