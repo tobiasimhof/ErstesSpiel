@@ -23,7 +23,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
 **Geprüft:**
 - `npm test`: 539 Prüfungen bestanden.
-- Browser-Test: PRUEFUNG_LAEUFT
+- Browser-Test (parallel, 27 Minuten): 1.497 Prüfungen bestanden (Durchspielen Handy 593, Tablet 584; 3D je 110; Einführung 100). Screenshots angesehen: Kunstschreinerei (Holzhaus, Drechselbank, Standuhr) und Elixierküche (violetter Turm, Tisch mit Schale und Fläschchen), Zauberkessel mit violettem Dach, Katalog „Zauberei“, Infofenster der Elixierküche, alle 62 Waren auf dem Band.
 
 ### v0.62.0 – Leiste ohne „Zuletzt gebaut“, Laden-Lager bis 3.000 (29.11.2026)
 
