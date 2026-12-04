@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.1 – Rückmeldung zum Techbaum, Vorschläge Tagesauftrag, Stein-Rohstoff und App (nur Doku) |
+| **Aktuelle Version** | v0.65.2 – Antworten zu Tagesauftrag und Ton; Frage: Grafik und Oberfläche aufs nächste Level? (nur Doku) |
 | **Phase** | Design und Grafik vorerst abgeschlossen (Tobias, Chat 30); M2 – Produktionsketten: Level 1–20 im Spiel; ab Level 19 wird alles gemischt |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias wählt** (Vorschläge aus Chat 36 in `PLAENE.md`): Reihenfolge – Claudes Empfehlung: 1. Tagesauftrag ab Level 10, 2. Web-App (Stufe 1 zur App), 3. Level 21 mit neuem Stein-Rohstoff (A Ton, B Kalk, C Salz); dazu die Fragen zum Tagesauftrag. Danach der Entwurf. |
+| **Nächster Schritt** | **Tobias entscheidet** (Chat 36, `PLAENE.md`): Claudes Empfehlung – 1. Entwurf Tagesauftrag (v0.66.0), 2. Durchsicht von Grafik und Oberfläche mit Bildern und den Meinungen der Tester, 3. dann Level 21 „Ton“ und Feinschliff im Wechsel. Dazu: Was stört ihn am meisten, welches Spiel ist Vorbild fürs Aussehen? |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -26,7 +26,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
 - **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0).
-1. **Nach Level 20** (Chat 36, `PLAENE.md`): Tagesauftrag ab Level 10; Level 21 mit neuem Stein-Rohstoff für Zwischenprodukte; App in 3 Stufen; weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+1. **Nach Level 20** (Chat 36, `PLAENE.md`): Tagesauftrag ab Level 10 (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); Level 21 mit Ton (A); Grafik und Oberfläche aufs nächste Level (Vorschlag); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -54,23 +54,22 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
 16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 120) – die größte Welt (62 × 54, seit v0.64.0) passt aufs Tablet und knapp aufs Handy. **Belastungstest** jetzt auf dieser Fläche (270 Gebäude, etwa 1.400 Zeichenaufrufe herausgezoomt): auf dem Tablet heraus und nah 60 Bilder/s, Verschieben ruckelfrei (Tobias, Chat 35).
 17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Fenster „übersichtlich“, Wirkung passt (Tobias, Chat 36); die Kosten prüft er noch. Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt.
-18. **App** (Chat 36): ohne Neuschreiben in 3 Stufen – Web-App (Startbildschirm, ohne Internet), Android-App (Capacitor, APK von GitHub), Stores (Google 25 $ einmal und 12 Tester × 14 Tage; Apple 99 $ im Jahr und ein Mac). Vorher: Titel, Test-Knopf, Datenschutz.
+18. **App** (Chat 36): vorerst nichts umsetzen (Tobias wollte sich nur informieren; Ziel ist das echte „Spiel aus dem Playstore“-Gefühl, die Web-App „aktuell Quatsch“). Weg ohne Neuschreiben: Android-App (Capacitor), Stores (Google 25 $ und 12 Tester × 14 Tage; Apple 99 $ im Jahr).
 
 ## Die letzten 3 Arbeitsschritte
+
+### v0.65.2 – Antworten Tagesauftrag und Ton, Frage nach Grafik (04.12.2026, nur Doku)
+
+- **Tobias (Chat 36):** Tagesauftrag mit 2 Waren („Stelle 20 Mörser her und 20 XY“), Gold mit Aufschlag, kein Tauschen; Ton (A) „sehr gut“; App vorerst nicht. Frage: Grafik und Oberfläche jetzt aufs nächste Level, „weil die weiteren level sind ja dann nur noch Logik“?
+- **Claude:** ja, aber im Wechsel mit Inhalten und nach einer Durchsicht (`PLAENE.md`). **Offen:** Reihenfolge, Vorbild fürs Aussehen.
 
 ### v0.65.1 – Rückmeldung Techbaum, Tagesauftrag, Stein, App (04.12.2026, nur Doku)
 
 - **Tobias (Chat 36):** Fenster „übersichtlich“, Wirkung passt, Kosten noch offen; Level 20 abgeschlossen, Link geteilt. Tagesauftrag ab etwa Level 10 („Anreiz, seine Fabrik umzubauen“); Stein mit neuem Rohstoff für Zwischenprodukte; weitere Zauber später. Frage: Wie wird das Spiel eine App?
-- **Claude:** Vorschläge in `PLAENE.md` – Tagesauftrag (3 Fragen), Stein-Rohstoff als Level 21 (A Ton empfohlen, B Kalk, C Salz), App in 3 Stufen ohne Neuschreiben. **Offen:** Reihenfolge und Antworten.
+- **Claude:** Vorschläge in `PLAENE.md` – Tagesauftrag, Stein-Rohstoff als Level 21 (A Ton, B Kalk, C Salz), App in 3 Stufen ohne Neuschreiben; beantwortet in v0.65.2.
 
 ### v0.65.0 – Techbaum des Magiers „✨ Zauberturm“ (30.11.2026)
 
 - **Warum (Tobias, Chat 34/35):** ein Knopf statt eines Gebäudes, 4 Elemente, mit Waren bezahlt, Vorrat 3 → 6, Beete „wie eine Erntebank“; Antworten zur 2. Fassung: „zauberbeet hast du auch richtig verstanden“.
 - **Umgesetzt:** Knopf „✨“ ab Level 20, Fenster mit 4 Karten; Holz (mit Ofen), Stein, Eisen: Vorrat 4 / 5 / 6; Pflanzen: Zauberbeete mit Ausgang (erntet selbst aufs Band, 50 Stück in 10 min), 2 bzw. 3 Samen, Erntebank 4 / 5 / 6; Spielstand-Format 22.
 - **Tobias (Chat 36):** Fenster und Wirkung passen; Kosten noch offen.
-
-### v0.64.0 – mehr Fläche ab Level 20 (30.11.2026)
-
-- **Warum (Tobias, Chat 34/35):** „so langsam wird es ziemlich eng in der Produktion“; zur 2. Fassung: „die 25.000 passen so“, Zauberbeet richtig verstanden, „reihenfolge passt“.
-- **Umgesetzt:** je Seite ein 5. Streifen ab Level 20 für 25.000 Gold (bis 62 × 54); wer schon auf Level 20 ist, bekommt die Fläche beim Öffnen mit Schriftrolle „Neuigkeiten“; Herauszoomen bis 120; Belastungstest auf 62 × 54 (90 Straßen).
-- **Tobias (mit Bild, Belastungstest ganz herausgezoomt):** „Ich hatte bei beidem 60 fps und konnte auch ruckelfrei sachen verschieben.“
