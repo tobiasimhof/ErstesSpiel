@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.1 – Rückmeldung zum Techbaum, Vorschläge Tagesauftrag, Stein-Rohstoff und App (04.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Rückmeldung aus Chat 36 festhalten (Regel „Nichts darf verloren gehen“) und Vorschläge für die Zeit nach Level 20 aufschreiben; Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Was gilt zum Techbaum? → Fenster übersichtlich, Wirkung passt, Kosten noch offen; Tobias hat Level 20 abgeschlossen.
+- Ab wann der Tagesauftrag? → Tobias: ab einem bestimmten Level, z. B. 10. Claudes Richtung und 3 Fragen in `PLAENE.md`.
+- Welcher neue Rohstoff für „Stein“? → Vorschläge A Ton (Empfehlung), B Kalkstein, C Salz, als Level 21.
+- Wie wird das Spiel eine App? → Ohne Neuschreiben in 3 Stufen (Web-App, Android-App mit Capacitor, App-Stores). Geprüft: Das Spiel hat schon eine `manifest.webmanifest` (in `index.html` eingebunden), aber keinen Service Worker. Store-Regeln nachgeschlagen: Google Play 25 $ einmalig und für neue private Konten ein geschlossener Test mit mindestens 12 Testern über 14 Tage; Apple 99 $ im Jahr.
+
+**Gemacht:**
+- `STAND.md` (Status, Fabrik, nächste Schritte, offene Fragen 17 und 18, Arbeitsschritt; gekürzt, um unter 10.000 Byte zu bleiben), `SPIEL.md` (Fabrik: Level 20 abgeschlossen), `AUSBLICK.md` (Level 21?, Tagesauftrag ab Level 10), `PLAENE.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.65.1.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert; kein Browser-Test nötig).
+
 ### v0.65.0 – Techbaum des Magiers „✨ Zauberturm“ (30.11.2026)
 
 **Vorgenommen:**

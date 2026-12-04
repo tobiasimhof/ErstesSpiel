@@ -17,7 +17,7 @@
 
 ## 2. Ein Spiel in 3D
 
-- Es gibt **ein Spiel mit einem Spielstand**, in 3D (seit v0.54.0; Tobias, Chat 31: „das 3D game, das eigentliche Game geworden ist“). **Tobias' Fabrik:** Level 20 (Chat 34).
+- Es gibt **ein Spiel mit einem Spielstand**, in 3D (Tobias, Chat 31: „das 3D game, das eigentliche Game geworden ist“). **Tobias' Fabrik:** Level 20 abgeschlossen (Chat 36).
 - Die frühere 2D-Welt (Draufsicht mit Platzhalter-Grafik und eigenem Spielstand) ist entfernt; ihr alter Spielstand liegt unberührt im Browser, alte Links mit `?ansicht=2d` öffnen einfach das Spiel.
 
 ## 3. Kernschleife und Zeit
