@@ -61,6 +61,46 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Vorschläge nach Level 20: Tagesauftrag, neuer Stein-Rohstoff, Weg zur App (Chat 36, v0.65.1; noch nichts entschieden)
+
+**Tobias (Chat 36):** „Alles klar, danke. Das Fenster ist übersichtlich und ich konnte auch schon die Schmelzhütte verzaubern und bin gerade dabei die Beete zu Zauberbeete am machen. Ich hab den Link zu meinem Spiel auch schon geteilt und warte auf einige Meinungen. Die Wirkung von passt auch. Zauberbeete und mehr Vorrat sind in diesem Stadium denke ich der richtige Schritt. Zu den Kosten kann ich bisher noch nichts sagen. Ich hatte in den letzten Tagen viel mit der Uni zu tun, deswegen war ich nicht mehr so dabei bei der Entwicklung, aber ich hab level 20 abgeschlossen. Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen. Die Tagesaufträge finde ich auch sehr gut, weil es dadurch noch einen weiteren Anreiz gibt, seine Fabrik umzubauen, um genau diese Sachen herzustellen. Ich denke, es ist sinnvoll die tagesaufträge ab einem bestimmten level einzuführen z.b. Level 10, wenn man schon eine gute Produktion hat und flexibel ist mit umbauen und Gold. Die Stein Gebäude sind richtig, weil wir bisher nur 3 davon haben und von den anderen mind. 4 außer die zauberei, aber damit haben wir gerade ja erst begonnen. Weitere Zauber können wir gerne erstmal hinten anstellen, aber sind eine gute Idee, um das ganze noch weiter zu vertiefen. Bei den Steingebäude hatte ich evtl. daran gedacht wieder einen neuen Rohstoff einzuführen, damit man damit mehr Varität reinbekommt und nochmal neue Zwischenprodukte bekommt statt Endprodukte. Ich hatte mir in den vergangen Tage auch die Frage gestellt wie wir dieses Spiel vom Browser in eine App bekommen, also wie wir das ganze so "umprogrammieren" dass wir eine App starten können und nicht den Browser, weil wir mit den ersten 20 level und dem zauberer jetzt am ende eigentlich schon einen soliden Prototypen haben“
+
+**Heute:** Level 20 ist das höchste Level; wer alle Aufträge abgegeben hat, liest im Level-Fenster „Level 21 kommt mit dem nächsten Techbaum“. Gebäude je Bereich: Holz 5, Stein 3 (Steinbruch, Steinmetz, Kräutermühle), Eisen 4, Erde 4, Werkstatt 4, Zauberei 2.
+
+#### 1. Tagesauftrag ab Level 10 (Richtung; der Entwurf folgt nach den Antworten)
+
+- **Ab Level 10** (Tobias); wer schon darüber ist, bekommt ihn sofort.
+- **Jeden Tag ein Auftrag** neben dem normalen Auftrag im Level-Fenster: eine Ware, die man auf seinem Level herstellen kann, in kleiner Menge wie bei den Level-Aufträgen (etwa 5–20 Stück, je nach Wert).
+- **Belohnung:** Gold mit Aufschlag (Vorschlag: der doppelte Warenwert) – nur ein Bonus, keine Strafe. Wer ihn nicht schafft, bekommt am nächsten Tag einen neuen.
+- **Neuer Auftrag** jeden Tag um Mitternacht (Uhrzeit des Geräts).
+- **Fragen:** (1) Welche Waren: alles, was man auf seinem Level herstellen kann, ohne Rohstoffe und Grundteile (Blöcke, Platten, Stäbe, Barren) – passt das? (2) Belohnung nur Gold oder manchmal etwas anderes (Rohstoff, Samen)? (3) Einmal am Tag tauschen, wenn einem die Ware gar nicht passt?
+
+#### 2. Neuer Rohstoff für den Bereich „Stein“ – als Level 21
+
+Tobias möchte Zwischenprodukte statt Endprodukte, also Waren, die in vielen Straßen weiterverarbeitet werden.
+
+- **A – Ton (Empfehlung):** Tonerde beim Händler; neues Rohstoff-Gebäude **Tongrube** (1 Tonerde → 200 Tonklumpen) und neue Maschine **Töpferei** mit Ziegeln, Schmelztiegeln und Salbentöpfchen (Namen Platzhalter). Daraus Zwischenprodukte für alle Bereiche: **Ziegel** als Baumaterial (z. B. für die nächsten Gebäude), **Schmelztiegel** für **Stahl** (Idee aus dem Ausblick: Eisen + Holzkohle im Tiegel), **Salbentöpfchen** für **Salben** (Kräuter). Stein hätte dann 5 Gebäude. Ob Ton gebrannt wird (vielleicht im Ofen – alte Maschine, neue Aufgabe), klärt der Entwurf.
+- **B – Kalkstein:** Kalkbruch → Kalk (im Ofen gebrannt) → Mörtel (Kalk + Sand). Vor allem Baumaterial, wenig Abwechslung.
+- **C – Salz:** Salzstollen → Steinsalz → Salz (Kräutermühle) → Badesalz, Heilsalz. Vor allem für Kräuter und Tränke, kaum für Werkzeuge.
+- **Frage:** A, B, C oder eine eigene Idee? Als Level 21 mit eigener Geschichte, Aufträgen und Aufstieg (eigener Entwurf)?
+
+#### 3. Weg zur App
+
+- **Kein Neuschreiben:** Das Spiel ist mit Web-Technik gebaut (HTML, JavaScript, three.js); genau die läuft in einer App-Hülle weiter. Ein Umstieg auf eine Spiel-Engine hieße: alles neu, Monate ohne neuen Inhalt. Der Belastungstest zeigt 60 Bilder/s auf dem Tablet.
+- **Stufe 1 – Web-App (kostenlos, eine kleine Version):** Schon heute kann man in Chrome über ⋮ → „Zum Startbildschirm hinzufügen“ bzw. „App installieren“ ein eigenes Symbol anlegen – das Spiel hat seit früh eine `manifest.webmanifest` (Name, Symbol, Vollbild, Querformat). Es fehlen ein **Service Worker** (das Spiel startet auch ohne Internet und lädt schneller) und ein Hinweis „📲 Als App installieren“ im Menü. Der Spielstand bleibt, weil Chrome und die Web-App denselben Speicher nutzen. Hilft auch den Leuten, denen Tobias den Link geschickt hat.
+- **Stufe 2 – Android-App (APK) mit Capacitor:** packt die Spieldateien in eine echte App. GitHub baut sie nach jedem Merge von selbst (wie heute die Live-Seite); Tobias lädt die APK herunter und installiert sie (Installieren aus unbekannten Quellen erlauben), kostenlos. Anpassungen: Sichern und Laden als Datei, Zurück-Taste, Vollbild-Knopf. Die App hat einen eigenen Speicher: Die Fabrik zieht einmal über „Sichern“ und „Laden“ um. Die Browser-Version bleibt live.
+- **Stufe 3 – App-Stores:** Google Play: 25 $ einmalig; neue private Entwicklerkonten müssen vor der Veröffentlichung einen geschlossenen Test mit mindestens 12 Testern über 14 Tage am Stück machen (die Leute, die jetzt testen, könnten das sein); dazu Store-Eintrag (Name, Bilder, Beschreibung) und Datenschutzerklärung. Apple (iPhone, iPad): 99 $ im Jahr, Bauen braucht einen Mac oder einen Bau-Dienst in der Cloud, Apple prüft jede Version.
+- **Vorher klären:** Titel des Spiels (offene Frage 15), Test-Knopf entfernen (`QUEST_TEST_SKIP`), der Spielstand liegt nur auf dem Gerät (Server erst in M5), Lizenzen passen (Kenney CC0, three.js MIT). Im Fahrplan steht die App als M7 nach Online und Clans – vorziehen?
+- **Empfehlung:** Stufe 1 bald als kleine Version; Stufe 2, wenn Tobias das Spiel als App auf dem Tablet haben möchte; Stufe 3, wenn Titel und v1.0 näher rücken.
+
+#### 4. Reihenfolge – Claudes Vorschlag
+
+1. **v0.66.0 Tagesauftrag ab Level 10** – Tobias hat Level 20 abgeschlossen und bekommt so sofort jeden Tag etwas Neues.
+2. **Web-App (Stufe 1)** – klein, hilft den Testern.
+3. **Level 21 mit dem neuen Stein-Rohstoff** – eigener Entwurf, sobald A, B oder C gewählt ist.
+
+Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt (Tobias). Die Kosten des Techbaums prüft Tobias weiter.
+
 ### Entwurf v0.64.0 / v0.65.0 – mehr Fläche ab Level 20, Techbaum des Magiers mit Zauberbeet (2. Fassung; Chat 34, v0.63.2; angenommen in Chat 35 – umgesetzt in v0.64.0 und v0.65.0)
 
 **Tobias' Antworten (Chat 34, zur 1. Fassung unten):** „Vielen Dank. Ich bin direkt in Level 20 rein gestartet. WIr sollten auch überlegen, ob wir zusätzlich zu level 20 nochmal neue felder aufmachen, damit das Spielfeld nochmal größer wird, weil so langsam wird es ziemlich eng in der Produktion. 1. Ja können wir so machen. 2. Die waren passen erstmal. 3. Der Ofen gehört zum Holz und ich finde die Beete könnte man so verbessern, dass die beete automatisch zu einer erntebank werden bzw. dass die Beete nachdem wachsen, wie eine Erntebank fungieren. So kann man Platz sparen und kann auch die Pflanzen intelligent weiter verbessern. 4. Verbesserte Gebäude müssen eigentlich gar nicht schimmern.“
