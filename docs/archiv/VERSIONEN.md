@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.2 – Antworten zu Tagesauftrag und Ton; Frage: Grafik und Oberfläche aufs nächste Level? (04.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten aus Chat 36 festhalten und seine Frage nach Grafik und Oberfläche beantworten; Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie sieht der Tagesauftrag aus? → 2 Waren aus allen, z. B. 20 Mörser + 20 andere; Gold mit Aufschlag; kein Tauschen; ab Level 10. Entwurf v0.66.0 folgt.
+- Welcher Stein-Rohstoff? → A Ton (Tobias: „Idee A passt“).
+- App jetzt? → Nein, Tobias wollte sich nur informieren; Ziel ist das echte Play-Store-Gefühl, nicht die Web-App.
+- Jetzt Grafik und Oberfläche aufs nächste Level? → Claude: ja, im Wechsel mit Inhalten, nach einer Durchsicht mit Bildern; Einschätzung, Reihenfolge und 3 Fragen in `PLAENE.md`.
+
+**Gemacht:**
+- `STAND.md` (Status, nächste Schritte, offene Frage 18, Arbeitsschritt; v0.64.0 fällt weg), `AUSBLICK.md` (Level 21 Ton, Tagesauftrag), `PLAENE.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.65.2.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.65.1 – Rückmeldung zum Techbaum, Vorschläge Tagesauftrag, Stein-Rohstoff und App (04.12.2026, nur Doku)
 
 **Vorgenommen:**
