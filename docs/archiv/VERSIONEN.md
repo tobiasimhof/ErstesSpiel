@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.4 – Zielbild angenommen; Entwurf Paket 1 „Klang und Musik“ mit Einkaufsliste (04.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten zur Durchsicht festhalten und den Entwurf für Paket 1 schreiben, damit er gezielt nach Musik und Geräuschen suchen kann. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wo gibt es passende, frei nutzbare Klänge? → Websuche: Kenney „Music Jingles“ (85 Dateien) und „RPG Audio“ (50 Dateien), beide CC0; auf OpenGameArt mittelalterliche CC0-Stücke von RandomMind (z. B. „Medieval: The Bard's Tale“, Laute, friedlich) und die Sammlung „CC0 – Calm / Relaxing Music“ (je Stück die Lizenz prüfen, einige sind CC-BY); Freesound mit CC0-Filter; Pixabay Music (eigene Lizenz: für Spiele erlaubt, ohne Namensnennung, aber kein Weitergeben als Musikdatei); Sonniss-Pakete (lizenzfrei, aber nicht unverändert weitergeben).
+- Was heißt das für uns? → Das Projekt auf GitHub ist öffentlich (geprüft), die Dateien liegen dort offen – darum CC0 zuerst, CC-BY mit „Mitwirkende“, nichts mit „NC“.
+- Kann Claude die Dateien vorbereiten? → Ja: `ffmpeg` ist in der Arbeitsumgebung vorhanden (kürzen, Lautstärke angleichen, umwandeln); hören kann Claude nicht, darum entscheidet Tobias nach dem Probehören.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf v0.66.0, Einkaufsliste), `STAND.md` (Status, nächster Schritt, Arbeitsschritt; v0.65.0 fällt weg), `AUSBLICK.md` (Bewohner als Lehrmeister), `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.65.4.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.65.3 – Durchsicht Grafik und Oberfläche: IST, SOLL, Weg (04.12.2026, nur Doku)
 
 **Vorgenommen:**
