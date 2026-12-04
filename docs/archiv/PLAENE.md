@@ -61,7 +61,49 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Durchsicht Grafik und Oberfläche – IST, SOLL und Weg (Chat 36, v0.65.3; Reihenfolge offen)
+### Entwurf v0.66.0 – Paket 1 „Klang und Musik“ mit Einkaufsliste; Antworten zur Durchsicht (Chat 36, v0.65.4; Tobias sucht Pakete, 3 Fragen offen)
+
+**Tobias (Chat 36):** „1. Die Idee passt ganz gut. So hatte ich mir das auch vorgestellt, dass man ein neues Dorf gründet und mit den Bewohnern quasi das Industriegebiet erstellt, indem die Bewohner einem zeigen, wie man gewisse Dinge macht und das man dadurch dann seine Produktion vergrößert z.b. Handwerker XY zeigt dir wie man aus Holzblöcken, Stäbe und Bretter macht. 2. Die Reihenfolge passt, aber ich muss dann erst nach neuen Paketen suchen. 3. Ruhig und gemütlich passt sehr gut. Ich finde es sollte nicht so aufdringlich sein, sondern eher leise im Hintergrund laufen. Meistens stellt man die Musik ja eh aus bei solchen Games, weil man z.b. in der Vorlesung oder im Zug/Bus spielt. 4. Ich finde Töne bei Buttons immer nervig, dass kann ruhig still sein“
+
+**Damit gilt:**
+- **Zielbild angenommen:** „ein gemütliches Dorf am Fluss, in dem eine Fabrik summt“ – man gründet ein neues Dorf und baut mit den Bewohnern das Industriegebiet auf.
+- **Neue Idee (Tobias): Bewohner als Lehrmeister.** Die Bewohner zeigen einem, wie man etwas herstellt, und dadurch wächst die Produktion – z. B. „Handwerker XY zeigt dir, wie man aus Holzblöcken Stäbe und Bretter macht“. Heute meldet Hildes Brief beim Aufstieg „Neu: Sägewerk …“. Passt zu Paket 6 (Bewohner mit Gesicht): Beim Aufstieg stellt sich der Lehrmeister vor und zeigt das neue Gebäude. Eigener Entwurf, wenn Paket 6 dran ist.
+- **Reihenfolge angenommen:** 1. Klang und Musik, 2. Welt, 3. Rückmeldung, 4. Schrift und Symbole; dazwischen Level 21 „Ton“. Tobias sucht zuerst die Pakete.
+- **Musik:** ruhig und gemütlich, leise im Hintergrund, nicht aufdringlich – oft spielt man ohne Ton (Vorlesung, Zug, Bus).
+- **Knöpfe:** still.
+
+#### Was sich im Spiel ändert (v0.66.0, sobald die Dateien da sind)
+
+- **Knöpfe und Reiter still:** Die beiden Klicks fallen weg.
+- **Musik:** einige ruhige Stücke (Laute, Flöte, Harfe) im Wechsel, leise, mit **Pausen dazwischen** (z. B. 1–3 Minuten Stille), damit sie nicht aufdringlich wird. Sie beginnt erst nach dem ersten Antippen (Regel der Browser) und wird beim Verlassen des Spiels leiser bzw. hält an.
+- **Umgebung, ganz leise:** Vögel und Wind über der Wiese; das Wasser kommt mit dem Fluss in Paket 2.
+- **Fabrik-Geräusche je nach Zoom:** Wer heranzoomt, hört die Gebäude in der Bildmitte, die gerade arbeiten (Säge, Hammer und Amboss, Meißel, Feuer, Brodeln im Kessel, Wasserrad) – je näher, desto lauter, höchstens 3–4 gleichzeitig; von weit weg nur ein leises Summen oder nichts.
+- **Wenige Ereignis-Klänge:** Fanfare beim Aufstieg, Münzen beim Abgeben eines Auftrags, ein dumpfes Holz-Plopp beim Bauen, Papier beim Aufrollen der Schriftrolle, ein Glitzern beim Verzaubern – nichts bei jedem Antippen.
+- **Fenster „🔊 Audio“:** zwei Regler mit an/aus – **Musik** und **Geräusche** (Umgebung, Fabrik, Ereignisse); gemerkt auf dem Gerät wie heute.
+- **„Mitwirkende“** im Menü: wer Musik, Klänge und Modelle gemacht hat (Kenney, three.js, Musiker) – nötig für Lizenzen mit Namensnennung und gut für den Play Store.
+- **Laden:** Die Musik lädt nach dem Start im Hintergrund, der Ladebildschirm wartet nicht darauf. Claude kürzt, gleicht die Lautstärke an und wandelt die Dateien in ein kleines Format um (MP3 oder OGG), damit das Spiel schnell bleibt.
+
+#### Einkaufsliste für Tobias
+
+| Was | Wie viel | Wo suchen (Beispiele) |
+|---|---|---|
+| **Musik:** ruhig, Laute, Flöte, Harfe, mittelalterlich, am besten als Schleife („loop“) | 3–5 Stücke | OpenGameArt: Stücke von RandomMind („Medieval: …“, z. B. „The Bard's Tale“, CC0, Laute, friedlich) und die Sammlung „CC0 – Calm / Relaxing Music“; Pixabay Music (eigene Lizenz, für Spiele erlaubt, ohne Namensnennung) |
+| **Fanfare / kurze Melodie** für den Aufstieg | 2–3 zur Auswahl | Kenney „Music Jingles“ (85 kurze Melodien, CC0) |
+| **Ereignisse:** Münzen, Papier, Holz, Glitzern | je 2–3 | Kenney „RPG Audio“ (50 Klänge, CC0: Münzen, Buch, Stoff, Metall …) |
+| **Umgebung:** Vögel auf der Wiese, leiser Wind, ein Bach oder Fluss | je 1–2, lang oder als Schleife | Freesound.org mit dem Filter „Creative Commons 0“; OpenGameArt „park ambiences“ (CC0, Fluss mit Vögeln) |
+| **Fabrik:** Säge, Hammer und Amboss, Meißel auf Stein, Feuer, Blubbern im Kessel, Wasserrad bzw. knarrendes Holz | je 1–2 | Freesound.org (Filter CC0); Kenney-Audiopakete |
+
+**Lizenzen (wichtig für den Play Store):** am besten **CC0** – frei, ohne Namensnennung. **CC-BY** geht auch, dann steht der Name unter „Mitwirkende“. **Nicht** nehmen: alles mit **„NC“** (nicht kommerziell) oder ohne klare Lizenz. Achtung: Das Projekt auf GitHub ist **öffentlich** – die Dateien liegen dort für alle sichtbar. Bei CC0 und CC-BY ist das kein Problem; bei Lizenzen, die das Weitergeben der Dateien selbst verbieten (Pixabay, Sonniss-Pakete), ist es eine Grauzone – darum CC0 zuerst. Je Datei den Link zur Seite merken (oder die Lizenzdatei mit hochladen).
+
+**Hochladen:** wie bei Kenneys Paketen auf GitHub in den Arbeitsbranch, in einen Ordner `upload-klang/` (ZIP oder einzelne Dateien). Lieber ein paar Stücke zu viel – Claude hört nicht selbst, misst aber Länge und Lautstärke, schneidet und stellt eine kleine Auswahl zum Probehören zusammen; Tobias entscheidet.
+
+#### Fragen an Tobias
+
+1. **Musik beim ersten Start:** an (leise) oder aus? Heute ist alles aus, bis man es einschaltet.
+2. **Pausen zwischen den Stücken** (Musik kommt und geht) – ja?
+3. **Ereignis-Klänge** (Aufstieg, Abgeben, Bauen, Schriftrolle, Verzaubern) leise ja – oder auch still? Und Fabrik-Geräusche beim Heranzoomen ja?
+
+### Durchsicht Grafik und Oberfläche – IST, SOLL und Weg (Chat 36, v0.65.3; beantwortet in v0.65.4: Zielbild und Reihenfolge angenommen – siehe oben)
 
 **Tobias (Chat 36):** „Den Tagesauftrag würde ich gerne noch nicht machen, weil ich da noch kein "richtiges Gefühl" für habe und das auch eigentlich später kommen soll und als Ergänzung zum weiteren Spielspass dienen sollte. Als erstes würde ich mir wünschen, dass du zuerst die Dursicht von Grafik und Oberfläche machst, damit wir mal einen guten IST-Zustand haben um zu wissen, wohin das SOLL soll und wie wir das erreichen können. Die Musik hab ich Stumm gemacht, weil die Klicks aus dem UI sich echt uncool und nervig anhören. Musik würde mir sehr gut gefallen. Aktuell hat das Spiel noch keine atmosphäre und ich habe immer beim anschauen von Youtube videos gespielt und hatte so Ton im hintergrund“
 

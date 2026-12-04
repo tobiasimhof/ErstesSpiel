@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.3 – Durchsicht Grafik und Oberfläche: IST, SOLL, Weg (nur Doku) |
+| **Aktuelle Version** | v0.65.4 – Zielbild angenommen; Entwurf Paket 1 „Klang und Musik“ mit Einkaufsliste (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias antwortet zur Durchsicht** (`PLAENE.md`, Bilder in `docs/archiv/bilder/durchsicht-v0.65.3/`): Zielbild „ein gemütliches Dorf am Fluss, in dem eine Fabrik summt“; Reihenfolge (Claude: 1. Klang und Musik, 2. Welt, 3. Rückmeldung, 4. Schrift und Symbole, dazwischen Level 21 „Ton“); welche Musik; Knöpfe still oder weich. Danach Entwurf Paket 1. |
+| **Nächster Schritt** | **Tobias sucht Musik und Geräusche** nach der Einkaufsliste (`PLAENE.md`, Entwurf v0.66.0: am besten CC0) und lädt sie in den Ordner `upload-klang/` im Arbeitsbranch; dazu 3 Fragen (Musik beim ersten Start an oder aus, Pausen zwischen den Stücken, Ereignis- und Fabrik-Geräusche). Dann v0.66.0 „Klang und Musik“. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.65.4 – Zielbild angenommen, Entwurf „Klang und Musik“ (04.12.2026, nur Doku)
+
+- **Tobias (Chat 36):** Zielbild passt – ein neues Dorf gründen, Bewohner zeigen, wie man etwas herstellt; Reihenfolge passt, er sucht erst Pakete; Musik ruhig, „leise im Hintergrund“; Knöpfe still.
+- **Claude:** Entwurf v0.66.0 und Einkaufsliste mit Lizenzregeln (CC0 zuerst; GitHub ist öffentlich) in `PLAENE.md`. **Offen:** Dateien, 3 Fragen.
+
 ### v0.65.3 – Durchsicht Grafik und Oberfläche (04.12.2026, nur Doku)
 
 - **Tobias (Chat 36):** Tagesauftrag noch nicht („kein richtiges Gefühl“, später als Ergänzung); erst die Durchsicht für einen IST-Zustand; die Klicks „uncool und nervig“, Musik „würde mir sehr gut gefallen“, „noch keine atmosphäre“.
@@ -67,9 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 36):** Tagesauftrag mit 2 Waren („Stelle 20 Mörser her und 20 XY“), Gold mit Aufschlag, kein Tauschen; Ton (A) „sehr gut“; App vorerst nicht. Frage: Grafik und Oberfläche jetzt aufs nächste Level, „weil die weiteren level sind ja dann nur noch Logik“?
 - **Claude:** ja, aber im Wechsel mit Inhalten und nach einer Durchsicht (`PLAENE.md`). **Offen:** Reihenfolge, Vorbild fürs Aussehen.
-
-### v0.65.0 – Techbaum des Magiers „✨ Zauberturm“ (30.11.2026)
-
-- **Warum (Tobias, Chat 34/35):** ein Knopf statt eines Gebäudes, 4 Elemente, mit Waren bezahlt, Vorrat 3 → 6, Beete „wie eine Erntebank“; Antworten zur 2. Fassung: „zauberbeet hast du auch richtig verstanden“.
-- **Umgesetzt:** Knopf „✨“ ab Level 20, Fenster mit 4 Karten; Holz (mit Ofen), Stein, Eisen: Vorrat 4 / 5 / 6; Pflanzen: Zauberbeete mit Ausgang (erntet selbst aufs Band, 50 Stück in 10 min), 2 bzw. 3 Samen, Erntebank 4 / 5 / 6; Spielstand-Format 22.
-- **Tobias (Chat 36):** Fenster und Wirkung passen; Kosten noch offen.
