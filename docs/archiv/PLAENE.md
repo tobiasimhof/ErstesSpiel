@@ -61,7 +61,69 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Antworten zu Tagesauftrag, Ton und App; Grafik und Oberfläche aufs nächste Level? (Chat 36, v0.65.2; Reihenfolge offen)
+### Durchsicht Grafik und Oberfläche – IST, SOLL und Weg (Chat 36, v0.65.3; Reihenfolge offen)
+
+**Tobias (Chat 36):** „Den Tagesauftrag würde ich gerne noch nicht machen, weil ich da noch kein "richtiges Gefühl" für habe und das auch eigentlich später kommen soll und als Ergänzung zum weiteren Spielspass dienen sollte. Als erstes würde ich mir wünschen, dass du zuerst die Dursicht von Grafik und Oberfläche machst, damit wir mal einen guten IST-Zustand haben um zu wissen, wohin das SOLL soll und wie wir das erreichen können. Die Musik hab ich Stumm gemacht, weil die Klicks aus dem UI sich echt uncool und nervig anhören. Musik würde mir sehr gut gefallen. Aktuell hat das Spiel noch keine atmosphäre und ich habe immer beim anschauen von Youtube videos gespielt und hatte so Ton im hintergrund“
+
+**Wie geprüft:** 53 Bilder des echten Spiels (v0.65.2) auf Tablet (1280 × 800) und Handy (844 × 390) im Querformat – ein neues Spiel vom Ladebildschirm bis zum ersten Aufstieg und die volle Fabrik auf Level 20 (Belastungstest) von weit bis ganz nah. 16 davon liegen als IST-Zustand zum späteren Vergleich in `docs/archiv/bilder/durchsicht-v0.65.3/` (Nummern unten in Klammern). „2 Bilder/s“ oben rechts auf den Level-20-Bildern kommt vom Testrechner ohne Grafikkarte, nicht vom Spiel.
+
+#### Was schon gut ist (bleibt)
+
+- **Ein durchgehender Stil:** Holz, helles Papier, grüne Hauptknöpfe, Eisenbeschläge – alles passt zusammen.
+- **Die Häuser von nah** (14): jedes Gebäude erkennbar, mit Erkennungszeichen und bewegten Teilen.
+- **Die Warenbilder:** einheitlich gezeichnet und gut lesbar (09, 16).
+- **Die Schriftrolle** mit Band und Siegel (03, 10): das spielerischste Element.
+- **Auf dem Handy passt alles,** die Schrift ist gut lesbar; auf dem Tablet 60 Bilder/s.
+
+#### IST – was unfertig wirkt
+
+**Atmosphäre und Klang**
+1. Keine Musik, keine Umgebungsgeräusche – nur zwei Klicks bei Knöpfen und Reitern, und die nerven (Tobias). Ohne Ton wirkt das Spiel leer; Tobias hat nebenher YouTube laufen lassen.
+
+**Die Welt**
+2. Der Boden ist eine glatte grüne Fläche mit Raster, innen und außen fast gleich (02, 12). Kein Fluss (obwohl der Ort „am Fluss“ liegt), keine Wege, kein Dorf, kein Himmel – es wirkt wie ein Spielbrett.
+3. Kein Leben: keine Bewohner, Karren oder Tiere; außer den Maschinen bewegt sich nichts.
+4. Der Start ist eine große leere Wiese mit einer Hütte und einem Tor (02) – der erste Eindruck ist leer.
+5. Auf Level 20 (13, 15): Die Bänder (breite Holzbretter mit Pfeilen) beherrschen das Bild, die Waren darauf sind winzig; über jedem Gebäude eine große runde Scheibe mit Ring, drei Punkten und Statuslicht – von nah verdecken sie die Häuser, alles wirkt unruhig.
+6. Der Ladebildschirm zeigt den Belastungstest – Reihen gleicher Häuser (01), nicht einladend.
+
+**Die Oberfläche**
+7. **Emojis als Symbole:** 🏭 (moderne Fabrik mit Schornsteinen), 🛒 Einkaufswagen, 💾 Diskette, 📂, 🔄, ⏩, ✏️, 🧑 (04, 06, 07, 08) – modern, auf jedem Gerät anders, passen nicht ins Mittelalter.
+8. **Die Schrift** ist die normale Systemschrift des Geräts – das wirkt wie eine App oder Webseite, nicht wie ein Spiel. Titel: Platzhalter „Factory · Arbeitstitel“ (01).
+9. **Fenster wie Formulare:** viel erklärender Text, Listen und Kästchen (07, 16). Die Theken sind Text („Leer“, „Ware wählen“) statt einer Theke mit Waren (08); die Bewohner sind ein Emoji statt eines Gesichts; Hilde ist nur ein Siegel „H“.
+10. **Kaum Rückmeldung:** Gold kommt still, ein Verkauf ist unsichtbar, ein Aufstieg ist nur eine Schriftrolle (dahinter steht im Fenster noch einmal „🎉 Level 2 erreicht!“, 10), Knöpfe federn nicht, nichts glitzert oder fliegt.
+11. **Ständig sichtbar:** die Dreh-Knöpfe ⟲ ⟳ oben links und der Hinweis „Ziehen: verschieben …“ unten in der Mitte – auf dem Handy zweizeilig (06, 15).
+12. Der Test-Knopf im Level-Fenster (07) – kommt vor v1.0 weg.
+
+#### SOLL – das Zielbild (Claudes Vorschlag)
+
+**„Ein gemütliches Dorf am Fluss, in dem eine Fabrik summt.“** Warm, lebendig und freundlich wie Hay Day, aber im eigenen Low-Poly-Stil mit Kenneys Modellen:
+- **Atmosphäre:** ruhige Musik, Vögel, Wind, Wasser; die Fabrik ist zu hören, wenn man heranzoomt.
+- **Leben:** Wasser fließt, Rauch steigt, Bewohner und Karren sind unterwegs.
+- **Rückmeldung:** Alles reagiert – Münzen fliegen, Knöpfe federn, ein Aufstieg wird gefeiert.
+- **Eigener Charakter:** Titel und Logo, eine eigene Schrift, eigene gezeichnete Symbole, Gesichter für die Bewohner.
+- **Übersicht:** Auch auf Level 20 sieht man die Häuser, nicht nur Schilder und Bretter.
+
+#### Weg – in Paketen, je eine Version, im Wechsel mit Inhalten
+
+| Paket | Was sich ändert | Was Tobias beisteuert | Aufwand |
+|---|---|---|---|
+| 1. Klang und Musik | Musik mit eigenem Regler (einige Stücke im Wechsel), Umgebung (Vögel, Wind, Fluss), Fabrik-Geräusche je nach Zoom (Säge, Hammer, Brodeln), Münzklang beim Verkauf, Fanfare beim Aufstieg; Knöpfe weich oder still statt Klicken | Musik anhören und auswählen; Pakete herunterladen und hochladen (Claude macht Vorschläge) | mittel |
+| 2. Welt mit Atmosphäre | Gras in verschiedenen Tönen statt Raster (Raster nur beim Bauen), ein Fluss am Rand, Wege, Blumen, mehr Bäume und Felsen draußen, warmes Licht, Himmel am Horizont | evtl. ein Kenney-Paket (Natur) | mittel bis groß |
+| 3. Bewegung und Rückmeldung | Münzen fliegen zur Goldanzeige, Zahlen zählen hoch, Knöpfe federn, Fenster springen auf, Gebäude ploppen mit Staubwolke, Aufstieg mit Konfetti | nichts | mittel |
+| 4. Schrift und Symbole | eine eigene, frei nutzbare Schrift für Titel und Text; alle Emojis durch eigene gezeichnete Symbole im Stil der Warenbilder ersetzen | Schrift aussuchen | mittel |
+| 5. Übersicht auf großen Fabriken | Schilder kleiner, ruhiger, nur bei Bedarf; Bänder schmaler und flacher, Waren größer | nichts | klein bis mittel |
+| 6. Fenster wie im Spiel | Theken als echte Theken mit Waren, weniger Text, Bewohner mit Bildnis, Hilde mit Gesicht | Bildnisse: ein Paket oder später ein Zeichner | mittel bis groß |
+| 7. Titel, Logo, Ladebildschirm | Name, Logo, App-Symbol; Ladebild aus der neuen Welt | den Titel entscheiden | klein, wenn der Titel steht |
+| später | ein Dorf um die Fabrik, das mit dem Level wächst; Bewohner und Karren; Rückseiten der Häuser | – | groß |
+
+**Grenzen:** Claude programmiert Oberfläche, Bewegungen, Effekte, Licht, Boden und Wasser und zeichnet einfache Symbole selbst (wie die Warenbilder). Musik, Geräusche und hochwertige Bildnisse kann Claude nicht selbst machen – dafür braucht es frei nutzbare Pakete (z. B. von Kenney, CC0), die Tobias herunterlädt, weil kenney.nl keine automatischen Downloads zulässt.
+
+**Reihenfolge – Claudes Vorschlag:** 1. Klang und Musik (Tobias' Wunsch nach Atmosphäre), 2. Welt mit Atmosphäre, 3. Bewegung und Rückmeldung, 4. Schrift und Symbole; dazwischen Level 21 „Ton“. Je Paket erst ein Entwurf, dann Tobias' OK. Der Tagesauftrag kommt später, als Ergänzung (Tobias).
+
+**Fragen an Tobias:** (1) Passt das Zielbild „ein gemütliches Dorf am Fluss, in dem eine Fabrik summt“? (2) Passt die Reihenfolge – zuerst Klang und Musik? (3) Welche Musik: ruhig und gemütlich (Laute, Flöte, Harfe) oder lebhafter (Taverne, Trommel, Dudelsack)? (4) Knöpfe ganz still oder mit einem sehr weichen Ton?
+
+### Antworten zu Tagesauftrag, Ton und App; Grafik und Oberfläche aufs nächste Level? (Chat 36, v0.65.2; beantwortet in v0.65.3: erst die Durchsicht, der Tagesauftrag später – siehe oben)
 
 **Tobias (Chat 36):** „1. Ich finde es sollten alle Waren gefragt sein aber z.b. Stelle 20 Mörser her und 20 XY, damit man quasi sich darauf konzentrieren muss. 2. Als Belohnung würde ich Gold ganz gut finden und das man mehr Gold bekommt, finde ich auch eine gute Sache. 3. Erstmal soll man nicht tauschen können. Die Idee mit dem Ton finde ich auch sehr gut, von daher Idee A passt. Ich finde Stufe 1 und 2 gut, aber davon müssen wir erstmal nichts umsetzen. Ich wollte mich nur informieren, wie das rein theoretisch aussehen würde. Aktuell haben wir ja nur eine Fabrik. Stufe 1 finde ich aktuell Quatsch, weil das quasi nur einen zwischenschritt erspart und ich wollte quasi dieses richtige "ich starte eine app gefühl und spiele ein Spiel aus dem playstore-gefühl" erzeugen. Ab hier sind weitere Schritte und weitere Level ja "recht einfach", weil wir das Grundgerüst schon haben und jetzt jedes Level nur erweitern müssen. Meine nächste Frage ist daher. Macht es Sinn, die Grafik und das ganze UI auf ein nächstes level zu holen, damit wir quasi immer mehr in richtung fertiges Spiel gehen, weil die weiteren level sind ja dann nur noch Logik ? Wie siehst du das ?“
 

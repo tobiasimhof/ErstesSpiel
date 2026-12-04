@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.3 – Durchsicht Grafik und Oberfläche: IST, SOLL, Weg (04.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Wunsch (Chat 36): erst eine Durchsicht von Grafik und Oberfläche, um den IST-Zustand zu kennen und das SOLL festzulegen; der Tagesauftrag kommt später. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie bekommen wir einen ehrlichen IST-Zustand? → Bilder des echten Spiels mit Playwright (Hilfen aus `tests/browser/helpers.cjs`, Skript nur im Arbeitsordner, nicht im Projekt): Tablet 1280 × 800 und Handy 844 × 390 quer, neues Spiel vom Ladebildschirm bis zum ersten Aufstieg und „Willkommen zurück“, dazu die volle Fabrik auf Level 20 (Belastungstest) von weit bis ganz nah. Die Zimmerei für das Infofenster einer Maschine wurde dafür ohne Kosten gesetzt (`__game.place`).
+- Was davon behalten? → 16 Bilder (1280 Pixel breit, zusammen 1,5 MB) in `docs/archiv/bilder/durchsicht-v0.65.3/`, um später vorher und nachher zu vergleichen.
+- Was fällt auf? → siehe `PLAENE.md`: Klang, Welt, Oberfläche; Zielbild und 7 Pakete.
+
+**Gemacht:**
+- `PLAENE.md` (Durchsicht), Bilder im Archiv, `STAND.md` (Status, Phase, M4 wieder aufgenommen, nächste Schritte, offene Frage 14, Arbeitsschritt; v0.65.1 fällt weg), `AUSBLICK.md` (Tagesauftrag später), `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.65.3.
+
+**Geprüft:**
+- `npm test` (nur Doku, Bilder und Versionsnummer geändert).
+
 ### v0.65.2 – Antworten zu Tagesauftrag und Ton; Frage: Grafik und Oberfläche aufs nächste Level? (04.12.2026, nur Doku)
 
 **Vorgenommen:**
