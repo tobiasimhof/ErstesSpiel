@@ -13,6 +13,7 @@ import { enchant, magicPlan, magicStage, maxStage } from '../core/magic.js';
 import { storageCount } from '../core/shop.js';
 import { costText, itemCount, numberFormat } from './format.js';
 import { createItemIcon } from './itemArt.js';
+import { playSound } from './sound.js';
 
 export function createMagicView({ state, panels, onChange, onEvent = () => {} }) {
   let open = false;
@@ -55,6 +56,7 @@ export function createMagicView({ state, panels, onChange, onEvent = () => {} })
     const done = enchant(state, element.id);
     if (done.result === 'ok') {
       onChange();
+      playSound('verzaubern'); // v0.66.0: bing
       panels.toast(`✨ ${element.name} verzaubert – Stufe ${done.stage}: ${done.next.text}.`, 4000);
       onEvent(`zauber:${element.id}`);
     } else if (done.result === 'missing') panels.toast(`Dir fehlen noch ${costText(done.missing)}.`, 3500);

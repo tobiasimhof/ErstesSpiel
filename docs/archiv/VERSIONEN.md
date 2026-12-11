@@ -4,6 +4,28 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.66.0 – Klang und Musik (11.12.2026)
+
+**Vorgenommen:**
+- Paket 1 der Durchsicht nach der endgültigen Fassung in `PLAENE.md` (v0.65.9): Knöpfe still, vier Musikstücke mit 30–60 s Stille, fünf Ereignis-Klänge, Fabrik-Geräusche beim Heranzoomen, Fenster „🔊 Audio“ mit zwei Bereichen (an, aber leise), einmal „Neuigkeiten“, „📜 Mitwirkende“. Tobias (Chat 37): „OK, Zuordnung passt, mein Name nicht nötig – leg los“.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie werden die Dateien klein und gleich laut? → `ffmpeg`: Musik zweistufig auf −18 LUFS, Stereo, 96 kbit/s (zusammen 6,9 MB); Geräusche Mono, Spitze −1 dB, 96 kbit/s, die Mischung über eine Grundlautstärke je Klang (gemessen an der lautesten Stelle). Säge auf das eigentliche Sägen gekürzt (0,5–6,5 s).
+- Wie läuft das Blubbern ohne Lücke, obwohl MP3 am Anfang und Ende Stille anhängt? → Die Schleife steht zweimal in der Datei, gespielt wird genau eine Länge (4,49 s) ab 0,2 s.
+- Wie hört Tobias die Musik, obwohl er die Klicks ausgeschaltet hatte? → Neuer Speicherplatz `erstesspiel-audio-2`; der alte wird nicht mehr gelesen. Wer schon eine Fabrik hat, bekommt einmal eine Schriftrolle (bei Neuigkeiten zum Spielstand in derselben Rolle); ein neues Spiel nicht.
+- Wann ist ein Gebäude „nah“? → Abstand zur Bildmitte kleiner als etwa die halbe Bildbreite (0,55 × Kameraabstand); ganz laut bis 45 % der Fern-Entfernung, still ab der Entfernung, in der nur noch Statuslichter zu sehen sind (`farDistance` aus `scene3d.js`).
+- Wo kommen die Klänge her? → Aufstieg und Münzen über die Rückmeldungen in `main.js` (nicht beim Test-Knopf), Schriftrolle in `letter.js`, Bauen in `controller.js` (Bauen und Kopie), Verzaubern in `magic.js`.
+
+**Gemacht:**
+- Neu: `assets/klang/` (4 Stücke, 9 Geräusche, `QUELLEN.md`, Kenneys Lizenzen), `src/ui/factorySound.js` (Zuordnung als Daten, `factoryVoices`), `src/ui/credits.js`.
+- Umgebaut: `src/ui/sound.js` (Musik über ein `<audio>` mit `createMediaElementSource`, gemischte Runden `musicRound`, Pause `musicPause`, Geräusche als AudioBuffer, Schleife `loopSound`, `startAudio` nach dem ersten Antippen, `visibilitychange` hält an), `src/ui/audio.js` (zwei Zeilen), `press.js` ohne Klang; Klänge in `main.js`, `letter.js`, `controller.js`, `magic.js`; Menü „📜 Mitwirkende“ (`index.html`, `hud.js`); `letters.js` (`soundNewsNote`); `scene3d.js` (`farDistance`).
+- Entfernt: `assets/kenney-ui/ui-audio/`, `upload-klang/`, `probe-klang/`.
+- Tests: `tests/audio.test.js` neu (11 Tests: Grundeinstellung, Unsinn, Musik und Größe, Reihenfolge, Pause, Geräusche mit Quellen, stille Knöpfe, Zuordnung, Auswahl der Fabrik-Geräusche, Mitwirkende, Neuigkeit); Browser: Audio-Fenster mit zwei Reglern, Musik (läuft, Pause, anderes Stück, aus/an), Mitwirkende, Fabrik-Geräusche nah und fern, Kessel blubbert, Klänge bei Bauen, Aufstieg, Schriftrolle, Abgeben, Verzaubern, Neuigkeiten-Rolle nur einmal.
+- Doku: `SPIEL.md`, `BEDIENUNG.md`, `TECHNIK.md` (gekürzt), `STAND.md`, Archiv.
+
+**Geprüft:**
+- `npm test` und der ganze Browser-Test (Tablet und Handy quer), Screenshots angesehen.
+
 ### v0.65.9 – Entwurf „Klang und Musik“ fertig für den neuen Chat (11.12.2026, nur Doku)
 
 **Vorgenommen:**

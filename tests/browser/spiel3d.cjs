@@ -230,6 +230,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   const saw = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'saegewerk'));
   check(Boolean(saw), 'Sägewerk gebaut');
   await sleep(300);
+  // v0.66.0: Bauen klingt nach dumpfem Holz
+  check(((await game(page, () => window.__game.audio())).played.bauen ?? 0) >= 1, 'Bauen: Klang „bauen“ gespielt');
   pos = await at(saw.id);
   await page.touchscreen.tap(pos.x, pos.y);
   await sleep(300);
@@ -524,6 +526,22 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     check(Boolean(m) && want[type].every((k) => m.kinds.includes(k)) && moving, `${type}: eigenes Haus, beim Arbeiten ${want[type].join(' + ')} (${JSON.stringify(m)})`);
   });
   await shot('3d-11b-neue-haeuser');
+  // v0.66.0 (Tobias, Chat 36): Fabrik-Geräusche beim Heranzoomen – nur
+  // arbeitende Gebäude nahe der Mitte (hier Zimmerei: Säge; Feinschmiede und
+  // Schlosserei: Hammer), höchstens 4; von weitem (nur Statuslichter) still
+  const heardNear = (await game(page, () => window.__game.audio())).factory;
+  const heardSounds = new Set(heardNear.map((h) => h.sound));
+  check(
+    heardNear.length > 0 && heardNear.length <= 4 && heardSounds.has('saege') && heardSounds.has('hammer') && heardNear.every((h) => h.volume > 0),
+    `Fabrik-Geräusche nah: ${JSON.stringify(heardNear)}`,
+  );
+  await game(page, () => {
+    window.__game.camera.distance = 80;
+    window.__game.camera.update();
+  });
+  await sleep(700);
+  const heardFar = (await game(page, () => window.__game.audio())).factory;
+  check(heardFar.length === 0, `Von weitem still (${JSON.stringify(heardFar)})`);
 
   // v0.55.0: Zauberkessel (Level 15) – Turm, Herd und Eisenkessel; beim Brauen
   // glühen Feuer und Trank, Dampf steigt auf
@@ -551,6 +569,9 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     Boolean(kesselMotion) && ['chimneyTop', 'glow'].every((k) => kesselMotion.kinds.includes(k)),
     `Zauberkessel: eigenes Haus, beim Brauen Dampf + Glühen (${JSON.stringify(kesselMotion)})`,
   );
+  // v0.66.0: Der Kessel blubbert (als Schleife), wenn man nah dran ist
+  const heardKessel = (await game(page, () => window.__game.audio())).factory;
+  check(heardKessel.some((h) => h.id === kesselId && h.sound === 'blubbern' && h.volume > 0.5), `Zauberkessel blubbert (${JSON.stringify(heardKessel)})`);
   await shot('3d-11c-zauberkessel');
 
   // v0.57.0: Kräutermühle (Level 16) – Steinhaus und Kollergang; beim Mahlen
@@ -808,36 +829,92 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(150);
   const audioMenu = await page.locator('#menu').boundingBox();
   check(
-    (await page.isVisible('#menu-audio')) && (await page.textContent('#menu-audio')).includes('Audio') && audioMenu.y + audioMenu.height <= vp.height,
-    `Menü: Eintrag „🔊 Audio“, Menü passt (${Math.round(audioMenu.y + audioMenu.height)} ≤ ${vp.height})`,
+    (await page.isVisible('#menu-audio')) && (await page.textContent('#menu-audio')).includes('Audio') && (await page.isVisible('#menu-credits')) && audioMenu.y + audioMenu.height <= vp.height,
+    `Menü: „🔊 Audio“ und „📜 Mitwirkende“, Menü passt (${Math.round(audioMenu.y + audioMenu.height)} ≤ ${vp.height})`,
   );
   await page.tap('#menu-audio');
   await sleep(250);
-  const audioStart = { text: await page.textContent('#audio-toggle'), stored: await game(page, () => localStorage.getItem('erstesspiel-audio')) };
-  check(audioStart.text.includes('aus') && audioStart.stored === null, `Audio: beim ersten Start aus (${audioStart.text}, gespeichert: ${audioStart.stored})`);
-  await page.tap('#audio-toggle');
-  await sleep(200);
+  // v0.66.0 (Tobias, Chat 36): zwei Bereiche, beim ersten Start an, aber leise
+  // (Musik 30 %, Geräusche 50 %); neuer Speicherplatz „erstesspiel-audio-2“
+  const audioRead = () =>
+    page.evaluate(() => ({
+      music: document.getElementById('audio-music-toggle').textContent,
+      musicValue: document.querySelector('.audio-row[data-part="music"] .audio-volume-text').textContent,
+      sound: document.getElementById('audio-sound-toggle').textContent,
+      soundValue: document.querySelector('.audio-row[data-part="sound"] .audio-volume-text').textContent,
+      stored: JSON.parse(localStorage.getItem('erstesspiel-audio-2')),
+      old: localStorage.getItem('erstesspiel-audio'),
+      box: document.querySelector('#modal .modal-box').getBoundingClientRect().toJSON(),
+    }));
+  const audioStart = await audioRead();
+  check(
+    audioStart.music.includes('Musik: an') && audioStart.musicValue === '30 %' && audioStart.sound.includes('Geräusche: an') && audioStart.soundValue === '50 %',
+    `Audio beim ersten Start an, aber leise (${audioStart.music} ${audioStart.musicValue}, ${audioStart.sound} ${audioStart.soundValue})`,
+  );
+  check(
+    JSON.stringify(audioStart.stored) === JSON.stringify({ music: true, musicVolume: 0.3, sounds: true, soundVolume: 0.5 }) && audioStart.old === null,
+    `Einstellung auf dem Gerät unter „erstesspiel-audio-2“ (${JSON.stringify(audioStart.stored)})`,
+  );
   await game(page, () => {
-    const slider = document.getElementById('audio-volume');
+    const slider = document.getElementById('audio-music-volume');
+    slider.value = '60';
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await page.tap('#audio-sound-toggle');
+  await sleep(200);
+  const audioChanged = await audioRead();
+  check(
+    audioChanged.musicValue === '60 %' && audioChanged.sound.includes('aus') && audioChanged.stored.musicVolume === 0.6 && audioChanged.stored.sounds === false && audioChanged.stored.music === true,
+    `Musik 60 %, Geräusche aus – gemerkt (${JSON.stringify(audioChanged.stored)})`,
+  );
+  check(audioChanged.box.y >= 0 && audioChanged.box.bottom <= vp.height && audioChanged.box.right <= vp.width, 'Fenster „Audio“ passt auf den Bildschirm');
+  await shot('3d-11f-audio');
+  // Musik: läuft seit dem ersten Antippen; nach dem Stück 30–60 s Stille, dann
+  // ein anderes Stück; aus und wieder an
+  const tracks = ['bards-tale', 'a-new-town', 'frets', 'dream'];
+  const music1 = await game(page, () => window.__game.audio());
+  check(
+    music1.unlocked && music1.music.playing && tracks.includes(music1.music.track) && music1.music.src.endsWith(`${music1.music.track}.mp3`),
+    `Musik läuft nach dem ersten Antippen: „${music1.music.track}“ (${JSON.stringify(music1.music)})`,
+  );
+  const pause = await game(page, () => window.__game.audioTest({ endTrack: true }));
+  check(!pause.music.playing && pause.music.pauseLeft >= 29 && pause.music.pauseLeft <= 60, `Nach dem Stück Stille: noch ${pause.music.pauseLeft} s`);
+  const music2 = await game(page, () => window.__game.audioTest({ skipPause: true }));
+  check(music2.music.playing && music2.music.track !== music1.music.track && music2.music.started === music1.music.started + 1, `Danach ein anderes Stück („${music1.music.track}“ → „${music2.music.track}“)`);
+  await page.tap('#audio-music-toggle');
+  await sleep(150);
+  const musicOff = await game(page, () => window.__game.audio());
+  check(!musicOff.music.playing && (await page.textContent('#audio-music-toggle')).includes('aus'), 'Musik aus: hält an');
+  await page.tap('#audio-music-toggle');
+  await page.tap('#audio-sound-toggle');
+  await sleep(150);
+  const musicOn = await game(page, () => window.__game.audio());
+  check(musicOn.music.playing && musicOn.music.started === music2.music.started + 1, `Musik wieder an: gleich ein Stück („${musicOn.music.track}“)`);
+  await game(page, () => {
+    const slider = document.getElementById('audio-music-volume');
     slider.value = '30';
     slider.dispatchEvent(new Event('input', { bubbles: true }));
   });
+  const audioBack = await audioRead();
+  check(JSON.stringify(audioBack.stored) === JSON.stringify({ music: true, musicVolume: 0.3, sounds: true, soundVolume: 0.5 }), 'Audio wieder wie am Anfang');
+  await page.tap('#modal-close');
   await sleep(150);
-  const audioOn = {
-    text: await page.textContent('#audio-toggle'),
-    volume: await page.textContent('.audio-volume-text'),
-    stored: JSON.parse(await game(page, () => localStorage.getItem('erstesspiel-audio'))),
-    box: await page.locator('#modal .modal-box').boundingBox(),
-  };
+  // v0.66.0: „📜 Mitwirkende“ – alle Namen
+  await page.tap('#btn-menu');
+  await sleep(150);
+  await page.tap('#menu-credits');
+  await sleep(250);
+  const credits = await page.evaluate(() => ({
+    title: document.querySelector('#modal-content h2').textContent,
+    text: document.getElementById('modal-content').textContent,
+    box: document.querySelector('#modal .modal-box').getBoundingClientRect().toJSON(),
+  }));
   check(
-    audioOn.text.includes('an') && audioOn.volume.trim() === '30 %' && audioOn.stored.on === true && audioOn.stored.volume === 0.3,
-    `Audio: an, Lautstärke 30 %, auf dem Gerät gemerkt (${JSON.stringify(audioOn.stored)})`,
+    credits.title === '📜 Mitwirkende' && ['RandomMind', 'The Cynic Project', 'Pro Sensory', 'jkjkke', 'Kenney', 'Brian MacIntosh', 'BigSoundBank', 'rubberduck', 'three.js'].every((n) => credits.text.includes(n)),
+    'Mitwirkende: alle Musiker, Klänge, Modelle und three.js',
   );
-  check(audioOn.box.y >= 0 && audioOn.box.y + audioOn.box.height <= vp.height && audioOn.box.x + audioOn.box.width <= vp.width, 'Fenster „Audio“ passt auf den Bildschirm');
-  await shot('3d-11f-audio');
-  await page.tap('#audio-toggle');
-  await sleep(150);
-  check(JSON.parse(await game(page, () => localStorage.getItem('erstesspiel-audio'))).on === false, 'Audio: wieder aus');
+  check(credits.box.y >= 0 && credits.box.bottom <= vp.height + 0.5 && credits.box.right <= vp.width, `Fenster „Mitwirkende“ passt (${Math.round(credits.box.bottom)} ≤ ${vp.height})`);
+  await shot('3d-11g-mitwirkende');
   await page.tap('#modal-close');
   await sleep(150);
   // v0.49.0: Bauleiste und Leisten im selben Stil – Holzknöpfe, ✕ rot.
@@ -1015,6 +1092,9 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await shot('3d-14-schriftrolle');
   await readLetter(page);
   check(!(await page.isVisible('#letter')) && (await game(page, () => window.__game.state.shopLevel)) === 2, '„✓ Gelesen“ schließt sie, Level 2');
+  // v0.66.0: Aufstieg mit Zupf-Melodie, die Schriftrolle blättert beim Aufrollen
+  const playedUp = (await game(page, () => window.__game.audio())).played;
+  check(playedUp.aufstieg >= 1 && playedUp.schriftrolle >= 1, `Aufstieg und Schriftrolle klingen (${JSON.stringify(playedUp)})`);
   await page.tap('#modal-close');
   await sleep(150);
 
@@ -1044,6 +1124,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     data.state.plot = { ...w19 };
     data.state.gold = 60463;
     localStorage.setItem(key, JSON.stringify(data));
+    // v0.66.0: wie bei Tobias – die neue Audio-Einstellung gibt es noch nicht
+    localStorage.removeItem('erstesspiel-audio-2');
   });
   await page3.goto(baseUrl);
   await waitForGame(page3);
@@ -1058,6 +1140,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     news.banner === 'Neuigkeiten' && news.text.includes('Mehr Fläche') && news.text.includes('25.000 Gold') && news.text.includes('＋-Schilder') && news.box.bottom <= vp.height,
     `Level 20 mit 54 × 46: beim Öffnen Schriftrolle „Neuigkeiten – Mehr Fläche … 25.000 Gold“ (${news.text.slice(0, 160)})`,
   );
+  // v0.66.0 (Tobias, Chat 36): in derselben Rolle einmal „Musik und Geräusche“ mit dem Weg zum Audio-Fenster
+  check(news.text.includes('Musik und Geräusche') && news.text.includes('☰ → „🔊 Audio“'), 'Neuigkeiten: Musik und Geräusche, leiser oder aus im Menü ☰ → „🔊 Audio“');
   await page3.screenshot({ path: path.join(OUT, `${device.name}-3d-15-mehr-flaeche-neuigkeiten.png`) });
   await readLetter(page3);
   const grown = await game(page3, () => ({ world: { ...window.__game.state.world }, plot: { ...window.__game.state.plot }, signs: window.__game.view3d.landSigns().map((sign) => sign.side).join(',') }));
@@ -1078,6 +1162,13 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(200);
   const bought20 = await game(page3, () => ({ width: window.__game.state.plot.width, gold: window.__game.state.gold }));
   check(bought20.width === 58 && bought20.gold <= 60463 - 25000 + 200, `5. Streifen rechts für 25.000 Gold gekauft (58 Spalten, ${bought20.gold} Gold)`);
+  // v0.66.0: Die Neuigkeit zu Musik und Geräuschen kommt nur einmal
+  await game(page3, () => window.__game.saveNow());
+  await page3.reload();
+  await waitForGame(page3);
+  await sleep(1500);
+  const again = await page3.evaluate(() => ({ letter: !document.getElementById('letter').hidden, stored: localStorage.getItem('erstesspiel-audio-2') }));
+  check(!again.letter && again.stored !== null, `Beim nächsten Öffnen keine Schriftrolle mehr (Einstellung gemerkt: ${again.stored})`);
   check(errors.length === 0, `Keine Fehler in der Konsole${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await context.close();
 }

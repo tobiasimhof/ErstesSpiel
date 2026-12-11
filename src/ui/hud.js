@@ -10,7 +10,7 @@ import { onPress } from './press.js';
 
 const numberFormat = new Intl.NumberFormat('de-DE');
 
-export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, onLevel, onMagic, onSaveFile, onLoadFile, onStressTest, onAudio, stressTest = false }) {
+export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, onLevel, onMagic, onSaveFile, onLoadFile, onStressTest, onAudio, onCredits, stressTest = false }) {
   const gold = document.getElementById('hud-gold');
   const goldGain = document.getElementById('hud-gold-gain');
   const testPackButton = document.getElementById('menu-test-pack');
@@ -86,6 +86,11 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
   onPress(document.getElementById('menu-new-game'), () => {
     closeMenu();
     onNewGame();
+  });
+  // v0.66.0: alle, die an Musik, Klängen und Modellen mitgewirkt haben
+  onPress(document.getElementById('menu-credits'), () => {
+    closeMenu();
+    onCredits?.();
   });
   // Vollbild (Android/PC), seit v0.53.0 im Menü. Ohne Vollbild-Funktion wird
   // der Knopf ausgeblendet.

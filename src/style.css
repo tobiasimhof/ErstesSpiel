@@ -2140,20 +2140,28 @@ button.quest-skip:active {
   text-shadow: none;
 }
 
-/* v0.48.0: Fenster „🔊 Audio“ */
-.audio-volume {
+/* v0.48.0: Fenster „🔊 Audio“; v0.66.0: zwei Bereiche (Musik, Geräusche),
+   je Schalter, Regler und Prozent in einer Zeile */
+.audio-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 12px 0 6px;
+  margin: 10px 0 4px;
   font-weight: 700;
 }
 
-.audio-volume.off {
+.audio-row .audio-toggle {
+  flex: none;
+  min-width: 170px;
+  text-align: left;
+}
+
+.audio-row.off input[type='range'],
+.audio-row.off .audio-volume-text {
   opacity: 0.55;
 }
 
-.audio-volume input[type='range'] {
+.audio-row input[type='range'] {
   flex: 1;
   min-width: 0;
   height: 32px;
@@ -2164,6 +2172,22 @@ button.quest-skip:active {
   min-width: 46px;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* v0.66.0: Fenster „📜 Mitwirkende“ */
+.credits-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits-list li {
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.credits-list b {
+  display: block;
 }
 
 @media (max-height: 420px) {

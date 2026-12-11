@@ -854,6 +854,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     after1.plates === before1.plates - 5 && after1.gold >= before1.gold + 30 && after1.quest.index === 1 && after1.quest.xp === 9,
     `Abgeben: 5 Holzplatten weg, +30 Gold, +9 Erfahrung im Hintergrund (${JSON.stringify(after1)})`,
   );
+  // v0.66.0: Abgeben klingt nach Münzen
+  check(((await game(page, () => window.__game.audio())).played.muenzen ?? 0) >= 1, 'Abgeben: Klang „Münzen“ gespielt');
   const text2 = await page.textContent('#modal-content');
   check(text2.includes('Auftrag erledigt') && text2.includes('Auftrag 2 von 3') && text2.includes('1 von 3'), 'Nächster Auftrag rückt nach, Leiste wächst');
   await page.locator('#modal-content button', { hasText: 'Abgeben' }).tap();
@@ -3437,6 +3439,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     `Holz und Pflanzen verzaubert: Stufe 1, als Nächstes Vorrat 5 (${JSON.stringify(magic20.magic)})`,
   );
   await shot('31e-zauberturm-verzaubert');
+  // v0.66.0: Verzaubern klingt („bing“)
+  check(((await game(page, () => window.__game.audio())).played.verzaubern ?? 0) >= 1, 'Verzaubern: Klang „bing“ gespielt');
   await page.tap('#modal-close');
   await sleep(150);
   await tapTile(page, magic20.hf.x, magic20.hf.y);

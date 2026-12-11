@@ -61,7 +61,17 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.66.0 „Klang und Musik“ – endgültige Fassung (Chat 36, v0.65.9; bereit: im neuen Chat Tobias' OK einholen, dann umsetzen)
+### v0.66.0 „Klang und Musik“ – umgesetzt (Chat 37)
+
+**Tobias (Chat 37):** „OK, Zuordnung passt, mein Name nicht nötig – leg los“ – umgesetzt nach der endgültigen Fassung unten. Abweichungen und Einzelheiten aus der Umsetzung:
+
+- **Dateien:** `assets/klang/musik/` (`bards-tale`, `a-new-town`, `frets`, `dream`; −18 LUFS, zusammen 6,9 MB) und `assets/klang/geraeusche/` (`aufstieg`, `muenzen`, `schriftrolle`, `bauen`, `verzaubern`, `hacken`, `saege`, `hammer`, `blubbern`); Quellen in `assets/klang/QUELLEN.md`.
+- **Lautstärke:** Regler wirken direkt auf die Lautstärke (30 % Musik, 50 % Geräusche am Anfang); je Geräusch eine Grundlautstärke (`SOUNDS` in `sound.js`), damit alle gleich laut wirken.
+- **Fabrik:** hörbar im Umkreis von 0,55 × Kameraabstand um die Bildmitte (mindestens 5 Felder); ganz laut bis 45 % der Fern-Entfernung, still ab ihr. Hacken alle 1–1,6 s, Hammer alle 0,7–1,15 s, Säge (6 s) alle 7–9,5 s, Blubbern als Schleife.
+- **Neuigkeit:** steht mit anderen Neuigkeiten zum Spielstand in derselben Schriftrolle; bei einem neuen Spiel keine.
+- **Aufstieg und Abgeben** klingen über die Rückmeldungen in `main.js`; der Test-Knopf „🧪“ klingt nicht.
+
+### Entwurf v0.66.0 „Klang und Musik“ – endgültige Fassung (Chat 36, v0.65.9; umgesetzt in v0.66.0, siehe oben)
 
 **Tobias (Chat 36):** „11a 12 b und bei 10 finde ich tatsächlich alle gut. Ich würde den start gerne in einem neuen chat machen. Kannst du alles fertig machen, damit ich im neuen Chat nur noch sagen muss "bring dich auf den aktuellen stand" und du fragst dann nach meinem OK und nach meinem Ok fängst du an das umzusetzen ? 1. Ja ich finde gut, dass die Geräusche eher im Hintergrund laufen und das Audio-fenster das regelt. 2. Finde auch gut, dass es Pausen gibt, aber die sollten kürzer sein, so zwischen 30 sek und 60 sek. 3. Ja passt auch“
 

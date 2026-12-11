@@ -77,6 +77,7 @@ import { emptyWarehouse, warehouseTotal } from '../core/warehouse.js';
 import { createBuildingBody } from './buildingInfo.js';
 import { costText, formatDuration, numberFormat } from './format.js';
 import { createItemIcon } from './itemArt.js';
+import { playSound } from './sound.js';
 
 // Textteil eines Knopfs mit Bild (wird beim Aktualisieren neu beschriftet)
 function textSpan() {
@@ -785,6 +786,7 @@ export function createController({
       changed();
       setMode('menu');
       buildBar.updateCosts(state);
+      playSound('bauen'); // v0.66.0: dumpfes Holz
       panels.toast(`${name} gebaut (−${costText(BUILDINGS[g.type].cost)}).`);
     }
   }
@@ -915,6 +917,7 @@ export function createController({
       return panels.toast('Hier ist kein Platz.');
     }
     changed();
+    playSound('bauen'); // v0.66.0
     panels.toast(`Kopie gebaut (−${costText(res.cost)}).`, 2500);
     // Stempel: die nächste Kopie im selben Abstand weiter
     const step = { x: g.x - g.last.x, y: g.y - g.last.y };

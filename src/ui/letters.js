@@ -68,6 +68,12 @@ export function moreLandNote(level) {
   return `Neu: Mehr Fläche – jede Seite deines Grundstücks lässt sich noch einmal erweitern${price}. Tippe auf die ＋-Schilder am Rand.`;
 }
 
+// v0.66.0 (Tobias, Chat 36): Musik und Geräusche sind neu und für alle einmal
+// an – eine Zeile für newsLetter, damit man weiß, wo man sie leiser stellt.
+export function soundNewsNote() {
+  return 'Neu: Musik und Geräusche – leise im Hintergrund, mit Pausen zwischen den Stücken. Zoomst du heran, hörst du die Werkstätten arbeiten; die Knöpfe klicken nicht mehr. Leiser oder aus: Menü ☰ → „🔊 Audio“.';
+}
+
 export function brokenSaveLetter() {
   return {
     ...GAME,

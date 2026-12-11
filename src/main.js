@@ -11,6 +11,9 @@ import { TICK, simulate, tick } from './core/sim.js';
 import { attachInput } from './ui/input.js';
 import { createHud } from './ui/hud.js';
 import { createAudioWindow } from './ui/audio.js';
+import { createCreditsWindow } from './ui/credits.js';
+import { audioDebug, audioStored, audioTest, playSound, setAudio, startAudio } from './ui/sound.js';
+import { createFactorySound } from './ui/factorySound.js';
 import { createPanels } from './ui/panels.js';
 import { createBuildBar } from './ui/buildbar.js';
 import { createController } from './ui/controller.js';
@@ -46,7 +49,7 @@ import { createOfflineView } from './ui/offline.js';
 import { onPress } from './ui/press.js';
 import { createLoadingScreen } from './ui/loading.js';
 import { createLetterView } from './ui/letter.js';
-import { bailoutLetter, brokenSaveLetter, levelUpLetter, moreLandNote, newsLetter } from './ui/letters.js';
+import { bailoutLetter, brokenSaveLetter, levelUpLetter, moreLandNote, newsLetter, soundNewsNote } from './ui/letters.js';
 import { openNameWindow } from './ui/name.js';
 import { hasPlayerName, setPlayerName } from './core/player.js';
 import { createTutorialView } from './ui/tutorial.js';
@@ -225,6 +228,7 @@ function onLevelUp({ level, gift, moreLand }) {
   }
   onChange();
   buildBar.updateCosts(state);
+  playSound('aufstieg'); // v0.66.0
   // v0.51.0: als Schriftrolle von Hilde (Bauabschnitt, Neues, Geschenk – ab
   // Level 11 keins mehr –, mehr Fläche, erster Auftrag) statt als Meldung unten
   letters.show(levelUpLetter(state, { level, gift, moreLand }));
@@ -234,6 +238,7 @@ function onLevelUp({ level, gift, moreLand }) {
 // v0.56.0: ohne Erfahrung (zählt nur noch im Hintergrund)
 function onQuestDone({ gold, skipped }) {
   onChange();
+  if (!skipped) playSound('muenzen'); // v0.66.0
   panels.toast(
     skipped
       ? 'Test: Auftrag als erledigt gewertet – keine Waren, kein Gold.'
@@ -255,12 +260,18 @@ function openMagic() {
 }
 
 const audioWindow = createAudioWindow({ panels });
+const creditsWindow = createCreditsWindow({ panels });
 const hud = createHud({
   version: VERSION,
   // v0.48.0: Menü ☰ → „🔊 Audio“
   onAudio: () => {
     controller.closeInfo();
     audioWindow.open();
+  },
+  // v0.66.0: Menü ☰ → „📜 Mitwirkende“
+  onCredits: () => {
+    controller.closeInfo();
+    creditsWindow.open();
   },
   onNewGame: newGame,
   onToggleTestMode: toggleTestMode,
@@ -480,8 +491,25 @@ hud.update(state);
 const loadedFile = loaded.status === 'ok' ? takeLoadedFile() : null;
 let catchUpFromFile = Boolean(loadedFile);
 
+// v0.66.0 (Tobias, Chat 36): Musik und Geräusche sind für alle einmal an –
+// wer schon eine Fabrik hat, erfährt es einmal mit den Neuigkeiten (nicht
+// während Hildes Einführung; dann beim nächsten Öffnen danach). Gemerkt wird
+// das mit der neuen Audio-Einstellung im Browser (audioStored).
+const soundNewsDue = !STRESS_TEST && !audioStored();
+function soundNews() {
+  if (!soundNewsDue) return '';
+  if (loaded.status !== 'ok') {
+    setAudio(); // neues Spiel: nichts Neues zu melden
+    return '';
+  }
+  if (state.tutorial) return '';
+  setAudio();
+  return soundNewsNote();
+}
+
 // v0.50.0: Diese Meldungen kommen erst, wenn der Ladebildschirm weg ist.
 function showStartToasts() {
+  const soundNote = soundNews();
   if (loaded.status === 'ok' && loaded.migratedFrom) {
     const from = loaded.migratedFrom;
     const notes = [
@@ -509,12 +537,14 @@ function showStartToasts() {
       ...(loaded.notes ?? []),
       loaded.worldGrew ? moreLandNote(state.shopLevel) : '',
       loaded.counterNote ?? '',
+      soundNote,
     ].filter(Boolean);
     // v0.51.0: Neues nach einem Update als Schriftrolle – bleibt, bis man es gelesen hat
     letters.show(newsLetter({ notes, loadedFile, migrated: true }));
-  } else if (loaded.status === 'ok' && (loaded.counterNote || loaded.worldGrew)) {
+  } else if (loaded.status === 'ok' && (loaded.counterNote || loaded.worldGrew || soundNote)) {
     // v0.64.0: auch, wenn die Welt gewachsen ist (z. B. Level 20: 5. Streifen je Seite)
-    const notes = [loaded.worldGrew ? moreLandNote(state.shopLevel) : '', loaded.counterNote ?? ''].filter(Boolean);
+    // v0.66.0: oder Musik und Geräusche neu sind
+    const notes = [loaded.worldGrew ? moreLandNote(state.shopLevel) : '', loaded.counterNote ?? '', soundNote].filter(Boolean);
     letters.show(newsLetter({ notes, loadedFile }));
   } else if (loadedFile) panels.toast(`Spielstand „${loadedFile}“ geladen.`, 5000);
   else if (loaded.status === 'ok') panels.toast('Spielstand geladen.', 1600);
@@ -639,6 +669,20 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 
+// ---------- Klang und Musik (v0.66.0) ----------
+// Beginnt nach dem ersten Antippen (Regel der Browser). Die Fabrik ist von der
+// Bildmitte aus zu hören, von weitem (nur Statuslichter) gar nicht.
+const factorySound = createFactorySound({
+  state,
+  view: () => ({
+    x: view3d.cam.target.x,
+    z: view3d.cam.target.z,
+    distance: view3d.cam.distance,
+    far: view3d.world.farDistance(view3d.cam.viewHeight),
+  }),
+});
+startAudio({ tick: () => factorySound.tick() });
+
 // ---------- Ladebildschirm (v0.50.0) ----------
 // Erst die verpasste Zeit nachholen (der Balken läuft weiter), dann beim ersten
 // Start – oder bei einem Spielstand von früher ohne Namen – „Wie heißt du?“,
@@ -750,6 +794,10 @@ window.__game = {
   storageCapacity: () => storageCapacity(state),
   // v0.21.0: für den Browser-Test – zuletzt gemessene Bilder pro Sekunde
   fps: () => fps.value,
+  // v0.66.0: für den Browser-Test – Musik, gespielte Geräusche, wer in der
+  // Fabrik zu hören ist; audioTest: Stück beenden, Pause überspringen
+  audio: () => ({ ...audioDebug(), factory: factorySound.heard() }),
+  audioTest: (options) => ({ ...audioTest(options), factory: factorySound.heard() }),
   // v0.52.0: für den Browser-Test – wie weit die Einführung ist (null = keine)
   tutorial: () => (state.tutorial ? { ...state.tutorial, seen: [...state.tutorial.seen], id: tutorialStep(state)?.id ?? null } : null),
 };

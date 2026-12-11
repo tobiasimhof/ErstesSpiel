@@ -1209,6 +1209,8 @@ export function createScene3d({ lib }) {
     // v0.40.0: Bäume und Felsen, die auf der Welt (bebaubar oder kaufbar) stehen – soll 0 sein
     treesInWorld: (state) => envSpots.filter((p) => p.x > state.world.x && p.x < state.world.x + state.world.width && p.z > state.world.y && p.z < state.world.y + state.world.height).length,
     farSigns: () => ({ far: signsFar, dots: signsFar ? dotCount : 0, signs: [...views.values()].filter((v) => v.sign.visible).length }),
+    // v0.66.0: ab diesem Kameraabstand nur Statuslichter – dort wird die Fabrik still (factorySound.js)
+    farDistance: (viewHeight) => farDistance(viewHeight),
     signOf: (id) => views.get(id)?.signKey ?? null,
     shimmerOf: (id) => {
       const s = views.get(id)?.parts.shimmer;
