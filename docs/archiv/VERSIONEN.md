@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.6 – Klänge hochgeladen, Probehören (11.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Uploads ansehen und eine Auswahl zum Probehören vorbereiten; Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Was ist da? → Kenney „Music Jingles“ (85 OGG), Kenney „RPG Audio“ (50 OGG), sechs WAV-Klänge aus Metall (0,3–2,1 s, mono, 44,1 kHz). Die ZIPs wurden in einem eigenen Ordner sicher entpackt.
+- Wie hört Tobias Probe? → Eine HTML-Seite mit 36 Playern (MP3, auf gleiche Spitzenlautstärke gebracht; im Browser geprüft: alle 36 laufen), nummeriert; die Zuordnung der Nummern steht in `PLAENE.md`.
+- Was fehlt? → Musik, Vögel und Wind, Säge, Feuer, Blubbern. Wasserrad und Meißel fallen weg (Tobias).
+
+**Gemacht:**
+- `PLAENE.md` (Uploads, Nummern zum Probehören), `STAND.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.65.6. Der Ordner `upload-klang/` kommt mit nach `main`, bis v0.66.0 die gewählten Klänge nach `assets/` legt und ihn entfernt.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.65.5 – Link zum Hochladen, Quellen für Fabrik-Geräusche ohne Freesound (11.12.2026, nur Doku)
 
 **Vorgenommen:**

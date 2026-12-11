@@ -97,6 +97,17 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Hochladen:** wie bei Kenneys Paketen auf GitHub in den Arbeitsbranch, in einen Ordner `upload-klang/` (ZIP oder einzelne Dateien): https://github.com/tobiasimhof/ErstesSpiel/upload/ccr-4eafdd33-sp95ir/upload-klang – unten „Commit directly to the ccr-4eafdd33-sp95ir branch“ wählen; bis 25 MB je Datei, bis 100 Dateien auf einmal. Lieber ein paar Stücke zu viel – Claude hört nicht selbst, misst aber Länge und Lautstärke, schneidet und stellt eine kleine Auswahl zum Probehören zusammen; Tobias entscheidet.
 
+#### Uploads und Probehören (v0.65.6)
+
+**Tobias (11.12.2026):** „Wasserad und meißel auf stein können wir gerne erstmal verzichten, von deinen vorschlägen hab ich jetzt das meiste. Schau es dir gerne an“
+
+**Hochgeladen** (Ordner `upload-klang/` im Arbeitsbranch): Kenney „Music Jingles“ (85, CC0), Kenney „RPG Audio“ (50, CC0), sechs Metall-Klänge `bing1`, `bong1`, `clink1`–`clink3`, `thud2` (nach den Namen aus „Metal Impact Sounds“, OpenGameArt, CC0 – Quelle noch von Tobias zu bestätigen). **Noch nicht da:** Musik, Vögel und Wind, Säge, Feuer, Blubbern. **Verzichtet:** Wasserrad und Meißel (Tobias).
+
+**Probehören:** Claude hat eine Seite mit 36 Klängen geschickt (gleich laut gemacht, als MP3), Tobias antwortet mit Nummern:
+1 Aufstieg: A–G Pizzicato 07, 03, 01, 02, 12, 13, 14; H–I Hit 15, 11 · 2 Abgeben: A–B Münzen `handleCoins`, `handleCoins2` · 3 Schriftrolle: A–D `bookFlip1`, `bookFlip2`, `bookOpen`, `cloth1` · 4 Bauen: A–D `doorClose_1`, `doorClose_3`, `dropLeather`, `bookPlace1` · 5 Verzaubern: A Glitzern (von Claude gemischt: `clink1`–`3` höher und versetzt), B–E `clink1`–`3`, `bing1` · 6 Holz: A–C `chop`, `creak1`, `creak3` · 7 Schmiede: A–E `clink1`–`3`, `thud2`, `bong1` · 8 Kessel: A–C `metalPot1`–`3` · 9 Probe: 12 Sekunden Fabrik von nah (Hacken, Hammer, Knarren).
+
+Die Jingles sind alle kurz (höchstens 1,3 s) – das passt zu „nicht aufdringlich“. 8-Bit, Saxofon und Steel-Drum passen nicht ins Mittelalter und sind nicht in der Auswahl.
+
 #### Fragen an Tobias
 
 1. **Musik beim ersten Start:** an (leise) oder aus? Heute ist alles aus, bis man es einschaltet.

@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.5 – Link zum Hochladen, Quellen für Fabrik-Geräusche (nur Doku) |
+| **Aktuelle Version** | v0.65.6 – Klänge hochgeladen, Probehören (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias sucht Musik und Geräusche** nach der Einkaufsliste (`PLAENE.md`, Entwurf v0.66.0: am besten CC0) (alles gefunden außer den Fabrik-Geräuschen; Quellen ohne Freesound seit v0.65.5) und lädt sie in den Ordner `upload-klang/` im Arbeitsbranch (Link in `PLAENE.md`); dazu 3 Fragen (Musik beim ersten Start an oder aus, Pausen zwischen den Stücken, Ereignis- und Fabrik-Geräusche). Dann v0.66.0 „Klang und Musik“. |
+| **Nächster Schritt** | **Tobias hört Probe** (Seite im Chat, Nummern in `PLAENE.md`) und wählt je Gruppe einen Klang; dazu die 3 Fragen (Musik beim Start, Pausen, Ereignis- und Fabrik-Geräusche). **Es fehlen noch:** Musik, Vögel und Wind, Säge, Feuer, Blubbern (Wasserrad und Meißel fallen weg). Dann v0.66.0 „Klang und Musik“. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.65.6 – Klänge hochgeladen, Probehören (11.12.2026, nur Doku)
+
+- **Tobias (Chat 36):** Kenney „Music Jingles“, „RPG Audio“ und sechs Metall-Klänge hochgeladen; auf Wasserrad und Meißel verzichten.
+- **Claude:** Seite mit 36 Klängen in 9 Gruppen zum Probehören. **Offen:** Auswahl; Musik, Vögel, Wind, Säge, Feuer, Blubbern fehlen.
+
 ### v0.65.5 – Link zum Hochladen, Fabrik-Geräusche (11.12.2026, nur Doku)
 
 - **Tobias (Chat 36):** alles gefunden außer Säge, Hammer usw.; Freesound ließ sich nicht richtig laden.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 36):** Zielbild passt – ein neues Dorf gründen, Bewohner zeigen, wie man etwas herstellt; Reihenfolge passt, er sucht erst Pakete; Musik ruhig, „leise im Hintergrund“; Knöpfe still.
 - **Claude:** Entwurf v0.66.0 und Einkaufsliste mit Lizenzregeln (CC0 zuerst; GitHub ist öffentlich) in `PLAENE.md`. **Offen:** Dateien, 3 Fragen.
-
-### v0.65.3 – Durchsicht Grafik und Oberfläche (04.12.2026, nur Doku)
-
-- **Tobias (Chat 36):** Tagesauftrag noch nicht („kein richtiges Gefühl“, später als Ergänzung); erst die Durchsicht für einen IST-Zustand; die Klicks „uncool und nervig“, Musik „würde mir sehr gut gefallen“, „noch keine atmosphäre“.
-- **Claude:** 53 Bilder auf Tablet und Handy (16 im Archiv); IST (Klang, Welt, Oberfläche), SOLL, Weg in 7 Paketen in `PLAENE.md`. **Offen:** 4 Fragen.

@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.5)
+### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.6)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge und berichte mir woran wir gerade arbeiten“
 
@@ -29,6 +29,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias** (11.12.2026): „Kannst du mir nochmal den direkten Link schicken, damit ich es hochladen kann ? ich konnte alles finden bis auf den letzten Punkt mit Säge, hammer etc. freesound.org konnte ich nicht wirklich laden.“
 
 **Claude:** Link zum Hochladen in den Ordner `upload-klang` im Arbeitsbranch; Freesound braucht zum Herunterladen ein kostenloses Konto. Für die Fabrik-Geräusche Quellen ohne Anmeldung, alle CC0: BigSoundBank (Säge, Amboss, kochendes Wasser), OpenGameArt („100 CC0 metal and wood SFX“, „Metal Impact Sounds“, „30 CC0 SFX loops“, „fire crackling“, „boiling water loops“), Kenney „RPG Audio“. Ein Wasserrad mischt Claude aus knarrendem Holz und Wasser. Festgehalten als v0.65.5 (nur Doku).
+
+**Tobias:** „Wasserad und meißel auf stein können wir gerne erstmal verzichten, von deinen vorschlägen hab ich jetzt das meiste. Schau es dir gerne an“
+
+**Claude:** Hochgeladen sind Kenney „Music Jingles“ und „RPG Audio“ sowie sechs Metall-Klänge. Seite zum Probehören mit 36 Klängen in 9 Gruppen (Aufstieg, Abgeben, Schriftrolle, Bauen, Verzaubern, Holz, Schmiede, Kessel, eine 12-Sekunden-Probe „Fabrik von nah“), Antwort mit Nummern. Es fehlen noch Musik, Vögel und Wind, Säge, Feuer und Blubbern. Festgehalten als v0.65.6 (nur Doku).
 
 ### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20, 60 Bilder/s im Belastungstest, Techbaum des Magiers (v0.64.0, v0.65.0)
 
