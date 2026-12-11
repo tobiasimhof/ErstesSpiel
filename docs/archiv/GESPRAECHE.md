@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.7)
+### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.8)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge und berichte mir woran wir gerade arbeiten“
 
@@ -37,6 +37,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias** (mit zwei Bildern seiner Downloads auf dem Tablet): „Das sind alles sachen die ich hochgeladen habe, eigentlich müsste mehr da sein. DIe Html kann ich leider nicht hören“
 
 **Claude:** Vermutlich nimmt GitHub im Browser höchstens 25 MB je Datei, und ein Schwung mit einer zu großen Datei kommt ganz nicht an. Nochmal hochladen in zwei kleinen Schwüngen (Musik mit `CREDITS.TXT`; Säge und die zwei ZIPs), ohne `Richer than me.wav` (28,5 MB) und die drei Park-Dateien (74–99 MB); für Vögel und Wind kleinere CC0-Dateien. Quellen der Musik nennen. Probehören jetzt auf der Live-Seite unter `probe-klang/`, weil die Seite im Chat keinen Ton abspielt. Festgehalten als v0.65.7 (nur Doku und Probehör-Seite).
+
+**Tobias:** „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b. Alles klar, ich hab die datein nochmal einzeln hochgeladen was ging. Ich denke jetzt sollte alles da sein“
+
+**Claude:** Angekommen sind die vier Musikstücke, die Säge und die zwei ZIPs; alle Lizenzen geprüft, alles CC0. Noch fehlen Vögel, Wind und Feuer. Runde 2 auf derselben Probehör-Seite: Musik (welche Stücke), Säge, Kessel (Topf oder Blubbern), eine Probe „Fabrik von nah mit Musik“. Vorschlag für die offenen Fragen: Musik und Geräusche beim Start an, aber leise; Pausen zwischen den Stücken; Ereignis- und Fabrik-Geräusche ja. Danach braucht v0.66.0 Tobias' OK. Festgehalten als v0.65.8 (nur Doku und Probehör-Seite).
 
 ### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20, 60 Bilder/s im Belastungstest, Techbaum des Magiers (v0.64.0, v0.65.0)
 

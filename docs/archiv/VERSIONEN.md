@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.8 – Klänge gewählt, Lizenzen geprüft, Runde 2 zum Probehören (11.12.2026, nur Doku und Probehör-Seite)
+
+**Vorgenommen:**
+- Tobias' Auswahl festhalten, die nachgeladenen Dateien prüfen und die letzte Auswahl vorbereiten. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Sind die Musikstücke frei nutzbar? → Angaben in den Dateien (Titel, Künstler) und Websuche: alle vier auf OpenGameArt als CC0; die Säge trägt „CC0 / WTFPL / Public domain“ in der Datei.
+- Was ist in den ZIPs? → „30 CC0 SFX loops“: u. a. `saw`, `water_boiling`, `water_flowing`, 11 Maschinen-Schleifen (eher modern); „100 CC0 metal and wood SFX“: Hammer, Holz, Metall. Sicher entpackt.
+- Wie klingt es zusammen? → Probe „Fabrik von nah mit Musik“ (20 s) gemischt mit `ffmpeg`.
+
+**Gemacht:**
+- `probe-klang/` (Runde 2: 7 neue MP3, gewählte Klänge mit ✓; lokal im Browser geprüft: 45 Player, alle mit Länge), `PLAENE.md`, `STAND.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.65.8.
+
+**Geprüft:**
+- `npm test`; Probehör-Seite lokal im Browser.
+
 ### v0.65.7 – Fehlende Uploads, Probehören auf der Live-Seite (11.12.2026, nur Doku und Probehör-Seite)
 
 **Vorgenommen:**
