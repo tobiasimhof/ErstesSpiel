@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.9 – Entwurf „Klang und Musik“ fertig für den neuen Chat (11.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' letzte Auswahl und Antworten festhalten und alles so vorbereiten, dass ein neuer Chat nach „Bring dich auf den aktuellen Stand“ nur noch das OK einholt und dann umsetzt. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Was braucht der neue Chat? → Eine endgültige Fassung an einer Stelle: Verhalten, genaue Dateien (Pfade in `upload-klang/` und in den ZIPs), Zuordnung der Gebäude, Mitwirkende, Technik mit den Stellen im Code (`sound.js`, `press.js`, `audio.js`, `levels.js`, `letter.js`, `controller.js`, `magic.js`, `buildingStatus`) und den Tests, die heute die alten Klänge prüfen.
+- Musik dekodieren oder streamen? → Als `<audio>`-Element über `createMediaElementSource` – vier Stücke dekodiert wären zu viel Speicher fürs Handy.
+- Wer hat „Metal Impact Sounds“ gemacht? → Brian MacIntosh (OpenGameArt, CC0; enthält genau `bing1`, `bong1`, `clink1`–`3`, `thud2`).
+
+**Gemacht:**
+- `PLAENE.md` (endgültige Fassung v0.66.0), `STAND.md` (nächster Schritt für den neuen Chat), `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`, `probe-klang/` (Auswahl markiert); Version 0.65.9.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.65.8 – Klänge gewählt, Lizenzen geprüft, Runde 2 zum Probehören (11.12.2026, nur Doku und Probehör-Seite)
 
 **Vorgenommen:**

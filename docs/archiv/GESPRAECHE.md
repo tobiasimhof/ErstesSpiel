@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.8)
+### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge und berichte mir woran wir gerade arbeiten“
 
@@ -41,6 +41,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b. Alles klar, ich hab die datein nochmal einzeln hochgeladen was ging. Ich denke jetzt sollte alles da sein“
 
 **Claude:** Angekommen sind die vier Musikstücke, die Säge und die zwei ZIPs; alle Lizenzen geprüft, alles CC0. Noch fehlen Vögel, Wind und Feuer. Runde 2 auf derselben Probehör-Seite: Musik (welche Stücke), Säge, Kessel (Topf oder Blubbern), eine Probe „Fabrik von nah mit Musik“. Vorschlag für die offenen Fragen: Musik und Geräusche beim Start an, aber leise; Pausen zwischen den Stücken; Ereignis- und Fabrik-Geräusche ja. Danach braucht v0.66.0 Tobias' OK. Festgehalten als v0.65.8 (nur Doku und Probehör-Seite).
+
+**Tobias:** „11a 12 b und bei 10 finde ich tatsächlich alle gut. Ich würde den start gerne in einem neuen chat machen. Kannst du alles fertig machen, damit ich im neuen Chat nur noch sagen muss "bring dich auf den aktuellen stand" und du fragst dann nach meinem OK und nach meinem Ok fängst du an das umzusetzen ? 1. Ja ich finde gut, dass die Geräusche eher im Hintergrund laufen und das Audio-fenster das regelt. 2. Finde auch gut, dass es Pausen gibt, aber die sollten kürzer sein, so zwischen 30 sek und 60 sek. 3. Ja passt auch“
+
+**Claude:** Endgültige Fassung des Entwurfs v0.66.0 in `PLAENE.md` (Abschnitt „Entwurf v0.66.0 … endgültige Fassung“): was sich ändert, Tabellen für Ereignisse, Fabrik und Musik mit den Dateien in `upload-klang/`, Mitwirkende (Autor von „Metal Impact Sounds“ nachgeschlagen: Brian MacIntosh), Technik mit allen Stellen im Code und den Tests, die angepasst werden müssen. `STAND.md` sagt dem neuen Chat: Entwurf vorstellen, nach dem OK fragen, dann umsetzen. Zwei kleine Fragen fürs OK: Zuordnung Gebäude → Geräusch; Tobias' Name unter „Mitwirkende“. Festgehalten als v0.65.9 (nur Doku).
 
 ### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20, 60 Bilder/s im Belastungstest, Techbaum des Magiers (v0.64.0, v0.65.0)
 

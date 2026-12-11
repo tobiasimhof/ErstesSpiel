@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.8 – Klänge gewählt, Lizenzen geprüft, Runde 2 zum Probehören (nur Doku) |
+| **Aktuelle Version** | v0.65.9 – Entwurf „Klang und Musik“ fertig für den neuen Chat (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias hört Runde 2** (https://tobiasimhof.github.io/ErstesSpiel/probe-klang/: welche Musik, Säge, Kessel) und sagt, ob Claudes Vorschlag zu den 3 Fragen passt (Musik und Geräusche beim Start an, aber leise; Pausen; Ereignis- und Fabrik-Geräusche ja; `PLAENE.md`). Mit seinem OK: v0.66.0 „Klang und Musik“. |
+| **Nächster Schritt** | **Neuer Chat – v0.66.0 „Klang und Musik“:** Claude stellt die endgültige Fassung kurz vor (`docs/archiv/PLAENE.md`, Abschnitt „Entwurf v0.66.0 … endgültige Fassung“: stille Knöpfe, alle vier Musikstücke mit 30–60 s Pause, 5 Ereignis-Klänge, Fabrik-Geräusche beim Heranzoomen, Audio-Fenster mit zwei Reglern – an, aber leise –, „Mitwirkende“), stellt die zwei kleinen Fragen dort und **fragt nach Tobias' OK**. Mit OK: umsetzen, prüfen, mergen. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.65.9 – Entwurf „Klang und Musik“ fertig (11.12.2026, nur Doku)
+
+- **Tobias (Chat 36):** alle vier Musikstücke, Handsäge, Blubbern; Start an, aber leise; Pausen „zwischen 30 sek und 60 sek“; Umsetzung im neuen Chat.
+- **Claude:** endgültige Fassung mit Dateien, Zuordnung, Mitwirkenden und Technik in `PLAENE.md`. **Offen:** Tobias' OK im neuen Chat.
+
 ### v0.65.8 – Klänge gewählt, Runde 2 (11.12.2026, nur Doku)
 
 - **Tobias (Chat 36):** „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b“; Musik, Säge und zwei ZIPs nachgeladen.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 36):** „eigentlich müsste mehr da sein“; die Seite im Chat spielt keinen Ton.
 - **Claude:** GitHub nimmt im Browser höchstens 25 MB je Datei – nachladen in kleinen Schwüngen; Probehören jetzt unter `probe-klang/` auf der Live-Seite.
-
-### v0.65.6 – Klänge hochgeladen, Probehören (11.12.2026, nur Doku)
-
-- **Tobias (Chat 36):** Kenney „Music Jingles“, „RPG Audio“ und sechs Metall-Klänge hochgeladen; auf Wasserrad und Meißel verzichten.
-- **Claude:** Seite mit 36 Klängen in 9 Gruppen zum Probehören. **Offen:** Auswahl; Musik, Vögel, Wind, Säge, Feuer, Blubbern fehlen.
