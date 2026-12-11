@@ -478,3 +478,4 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 04.12.2026 | Musik ruhig und gemütlich, leise im Hintergrund, nicht aufdringlich | Tobias (Chat 36): „Ruhig und gemütlich passt sehr gut … eher leise im Hintergrund laufen“ |
 | 04.12.2026 | Knöpfe ohne Klang | Tobias (Chat 36): „Ich finde Töne bei Buttons immer nervig, dass kann ruhig still sein“ |
 | 04.12.2026 | Musik und Geräusche: am besten CC0, CC-BY nur mit Namen unter „Mitwirkende“, nichts mit „NC“ – das Projekt auf GitHub ist öffentlich | Claude (Entwurf v0.66.0), wegen des Play Stores und des öffentlichen Projekts |
+| 11.12.2026 | Fabrik-Geräusche ohne Wasserrad und Meißel auf Stein | Tobias (Chat 36): „Wasserad und meißel auf stein können wir gerne erstmal verzichten“ |
