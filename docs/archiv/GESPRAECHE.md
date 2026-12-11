@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.4)
+### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.5)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge und berichte mir woran wir gerade arbeiten“
 
@@ -25,6 +25,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „1. Die Idee passt ganz gut. So hatte ich mir das auch vorgestellt, dass man ein neues Dorf gründet und mit den Bewohnern quasi das Industriegebiet erstellt, indem die Bewohner einem zeigen, wie man gewisse Dinge macht und das man dadurch dann seine Produktion vergrößert z.b. Handwerker XY zeigt dir wie man aus Holzblöcken, Stäbe und Bretter macht. 2. Die Reihenfolge passt, aber ich muss dann erst nach neuen Paketen suchen. 3. Ruhig und gemütlich passt sehr gut. Ich finde es sollte nicht so aufdringlich sein, sondern eher leise im Hintergrund laufen. Meistens stellt man die Musik ja eh aus bei solchen Games, weil man z.b. in der Vorlesung oder im Zug/Bus spielt. 4. Ich finde Töne bei Buttons immer nervig, dass kann ruhig still sein“
 
 **Claude:** Entwurf v0.66.0 „Klang und Musik“ in `PLAENE.md`: Knöpfe still; leise, ruhige Musik mit Pausen zwischen den Stücken; ganz leise Umgebung; Fabrik-Geräusche je nach Zoom; wenige Ereignis-Klänge (Aufstieg, Abgeben, Bauen, Schriftrolle, Verzaubern); zwei Regler (Musik, Geräusche); „Mitwirkende“ im Menü. Einkaufsliste mit Quellen (OpenGameArt, u. a. RandomMinds mittelalterliche CC0-Stücke; Kenney „Music Jingles“ und „RPG Audio“, CC0; Freesound mit CC0-Filter; Pixabay) und Lizenzregeln: CC0 zuerst, CC-BY mit Namen, nichts mit „NC“; das Projekt auf GitHub ist öffentlich. Hochladen in `upload-klang/` im Arbeitsbranch. Tobias' Idee „Bewohner als Lehrmeister“ als Ausblick zu Paket 6 festgehalten. 3 Fragen. Festgehalten als v0.65.4 (nur Doku).
+
+**Tobias** (11.12.2026): „Kannst du mir nochmal den direkten Link schicken, damit ich es hochladen kann ? ich konnte alles finden bis auf den letzten Punkt mit Säge, hammer etc. freesound.org konnte ich nicht wirklich laden.“
+
+**Claude:** Link zum Hochladen in den Ordner `upload-klang` im Arbeitsbranch; Freesound braucht zum Herunterladen ein kostenloses Konto. Für die Fabrik-Geräusche Quellen ohne Anmeldung, alle CC0: BigSoundBank (Säge, Amboss, kochendes Wasser), OpenGameArt („100 CC0 metal and wood SFX“, „Metal Impact Sounds“, „30 CC0 SFX loops“, „fire crackling“, „boiling water loops“), Kenney „RPG Audio“. Ein Wasserrad mischt Claude aus knarrendem Holz und Wasser. Festgehalten als v0.65.5 (nur Doku).
 
 ### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20, 60 Bilder/s im Belastungstest, Techbaum des Magiers (v0.64.0, v0.65.0)
 
