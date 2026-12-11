@@ -486,3 +486,5 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 11.12.2026 | Pausen zwischen den Musikstücken: 30–60 Sekunden | Tobias (Chat 36): „die sollten kürzer sein, so zwischen 30 sek und 60 sek“ |
 | 11.12.2026 | Ereignis- und Fabrik-Geräusche ja | Tobias (Chat 36): „Ja passt auch“ |
 | 11.12.2026 | Umsetzung von v0.66.0 in einem neuen Chat: nach „Bring dich auf den aktuellen Stand“ fragt Claude nach dem OK und setzt dann um | Tobias (Chat 36) |
+| 11.12.2026 | Zuordnung der Fabrik-Geräusche: Holzfällerlager hackt; Sägewerk, Zimmerei, Kunstschreinerei sägen; Schmiede, Feinschmiede, Schlosserei hämmern; Zauberkessel und Elixierküche blubbern; alle anderen still | Claudes Vorschlag, Tobias (Chat 37): „Zuordnung passt“ |
+| 11.12.2026 | Tobias' Name steht nicht unter „📜 Mitwirkende“ | Tobias (Chat 37): „mein Name nicht nötig“ |

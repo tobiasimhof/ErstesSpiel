@@ -9,6 +9,7 @@
 
 import { createItemIcon } from './itemArt.js';
 import { onPress } from './press.js';
+import { playSound } from './sound.js';
 
 const ROLL_MS = 450; // so lange rollt sie sich zu (style.css: Aufrollen 0,55 s)
 
@@ -99,6 +100,7 @@ export function createLetterView() {
     void root.offsetHeight; // erst zusammengerollt zeigen, dann aufrollen
     requestAnimationFrame(() => {
       root.classList.add('open');
+      playSound('schriftrolle'); // v0.66.0: Blättern beim Aufrollen
       try {
         ok.focus({ preventScroll: true });
       } catch {

@@ -2,8 +2,8 @@
 // Grund: Chrome verschluckt den Klick, wenn man direkt nach einer schnellen
 // Wischbewegung tippt (z. B. Band ziehen und sofort „Fertig“ tippen).
 // Tastatur (Enter/Leertaste) löst weiterhin über "click" aus.
-
-import { pressSound } from './sound.js';
+// v0.66.0 (Tobias, Chat 36): Knöpfe sind still – die Klicks waren „uncool und
+// nervig“.
 
 export function onPress(element, handler) {
   let pressedId = null;
@@ -20,15 +20,11 @@ export function onPress(element, handler) {
     if (element.disabled) return;
     const r = element.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) return;
-    pressSound(element); // v0.48.0: Klang (nur, wenn im Menü „🔊 Audio“ an)
     handler(event);
   });
   element.addEventListener('click', (event) => {
     // detail === 0: Klick per Tastatur
-    if (event.detail === 0 && !element.disabled) {
-      pressSound(element);
-      handler(event);
-    }
+    if (event.detail === 0 && !element.disabled) handler(event);
   });
 }
 

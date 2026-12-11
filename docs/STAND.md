@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.9 – Entwurf „Klang und Musik“ fertig für den neuen Chat (nur Doku) |
+| **Aktuelle Version** | v0.66.0 – Klang und Musik |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Neuer Chat – v0.66.0 „Klang und Musik“:** Claude stellt die endgültige Fassung kurz vor (`docs/archiv/PLAENE.md`, Abschnitt „Entwurf v0.66.0 … endgültige Fassung“: stille Knöpfe, alle vier Musikstücke mit 30–60 s Pause, 5 Ereignis-Klänge, Fabrik-Geräusche beim Heranzoomen, Audio-Fenster mit zwei Reglern – an, aber leise –, „Mitwirkende“), stellt die zwei kleinen Fragen dort und **fragt nach Tobias' OK**. Mit OK: umsetzen, prüfen, mergen. |
+| **Nächster Schritt** | **Tobias hört rein:** Musik, Ereignis-Klänge und Fabrik-Geräusche auf dem Tablet – zu laut, zu leise, zu oft? Danach Paket 2 der Durchsicht „Welt“ (Umgebung, Fluss mit `water_flowing`, Vögel, Wind, Feuer) – erst planen, dann Tobias' OK. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -20,12 +20,12 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 | M0, M1 | Planung, Fabrik-Grundgerüst | erledigt |
 | **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (Level 19 und 20 im Spiel) |
 | M3 | Wirtschaft & Fortschritt | Nachfrage und Trends, Laden-Ausbau mit Waren, evtl. Freischaltpunkte |
-| **M4** | **Optik & Gefühl** | **wieder aufgenommen** (Chat 36): Durchsicht v0.65.3 mit 7 Paketen – Klang und Musik, Welt, Rückmeldung, Schrift und Symbole, Übersicht, Fenster, Titel; später Dorf, Rückseiten |
+| **M4** | **Optik & Gefühl** | **wieder aufgenommen** (Chat 36): Durchsicht v0.65.3 mit 7 Paketen – Klang und Musik (fertig, v0.66.0), Welt, Rückmeldung, Schrift und Symbole, Übersicht, Fenster, Titel; später Dorf, Rückseiten |
 | M5–M7 | Online, Clans & Handel, App | Spielerkonto, Schwarzmarkt, Clans, Android und iOS |
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0).
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0), Klang und Musik (v0.66.0).
 1. **Nach Level 20** (Chat 36, `PLAENE.md`): Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Level 21 mit Ton (A); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -50,13 +50,18 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 11. **Vor v1.0:** Test-Knopf entfernen (`QUEST_TEST_SKIP = false`). Später: Schwarzmarkt, verbundene Läden, Arbeitstitel.
 12. **Anderen das Spiel zeigen:** geht seit v0.22.0 (eigene Geräte oder sichern → neues Spiel → laden; seit v0.50.0 mit eigenem Namen, seit v0.52.0 mit Hildes Einführung).
 13. **Techbaum:** Werkzeuge, Kräuter und Tränke wachsen parallel; höchstens 2 Eingänge und **höchstens 4 Einstellungen je Maschine** (Tobias, Chat 32: „damit wir wissen, ab wann wir neue maschinen einführen müssen“); jedes Produkt entsteht logisch aus seinen Zutaten. Ab Level 19 alles mit allem mischen: mehr neue Produkte je Level, Abwechslung vor Gold (Chat 33).
-14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klänge: Die Klicks sind „uncool und nervig“, Musik „würde mir sehr gut gefallen“ (Chat 36) – Paket 1 der Durchsicht.
+14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klang: umgesetzt in v0.66.0 (Knöpfe still, vier Stücke mit 30–60 s Pause, Ereignis- und Fabrik-Geräusche, an, aber leise) – Tobias hört rein.
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
 16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 120) – die größte Welt (62 × 54, seit v0.64.0) passt aufs Tablet und knapp aufs Handy. **Belastungstest** jetzt auf dieser Fläche (270 Gebäude, etwa 1.400 Zeichenaufrufe herausgezoomt): auf dem Tablet heraus und nah 60 Bilder/s, Verschieben ruckelfrei (Tobias, Chat 35).
 17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Fenster „übersichtlich“, Wirkung passt (Tobias, Chat 36); die Kosten prüft er noch. Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt.
 18. **App** (Chat 36): vorerst nichts umsetzen (Tobias wollte sich nur informieren; Ziel ist das echte „Spiel aus dem Playstore“-Gefühl, die Web-App „aktuell Quatsch“). Weg ohne Neuschreiben: Android-App (Capacitor), Stores (Google 25 $ und 12 Tester × 14 Tage; Apple 99 $ im Jahr).
 
 ## Die letzten 3 Arbeitsschritte
+
+### v0.66.0 – Klang und Musik (11.12.2026)
+
+- **Tobias (Chat 37):** „OK, Zuordnung passt, mein Name nicht nötig – leg los“.
+- **Umgesetzt:** Knöpfe still; vier Stücke gemischt mit 30–60 s Stille; Klänge bei Aufstieg, Abgeben, Schriftrolle, Bauen, Verzaubern; arbeitende Werkstätten nah der Bildmitte hörbar (höchstens 4, von weitem still); „🔊 Audio“ mit Musik und Geräuschen (30 % / 50 %); einmal „Neuigkeiten“; „📜 Mitwirkende“. **Offen:** Tobias' Eindruck.
 
 ### v0.65.9 – Entwurf „Klang und Musik“ fertig (11.12.2026, nur Doku)
 
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 36):** „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b“; Musik, Säge und zwei ZIPs nachgeladen.
 - **Claude:** alle Lizenzen CC0; Runde 2 (Musik, Säge, Kessel, Probe mit Musik). **Offen:** Auswahl, OK für v0.66.0; Vögel, Wind, Feuer fehlen.
-
-### v0.65.7 – Fehlende Uploads, Probehören im Browser (11.12.2026, nur Doku)
-
-- **Tobias (Chat 36):** „eigentlich müsste mehr da sein“; die Seite im Chat spielt keinen Ton.
-- **Claude:** GitHub nimmt im Browser höchstens 25 MB je Datei – nachladen in kleinen Schwüngen; Probehören jetzt unter `probe-klang/` auf der Live-Seite.

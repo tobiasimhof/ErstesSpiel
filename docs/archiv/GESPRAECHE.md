@@ -4,6 +4,16 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 11.12.2026 – Chat 37: Klang und Musik (v0.66.0)
+
+**Tobias:** „Bring dich auf den aktuellen Stand“
+
+**Claude:** Stand v0.65.9, Arbeitsbranch gleich `main`, alle Dateien da. Kurz vorgestellt, was sich mit v0.66.0 ändert (Knöpfe still, vier Stücke mit 30–60 s Stille, fünf Ereignis-Klänge, Fabrik-Geräusche beim Heranzoomen, Audio-Fenster mit zwei Bereichen – an, aber leise –, einmal „Neuigkeiten“, „📜 Mitwirkende“; Feuer, Vögel, Wind und Fluss erst mit Paket 2) und zwei Fragen: (1) Zuordnung der Gebäude zu den Geräuschen, (2) Tobias' Name unter „Mitwirkende“? Bitte um OK.
+
+**Tobias:** „OK, Zuordnung passt, mein Name nicht nötig – leg los“
+
+**Claude:** v0.66.0 umgesetzt, geprüft (`npm test`, ganzer Browser-Test) und live gestellt. Nächster Schritt: Tobias hört rein (zu laut, zu leise, zu oft?), dann Paket 2 „Welt“.
+
 ### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge und berichte mir woran wir gerade arbeiten“
