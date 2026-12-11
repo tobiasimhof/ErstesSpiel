@@ -61,7 +61,63 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.66.0 – Paket 1 „Klang und Musik“ mit Einkaufsliste; Antworten zur Durchsicht (Chat 36, v0.65.4; Tobias sucht Pakete, 3 Fragen offen)
+### Entwurf v0.66.0 „Klang und Musik“ – endgültige Fassung (Chat 36, v0.65.9; bereit: im neuen Chat Tobias' OK einholen, dann umsetzen)
+
+**Tobias (Chat 36):** „11a 12 b und bei 10 finde ich tatsächlich alle gut. Ich würde den start gerne in einem neuen chat machen. Kannst du alles fertig machen, damit ich im neuen Chat nur noch sagen muss "bring dich auf den aktuellen stand" und du fragst dann nach meinem OK und nach meinem Ok fängst du an das umzusetzen ? 1. Ja ich finde gut, dass die Geräusche eher im Hintergrund laufen und das Audio-fenster das regelt. 2. Finde auch gut, dass es Pausen gibt, aber die sollten kürzer sein, so zwischen 30 sek und 60 sek. 3. Ja passt auch“
+
+**Ablauf im neuen Chat:** Tobias sagt „Bring dich auf den aktuellen Stand“. Claude liest `STAND.md` und `SPIEL.md`, stellt diesen Entwurf in wenigen Zeilen vor (was sich im Spiel ändert, die zwei kleinen Fragen unten) und **fragt nach dem OK**. Erst mit OK: `TECHNIK.md` lesen, umsetzen, prüfen (`npm test`, ganzer Browser-Test), dokumentieren, mergen.
+
+#### Was sich im Spiel ändert
+
+1. **Knöpfe und Reiter still** – die beiden Klicks fallen weg.
+2. **Musik:** alle vier Stücke im Wechsel, Reihenfolge gemischt, nie dasselbe zweimal hintereinander; nach jedem Stück **30–60 Sekunden Stille** (Tobias). Sie beginnt nach dem ersten Antippen (Regel der Browser) und hält an, wenn das Spiel im Hintergrund ist.
+3. **Ereignis-Klänge** (Tabelle unten), leise im Hintergrund.
+4. **Fabrik-Geräusche beim Heranzoomen** (Tabelle unten): nur Gebäude, die gerade arbeiten (grünes Licht), nahe der Bildmitte; je näher, desto lauter; höchstens 4 gleichzeitig; von weit weg – ab der Entfernung, in der nur noch Statuslichter zu sehen sind – still.
+5. **Fenster „🔊 Audio“ mit zwei Bereichen:** „🎵 Musik“ und „🔊 Geräusche“, je an/aus und ein Regler. **Beim ersten Start an, aber leise:** Musik 30 %, Geräusche 50 % (Tobias: „gut, dass die Geräusche eher im Hintergrund laufen und das Audio-fenster das regelt“). Gilt für das Gerät, nicht für den Spielstand.
+6. **Einmal für alle:** neuer Speicherplatz der Einstellung, damit auch Tobias (heute alles aus) die neuen Klänge hört; bei einem bestehenden Spielstand einmal eine Schriftrolle „Neuigkeiten – Musik und Geräusche: leiser oder aus im Menü ☰ → 🔊 Audio“ (nicht während Hildes Einführung).
+7. **Menü ☰ → „📜 Mitwirkende“:** alle Namen (Tabelle unten), auch wo CC0 sie nicht verlangt.
+8. **Noch nicht dabei:** Feuer (Ofen, Schmelzhütte bleiben still), Vögel und Wind – Umgebung und Fluss (`water_flowing` aus `sfx_loops.zip`) kommen mit Paket 2.
+
+| Ereignis | Klang | Datei in `upload-klang/` |
+|---|---|---|
+| Aufstieg | Pizzicato 02 | `kenney_music-jingles.zip` → `Audio/Pizzicato jingles/jingles_PIZZI02.ogg` |
+| Auftrag abgeben | Münzen | `kenney_rpg-audio.zip` → `Audio/handleCoins.ogg` |
+| Schriftrolle rollt auf | Blättern | `kenney_rpg-audio.zip` → `Audio/bookFlip2.ogg` |
+| Gebäude bauen (auch Kopie setzen) | dumpfes Holz | `kenney_rpg-audio.zip` → `Audio/doorClose_3.ogg` |
+| Verzaubern | bing | `bing1.wav` |
+
+| Gebäude (Claudes Vorschlag) | Klang | Datei in `upload-klang/` |
+|---|---|---|
+| Holzfällerlager | Hacken | `kenney_rpg-audio.zip` → `Audio/chop.ogg` |
+| Sägewerk, Zimmerei, Kunstschreinerei | Handsäge | `TOOLHand_Saw (ID 0016)_BigSoundBank.com.wav` |
+| Schmiede, Feinschmiede, Schlosserei | Hammer | `clink2.wav` |
+| Zauberkessel, Elixierküche | Blubbern (Schleife) | `sfx_loops.zip` → `water_boiling.ogg` |
+| alle anderen | still | – |
+
+| Musik | Musiker | Datei | Länge |
+|---|---|---|---|
+| The Bard's Tale | RandomMind | `The_Bards_Tale.mp3` | 2:39 |
+| A New Town | The Cynic Project (pixelsphere.org, cynicmusic.com) | `025_A_New_Town.mp3` | 1:02 |
+| Frets | Pro Sensory (Alex McCulloch) | `Frets.mp3` | 3:46 |
+| dream | jkjkke | `jkjkke - dream.mp3` | 2:29 |
+
+**Mitwirkende:** Musik – RandomMind, The Cynic Project, Pro Sensory (Alex McCulloch), jkjkke · Klänge – Kenney (Music Jingles, RPG Audio), Brian MacIntosh (Metal Impact Sounds), BigSoundBank.com, rubberduck (30 CC0 SFX loops) · Modelle und Oberfläche – Kenney (kenney.nl) · 3D – three.js. Alle Klänge und Stücke CC0 (geprüft in v0.65.8), three.js MIT.
+
+**Zwei kleine Fragen fürs OK:** (1) Passt die Zuordnung der Gebäude zu den Geräuschen? (2) Soll Tobias' eigener Name unter „Mitwirkende“ stehen – und wenn ja, wie?
+
+#### Technik (für die Umsetzung)
+
+- **Dateien:** mit `ffmpeg` aus `upload-klang/` (ZIPs sicher in einen eigenen Ordner entpacken) nach `assets/klang/musik/` (MP3, Stereo, 96 kbit/s, Lautheit angeglichen; zusammen etwa 7 MB) und `assets/klang/geraeusche/` (MP3, Mono, 96 kbit/s, gekürzt, Lautheit angeglichen; Säge auf das eigentliche Sägen gekürzt, Blubbern als nahtlose Schleife). MP3, weil es überall läuft (auch später auf iOS). Dazu `assets/klang/QUELLEN.md` (je Datei Quelle, Musiker, Lizenz, Link) und Kenneys `License.txt`. Danach `upload-klang/`, `probe-klang/` und die alten UI-Klänge `assets/kenney-ui/ui-audio/` entfernen.
+- **`src/ui/sound.js` umbauen:** zwei Bereiche (Musik, Geräusche) mit an/aus und Lautstärke, neuer Speicherplatz `erstesspiel-audio-2` (der alte `erstesspiel-audio` wird nicht mehr gelesen), Grundeinstellung an (0,3 / 0,5). `pressSound` fällt weg (`press.js`). Geräusche als AudioBuffer (klein). **Musik als `<audio>`-Element über `createMediaElementSource` mit eigenem Gain** – nicht dekodieren, ein 3:46-Stück wären sonst rund 80 MB im Speicher; nur das laufende Stück laden. `visibilitychange` hält Musik und Fabrik an.
+- **Neu `src/ui/factorySound.js`:** alle 0,25 s aus `state.buildings` (Art, `buildingStatus` aus `core/production.js`) und der Kamera (Abstand, Bildmitte) die nächsten arbeitenden Gebäude wählen, höchstens 4; Lautstärke nach Abstand; Einzelklänge im eigenen Takt je Gebäude, Blubbern als Schleife ein- und ausblenden; Zuordnung Gebäude → Klang als Daten (in node testbar). `src/core/` bleibt ohne Ton.
+- **Ereignisse:** `ui/levels.js` (`levelUp`, `deliverQuest`), `ui/letter.js` (Aufrollen), `ui/controller.js` (`buyBuilding`, `copyArea`), `ui/magic.js` (`enchant`).
+- **Fenster:** „🔊 Audio“ neu (`ui/audio.js`), „📜 Mitwirkende“ im Menü ☰ (`index.html`, eigenes kleines Fenster), Schriftrolle „Neuigkeiten“ einmal (Merker im Browser, wie bei den anderen Neuigkeiten).
+- Nach neuen Programmdateien `node tools/set-version.mjs`; Version `0.66.0`. Spielstand-Format bleibt.
+- **Vor dem ersten Browser-Lauf alle Prüfstellen suchen:** `tests/audio.test.js` (4 Tests: „Klänge sind beim ersten Start aus“, Einstellung lesen, „Zwei Klänge aus Kenneys UI Audio …“, „Reiter klingen anders“), `tests/browser/spiel3d.cjs` (Audio-Teil um Zeile 774–840: `#audio-toggle`, `#audio-volume`, `erstesspiel-audio`); `grep` nach `click2`, `switch20`, `pressSound`, `erstesspiel-audio`, `Klänge`.
+- **Neue Prüfungen:** Einstellung (Grundwerte, Unsinn), Musik-Reihenfolge und Pause 30–60 s (ohne Browser), Zuordnung Gebäude → Klang, Dateien mit Quellen und Lizenz, Größe (Musik unter 8 MB), Browser: Audio-Fenster mit zwei Reglern, „Mitwirkende“, Neuigkeiten-Rolle nur einmal.
+- **`TECHNIK.md`** steht bei 15.990 von 16.000 Byte – vor den neuen Zeilen kürzen.
+
+### Entwurf v0.66.0 – Paket 1 „Klang und Musik“ mit Einkaufsliste; Antworten zur Durchsicht (Chat 36, v0.65.4 bis v0.65.8; Verlauf der Auswahl – die endgültige Fassung steht oben)
 
 **Tobias (Chat 36):** „1. Die Idee passt ganz gut. So hatte ich mir das auch vorgestellt, dass man ein neues Dorf gründet und mit den Bewohnern quasi das Industriegebiet erstellt, indem die Bewohner einem zeigen, wie man gewisse Dinge macht und das man dadurch dann seine Produktion vergrößert z.b. Handwerker XY zeigt dir wie man aus Holzblöcken, Stäbe und Bretter macht. 2. Die Reihenfolge passt, aber ich muss dann erst nach neuen Paketen suchen. 3. Ruhig und gemütlich passt sehr gut. Ich finde es sollte nicht so aufdringlich sein, sondern eher leise im Hintergrund laufen. Meistens stellt man die Musik ja eh aus bei solchen Games, weil man z.b. in der Vorlesung oder im Zug/Bus spielt. 4. Ich finde Töne bei Buttons immer nervig, dass kann ruhig still sein“
 

@@ -480,3 +480,9 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 04.12.2026 | Musik und Geräusche: am besten CC0, CC-BY nur mit Namen unter „Mitwirkende“, nichts mit „NC“ – das Projekt auf GitHub ist öffentlich | Claude (Entwurf v0.66.0), wegen des Play Stores und des öffentlichen Projekts |
 | 11.12.2026 | Fabrik-Geräusche ohne Wasserrad und Meißel auf Stein | Tobias (Chat 36): „Wasserad und meißel auf stein können wir gerne erstmal verzichten“ |
 | 11.12.2026 | Klänge gewählt: Aufstieg Pizzicato 02, Abgeben Münzen (`handleCoins`), Schriftrolle `bookFlip2`, Bauen `doorClose_3`, Verzaubern `bing1`, Holz `chop`, Schmiede `clink2`, Kessel `metalPot2` | Tobias (Chat 36): „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b“ |
+| 11.12.2026 | Musik: alle vier Stücke (The Bard's Tale, A New Town, Frets, dream) im Wechsel | Tobias (Chat 36): „bei 10 finde ich tatsächlich alle gut“ |
+| 11.12.2026 | Sägewerk: Handsäge von BigSoundBank; Kessel: Blubbern statt Topf | Tobias (Chat 36): „11a 12 b“ |
+| 11.12.2026 | Musik und Geräusche beim ersten Start an, aber leise (Musik 30 %, Geräusche 50 %); geregelt im Fenster „🔊 Audio“ | Tobias (Chat 36): „gut, dass die Geräusche eher im Hintergrund laufen und das Audio-fenster das regelt“ |
+| 11.12.2026 | Pausen zwischen den Musikstücken: 30–60 Sekunden | Tobias (Chat 36): „die sollten kürzer sein, so zwischen 30 sek und 60 sek“ |
+| 11.12.2026 | Ereignis- und Fabrik-Geräusche ja | Tobias (Chat 36): „Ja passt auch“ |
+| 11.12.2026 | Umsetzung von v0.66.0 in einem neuen Chat: nach „Bring dich auf den aktuellen Stand“ fragt Claude nach dem OK und setzt dann um | Tobias (Chat 36) |
