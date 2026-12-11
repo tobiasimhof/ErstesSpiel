@@ -108,6 +108,18 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 Die Jingles sind alle kurz (höchstens 1,3 s) – das passt zu „nicht aufdringlich“. 8-Bit, Saxofon und Steel-Drum passen nicht ins Mittelalter und sind nicht in der Auswahl.
 
+#### Fehlende Uploads, Probehören im Browser (v0.65.7)
+
+**Tobias (11.12.2026, mit zwei Bildern seiner Downloads):** „Das sind alles sachen die ich hochgeladen habe, eigentlich müsste mehr da sein. DIe Html kann ich leider nicht hören“
+
+**Auf seinem Tablet, aber nicht auf GitHub angekommen:** Musik – `The_Bards_Tale.mp3` (3,8 MB), `025_A_New_Town.mp3` (0,8 MB), `Frets.mp3` (3,6 MB), `jkjkke - dream.mp3` (6,0 MB), `Richer than me.wav` (28,5 MB), `CREDITS.TXT`; Fabrik – `TOOLHand_Saw (ID 0016)_BigSoundBank.com.wav` (0,8 MB), `100-CC0-wood-metal-SFX.zip` (2,0 MB), `sfx_loops.zip` (3,5 MB, laut OpenGameArt u. a. Handsäge, kochendes Wasser, fließendes Wasser, 11 Maschinen-Schleifen); Umgebung – `park_ambience_birds.wav` (86 MB), `park_ambience_wind.wav` (74 MB), `park_ambience_river.wav` (99 MB).
+
+**Warum (vermutlich):** Beim Hochladen im Browser nimmt GitHub höchstens 25 MB je Datei; war eine zu große Datei dabei, kam der ganze Schwung nicht an – auch die kleinen Dateien darin. Angekommen sind nur die zwei Schwünge ohne große Datei.
+
+**Nochmal hochladen, in kleinen Schwüngen ohne die großen WAV-Dateien:** (1) die vier MP3 und `CREDITS.TXT`; (2) Säge, `100-CC0-wood-metal-SFX.zip`, `sfx_loops.zip`. `Richer than me.wav` (28,5 MB) und die drei Park-Dateien (74–99 MB) gehen so nicht. Ersatz für Vögel und Wind: kleinere CC0-Dateien (BigSoundBank als MP3, OpenGameArt „wind sounds“); den Fluss liefert später „flowing water“ aus `sfx_loops.zip` (Paket 2). **Lizenzen der Musik klären:** „The Bard's Tale“ ist CC0 (RandomMind); bei „A New Town“, „Frets“, „dream“ und „Richer than me“ fehlt die Quelle – `CREDITS.TXT` und die Seiten, von denen sie stammen.
+
+**Probehören:** Die Seite im Chat spielt in der Claude-App keinen Ton ab. Darum liegt sie jetzt auf der Live-Seite: https://tobiasimhof.github.io/ErstesSpiel/probe-klang/ (Ordner `probe-klang/`, 36 MP3, 0,5 MB; nicht Teil des Spiels, fällt mit v0.66.0 weg). Die Nummern sind dieselben wie oben.
+
 #### Fragen an Tobias
 
 1. **Musik beim ersten Start:** an (leise) oder aus? Heute ist alles aus, bis man es einschaltet.

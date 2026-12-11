@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.7 – Fehlende Uploads, Probehören auf der Live-Seite (11.12.2026, nur Doku und Probehör-Seite)
+
+**Vorgenommen:**
+- Klären, warum nur ein Teil der Dateien ankam, und das Probehören auf das Tablet bringen. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Warum fehlen Dateien? → Auf Tobias' Bildern stehen 12 Dateien mehr, darunter drei WAV mit 74–99 MB und eine mit 28,5 MB; GitHub nimmt im Browser höchstens 25 MB je Datei, vermutlich scheiterte damit der ganze Schwung.
+- Wie hört Tobias Probe? → Die HTML-Seite mit eingebetteten Klängen spielte in der Claude-App nichts ab. Neu: `probe-klang/index.html` mit 36 MP3-Dateien auf der Live-Seite (Chrome spielt sie ab); lokal mit Playwright geprüft: 36 Player, alle mit Länge, keine fehlende Datei.
+
+**Gemacht:**
+- `probe-klang/` (vorübergehend, `noindex`), `PLAENE.md` (fehlende Dateien, Plan zum Nachladen, Link), `STAND.md`, `GESPRAECHE.md`; Version 0.65.7.
+
+**Geprüft:**
+- `npm test`; Probehör-Seite lokal im Browser.
+
 ### v0.65.6 – Klänge hochgeladen, Probehören (11.12.2026, nur Doku)
 
 **Vorgenommen:**
