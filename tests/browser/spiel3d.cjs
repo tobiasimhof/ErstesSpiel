@@ -872,11 +872,14 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   // Musik: läuft seit dem ersten Antippen; nach dem Stück 30–60 s Stille, dann
   // ein anderes Stück; aus und wieder an
   const tracks = ['bards-tale', 'a-new-town', 'frets', 'dream'];
-  const music1 = await game(page, () => window.__game.audio());
+  // Der Test ist langsam – das erste Stück kann schon zu Ende sein, dann läuft die Pause
+  const music0 = await game(page, () => window.__game.audio());
   check(
-    music1.unlocked && music1.music.playing && tracks.includes(music1.music.track) && music1.music.src.endsWith(`${music1.music.track}.mp3`),
-    `Musik läuft nach dem ersten Antippen: „${music1.music.track}“ (${JSON.stringify(music1.music)})`,
+    music0.unlocked && music0.music.started >= 1 && tracks.includes(music0.music.track) && music0.music.src.endsWith(`${music0.music.track}.mp3`) && (music0.music.playing || music0.music.pauseLeft <= 60),
+    `Musik seit dem ersten Antippen: „${music0.music.track}“ ${music0.music.playing ? 'läuft' : `ist zu Ende, noch ${music0.music.pauseLeft} s Stille`} (${JSON.stringify(music0.music)})`,
   );
+  const music1 = music0.music.playing ? music0 : await game(page, () => window.__game.audioTest({ skipPause: true }));
+  check(music1.music.playing && !music1.music.blocked, `Musik spielt: „${music1.music.track}“`);
   const pause = await game(page, () => window.__game.audioTest({ endTrack: true }));
   check(!pause.music.playing && pause.music.pauseLeft >= 29 && pause.music.pauseLeft <= 60, `Nach dem Stück Stille: noch ${pause.music.pauseLeft} s`);
   const music2 = await game(page, () => window.__game.audioTest({ skipPause: true }));
