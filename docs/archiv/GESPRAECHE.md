@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.6)
+### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.7)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge und berichte mir woran wir gerade arbeiten“
 
@@ -33,6 +33,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Wasserad und meißel auf stein können wir gerne erstmal verzichten, von deinen vorschlägen hab ich jetzt das meiste. Schau es dir gerne an“
 
 **Claude:** Hochgeladen sind Kenney „Music Jingles“ und „RPG Audio“ sowie sechs Metall-Klänge. Seite zum Probehören mit 36 Klängen in 9 Gruppen (Aufstieg, Abgeben, Schriftrolle, Bauen, Verzaubern, Holz, Schmiede, Kessel, eine 12-Sekunden-Probe „Fabrik von nah“), Antwort mit Nummern. Es fehlen noch Musik, Vögel und Wind, Säge, Feuer und Blubbern. Festgehalten als v0.65.6 (nur Doku).
+
+**Tobias** (mit zwei Bildern seiner Downloads auf dem Tablet): „Das sind alles sachen die ich hochgeladen habe, eigentlich müsste mehr da sein. DIe Html kann ich leider nicht hören“
+
+**Claude:** Vermutlich nimmt GitHub im Browser höchstens 25 MB je Datei, und ein Schwung mit einer zu großen Datei kommt ganz nicht an. Nochmal hochladen in zwei kleinen Schwüngen (Musik mit `CREDITS.TXT`; Säge und die zwei ZIPs), ohne `Richer than me.wav` (28,5 MB) und die drei Park-Dateien (74–99 MB); für Vögel und Wind kleinere CC0-Dateien. Quellen der Musik nennen. Probehören jetzt auf der Live-Seite unter `probe-klang/`, weil die Seite im Chat keinen Ton abspielt. Festgehalten als v0.65.7 (nur Doku und Probehör-Seite).
 
 ### 30.11.2026 – Chat 35: Antworten zur 2. Fassung, mehr Fläche ab Level 20, 60 Bilder/s im Belastungstest, Techbaum des Magiers (v0.64.0, v0.65.0)
 
