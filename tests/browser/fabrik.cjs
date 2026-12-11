@@ -2436,7 +2436,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(
     upgradePoor.includes('Laden-Lager: 1.000 Plätze') &&
       upgradePoor.includes('Ausbau 1 von 14: +100 Plätze (1.000 → 1.100)') &&
-      upgradePoor.includes('Dir fehlen noch 4.000') &&
+      // Kunden kaufen weiter ein – ein paar Gold mehr als die gesetzten 1.000 sind möglich
+      /Dir fehlen noch (4\.000|3\.9\d\d)/.test(upgradePoor) &&
       (await upgradeButton.isDisabled()),
     `Lager auf Level 12: Ausbau 1 von 14 für 5.000, mit 1.000 Gold gesperrt („${upgradePoor}“)`,
   );
