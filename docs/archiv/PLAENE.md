@@ -120,6 +120,20 @@ Die Jingles sind alle kurz (höchstens 1,3 s) – das passt zu „nicht aufdring
 
 **Probehören:** Die Seite im Chat spielt in der Claude-App keinen Ton ab. Darum liegt sie jetzt auf der Live-Seite: https://tobiasimhof.github.io/ErstesSpiel/probe-klang/ (Ordner `probe-klang/`, 36 MP3, 0,5 MB; nicht Teil des Spiels, fällt mit v0.66.0 weg). Die Nummern sind dieselben wie oben.
 
+#### Auswahl Runde 1, Lizenzen, Runde 2 (v0.65.8)
+
+**Tobias (11.12.2026):** „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b. Alles klar, ich hab die datein nochmal einzeln hochgeladen was ging. Ich denke jetzt sollte alles da sein“
+
+**Gewählt (Runde 1):** Aufstieg Pizzicato 02 (Kenney Music Jingles) · Auftrag abgeben `handleCoins` · Schriftrolle `bookFlip2` · Bauen `doorClose_3` (alle drei Kenney RPG Audio) · Verzaubern `bing1` · Holz `chop` · Schmiede `clink2` · Kessel `metalPot2`.
+
+**Nachgeladen:** vier Musikstücke, Handsäge (BigSoundBank), „100 CC0 metal and wood SFX“ und „30 CC0 SFX loops“ (beide rubberduck, OpenGameArt). **Lizenzen geprüft – alles CC0:** „The Bard's Tale“ (RandomMind, Laute, 2:39), „A New Town“ (The Cynic Project / pixelsphere.org, Harfe, 1:02; der Musiker bittet um Nennung), „Frets“ (Pro Sensory / Alex McCulloch, Gitarre, eher Jazz, 3:46; Nennung erbeten), „dream“ (jkjkke, 2:29); Säge: BigSoundBank (CC0, steht auch in der Datei); die sechs Metall-Klänge stecken nicht im 100er-Paket – nach den Namen „Metal Impact Sounds“ (CC0). Unter „Mitwirkende“ kommen alle Namen, auch wo CC0 sie nicht verlangt.
+
+**Noch nicht da:** Vögel und Wind (die Park-Dateien waren zu groß), Feuer. `CREDITS.TXT` und `Richer than me.wav` fehlen – nicht nötig, die Quellen sind geklärt bzw. das Stück fällt weg.
+
+**Runde 2 zum Probehören** (dieselbe Seite, oben): 10 Musik A–D (Bard's Tale, A New Town, Frets, dream – gern mehrere), 11 Säge A Handsäge BigSoundBank, B Säge-Schleife, 12 Kessel A Topf (`metalPot2`), B Blubbern (`water_boiling`), 13 Probe „Fabrik von nah mit Musik“ (20 s).
+
+**Claudes Vorschlag für die drei offenen Fragen:** (1) Musik und Geräusche beim ersten Start **an, aber leise** (Musik 30 %, Geräusche 50 %); weil das Audio-Fenster zwei Regler bekommt, gilt das einmal für alle – auch für Tobias, der heute alles aus hat –, und eine Schriftrolle „Neuigkeiten“ sagt, wo man es leiser oder aus stellt. (2) **Pausen** zwischen den Stücken: ja, 1–3 Minuten Stille. (3) Ereignis- und Fabrik-Geräusche: ja (Tobias hat sie ausgewählt). Ohne Vögel, Wind und Feuer vorerst; Umgebung und Fluss (`water_flowing`) kommen mit Paket 2.
+
 #### Fragen an Tobias
 
 1. **Musik beim ersten Start:** an (leise) oder aus? Heute ist alles aus, bis man es einschaltet.

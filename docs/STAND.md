@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.7 – Fehlende Uploads, Probehören auf der Live-Seite (nur Doku) |
+| **Aktuelle Version** | v0.65.8 – Klänge gewählt, Lizenzen geprüft, Runde 2 zum Probehören (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias lädt nach** (in kleinen Schwüngen unter 25 MB je Datei: die vier MP3 mit `CREDITS.TXT`; Säge und die zwei ZIPs; Vögel und Wind als kleinere Dateien), nennt die Quellen der Musik und **hört Probe** unter https://tobiasimhof.github.io/ErstesSpiel/probe-klang/ (Nummern in `PLAENE.md`); dazu 3 Fragen. Dann v0.66.0 „Klang und Musik“. |
+| **Nächster Schritt** | **Tobias hört Runde 2** (https://tobiasimhof.github.io/ErstesSpiel/probe-klang/: welche Musik, Säge, Kessel) und sagt, ob Claudes Vorschlag zu den 3 Fragen passt (Musik und Geräusche beim Start an, aber leise; Pausen; Ereignis- und Fabrik-Geräusche ja; `PLAENE.md`). Mit seinem OK: v0.66.0 „Klang und Musik“. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.65.8 – Klänge gewählt, Runde 2 (11.12.2026, nur Doku)
+
+- **Tobias (Chat 36):** „1d, 2a, 3b, 4b, 5e, 6a, 7b und 8b“; Musik, Säge und zwei ZIPs nachgeladen.
+- **Claude:** alle Lizenzen CC0; Runde 2 (Musik, Säge, Kessel, Probe mit Musik). **Offen:** Auswahl, OK für v0.66.0; Vögel, Wind, Feuer fehlen.
+
 ### v0.65.7 – Fehlende Uploads, Probehören im Browser (11.12.2026, nur Doku)
 
 - **Tobias (Chat 36):** „eigentlich müsste mehr da sein“; die Seite im Chat spielt keinen Ton.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 36):** Kenney „Music Jingles“, „RPG Audio“ und sechs Metall-Klänge hochgeladen; auf Wasserrad und Meißel verzichten.
 - **Claude:** Seite mit 36 Klängen in 9 Gruppen zum Probehören. **Offen:** Auswahl; Musik, Vögel, Wind, Säge, Feuer, Blubbern fehlen.
-
-### v0.65.5 – Link zum Hochladen, Fabrik-Geräusche (11.12.2026, nur Doku)
-
-- **Tobias (Chat 36):** alles gefunden außer Säge, Hammer usw.; Freesound ließ sich nicht richtig laden.
-- **Claude:** Link zum Hochladen; Quellen ohne Anmeldung (BigSoundBank, OpenGameArt, Kenney, alle CC0) in `PLAENE.md`.
