@@ -24,7 +24,10 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 - Doku: `SPIEL.md`, `BEDIENUNG.md`, `TECHNIK.md` (gekürzt), `STAND.md`, Archiv.
 
 **Geprüft:**
-- `npm test` und der ganze Browser-Test (Tablet und Handy quer), Screenshots angesehen.
+- `npm test`: 568 bestanden.
+- Ganzer Browser-Test parallel (22,7 min, 1.578 Prüfungen bestanden). Dabei zwei zu strenge Prüfungen gefunden und korrigiert: Musik – der Test ist so langsam, dass das erste Stück schon zu Ende sein kann (dann läuft richtig die Pause, danach kam von selbst das nächste); Lager auf Level 12 – ein Kunde kaufte zwischen Setzen und Ablesen ein (3.999 statt 4.000 fehlende Gold), jetzt wie die Prüfung danach mit Spielraum. Die betroffenen Teile wiederholt: 3D Handy (133), 3D Tablet (133), Durchspielen Handy (615) – alle bestanden.
+- Screenshots angesehen (Audio-Fenster, Mitwirkende, Neuigkeiten auf Tablet und Handy); die Neuigkeit gekürzt, weil sie auf dem Handy scrollte.
+- Unterwegs gefunden: Auf Touch-Geräten erlaubt Chrome Ton erst beim Loslassen des Fingers – deshalb versucht jedes Antippen (`pointerup`, `touchend` …) es wieder, bis Ton erlaubt ist.
 
 ### v0.65.9 – Entwurf „Klang und Musik“ fertig für den neuen Chat (11.12.2026, nur Doku)
 
