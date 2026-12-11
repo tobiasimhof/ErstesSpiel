@@ -91,11 +91,11 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 | **Fanfare / kurze Melodie** für den Aufstieg | 2–3 zur Auswahl | Kenney „Music Jingles“ (85 kurze Melodien, CC0) |
 | **Ereignisse:** Münzen, Papier, Holz, Glitzern | je 2–3 | Kenney „RPG Audio“ (50 Klänge, CC0: Münzen, Buch, Stoff, Metall …) |
 | **Umgebung:** Vögel auf der Wiese, leiser Wind, ein Bach oder Fluss | je 1–2, lang oder als Schleife | Freesound.org mit dem Filter „Creative Commons 0“; OpenGameArt „park ambiences“ (CC0, Fluss mit Vögeln) |
-| **Fabrik:** Säge, Hammer und Amboss, Meißel auf Stein, Feuer, Blubbern im Kessel, Wasserrad bzw. knarrendes Holz | je 1–2 | Freesound.org (Filter CC0); Kenney-Audiopakete |
+| **Fabrik:** Säge, Hammer und Amboss, Meißel auf Stein, Feuer, Blubbern im Kessel, Wasserrad bzw. knarrendes Holz | je 1–2 | Freesound.org (Filter CC0; zum Herunterladen braucht man ein kostenloses Konto). **Ohne Anmeldung (v0.65.5):** BigSoundBank (CC0): „Saw“ (s0016), „Anvil 1“ (s3589), „Boiling water“ (s0149); OpenGameArt (CC0): „100 CC0 metal and wood SFX“ (Hammer, knarrendes Holz), „Metal Impact Sounds“, „30 CC0 SFX loops“, „fire crackling“, „boiling water loops“; Kenney „RPG Audio“ (Knarren, Hacken). Ein Wasserrad als CC0 gab es nicht – Claude mischt es aus knarrendem Holz und Wasser. |
 
 **Lizenzen (wichtig für den Play Store):** am besten **CC0** – frei, ohne Namensnennung. **CC-BY** geht auch, dann steht der Name unter „Mitwirkende“. **Nicht** nehmen: alles mit **„NC“** (nicht kommerziell) oder ohne klare Lizenz. Achtung: Das Projekt auf GitHub ist **öffentlich** – die Dateien liegen dort für alle sichtbar. Bei CC0 und CC-BY ist das kein Problem; bei Lizenzen, die das Weitergeben der Dateien selbst verbieten (Pixabay, Sonniss-Pakete), ist es eine Grauzone – darum CC0 zuerst. Je Datei den Link zur Seite merken (oder die Lizenzdatei mit hochladen).
 
-**Hochladen:** wie bei Kenneys Paketen auf GitHub in den Arbeitsbranch, in einen Ordner `upload-klang/` (ZIP oder einzelne Dateien). Lieber ein paar Stücke zu viel – Claude hört nicht selbst, misst aber Länge und Lautstärke, schneidet und stellt eine kleine Auswahl zum Probehören zusammen; Tobias entscheidet.
+**Hochladen:** wie bei Kenneys Paketen auf GitHub in den Arbeitsbranch, in einen Ordner `upload-klang/` (ZIP oder einzelne Dateien): https://github.com/tobiasimhof/ErstesSpiel/upload/ccr-4eafdd33-sp95ir/upload-klang – unten „Commit directly to the ccr-4eafdd33-sp95ir branch“ wählen; bis 25 MB je Datei, bis 100 Dateien auf einmal. Lieber ein paar Stücke zu viel – Claude hört nicht selbst, misst aber Länge und Lautstärke, schneidet und stellt eine kleine Auswahl zum Probehören zusammen; Tobias entscheidet.
 
 #### Fragen an Tobias
 

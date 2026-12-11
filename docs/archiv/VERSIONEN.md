@@ -4,6 +4,20 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.65.5 – Link zum Hochladen, Quellen für Fabrik-Geräusche ohne Freesound (11.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Rückfrage festhalten: Er hat alles gefunden außer den Fabrik-Geräuschen, Freesound ließ sich nicht richtig laden. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wo gibt es Säge, Hammer und Co. ohne Freesound? → Websuche (die Seiten selbst sind aus der Arbeitsumgebung nicht erreichbar): BigSoundBank (CC0, ohne Anmeldung), mehrere CC0-Pakete auf OpenGameArt, Kenney „RPG Audio“. Kein Wasserrad als CC0 gefunden.
+
+**Gemacht:**
+- `PLAENE.md` (Einkaufsliste: Quellen und Link zum Hochladen), `STAND.md`, `GESPRAECHE.md`; Version 0.65.5.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.65.4 – Zielbild angenommen; Entwurf Paket 1 „Klang und Musik“ mit Einkaufsliste (04.12.2026, nur Doku)
 
 **Vorgenommen:**

@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.65.4 – Zielbild angenommen; Entwurf Paket 1 „Klang und Musik“ mit Einkaufsliste (nur Doku) |
+| **Aktuelle Version** | v0.65.5 – Link zum Hochladen, Quellen für Fabrik-Geräusche (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias sucht Musik und Geräusche** nach der Einkaufsliste (`PLAENE.md`, Entwurf v0.66.0: am besten CC0) und lädt sie in den Ordner `upload-klang/` im Arbeitsbranch; dazu 3 Fragen (Musik beim ersten Start an oder aus, Pausen zwischen den Stücken, Ereignis- und Fabrik-Geräusche). Dann v0.66.0 „Klang und Musik“. |
+| **Nächster Schritt** | **Tobias sucht Musik und Geräusche** nach der Einkaufsliste (`PLAENE.md`, Entwurf v0.66.0: am besten CC0) (alles gefunden außer den Fabrik-Geräuschen; Quellen ohne Freesound seit v0.65.5) und lädt sie in den Ordner `upload-klang/` im Arbeitsbranch (Link in `PLAENE.md`); dazu 3 Fragen (Musik beim ersten Start an oder aus, Pausen zwischen den Stücken, Ereignis- und Fabrik-Geräusche). Dann v0.66.0 „Klang und Musik“. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.65.5 – Link zum Hochladen, Fabrik-Geräusche (11.12.2026, nur Doku)
+
+- **Tobias (Chat 36):** alles gefunden außer Säge, Hammer usw.; Freesound ließ sich nicht richtig laden.
+- **Claude:** Link zum Hochladen; Quellen ohne Anmeldung (BigSoundBank, OpenGameArt, Kenney, alle CC0) in `PLAENE.md`.
+
 ### v0.65.4 – Zielbild angenommen, Entwurf „Klang und Musik“ (04.12.2026, nur Doku)
 
 - **Tobias (Chat 36):** Zielbild passt – ein neues Dorf gründen, Bewohner zeigen, wie man etwas herstellt; Reihenfolge passt, er sucht erst Pakete; Musik ruhig, „leise im Hintergrund“; Knöpfe still.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 36):** Tagesauftrag noch nicht („kein richtiges Gefühl“, später als Ergänzung); erst die Durchsicht für einen IST-Zustand; die Klicks „uncool und nervig“, Musik „würde mir sehr gut gefallen“, „noch keine atmosphäre“.
 - **Claude:** 53 Bilder auf Tablet und Handy (16 im Archiv); IST (Klang, Welt, Oberfläche), SOLL, Weg in 7 Paketen in `PLAENE.md`. **Offen:** 4 Fragen.
-
-### v0.65.2 – Antworten Tagesauftrag und Ton, Frage nach Grafik (04.12.2026, nur Doku)
-
-- **Tobias (Chat 36):** Tagesauftrag mit 2 Waren („Stelle 20 Mörser her und 20 XY“), Gold mit Aufschlag, kein Tauschen; Ton (A) „sehr gut“; App vorerst nicht. Frage: Grafik und Oberfläche jetzt aufs nächste Level, „weil die weiteren level sind ja dann nur noch Logik“?
-- **Claude:** ja, aber im Wechsel mit Inhalten und nach einer Durchsicht (`PLAENE.md`). **Offen:** Reihenfolge, Vorbild fürs Aussehen.
