@@ -4,6 +4,17 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.67.3 – Antworten zum Entwurf Level 21–23 (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten auf die 6 Fragen aus v0.67.2 festhalten (er hatte kaum noch Tokens). Spiel unverändert.
+
+**Gemacht:**
+- `PLAENE.md` (Antworten und nächster Schritt), `STAND.md`, `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.67.3.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (12.12.2026, nur Doku)
 
 **Vorgenommen:**

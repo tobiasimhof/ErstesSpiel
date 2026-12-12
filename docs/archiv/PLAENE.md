@@ -61,7 +61,21 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf Level 21–23: Stufen im Techbaum, Ton und Stahl (Chat 38, v0.67.2; wartet auf Tobias' Antworten)
+### Antworten zum Entwurf Level 21–23 (Chat 38, v0.67.3)
+
+**Tobias (Chat 38):** „1. Das passt so. Ich finde es gut, dass wir dadurch mehr in die Masse gehen und alte Rohstoffe wieder eingebunden werden. 2. Stufe 21 kann gerne erstmal so flach bleiben. Wir können das aufsteigen mit den aufträgen etwas drosseln. 3. Die Namen gefallen mir auch. Messerschmiede finde ich noch etwas unbeholfen, aber die anderen sind gut. 4. Preise finde ich auch gut. 5. Ich hatte da auch schon an die Fläche gedacht, weil man dadurch wieder viel mehr Produktionsstraßen bauen muss und mit dem zauberer kann man z.b. seine Beete direkt in die Produktion integrieren und dadurch platz sparen. Ich denke der größte Anreiz für mehr Gold ist Platz, damit man mehr bauen kann. 6. Versteh ich nicht so ganz, aber ich habe kaum noch tokens, deswegen speichere gerne alle ab, dann mach ich bei einem neuen Limit direkt wieder weiter“
+
+**Damit gilt:**
+- **Stufen-Regel und Raute** angenommen; mehr Masse, alte Rohstoffe wieder eingebunden.
+- **Level 21 bleibt flach** (Stufe 1–3). **Den Aufstieg über die Aufträge drosseln:** mehr Aufträge oder größere Mengen je Level (im Entwurf v0.68.0 festlegen).
+- **Namen** passen; nur **„Messerschmiede“ ist noch unbeholfen** – im Entwurf v0.68.0 Vorschläge machen (z. B. Klingenschmiede, Stahlschmiede, Schleifmühle).
+- **Preise** passen: Tonerde 732, Stahlerz etwa 2.200.
+- **Gold: mehr Fläche** ist der größte Anreiz („damit man mehr bauen kann“) – mehr Produktionsstraßen; Zauberbeete sparen Platz, weil sie direkt in die Straße gehen. Vorschlag für v0.68.0: ein 6. Flächenstreifen je Seite (Preis, ab welchem Level, vorher Belastungstest auf der größeren Fläche). Gold zusätzlich für Gebäude und steilerer Aufstieg: nicht gewählt.
+- **Frage 6 (Stufe im Rechenwerkzeug)** war unklar – im nächsten Chat einfacher erklären: In `ZAHLEN.md` stünde bei jeder Ware ihre Stufe, damit Claude bei jedem neuen Level sofort sieht, ob die Raute stimmt; im Spiel ändert sich dadurch nichts.
+
+**Nächster Schritt:** Entwurf v0.68.0 Level 21 „Die Töpferei“ mit allen Zahlen (Baukosten, Zeiten, Aufträge mit gedrosseltem Aufstieg, mehr Fläche, Häuser und Warenformen in 3D), dazu Namen für die Messerschmiede und Frage 6 einfach erklärt; dann Tobias' OK und umsetzen.
+
+### Entwurf Level 21–23: Stufen im Techbaum, Ton und Stahl (Chat 38, v0.67.2; beantwortet in v0.67.3 – siehe oben)
 
 **Tobias (Chat 38):** „Ich wollte mit Ton einen neuen Rohstoff einfügen und damit die Fabrik erneuern. … Anschauen was produzieren wir gerade und diese Teile alle in ein Ranking System einordnen. Z.B. Holzblock ist Tier1, weil es noch nicht wirklich verarbeitet wurde, Holzstab ist Tier2 … Ich finde, dass wir rein von der Logik mit Standuhr etc schon "sehr große" fertige Teile haben und ich würde mit Ton diesen Vorgang gerne entschleunigen, damit wir uns mehr auf z.b. Tier 3 - 4 konzentrieren, statt auf Tier 6 oder so. … Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler … Ton könnte genauso teuer wie Eisen sein, Stahl deutlich teurer, um dem Gold entgegen zu wirken.“ (ganz in `GESPRAECHE.md`, Chat 38)
 
