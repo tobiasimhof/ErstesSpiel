@@ -20,7 +20,9 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 - Doku: `SPIEL.md`, `BEDIENUNG.md`, `TECHNIK.md`, `STAND.md`, Archiv.
 
 **Geprüft:**
-- `npm test` und der ganze Browser-Test (Tablet, Handy, schmales Handy), Screenshots angesehen.
+- `npm test`: 568 bestanden.
+- Ganzer Browser-Test parallel (22,5 min, 1.582 bestanden). Durchspielen auf Tablet (601) und Handy mit schmalem Handy (614) und Hildes Einführung (98) ganz grün. In den 3D-Teilen schlugen anfangs 5 Prüfungen an: (1) **echter Fehler** – nach dem Antippen blieb die Schnellleiste ganz zu sehen, weil auf Touch-Geräten der „Maus darüber“-Zustand hängen bleibt (wäre auch auf Tobias' Tablet so gewesen) → das Aufhellen beim Darüberfahren gilt nur noch für echte Mäuse; (2) die Überblendungen (0,12–0,25 s) und der Vollbild-Schalter wurden auf dem langsamen Testrechner zu früh gemessen → die Prüfungen warten jetzt darauf, und der Schalter zeigt den Zustand gleich nach dem Umschalten. Danach beide 3D-Teile wiederholt: Tablet 137, Handy 137 – alle bestanden.
+- Screenshots angesehen (Schnellleiste in Ruhe, mit Werkzeug, beim Markieren auf dem schmalen Handy, Katalog, Menü-Fenster auf Tablet und Handy, Hilde zeigt aufs Förderband). Auf dem Handy brach „Geräusche: an“ im Menü um → Schalter breiter und einzeilig.
 
 ### v0.66.3 – Entwurf „Bauen und Menü“ (12.12.2026, nur Doku)
 
