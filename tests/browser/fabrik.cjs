@@ -317,10 +317,14 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     const y = stageBox.y + stageBox.height * 0.5;
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y, id: 4 }] });
     for (let st = 1; st <= 6; st++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + st * 15, y, id: 4 }] });
-    await sleep(350);
+    // Die Überblendungen dauern 0,12 bzw. 0,25 s – auf dem langsamen Testrechner abwarten
+    await page.waitForFunction(() => Number(getComputedStyle(document.getElementById('bottom-bar')).opacity) < 0.05, null, { timeout: 8000 }).catch(() => {});
     const during = await bottomLook();
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await sleep(800);
+    await sleep(300);
+    await page
+      .waitForFunction(() => getComputedStyle(document.getElementById('bottom-bar')).opacity === '1' && getComputedStyle(document.getElementById('build-bar')).opacity === '0.55', null, { timeout: 8000 })
+      .catch(() => {});
     const after = await bottomLook();
     check(
       during.swiping && during.bar < 0.05 && !after.swiping && after.bar === 1 && after.quick === '0.55',

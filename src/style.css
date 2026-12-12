@@ -854,9 +854,16 @@ button.danger {
   display: none;
 }
 
-#stage:not([data-mode='normal']) .quick-bar,
-.quick-bar:hover {
+#stage:not([data-mode='normal']) .quick-bar {
   opacity: 1;
+}
+
+/* Mit der Maus: beim Darüberfahren ganz zu sehen. Nur für echte Mäuse – auf
+   Touch-Geräten bliebe der Zustand nach dem Antippen hängen. */
+@media (hover: hover) and (pointer: fine) {
+  .quick-bar:hover {
+    opacity: 1;
+  }
 }
 
 .build-tools {

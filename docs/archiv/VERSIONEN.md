@@ -4,6 +4,24 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.67.0 – Bauen und Menü (12.12.2026)
+
+**Vorgenommen:**
+- Bauen mit einem Antippen und eine Schnellleiste, die beim Wischen nicht stört; das Menü ☰ als Fenster in der Mitte mit Vollbild-Schalter (Entwurf v0.66.3, Tobias' Antworten in Chat 37).
+
+**Fragen, die wir uns gestellt haben:**
+- Woran merkt das Spiel „Wischen“ und „still“? → `input.js` meldet `onGesture(true)`, sobald ein Finger zieht, zwei Finger da sind oder das Mausrad dreht, und `onGesture(false)`, wenn alle Finger weg sind; `buildbar.js` blendet die Knöpfe unten nur in der freien Ansicht aus und 0,22 s nach dem Loslassen wieder ein.
+- Wohin mit den Knöpfen der Werkzeuge? → In dieselbe Zeile: links statt „Laden“ die Knöpfe des Werkzeugs (Markieren, Drehen, Abbrechen), rechts die Schnellleiste und statt „Bauen“ „✓ Fertig“; das Schild schwebt darüber. Auf dem schmalen Handy (740 px) passen alle 9 Knöpfe beim Markieren genau nebeneinander.
+- Wie wird das Menü ein Fenster? → Ein eigenes Fenster (`#menu` mit `.modal`) statt der Klapptafel in der oberen Leiste; die Regler für Musik und Geräusche stehen direkt darin (`createAudioControls`), das eigene Audio-Fenster fällt weg.
+
+**Gemacht:**
+- `index.html` (Knöpfe unten, Schild, Menü-Fenster; Hinweis weg), `ui/buildbar.js` (Schnellleiste, `setSwiping`, Werkzeug markiert), `ui/controller.js` (kein Modus „Bauleiste“ mehr, nach dem Bauen freie Ansicht, Werkzeug noch einmal antippen legt es weg, kurze Schilder), `ui/input.js` (`onGesture`), `ui/hud.js` (Menü-Fenster, Vollbild-Schalter, ✕/daneben/Escape), `ui/audio.js` (`createAudioControls`), `main.js`, `core/data/tutorial.js` (Hilde zeigt aufs Förderband in der Schnellleiste), `style.css`.
+- Tests: Browser – Schnellleiste und Katalog mit einem Antippen, Wischen (weg, wieder da, halb durchsichtig), Werkzeug ganz sichtbar und wieder weglegen, nach dem Bauen freie Ansicht, Menü-Fenster in der Mitte mit zwei Reglern und Vollbild-Schalter, schmales Handy beim Markieren, Hildes Schritt 4 und 5; Hilfen `openCatalog`, `tapBuild`.
+- Doku: `SPIEL.md`, `BEDIENUNG.md`, `TECHNIK.md`, `STAND.md`, Archiv.
+
+**Geprüft:**
+- `npm test` und der ganze Browser-Test (Tablet, Handy, schmales Handy), Screenshots angesehen.
+
 ### v0.66.3 – Entwurf „Bauen und Menü“ (12.12.2026, nur Doku)
 
 **Vorgenommen:**

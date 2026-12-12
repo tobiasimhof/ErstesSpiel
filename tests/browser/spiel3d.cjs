@@ -316,7 +316,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   );
   const beltButton = page.locator('#build-bar .build-item[data-tool="belt"]');
   await beltButton.tap();
-  await sleep(150);
+  // Die Überblendung dauert 0,25 s – auf dem langsamen Testrechner warten, bis sie durch ist
+  await page.waitForFunction(() => getComputedStyle(document.getElementById('build-bar')).opacity === '1', null, { timeout: 8000 }).catch(() => {});
   const beltOn = await page.evaluate(() => ({
     mode: window.__game.ui.mode,
     active: document.querySelector('#build-bar .build-item[data-tool="belt"]').classList.contains('active'),
@@ -355,10 +356,13 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     }));
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...fp, id: 8 }] });
   for (let st = 1; st <= 6; st++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: fp.x + st * 10, y: fp.y, id: 8 }] });
-  await sleep(350);
+  await page.waitForFunction(() => Number(getComputedStyle(document.getElementById('bottom-bar')).opacity) < 0.05, null, { timeout: 8000 }).catch(() => {});
   const whileSwiping = await bottomState();
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await sleep(800);
+  await sleep(300);
+  await page
+    .waitForFunction(() => getComputedStyle(document.getElementById('bottom-bar')).opacity === '1' && getComputedStyle(document.getElementById('build-bar')).opacity === '0.55', null, { timeout: 8000 })
+    .catch(() => {});
   const atRest = await bottomState();
   check(
     whileSwiping.swiping && whileSwiping.bar < 0.05 && !atRest.swiping && atRest.bar === 1 && atRest.quick === '0.55',
