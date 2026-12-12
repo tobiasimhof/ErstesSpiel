@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.66.3 – Entwurf „Bauen und Menü“ (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' zwei neue Punkte zur Bedienung festhalten und einen Vorschlag machen. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie kommt man mit einem Antippen in den Katalog, ohne die Werkzeuge zu verlieren? → „🔨 Bauen“ öffnet den Katalog direkt, die Werkzeuge stehen als kleine Bildknöpfe immer daneben.
+- Was gehört ins Menü-Fenster? → Musik, Geräusche, Vollbild, Spielstand, Mitwirkende, Testmodus, Version – Audio ohne eigenes Fenster.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf v0.67.0 mit Skizze und drei Fragen), `STAND.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.66.3.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.66.2 – Welt erst einmal nicht, Übersicht der nächsten Schritte (12.12.2026, nur Doku)
 
 **Vorgenommen:**
