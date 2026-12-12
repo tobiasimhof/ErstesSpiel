@@ -338,7 +338,8 @@ export const LEVELS = {
   // Gedrosselt über große Mengen (Tobias, Chat 39: „können wir die aufträge auch
   // gerne auf 4 lassen. der faktor von 1,4 gefällt mir“) – viel Masse, wenig
   // Gold je Stück: 1,4-mal so viel Zeit wie Level 20, Gold ×1,2.
-  // Aufstieg 30.000 Gold, kein Geschenk, keine neue Fläche.
+  // Aufstieg 30.000 Gold, kein Geschenk. v0.69.0: dazu je Seite ein 6.
+  // Flächenstreifen für 50.000 Gold (data/land.js).
   21: {
     name: 'Die Töpferei',
     story:

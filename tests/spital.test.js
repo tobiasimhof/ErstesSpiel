@@ -142,10 +142,12 @@ test('Datentabelle: ab Level 10 je Seite ein Streifen mehr für 2.000 Gold; davo
   assert.deepEqual(LAND, { depth: 4, perSide: 2, prices: [170, 500], roundTo: 10 });
   // v0.55.0: ab Level 15 ein 4. Streifen je Seite für 10.000 Gold (Tobias, Chat 31)
   // v0.64.0: ab Level 20 ein 5. für 25.000 Gold (Tobias, Chat 35)
+  // v0.69.0: ab Level 21 ein 6. für 50.000 Gold (Tobias, Chat 40)
   assert.deepEqual(LAND_MORE, [
     { level: 10, strips: 1, price: 2000 },
     { level: 15, strips: 1, price: 10000 },
     { level: 20, strips: 1, price: 25000 },
+    { level: 21, strips: 1, price: 50000 },
   ]);
   assert.deepEqual([1, 9, 10, 12, 14, 15].map(stripsPerSide), [2, 2, 3, 3, 3, 4]);
   assert.deepEqual([0, 1, 2, 3].map(stripPrice), [170, 500, 2000, 10000]);

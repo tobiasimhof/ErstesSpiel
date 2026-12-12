@@ -42,7 +42,7 @@ Wie das Spiel gebaut ist. Nur lesen, wenn programmiert wird; die Arbeitsregeln s
 | `core/shop.js`, `market.js` | Laden-Lager (`STORAGE_STEPS`), Baukosten, Theken-Tempo je Level, Lager vergrößern; Händler, Theken, Kunden (eigener Zufall im Spielstand), Theken kaufen, Pleiteschutz, Testpaket, Auffüllen, Säen |
 | `core/levels.js`, `quests.js`, `land.js` | Freischalten, Aufstieg (sobald alle Aufträge abgegeben sind), Rezepte mit eigenem Level; Aufträge und Belohnung („1 von 4“, Erfahrung nur im Hintergrund), Test-Knopf; Fläche je Level und Preis je Streifen |
 | `core/data/magic.js`, `core/magic.js` | Techbaum des Magiers: Elemente, Gebäude, Kosten je Stufe; Stufe je Element (`state.magic`), am Gebäude `building.magic` (`syncMagic`), Verzaubern (`magicPlan`, `enchant`) |
-| `core/belastungstest.js` | Belastungstest: voll bebaute größte Fläche (Level 20, 62 × 54) nach den echten Regeln; `main.js` zeigt sie unter `?belastungstest=1` mit eigenem Speicherplatz (`STRESS_SLOT`) und speichert nie |
+| `core/belastungstest.js` | Belastungstest: voll bebaute größte Fläche (Level 21, 70 × 62) nach den echten Regeln; `main.js` zeigt sie unter `?belastungstest=1` mit eigenem Speicherplatz (`STRESS_SLOT`) und speichert nie |
 | `core/offline.js`, `save.js` | Verpasste Zeit nachrechnen, Bericht „Willkommen zurück“; Spielstand in Text umwandeln, prüfen, alte Formate umwandeln (Format 22) |
 | `core/player.js` | Name des Spielers (`playerName`, höchstens 16 Zeichen, `cleanPlayerName`, `setPlayerName`) |
 | `core/data/tutorial.js`, `core/tutorial.js` | Hildes Einführung: Schritte als Daten (Ereignis, das ihn erledigt; je Lage Text und Ziel); Stand im Spielstand (`state.tutorial`, Format 20), Ereignisse merken (`noteTutorial`), Lieferung und Verkauf (`advanceTutorial`), Überspringen, Beenden, von vorn (`startTutorial`); erster Kunde nach 5 s (`tutorialFirstCustomer`, `nextStockedCustomerIn`) |
@@ -59,7 +59,7 @@ Wie das Spiel gebaut ist. Nur lesen, wenn programmiert wird; die Arbeitsregeln s
 | `ui/tutorial.js` | Hildes kleines Fenster, Pfeil und Ring: welche Lage gilt (`when`), wo das Ziel liegt (`buildingRect` aus `main.js`), ✕/„Weiter ›“/„Beenden“; `frame()` je Bild, `check()` alle 0,4 s, `note()` (`onEvent`) |
 | `ui/storage.js`, `backup.js` | Speichern im Browser (`GAME_SLOT`, Belastungstest eigener Platz); Spielstand als Datei sichern und laden |
 | **`src/view3d/` – 3D-Grafik** | |
-| `view3d/view3d.js`, `camera3d.js` | Lädt die Modelle, baut Zeichner, Welt und Kamera; frei drehbare Kamera (Neigung mit dem Zoom, `tileAt`, `panBy`, `zoomAt`, `rotate`, `fitRect`; herauszoomen bis zum 1,85-Fachen der Welt, höchstens 120) |
+| `view3d/view3d.js`, `camera3d.js` | Lädt die Modelle, baut Zeichner, Welt und Kamera; frei drehbare Kamera (Neigung mit dem Zoom, `tileAt`, `panBy`, `zoomAt`, `rotate`, `fitRect`; herauszoomen bis zum 1,85-Fachen der Welt, höchstens 130) |
 | `view3d/scene3d.js` | Die Fabrik als 3D-Welt: Licht und Schatten, Boden, Zaun, Bäume, Gebäude mit Pfeilen und schwebendem Schild, Bänder, Waren, Vorschau beim Bauen, Bereich markieren (`syncArea`), Fläche kaufen (`syncLand`); Abfragen für den Browser-Test |
 | `view3d/merge.js` | Teile je Material zusammenfügen (`mergeMeshes`, `mergeStatic`, `disposeMerged`) und viele flache Rechtecke als ein Teil (`flatRects`) |
 | `view3d/itemForms.js`, `items3d.js` | Formen der 68 Waren auf dem Band als Daten aus Grundkörpern (ohne three.js, in node testbar); daraus je Ware ein Teil mit Farben in den Ecken und gemeinsamem Material `ITEM_MAT` (`formGeometry`) |

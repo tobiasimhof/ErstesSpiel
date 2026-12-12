@@ -4,6 +4,24 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.69.0 – Mehr Fläche ab Level 21 (12.12.2026)
+
+**Vorgenommen:**
+- Entwurf v0.68.1 mit Tobias' Antworten (Chat 40): „50.000 passen“, „Ja, kannst du gerne umsetzen“ – je Seite ein 6. Flächenstreifen ab Level 21.
+
+**Fragen, die wir uns gestellt haben:**
+- Bis Level 25 jedes Level mehr Fläche (Tobias) – gleich alle Zeilen anlegen? → Nein, nur Level 21: Die Level 22–25 gibt es noch nicht, und der Belastungstest nimmt immer das Level mit der letzten Fläche. Die Zeilen kommen mit jedem Level, der Preis wird dann festgelegt.
+- Neues Spielstand-Format? → Nein; die Welt wächst beim Laden wie in v0.64.0, die Schriftrolle „Neuigkeiten“ sagt es.
+
+**Gemacht:**
+- Datentabelle `data/land.js`: Level 21 / 1 Streifen / 50.000 Gold – die Welt wächst auf 70 × 62. Hildes Aufstiegsbrief, das Level-Fenster und die Schriftrolle nennen die Fläche von selbst.
+- Kamera höchstens Abstand 130 statt 120 (`camera3d.js`), Nebel 170–370 statt 155–340 (`scene3d.js`).
+- Belastungstest auf Level 21: 70 × 62 mit 126 Straßen, 378 Gebäuden und 756 Bändern.
+- Tests: neu in `tests/toepferei.test.js` 4 Prüfungen (Preis-Reihe, alle vier Streifen für 200.000, Tobias' Spielstand auf Level 21 mit 62 × 54, Schriftrolle); angepasst Aufstieg auf Level 21 (mehr Fläche), Flächen-Tabelle, Belastungstest; `ZAHLEN.md` neu geschrieben. Browser-Test: Aufstieg auf Level 21 mit „Mehr Fläche … je 50.000 Gold“ und ganzer Welt im Bild, Tobias' Spielstand auf Level 21 (Schriftrolle, Kauf für 50.000), Belastungstest auf 70 × 62.
+
+**Geprüft:**
+- ERGEBNIS
+
 ### v0.68.1 – Entwurf „Mehr Fläche“ (12.12.2026, nur Doku)
 
 **Vorgenommen:**

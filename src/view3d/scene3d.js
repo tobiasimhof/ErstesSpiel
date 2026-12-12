@@ -289,7 +289,8 @@ export function createScene3d({ lib }) {
   scene.background = new THREE.Color(COLOR.sky);
   // v0.55.0: Nebel etwas weiter weg – man kann weiter herauszoomen (camera3d.js)
   // v0.64.0: noch etwas weiter (130 → 155) für die Welt ab Level 20 (62 × 54)
-  scene.fog = new THREE.Fog(COLOR.sky, 155, 340);
+  // v0.69.0: 155–340 → 170–370 für die Welt ab Level 21 (70 × 62)
+  scene.fog = new THREE.Fog(COLOR.sky, 170, 370);
 
   // Licht
   const hemi = new THREE.HemisphereLight('#e8f4ff', '#6f8f4f', 1.4);

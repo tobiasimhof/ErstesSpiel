@@ -71,6 +71,7 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | mehr Fläche (je Seite 1 Streifen) | 10 | 2.000 je Streifen | 8.000 |
 | mehr Fläche (je Seite 1 Streifen) | 15 | 10.000 je Streifen | 40.000 |
 | mehr Fläche (je Seite 1 Streifen) | 20 | 25.000 je Streifen | 100.000 |
+| mehr Fläche (je Seite 1 Streifen) | 21 | 50.000 je Streifen | 200.000 |
 
 ## Neue Gebäude je Level
 

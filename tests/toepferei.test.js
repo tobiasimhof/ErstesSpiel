@@ -16,7 +16,8 @@ import { LEVELS, MAX_LEVEL } from '../src/core/data/levels.js';
 import { MAGIC_ELEMENTS } from '../src/core/data/magic.js';
 import { RECIPES } from '../src/core/data/recipes.js';
 import { SHOP_LEVELS } from '../src/core/data/shop.js';
-import { fitWorldToLevel, worldForLevel } from '../src/core/land.js';
+import { buyLand, fitWorldToLevel, landOffers, stripPrice, stripsPerSide, worldForLevel } from '../src/core/land.js';
+import { LAND_MORE } from '../src/core/data/land.js';
 import { enchant, magicPlan, magicStage } from '../src/core/magic.js';
 import { isBuildingUnlocked, isRecipeUnlocked, itemLevel, levelUp, levelUpBlocker, recipeLevel, unlocksOf } from '../src/core/levels.js';
 import { applyTestPack, buyRaw } from '../src/core/market.js';
@@ -27,6 +28,7 @@ import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
 import { unlockText } from '../src/ui/levels.js';
+import { moreLandNote } from '../src/ui/letters.js';
 import { itemTier } from '../tools/zahlen.mjs';
 
 function levelGame(level, gold = 0) {
@@ -61,7 +63,7 @@ const NEW = ['tonklumpen', 'ziegel', 'tontopf', 'kachel', 'oellampe', 'raeucherw
 
 // ---------- Datentabellen ----------
 
-test('Level 21 „Die Töpferei“: Geschichte mit Frieda, Lehm und Ziegeldächern, Laden wie auf Level 20, Aufstieg 30.000 Gold ohne Geschenk, keine neue Fläche', () => {
+test('Level 21 „Die Töpferei“: Geschichte mit Frieda, Lehm und Ziegeldächern, Laden wie auf Level 20, Aufstieg 30.000 Gold ohne Geschenk, mehr Fläche (v0.69.0)', () => {
   assert.equal(MAX_LEVEL, 21);
   const def = LEVELS[21];
   assert.equal(def.name, 'Die Töpferei');
@@ -69,9 +71,13 @@ test('Level 21 „Die Töpferei“: Geschichte mit Frieda, Lehm und Ziegeldäche
   assert.equal(def.cost, 30000, 'die Reihe 25.000 → 27.500 → 30.000');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[21], SHOP_LEVELS[20]);
-  assert.deepEqual(worldForLevel(21), worldForLevel(20), 'keine neue Fläche (der 6. Streifen kommt als eigene Version)');
+  // v0.69.0: der 6. Flächenstreifen je Seite (unten „Mehr Fläche ab Level 21“)
+  assert.deepEqual(worldForLevel(21), { x: -16, y: -19, width: 70, height: 62 });
   assert.deepEqual(unlocksOf(21), { buildings: ['lehmgrube', 'toepferei'], raws: ['tonerde'], recipes: ['raeucherwerk'] });
-  assert.equal(unlockText(21), '🪣 Lehmgrube, 🏺 Töpferei · 🧪 Elixierküche: Räucherwerk · ♨️ Ofen: Ziegel aus Tonerde · Tonerde beim Händler');
+  assert.equal(
+    unlockText(21),
+    '🪣 Lehmgrube, 🏺 Töpferei · 🧪 Elixierküche: Räucherwerk · ♨️ Ofen: Ziegel aus Tonerde · Tonerde beim Händler · 🗺️ Mehr Fläche: jede Seite noch einmal erweitern (je 50.000 Gold)',
+  );
 });
 
 test('Tonerde: Rohstoff beim Händler ab Level 21, so teuer wie Eisenerz (Tobias); 200 Tonklumpen à 4 bzw. 100 Ziegel à 8 = 800 (+9 %)', () => {
@@ -184,17 +190,74 @@ test('Aufträge auf Level 21: vier Aufträge in großen Mengen – zusammen 41.0
   for (const type of ['ziegel', 'tontopf', 'kachel', 'oellampe', 'raeucherwerk']) assert.ok(quests.some((q) => q.items[type]), type);
 });
 
-test('Aufstieg auf Level 21: 30.000 Gold, keine neue Fläche; danach ist Level 21 das höchste', () => {
+test('Aufstieg auf Level 21: 30.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 70 × 62, v0.69.0); danach ist Level 21 das höchste', () => {
   const state = levelGame(20, 31000);
-  const world = { ...state.world };
+  const before = { ...state.world };
+  assert.deepEqual([before.width, before.height], [62, 54]);
   state.quest.index = levelQuests(20).length;
-  assert.deepEqual(levelUp(state), { level: 21, gift: {}, cost: 30000, moreLand: false });
+  assert.deepEqual(levelUp(state), { level: 21, gift: {}, cost: 30000, moreLand: true });
   assert.equal(state.gold, 1000);
-  assert.deepEqual(state.world, world);
+  assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 70, height: 62 });
   state.gold = 100000;
   state.quest.index = levelQuests(21).length;
   assert.equal(levelUpBlocker(state), 'max');
   assert.equal(levelUp(state), null);
+});
+
+// ---------- Mehr Fläche ab Level 21 (v0.69.0) ----------
+// Tobias, Chat 38: „Ich denke der größte Anreiz für mehr Gold ist Platz, damit
+// man mehr bauen kann.“ – Chat 40: „bis Level 25 bei jeder neuen Stufe nochmal
+// Platz … damit wir ein Ventil für viel Gold haben. 50.000 passen.“
+
+test('Mehr Fläche ab Level 21: je Seite ein 6. Streifen für 50.000 Gold (Reihe 2.000 → 10.000 → 25.000 → 50.000)', () => {
+  assert.deepEqual(LAND_MORE.at(-1), { level: 21, strips: 1, price: 50000 });
+  assert.deepEqual([20, 21].map(stripsPerSide), [5, 6]);
+  assert.deepEqual([2, 3, 4, 5].map(stripPrice), [2000, 10000, 25000, 50000]);
+});
+
+test('Level 21 mit allem gekauft bis Level 20: an jeder Seite ein Streifen für 50.000 Gold, alle vier zusammen 200.000 – dann 70 × 62', () => {
+  const state = levelGame(21, 200000);
+  state.plot = { ...worldForLevel(20) };
+  const offers = landOffers(state);
+  assert.deepEqual(
+    offers.map((o) => [o.side, o.depth, o.price]),
+    [
+      ['N', 4, 50000],
+      ['E', 4, 50000],
+      ['S', 4, 50000],
+      ['W', 4, 50000],
+    ],
+  );
+  assert.equal(offers.find((o) => o.side === 'E').fields, 4 * 54, 'rechts: 4 Reihen über die ganze Seite');
+  for (const side of ['N', 'E', 'S', 'W']) assert.equal(buyLand(state, side), 'ok');
+  assert.equal(state.gold, 0);
+  assert.deepEqual(state.plot, state.world);
+  assert.deepEqual([state.plot.width, state.plot.height], [70, 62]);
+  assert.deepEqual(landOffers(state), [], 'danach ist die Welt ganz gekauft');
+});
+
+test('Tobias’ Fabrik: Spielstand auf Level 21 mit 62 × 54 – beim Laden wächst die Welt auf 70 × 62, Grundstück und Gebäude bleiben, die Schriftrolle kommt nur einmal', () => {
+  const state = levelGame(21, 120000);
+  state.world = { ...worldForLevel(20) };
+  state.plot = { ...worldForLevel(20) };
+  placeBuilding(state, 'toepferei', state.plot.x + 2, state.plot.y + 2, 0);
+  const buildings = JSON.stringify(state.buildings);
+  const loaded = deserializeGame(serializeGame(state));
+  assert.equal(loaded.worldGrew, true);
+  assert.equal(loaded.migratedFrom, undefined, 'kein neues Spielstand-Format');
+  assert.deepEqual(loaded.state.world, worldForLevel(21));
+  assert.deepEqual(loaded.state.plot, worldForLevel(20), 'gekauft ist, was gekauft war');
+  assert.equal(JSON.stringify(loaded.state.buildings), buildings, 'Gebäude bleiben auf ihren Feldern');
+  assert.equal(loaded.state.gold, 120000);
+  assert.equal(landOffers(loaded.state).length, 4);
+  assert.equal(deserializeGame(serializeGame(loaded.state)).worldGrew, undefined, 'beim nächsten Öffnen nicht noch einmal');
+  // Wer noch auf Level 20 ist, bekommt die Fläche erst mit dem Aufstieg
+  assert.equal(deserializeGame(serializeGame(levelGame(20))).worldGrew, undefined);
+});
+
+test('Schriftrolle „Neuigkeiten“ auf Level 21: mehr Fläche je 50.000 Gold', () => {
+  assert.equal(moreLandNote(21), 'Neu: Mehr Fläche – jede Seite deines Grundstücks lässt sich noch einmal erweitern (je 50.000 Gold). Tippe auf die ＋-Schilder am Rand.');
+  assert.ok(moreLandNote(20).includes('25.000 Gold'));
 });
 
 // ---------- In der Fabrik ----------
