@@ -61,6 +61,26 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf v0.69.0 „Mehr Fläche“ (Chat 40, v0.68.1)
+
+**Tobias (Chat 40):** „Lies dir den aktuellen stand durch. Wir haben level 21 jetzt abgeschlossen“ – Claude versteht: Level 21 ist fertig programmiert und live (v0.68.0, Pages-Lauf erfolgreich wenige Minuten vor dem Chat); gespielt wird es jetzt.
+
+**Warum:** Tobias (Chat 38): „Ich denke der größte Anreiz für mehr Gold ist Platz, damit man mehr bauen kann“. Ton (Lehmgrube, Töpferei, Ofen für Ziegel) und bald Stahl brauchen neue Straßen; Level 21 brachte keine Fläche.
+
+**Was sich im Spiel ändert:**
+- Je Seite ein **6. Streifen** (4 Reihen) **ab Level 21**, wie auf Level 10, 15 und 20 – das Grundstück wächst von 62 × 54 auf **70 × 62 Felder** (etwa 30 % mehr). Preis je Streifen (Vorschlag): **50.000 Gold** (Reihe 2.000 → 10.000 → 25.000 → 50.000; alle vier zusammen 200.000).
+- Wer schon auf Level 21 ist, bekommt beim nächsten Öffnen die Schriftrolle „Neuigkeiten – Mehr Fläche“; wer noch auf Level 20 ist, bekommt die Fläche mit dem Aufstieg (Zeile „🗺️ Mehr Fläche“ in Hildes Brief). Die Schilder „＋ 50.000“ erscheinen am Rand.
+- **Herauszoomen** bis Abstand 130 statt 120 (1,85 × 70 ≈ 130), Nebel etwas weiter weg.
+- **Belastungstest** wächst mit (er nimmt immer das Level mit der letzten Fläche): 70 × 62 mit 126 Straßen und 378 Gebäuden statt 90 und 270. Geschätzt etwa 1.900–2.000 Zeichenaufrufe herausgezoomt statt 1.400 (Tobias hatte bei 1.400 60 Bilder/s). Tobias liest auf dem Tablet ab (☰ → Testmodus → Belastungstest). Ruckelt es, ist der nächste Hebel: Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen (eigene Version, bevor die eigene Fabrik so voll ist).
+- Spielstand-Format bleibt; sonst ändert sich nichts.
+
+**Danach:** Level 22 mit Stahl (Ausblick unten); vorher der Name für die Messerschmiede.
+
+**Fragen an Tobias:**
+1. 50.000 Gold je Streifen – passt der Preis?
+2. Ab Level 21 (gleich nach dem Aufstieg nutzbar, Claudes Empfehlung) oder erst ab Level 22 als Belohnung für den Stahl?
+3. Name für die Messerschmiede: **Klingenschmiede** (Claudes Empfehlung – die Klinge ist ihr Grundteil, daraus Messer, Schere, Hobel), Stahlschmiede (klingt fast wie die alte Schmiede) oder Schleiferei?
+
 ### v0.68.0 Level 21 „Die Töpferei“ – umgesetzt (Chat 39)
 
 Entwurf v0.67.2 mit Tobias' Antworten (v0.67.3); Tobias (Chat 39): „kannst du gerne anfangen level 21 zu programmieren“, „können wir die aufträge auch gerne auf 4 lassen. der faktor von 1,4 gefällt mir“.
