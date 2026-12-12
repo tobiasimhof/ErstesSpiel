@@ -22,7 +22,8 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 - Tests: neu `tests/toepferei.test.js` (15 Prüfungen); angepasst Reiter, Ofen, Elixierküche, volle Maschinen, Zauber, Level-Tabelle, Aufstiege, Erfahrung, Testpaket, Spielstand, Warenformen (68); Browser-Test: Aufstieg auf Level 21, Katalog „Stein“, Töpferei bauen, Lehmgrube mit Tonerde, alle neuen Einstellungen, Häuser in 3D, 68 Waren auf dem Band.
 
 **Geprüft:**
-- `npm test` (583 Prüfungen) und der ganze Browser-Test – Ergebnis unten nach dem Lauf.
+- `npm test`: 583 Prüfungen bestanden.
+- Browser-Test parallel (2 Prozessorkerne, 40,5 min): 1.627 Prüfungen bestanden (Durchspielen Tablet 619, Handy 632; 3D Tablet und Handy je 139; Einführung 98). Screenshots angesehen: Level-Fenster mit Hildes 800 Ziegeln, Katalog „Stein“ mit Lehmgrube und Töpferei, Infofenster der Töpferei und der Lehmgrube, beide Häuser in 3D, alle 68 Waren auf dem Band.
 
 ### v0.67.3 – Antworten zum Entwurf Level 21–23 (12.12.2026, nur Doku)
 
