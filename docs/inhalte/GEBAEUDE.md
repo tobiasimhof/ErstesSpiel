@@ -11,6 +11,8 @@
 | ⚒️ Steinmetz | Stein | 2 × 2 | „Platten“ oder „Zahnräder“: 5 Steinblöcke → 1; ab Level 17 „Linsen“ (10 Glas → 1, 30 s) und „Kristallsand“ (5 Glas → 1, 10 s) | 2 | 30 Steinblöcke + 5 Holzstäbe |
 | 🔮 Zauberkessel | Zauberei (bis v0.62.0 Stein; Turmdach violett) | 2 × 2, 2 Eingänge, **Feuerfach** | „Traumtränke“: 1 Tinktur + 5 Kamillenblüten → 1 (60 s); „Heiltränke“ (erst ab Level 16): 1 Tinktur + 2 Heilpuder → 1 (60 s); „Lebenstränke“ (ab Level 18): 1 Heiltrank + 5 Farnwedel → 1 (90 s); „Manatränke“ (ab Level 18): 1 Traumtrank + 2 Kristallsand → 1 (90 s); das Feuer verbrennt 5 Holzkohle je Trank – das Fach fasst 100, nachlegen von Hand mit „🔥 Auffüllen“ aus dem Laden-Lager; ohne Feuer wartet der Kessel („Feuer aus“) | 15 | 30 Steinplatten + 10 Eisenbleche (gemauerter Herd, Kessel aus Eisenblech) |
 | 🌼 Kräutermühle | Stein | 2 × 2 | „Heilpuder“: 5 Ringelblüten → 1 (15 s) | 16 | 10 Mörser + 4 Räderwerke (Mahlschalen und Antrieb; 862 Gold Warenwert) |
+| 🪣 Lehmgrube | Stein | 2 × 2 | 1 Tonerde → 200 Tonklumpen (15 min), Vorrat 3; in 3D eine offene Grube mit nassem Lehm, darüber ein Dach mit Seilwinde (dreht sich beim Arbeiten), Karren und Spaten | 21 | 20 Holzplatten + 2 Zahnradwellen (Verschalung und Seilwinde; 336 Gold) |
+| 🏺 Töpferei | Stein | 2 × 2, 2 Eingänge | „Töpfe“ (5 Tonklumpen → 1, 10 s) · „Kacheln“ (5 Tonklumpen + 2 Glas, 20 s) · „Öllampen“ (1 Tontopf + 5 Flachsfasern, 20 s); 4. Einstellung frei; in 3D ein Steinhaus mit Schornstein, davor eine Drehscheibe mit Topf (dreht sich), ein Regal mit Töpfen und ein Brennofen, dessen Luke glüht | 21 | 50 Ziegel + 2 Räderwerke (das neue Baumaterial und die Drehscheibe; 616 Gold) |
 | 🔥 Schmelzhütte | Eisen | 2 × 2 | 1 Eisenerz → 200 Eisenbarren (15 min), Vorrat 3 | 3 | 20 Steinplatten + 10 Holzplatten |
 | 🔨 Schmiede | Eisen | 2 × 2 | „Bleche“ oder „Stangen“: 5 Eisenbarren → 1; „Fläschchen“: 5 Glas → 1 (erst ab Level 13 wählbar) | 3 | 10 Steinplatten + 30 Eisenbarren |
 | ⚙️ Feinschmiede | Eisen | 2 × 2, 2 Eingänge | Scharnier · Schlüssel · Zirkel · ab Level 19 „Laternen“ (5 Eisenbleche + 5 Glas, 20 s) | 5 | 10 Eisenbleche + 2 Räderwerke |
@@ -19,18 +21,18 @@
 | 🪢 Erntebank | Erde | 2 × 2 | 1 Pflanze → 50 Flachsfasern, Ringelblüten, Schafgarbenblüten, Kamillenblüten bzw. Farnwedel (10 min), Vorrat 3, auch gemischt | 7 | 10 Holzplatten + 2 Zahnradwellen |
 | 🧵 Webstube | Erde | 2 × 2 | 5 Flachsfasern → 1 Verband | 7 | 20 Holzstäbe + 2 Räderwerke |
 | 🌿 Kräuterstube | Erde | 2 × 2, 2 Eingänge | „Heilverbände“ · „Kompressen“ · „Wundverbände“ (erst ab Level 10 wählbar) · „Heilertaschen“ (ab Level 19: 1 Heilpäckchen + 2 Mörser, 30 s) | 8 | 10 Holzplatten + 5 Eisenbleche + 2 Zahnradwellen |
-| ♨️ Ofen (früher Kohlenmeiler) | Holz | 2 × 2 | 1 Holzstamm → 100 Holzkohle, ab Level 13 auch 1 Sand → 100 Glas (je 15 min), Vorrat 3, auch gemischt | 9 | 20 Steinplatten + 2 Verstärkte Holzplatten |
+| ♨️ Ofen (früher Kohlenmeiler) | Holz | 2 × 2 | 1 Holzstamm → 100 Holzkohle, ab Level 13 auch 1 Sand → 100 Glas, ab Level 21 1 Tonerde → 100 Ziegel (je 15 min), Vorrat 3, auch gemischt | 9 | 20 Steinplatten + 2 Verstärkte Holzplatten |
 | 📐 Schreibstube | Werkstatt | 2 × 2, 2 Eingänge | „Zeichenbretter“ · „Reißzeuge“ · „Reißbretter“ (erst ab Level 12 wählbar) · ab Level 20 „Tinte“ (1 Fläschchen + 10 Holzkohle, 20 s) | 9 | 1 Verstärkte Holzplatte + 1 Zirkel |
 | 🕰️ Uhrmacherei | Werkstatt | 2 × 2, 2 Eingänge | „Räderuhren“ · „Kastenschlösser“ · „Sternenuhren“ · ab Level 17 „Fernrohre“ (2 Linsen + 10 Eisenbleche, 60 s) | 11 | 1 Zirkel + 1 Uhrwerk |
 | ⚗️ Apotheke | Werkstatt | 2 × 2, 2 Eingänge | „Kräutermischungen“ · „Kamillenkissen“ · „Heilpäckchen“ · „Tinkturen“ (erst ab Level 14 wählbar) | 12 | 1 Verstärkte Holzplatte + 1 Gewichtstein (Regal und Apothekerwaage) |
 | 🧭 Instrumentenbau | Werkstatt | 2 × 2, 2 Eingänge | „Astrolabien“ (1 Sternenuhr + 1 Fernrohr, 90 s) · „Messtische“ (1 Reißbrett + 1 Fernrohr, 90 s) · „Lupen“ (1 Linse + 5 Eisenstangen, 30 s) · ab Level 20 „Landkarten“ (1 Messtisch + 2 Tinte, 90 s); in 3D ein Steinhaus mit Armillarsphäre aus Messingringen, die sich beim Arbeiten dreht, und einem Messtisch mit leuchtender Linse | 19 | 1 Zirkel + 2 Linsen (950 Gold Warenwert) |
 | 🪑 Kunstschreinerei | Holz | 2 × 2, 2 Eingänge | „Standuhren“ (1 Räderuhr + 3 Verstärkte Holzplatten, 90 s) · „Spieluhren“ (1 Uhrwerk + 5 Holzplatten, 45 s); in 3D ein Holzhaus mit Drechselbank (das Werkstück dreht sich beim Arbeiten) und einer Standuhr, deren Zifferblatt leuchtet | 20 | 3 Verstärkte Holzplatten + 1 Uhrwerk (907 Gold) |
-| 🧪 Elixierküche | Zauberei | 2 × 2, 2 Eingänge, ohne Feuer | „Tränke der Jugend“ (1 Lebenstrank + 1 Manatrank, 90 s) · „Gute-Nacht-Körbe“ (1 Kamillenkissen + 1 Traumtrank, 60 s) · „Reiseapotheken“ (1 Heilertasche + 1 Lebenstrank, 60 s); in 3D ein violetter Turm mit Tisch, Kupferschale (der Rührstab kreist) und leuchtenden Fläschchen | 20 | 10 Steinplatten + 20 Glas + 2 Linsen (588 Gold) |
+| 🧪 Elixierküche | Zauberei | 2 × 2, 2 Eingänge, ohne Feuer | „Tränke der Jugend“ (1 Lebenstrank + 1 Manatrank, 90 s) · „Gute-Nacht-Körbe“ (1 Kamillenkissen + 1 Traumtrank, 60 s) · „Reiseapotheken“ (1 Heilertasche + 1 Lebenstrank, 60 s) · ab Level 21 „Räucherwerk“ (1 Tontopf + 1 Kräutermischung, 30 s); in 3D ein violetter Turm mit Tisch, Kupferschale (der Rührstab kreist) und leuchtenden Fläschchen | 20 | 10 Steinplatten + 20 Glas + 2 Linsen (588 Gold) |
 | 📦 Lagerhaus | immer sichtbar | 2 × 1 | Zwischenlager 3 × 50, von Hand befüllen | 1 | 8 Holzplatten |
 | 🌀 Versandportal | immer sichtbar | 1 × 1 | schickt Waren ins Laden-Lager | 1 | 10 Holzblöcke |
 | ➡️ Förderband | immer sichtbar | 1 × 1 | transportiert | 1 | 1 Holzblock je Feld |
 
-**Voll (4 Einstellungen):** Zimmerei, Steinmetz, Feinschmiede, Schlosserei, Kräuterstube, Schreibstube, Uhrmacherei, Apotheke, Instrumentenbau, Zauberkessel.
+**Voll (4 Einstellungen):** Zimmerei, Steinmetz, Feinschmiede, Schlosserei, Kräuterstube, Schreibstube, Uhrmacherei, Apotheke, Instrumentenbau, Zauberkessel, Elixierküche. Freie Plätze: Sägewerk 2, Schmiede 1, Webstube 3, Kräutermühle 3, Kunstschreinerei 2, Töpferei 1.
 
 **Regeln für Baukosten:** Das Sägewerk kostet nur Holzblöcke (erste Maschine ohne Platten). Jedes Gebäude kostet Waren früherer Stufen, damit sie ihren Wert behalten. Kein Gebäude kostet mehr, als ein Rohstoff seines Levels als Teile einbringt (Holz und Stein 240 Gold, ab Eisen 960; Kräuter-Gebäude höchstens 480, so viel wie ein Leinsamen als Verbände). Kräuter-Gebäude kosten nur Werkzeug-Waren (Tobias: aus Verbänden wird keine Maschine). Ein Test prüft die Grenze.
 
@@ -41,7 +43,7 @@ Intern heißen die Erntebank `flachsbreche` und der Ofen `kohlenmeiler` (alte Na
 | Element | verzaubert | Stufe 1 | Stufe 2 | Stufe 3 |
 |---|---|---|---|---|
 | 🪵 Holz | Holzfällerlager, Ofen | Vorrat 4: 10 Verstärkte Holzplatten + 20 Räderwerke (4.320) | Vorrat 5: 150 Mörser + 25 Verstärkte Holzplatten (11.850) | Vorrat 6: 10 Standuhren + 30 Spieluhren (25.030) |
-| 🪨 Stein | Steinbruch | Vorrat 4: 300 Steinplatten + 20 Linsen (4.680) | Vorrat 5: 100 Kristallsand + 30 Linsen (11.520) | Vorrat 6: 40 Fernrohre (25.360) |
+| 🪨 Stein | Steinbruch, Lehmgrube | Vorrat 4: 300 Steinplatten + 20 Linsen (4.680) | Vorrat 5: 100 Kristallsand + 30 Linsen (11.520) | Vorrat 6: 40 Fernrohre (25.360) |
 | ⛓️ Eisen | Schmelzhütte | Vorrat 4: 5 Scharniere + 5 Schlüssel (4.320) | Vorrat 5: 10 Zirkel + 25 Laternen (12.020) | Vorrat 6: 5 Schatztruhen + 8 Kastenschlösser (24.623) |
 | 🌿 Pflanzen | Beet, Erntebank | Zauberbeete, Erntebank Vorrat 4: 50 Verbände + 20 Heilverbände (5.000) | 2 Samen, Vorrat 5: 20 Kamillenkissen + 10 Heilertaschen (11.400) | 3 Samen, Vorrat 6: 6 Reiseapotheken + 15 Gute-Nacht-Körbe (25.146) |
 

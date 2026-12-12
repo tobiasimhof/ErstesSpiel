@@ -739,6 +739,94 @@ function medievalBuilding(lib, building) {
       ], 0.05);
       break;
     }
+    case 'lehmgrube': {
+      // v0.68.0: Lehmgrube (Level 21) – offene Grube mit nassem, rotbraunem
+      // Lehm wie der Steinbruch (nasser Lehm staubt nicht); darüber ein kleines Dach in der Farbe des
+      // Bereichs „Stein“ auf zwei Pfosten mit einer Seilwinde, deren Walze sich
+      // beim Arbeiten dreht; ein Eimer am Seil, Tonklumpen am Ausgang, ein
+      // Karren voller Lehm und ein Spaten.
+      g.add(plain(new THREE.BoxGeometry(1.76, 0.03, 1.76), '#8a5a3c', { y: 0.015 }));
+      const px = -0.22;
+      const pz = 0.18;
+      g.add(plain(new THREE.BoxGeometry(1.1, 0.012, 0.86), '#5e3824', { x: px, y: 0.034, z: pz }));
+      g.add(plain(new THREE.BoxGeometry(0.34, 0.008, 0.22), '#5f8fa8', { x: px - 0.28, y: 0.044, z: pz + 0.24 }));
+      stones(g, '#9c5a3c', [[px + 0.22, 0.06, pz + 0.22], [px + 0.34, 0.06, pz + 0.1, 0.8], [px - 0.34, 0.06, pz - 0.2, 0.9]], 0.12);
+      // Pfosten, Dach und Seilwinde
+      for (const dx of [-0.48, 0.48]) put(lib, g, FT, 'pillar-wood', { x: px + dx, z: pz, scale: [1, 0.78, 1], ...opts });
+      put(lib, g, FT, 'roof-gable', { x: px, y: 0.78, z: pz, scale: [1.2, 0.45, 0.62], ...opts });
+      const winch = new THREE.Group();
+      winch.position.set(px, 0.56, pz);
+      const roller = plain(new THREE.CylinderGeometry(0.06, 0.06, 0.86, 10), '#7a5232');
+      roller.rotation.z = Math.PI / 2;
+      winch.add(roller);
+      winch.add(plain(new THREE.BoxGeometry(0.16, 0.03, 0.03), '#5b6169', { x: 0.44, y: 0.06 }));
+      g.add(winch);
+      parts.spin = [{ obj: winch, axis: 'x', speed: 2.2 }];
+      g.add(plain(new THREE.BoxGeometry(0.015, 0.36, 0.015), '#3b3127', { x: px, y: 0.36, z: pz }));
+      g.add(plain(new THREE.CylinderGeometry(0.08, 0.065, 0.12, 10), '#6a4527', { x: px, y: 0.16, z: pz }));
+      // Tonklumpen am Ausgang (Ost, vordere Reihe)
+      stones(g, '#a8613f', [[0.62, 0.07, -0.66], [0.8, 0.07, -0.62], [0.7, 0.07, -0.48, 0.9], [0.7, 0.17, -0.6, 0.85]], 0.09);
+      // Karren mit Lehm und ein Spaten
+      put(lib, g, FT, 'cart', { x: 0.64, z: 0.62, rot: Math.PI / 2 - 0.25, scale: 0.55, ...opts });
+      stones(g, '#9c5a3c', [[0.58, 0.33, 0.6], [0.7, 0.33, 0.66], [0.64, 0.42, 0.62, 0.8]]);
+      const spade = new THREE.Group();
+      spade.position.set(0.86, 0, 0.06);
+      spade.rotation.z = 0.25;
+      spade.add(plain(new THREE.BoxGeometry(0.03, 0.5, 0.03), '#7a5232', { y: 0.33 }));
+      spade.add(plain(new THREE.BoxGeometry(0.12, 0.14, 0.02), '#8e98a6', { y: 0.07 }));
+      g.add(spade);
+      break;
+    }
+    case 'toepferei': {
+      // v0.68.0: Töpferin Friedas Töpferei (Level 21) – ein kleines Steinhaus
+      // mit Dach in der Farbe des Bereichs „Stein“ und Schornstein (der
+      // Brennofen raucht beim Arbeiten); davor die Drehscheibe, die sich beim
+      // Arbeiten mit einem Topf darauf dreht, ein Regal mit fertigen Töpfen und
+      // ein gemauerter Brennofen, dessen Luke glüht.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall', 'wall'],
+          W: ['wall', 'wall-window-small'],
+          E: ['wall-window-small', 'wall'],
+          S: ['wall-door', 'wall-window-small'],
+        },
+      });
+      h.scale.setScalar(0.7);
+      h.position.set(-0.3, 0, -0.32);
+      g.add(h);
+      parts.chimneyTop = chimney(lib, h, { cx: 0.5, cz: -0.5, scale: 0.9, color })
+        .multiplyScalar(0.7)
+        .add(h.position);
+      // Drehscheibe: Hocker mit Spindel, darauf Scheibe und Topf (drehen sich)
+      const wx = 0.38;
+      const wz = 0.5;
+      g.add(plain(new THREE.CylinderGeometry(0.2, 0.24, 0.22, 12), '#6a4527', { x: wx, y: 0.11, z: wz }));
+      const wheel = new THREE.Group();
+      wheel.position.set(wx, 0.22, wz);
+      wheel.add(plain(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 16), '#8a8378', { y: 0.02 }));
+      wheel.add(plain(new THREE.CylinderGeometry(0.09, 0.06, 0.14, 12), '#c0703f', { y: 0.11 }));
+      wheel.add(plain(new THREE.CylinderGeometry(0.075, 0.09, 0.03, 12), '#a85d32', { x: 0.0, y: 0.19 }));
+      g.add(wheel);
+      parts.spin = [{ obj: wheel, axis: 'y', speed: 4 }];
+      // Regal mit fertigen Töpfen und Kacheln
+      put(lib, g, FT, 'stall-bench', { x: -0.42, z: 0.78, rot: Math.PI / 2, scale: 1.0, ...opts });
+      for (const dx of [-0.66, -0.46, -0.26]) {
+        g.add(plain(new THREE.CylinderGeometry(0.06, 0.045, 0.11, 10), '#c0703f', { x: dx, y: 0.31, z: 0.78 }));
+      }
+      g.add(plain(new THREE.BoxGeometry(0.16, 0.03, 0.16), '#2f7f8c', { x: -0.12, y: 0.27, z: 0.78 }));
+      // Brennofen: gemauerte Kuppel mit glühender Luke
+      const kx = 0.7;
+      const kz = -0.2;
+      const dome = plain(new THREE.SphereGeometry(0.26, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), '#b4492f', { x: kx, y: 0.02, z: kz });
+      g.add(dome);
+      g.add(plain(new THREE.CylinderGeometry(0.28, 0.28, 0.04, 12), '#8d8a82', { x: kx, y: 0.02, z: kz }));
+      const glowMat = mat('#ff8a2a', { emissive: '#ff6a00', emissiveIntensity: 1.2 });
+      g.add(simpleMesh(new THREE.BoxGeometry(0.12, 0.1, 0.04), glowMat, { x: kx, y: 0.09, z: kz + 0.24, shadow: false }));
+      parts.glow = [glowMat];
+      // Lehmklumpen neben der Drehscheibe
+      stones(g, '#a8613f', [[0.12, 0.06, 0.72], [0.02, 0.06, 0.62, 0.8]], 0.08);
+      break;
+    }
     case 'lagerhaus': {
       // offener Schuppen auf vier Pfosten, darunter Bretter und ein Karren
       for (const [x, z] of [[-0.88, -0.4], [0.88, -0.4], [-0.88, 0.4], [0.88, 0.4]]) {

@@ -452,6 +452,50 @@ export const ITEM_FORMS = {
     box('#3b7fc4', [0.02, 0.004, 0.14], [-0.04, 0.037, 0], [0, 0.5, 0]),
     cyl('#b3362b', 0.022, 0.022, 0.01, [0.06, 0.04, 0.04], null, 10),
   ),
+
+  // ---------- v0.68.0: Level 21 „Die Töpferei“ ----------
+  // Tonklumpen – ein feuchter, rundlicher Klumpen in Rotbraun (wie der Steinblock
+  // eine Grundware, aber weich und unregelmäßig)
+  tonklumpen: [
+    ball('#a8613f', 0.11, [0, 0.085, 0], 9, 6),
+    ball('#9a5536', 0.07, [0.07, 0.06, 0.04], 8, 5),
+    ball('#b8714d', 0.05, [-0.05, 0.13, -0.03], 7, 5),
+  ],
+  // Ziegel – ein flacher, länglicher Backstein in Ziegelrot mit hellerer Kante
+  ziegel: [box('#b4492f', [0.3, 0.1, 0.15], [0, 0.05, 0]), box('#c9654a', [0.3, 0.012, 0.15], [0, 0.104, 0])],
+  // Tontopf – bauchiger Topf aus Terrakotta mit dickem Rand
+  tontopf: big(
+    cyl('#c0703f', 0.11, 0.075, 0.16, [0, 0.08, 0], null, 14),
+    cyl('#a85d32', 0.095, 0.11, 0.035, [0, 0.175, 0], null, 14),
+    cyl('#4a2a18', 0.085, 0.085, 0.006, [0, 0.193, 0], null, 14),
+  ),
+  // Kachel – quadratische Ofenkachel: Tonrücken, darauf blaugrüne Glasur mit
+  // einer hellen Raute in der Mitte
+  kachel: big(
+    box('#c0703f', [0.26, 0.04, 0.26], [0, 0.02, 0]),
+    box('#2f7f8c', [0.24, 0.025, 0.24], [0, 0.052, 0]),
+    box('#9fd8dc', [0.08, 0.008, 0.08], [0, 0.068, 0], [0, Math.PI / 4, 0]),
+  ),
+  // Öllampe – flache Tonlampe mit Griff, vorn eine Schnauze mit warmer Flamme
+  oellampe: big(
+    cyl('#c0703f', 0.09, 0.07, 0.07, [0, 0.035, 0], null, 14),
+    cyl('#7a4422', 0.05, 0.05, 0.006, [0, 0.072, 0], null, 12),
+    box('#c0703f', [0.09, 0.045, 0.05], [0.11, 0.045, 0]),
+    ring('#a85d32', 0.035, 0.012, [-0.1, 0.07, 0], null, Math.PI),
+    ball('#ffb347', 0.028, [0.15, 0.09, 0], 8, 6),
+    ball('#ffe3a3', 0.014, [0.152, 0.118, 0], 6, 4),
+  ),
+  // Räucherwerk – kleine Tonschale auf drei Füßchen, darin grüne Kräuter und
+  // ein Glutpunkt, darüber eine helle Rauchfahne
+  raeucherwerk: big(
+    cyl('#a85a35', 0.12, 0.08, 0.08, [0, 0.07, 0], null, 14),
+    ...[0, 2.1, 4.2].map((a) => cyl('#8a4a2b', 0.016, 0.016, 0.04, [Math.cos(a) * 0.06, 0.02, Math.sin(a) * 0.06], null, 6)),
+    cyl('#7a8f4a', 0.105, 0.105, 0.01, [0, 0.112, 0], null, 14),
+    ball('#ff7a2a', 0.022, [0.02, 0.122, 0.01], 6, 4),
+    ball('#e8e4dc', 0.03, [0.01, 0.17, 0], 7, 5),
+    ball('#e8e4dc', 0.024, [-0.02, 0.22, 0.01], 7, 5),
+    ball('#e8e4dc', 0.018, [0.01, 0.265, -0.01], 6, 4),
+  ),
 };
 
 // Die Form einer Ware (fehlt eine, eine Kugel in ihrer Farbe)

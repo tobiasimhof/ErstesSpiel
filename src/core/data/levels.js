@@ -330,6 +330,27 @@ export const LEVELS = {
       { from: 'Baumeister Anton', text: 'Aus meinen Messungen wird endlich eine Landkarte des ganzen Tals – dafür brauche ich Messtische und viel Tinte.', items: { landkarte: 3, tinte: 20 } },
     ],
   },
+  // v0.68.0: Level 21 (Entwurf v0.67.2 und v0.68.0, Tobias, Chat 38: „Stufe 21
+  // kann gerne erstmal so flach bleiben. Wir können das aufsteigen mit den
+  // aufträgen etwas drosseln.“; Chat 39: „kannst du gerne anfangen level 21 zu
+  // programmieren“). Ton als neuer Rohstoff, alles auf Stufe 1–3: Lehmgrube,
+  // Ofen mit Ziegeln, Töpferin Friedas Töpferei, Räucherwerk für Ambrosius.
+  // Gedrosselt über große Mengen (Tobias, Chat 39: „können wir die aufträge auch
+  // gerne auf 4 lassen. der faktor von 1,4 gefällt mir“) – viel Masse, wenig
+  // Gold je Stück: 1,4-mal so viel Zeit wie Level 20, Gold ×1,2.
+  // Aufstieg 30.000 Gold, kein Geschenk, keine neue Fläche.
+  21: {
+    name: 'Die Töpferei',
+    story:
+      'Der Ort wächst weiter und die neuen Häuser sollen Ziegeldächer statt Stroh bekommen. Am Flussufer liegt guter Lehm. Töpferin Frieda zieht in den Ort, gräbt eine Lehmgrube und stellt ihre Drehscheibe auf. Bald gibt es Töpfe, Kacheln und Öllampen – und Ambrosius hat schon eine Idee für seinen Turm.',
+    cost: 30000,
+    quests: [
+      { from: 'Bürgermeisterin Hilde', text: 'Strohdächer brennen beim kleinsten Funken. Die neuen Häuser bekommen Ziegeldächer – brenn mir Ziegel aus dem Lehm vom Ufer!', items: { ziegel: 800 } },
+      { from: 'Töpferin Frieda', text: 'Meine Drehscheibe steht! Jeder im Ort braucht Töpfe für Mehl, Wasser und Eingemachtes. Zeig mir, was deine Töpferei schafft.', items: { tontopf: 300 } },
+      { from: 'Baumeister Anton', text: 'Das Rathaus bekommt einen Kachelofen und die Dächer am Markt warten auf Ziegel. Glasierte Kacheln halten die Wärme stundenlang.', items: { kachel: 150, ziegel: 400 } },
+      { from: 'Magier Ambrosius', text: 'In meinem Turm ist es dunkel und riecht nach altem Staub. Eine Öllampe aus Ton mit einem Docht aus Flachs brennt die ganze Nacht. Und Kräuter, die in einer Tonschale langsam verglimmen, klären die Luft und die Gedanken.', items: { oellampe: 100, raeucherwerk: 30 } },
+    ],
+  },
 };
 
 export const MAX_LEVEL = Math.max(...Object.keys(LEVELS).map(Number));

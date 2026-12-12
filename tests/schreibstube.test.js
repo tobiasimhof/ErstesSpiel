@@ -48,7 +48,8 @@ test('Kohlenmeiler (seit v0.31.0 „Ofen“): wie das Holzfällerlager – 1 Hol
   const def = BUILDINGS.kohlenmeiler;
   assert.deepEqual([def.level, def.size, def.color, def.name], [9, [2, 2], TAB_COLORS.holz, 'Ofen']);
   // v0.31.0: ab Level 13 auch Sand → Glas (tests/glashuette.test.js)
-  assert.deepEqual(def.production, { kind: 'source', inputs: { holzstamm: 'holzkohle', sand: 'glas' }, amount: 100, duration: 900, capacity: 3 });
+  // v0.68.0: ab Level 21 auch Tonerde → Ziegel (tests/toepferei.test.js)
+  assert.deepEqual(def.production, { kind: 'source', inputs: { holzstamm: 'holzkohle', sand: 'glas', tonerde: 'ziegel' }, amount: 100, duration: 900, capacity: 3 });
   assert.equal(def.ports.filter((p) => p.kind === 'out').length, 1);
 });
 

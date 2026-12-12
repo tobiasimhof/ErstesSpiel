@@ -375,7 +375,9 @@ test('Testpaket auf Level 6: Kombi-Teile nur je 5 Stück, alle Gebäude aus frü
   // v0.60.0: der Instrumentenbau (Level 19) kostet Linsen (Level 17)
   // v0.63.0: die Elixierküche (Level 20) kostet Glas und Linsen; die
   // Kunstschreinerei (Verstärkte Holzplatten, Uhrwerk) ist schon baubar
-  assert.deepEqual(late.sort(), ['elixierkueche', 'instrumentenbau', 'kraeutermuehle']);
+  // v0.68.0: die Töpferei (Level 21) kostet Ziegel; die Lehmgrube (Holzplatten,
+  // Zahnradwellen) ist schon baubar
+  assert.deepEqual(late.sort(), ['elixierkueche', 'instrumentenbau', 'kraeutermuehle', 'toepferei']);
   for (const type of BUILD_MENU.filter((t) => !late.includes(t))) assert.ok(canAfford(state, BUILDINGS[type].cost), `${type} baubar`);
 });
 

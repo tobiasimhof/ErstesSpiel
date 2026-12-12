@@ -89,6 +89,34 @@ function producers() {
 
 const PRODUCERS = producers();
 
+// v0.68.0: Stufe einer Ware (Tobias, Chat 38: „Holzblock ist Tier1 …, Holzstab
+// ist Tier2“; Frage 6 in Chat 39 beantwortet): Rohstoffe und Pflanzen 0, was
+// ein Rohstoff-Gebäude macht 1, jede andere Ware eine Stufe höher als ihre
+// höchste Zutat (das Feuer im Zauberkessel zählt nicht). So zeigt die Tabelle
+// je Ware, ob neue Level die Mitte breiter machen (die „Raute“).
+const TIER_CACHE = new Map();
+export function itemTier(type) {
+  if (TIER_CACHE.has(type)) return TIER_CACHE.get(type);
+  let tier = 0;
+  if (!ITEMS[type].raw) {
+    const way = PRODUCERS[type][0];
+    tier = way.kind === 'recipe' ? 1 + Math.max(...Object.keys(way.inputs).map(itemTier)) : 1;
+  }
+  TIER_CACHE.set(type, tier);
+  return tier;
+}
+
+// Wie viele Waren je Stufe (1 …): für die Zeile über der Tabelle „Je Ware“
+function tierCounts() {
+  const counts = [];
+  for (const type of Object.keys(ITEMS)) {
+    if (ITEMS[type].raw || !ITEMS[type].price) continue;
+    const t = itemTier(type);
+    counts[t] = (counts[t] ?? 0) + 1;
+  }
+  return counts;
+}
+
 // stations: Sekunden je Rohstoff-Gebäude und Maschine; beds: Sekunden im Beet
 function emptyCost() {
   return { raws: {}, stations: {}, beds: {}, plants: {} };
@@ -287,8 +315,8 @@ function spendTable() {
 
 function itemTable() {
   const rows = [
-    '| Ware | ab Level | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |',
-    '|---|---|---|---|---|---|---|---|---|',
+    '| Ware | ab Level | Stufe | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |',
+    '|---|---|---|---|---|---|---|---|---|---|',
   ];
   const types = Object.keys(ITEMS).filter((t) => !ITEMS[t].raw && ITEMS[t].price);
   types.sort((a, b) => itemLevel(a) - itemLevel(b) || ITEMS[a].price - ITEMS[b].price);
@@ -298,7 +326,7 @@ function itemTable() {
     const raw = rawGold(cost);
     const neck = bottleneck(cost);
     rows.push(
-      `| ${def.name} | ${itemLevel(type)} | ${num(def.price)} | ${rawList(cost)} | ${smart(raw)} | ${raw ? `+${num((def.price / raw - 1) * 100)} %` : '–'} | ${num(machineSeconds(cost), 1)} s | ${num(neck.seconds, 1)} s | ${num((3600 / neck.seconds) * def.price)} |`,
+      `| ${def.name} | ${itemLevel(type)} | ${itemTier(type)} | ${num(def.price)} | ${rawList(cost)} | ${smart(raw)} | ${raw ? `+${num((def.price / raw - 1) * 100)} %` : '–'} | ${num(machineSeconds(cost), 1)} s | ${num(neck.seconds, 1)} s | ${num((3600 / neck.seconds) * def.price)} |`,
     );
   }
   return rows.join('\n');
@@ -335,7 +363,12 @@ ${buildingTable(all)}
 
 ## Je Ware
 
-*Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
+*Stufe:* Rohstoffe und Pflanzen sind Stufe 0, was ein Rohstoff-Gebäude macht Stufe 1, jede andere Ware eine Stufe höher als ihre höchste Zutat. *Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
+
+**Waren je Stufe:** ${tierCounts()
+    .map((n, t) => (n ? `Stufe ${t}: ${n}` : ''))
+    .filter(Boolean)
+    .join(' · ')} (zusammen ${tierCounts().reduce((a, b) => a + (b ?? 0), 0)})
 
 ${itemTable()}
 `;

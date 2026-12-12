@@ -57,9 +57,10 @@ test('Ofen (bisher Kohlenmeiler): heißt in allen Leveln „Ofen“, ab Level 9,
   // v0.63.0: dahinter die Kunstschreinerei (Level 20)
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
   // Tobias: „Glas gibt es nur dort, also aus Sand wird dort Glas.“
-  assert.deepEqual(def.production.inputs, { holzstamm: 'holzkohle', sand: 'glas' });
+  // v0.68.0: ab Level 21 dazu Tonerde → Ziegel
+  assert.deepEqual(def.production.inputs, { holzstamm: 'holzkohle', sand: 'glas', tonerde: 'ziegel' });
   assert.deepEqual([def.production.amount, def.production.duration, def.production.capacity], [100, 900, 3]);
-  assert.deepEqual(sourceInputTypes('kohlenmeiler'), ['holzstamm', 'sand']);
+  assert.deepEqual(sourceInputTypes('kohlenmeiler'), ['holzstamm', 'sand', 'tonerde']);
   const glassMakers = Object.entries(BUILDINGS).filter(([, b]) => Object.values(b.production?.inputs ?? {}).includes('glas'));
   assert.deepEqual(glassMakers.map(([key]) => key), ['kohlenmeiler'], 'Glas gibt es nur im Ofen');
   assert.ok(!Object.values(RECIPES).some((r) => r.output === 'glas'), 'keine Maschine macht Glas');

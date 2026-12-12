@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.67.3 – Antworten zum Entwurf Level 21–23 (nur Doku) |
-| **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; Klang (v0.66.0) und Bedienung (v0.67.0) fertig; als Nächstes Level 21–23 mit Ton und Stahl |
+| **Aktuelle Version** | v0.68.0 – Level 21 „Die Töpferei“ |
+| **Phase** | M2 – Produktionsketten: Level 1–21 im Spiel (Level 21 mit Ton, v0.68.0); als Nächstes mehr Fläche und Level 22–23 mit Stahl |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Entwurf v0.68.0 Level 21 „Die Töpferei“** mit allen Zahlen (`PLAENE.md` oben: Entwurf v0.67.2 und Tobias' Antworten v0.67.3): flach (Stufe 1–3), Aufstieg über die Aufträge drosseln, mehr Fläche (6. Streifen), neuer Name für die Messerschmiede, Frage 6 (Stufe in `ZAHLEN.md`) einfach erklären; dann OK und umsetzen. Spielstand und Tobias' Fabrik (Level 20) bleiben erhalten. |
+| **Nächster Schritt** | **Tobias spielt Level 21** (Aufstieg von 20 auf 21 für 30.000 Gold, sein Spielstand bleibt). Danach Entwurf **v0.69.0 „Mehr Fläche“** (6. Streifen je Seite, vorher Belastungstest auf dem Tablet) und Level 22 mit Stahl; Name für die Messerschmiede offen (Vorschläge: Klingenschmiede, Stahlschmiede, Schleiferei). |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -18,15 +18,15 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 | | Meilenstein | Inhalt |
 |---|---|---|
 | M0, M1 | Planung, Fabrik-Grundgerüst | erledigt |
-| **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (Level 19 und 20 im Spiel) |
+| **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (19, 20); ab Level 21 Ton und Stahl für eine breitere Mitte (21 im Spiel) |
 | M3 | Wirtschaft & Fortschritt | Nachfrage und Trends, Laden-Ausbau mit Waren, evtl. Freischaltpunkte |
 | **M4** | **Optik & Gefühl** | **wieder aufgenommen** (Chat 36): Durchsicht v0.65.3 mit 7 Paketen – Klang und Musik (fertig, v0.66.0), Welt (später, mit der Überarbeitung der Gebäude), Rückmeldung, Schrift und Symbole, Übersicht, Fenster, Titel; später Dorf, Rückseiten |
 | M5–M7 | Online, Clans & Handel, App | Spielerkonto, Schwarzmarkt, Clans, Android und iOS |
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Oberfläche, Ladebildschirm, Einführung, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0; seit v0.67.0 mit einem Antippen und Schnellleiste), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0), Klang und Musik (v0.66.0).
-1. **Nach Level 20** (Chat 36, `PLAENE.md`): Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Level 21–23 mit Ton und Stahl (Chat 38): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal; Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.67.0 (u. a. Level 14–20, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.68.0 Level 21 „Die Töpferei“**.
+1. **Nach Level 21** (`PLAENE.md`): mehr Fläche (v0.69.0); Level 22–23 mit Stahl (Chat 38): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.68.0 – Level 21 „Die Töpferei“ (12.12.2026)
+
+- **Tobias (Chat 39):** „kannst du gerne anfangen level 21 zu programmieren“; „können wir die aufträge auch gerne auf 4 lassen. der faktor von 1,4 gefällt mir“.
+- **Umgesetzt:** Tonerde (732), Lehmgrube, Ziegel im Ofen, Töpferei (Topf, Kachel, Öllampe), Räucherwerk in der Elixierküche, alles Stufe 1–3; 4 Aufträge (Zeit ×1,4, Gold ×1,2), Aufstieg 30.000; Stufe je Ware in `ZAHLEN.md`. **Offen:** Tobias spielt; 6. Flächenstreifen; Name der Messerschmiede.
+
 ### v0.67.3 – Antworten zum Entwurf Level 21–23 (12.12.2026, nur Doku)
 
 - **Tobias (Chat 38):** Stufen und Raute „passt so“; Level 21 flach, „das aufsteigen mit den aufträgen etwas drosseln“; Namen gut, nur „Messerschmiede … etwas unbeholfen“; Preise gut; Gold: „der größte Anreiz für mehr Gold ist Platz“. Frage 6 unklar.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 38):** Ton und bald Stahl sollen die Mitte breiter machen: „Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler“; Ton so teuer wie Eisen, Stahl deutlich teurer.
 - **Claude:** 62 Waren in Stufen 1–8 eingeordnet; Entwurf Level 21 „Die Töpferei“, Ausblick 22 „Die Messerschmiede“, 23 „Das Badehaus“ (`PLAENE.md`). **Offen:** 6 Fragen.
-
-### v0.67.1 – Rückmeldung zu Bauen und Menü (12.12.2026, nur Doku)
-
-- **Tobias (Chat 37):** „Ja, fühlt sich 1000x besser an“; weiter im nächsten Chat, „weil ich mit Ton nochmal grundlegend die ganze Produktion erneuern will“.
-- **Claude:** Doku für den neuen Chat; was „grundlegend erneuern“ heißt, hat Tobias in Chat 38 erklärt (v0.67.2).

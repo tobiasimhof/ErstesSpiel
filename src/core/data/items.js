@@ -202,4 +202,20 @@ export const ITEMS = {
   reiseapotheke: { name: 'Reiseapotheke', plural: 'Reiseapotheken', price: 1901, color: '#efe6cf', wood: '#8a5a2b', shape: 'medicinechest' },
   tinte: { name: 'Tinte', plural: 'Tinte', price: 110, color: '#1f2a44', shape: 'inkpot' },
   landkarte: { name: 'Landkarte', plural: 'Landkarten', price: 3204, color: '#efe0b8', seal: '#b3362b', shape: 'map' },
+
+  // v0.68.0: Level 21 „Die Töpferei“ (Entwurf v0.67.2, Tobias, Chat 38: „Die
+  // Namen gefallen mir“, „Preise finde ich auch gut“; Level 21 bleibt flach,
+  // Stufe 1–3). Tonerde kostet so viel wie Eisenerz (Tobias: „Ton könnte
+  // genauso teuer wie Eisen sein“): 732 → in der Lehmgrube 200 Tonklumpen à 4
+  // = 800, im Ofen 100 Ziegel à 8 = 800 (+9 %, wie Rohstoff zu Blöcken).
+  // Wert = Zutaten × 1,2: Tontopf 5 Tonklumpen = 20 → 24; Kachel 5 Tonklumpen +
+  // 2 Glas (Glasur) = 44 → 53; Öllampe 1 Tontopf + 5 Flachsfasern (Docht) = 64
+  // → 77; Räucherwerk 1 Tontopf + 1 Kräutermischung = 240 → 288.
+  tonerde: { name: 'Tonerde', plural: 'Tonerde', raw: true, level: 21, buyPrice: 732, color: '#9c5a3c', shape: 'clayheap' },
+  tonklumpen: { name: 'Tonklumpen', plural: 'Tonklumpen', price: 4, color: '#a8613f', shape: 'claylump' },
+  ziegel: { name: 'Ziegel', plural: 'Ziegel', price: 8, color: '#b4492f', shape: 'brick' },
+  tontopf: { name: 'Tontopf', plural: 'Tontöpfe', price: 24, color: '#c0703f', shape: 'pot' },
+  kachel: { name: 'Kachel', plural: 'Kacheln', price: 53, color: '#2f7f8c', clay: '#c0703f', shape: 'tile' },
+  oellampe: { name: 'Öllampe', plural: 'Öllampen', price: 77, color: '#c0703f', glow: '#ffb347', shape: 'oillamp' },
+  raeucherwerk: { name: 'Räucherwerk', plural: 'Räucherwerk', price: 288, color: '#a85a35', herb: '#7a8f4a', shape: 'incense' },
 };

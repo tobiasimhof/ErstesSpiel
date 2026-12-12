@@ -656,9 +656,13 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
 
   // v0.63.0: Kunstschreinerei (Drechselbank dreht sich, Zifferblatt der Standuhr
   // leuchtet) und Elixierküche (Rührstab kreist, Fläschchen leuchten) – Level 20
-  for (const [type, text] of [
-    ['kunstschreinerei', 'Kunstschreinerei: eigenes Haus, beim Arbeiten dreht sich das Werkstück auf der Drechselbank und das Zifferblatt leuchtet'],
-    ['elixierkueche', 'Elixierküche: eigenes Haus (violetter Turm), beim Arbeiten kreist der Rührstab und die Fläschchen leuchten'],
+  // v0.68.0: Lehmgrube (die Seilwinde dreht sich) und Töpferei (die Drehscheibe
+  // dreht sich, der Brennofen glüht und raucht) – Level 21
+  for (const [type, text, kinds] of [
+    ['kunstschreinerei', 'Kunstschreinerei: eigenes Haus, beim Arbeiten dreht sich das Werkstück auf der Drechselbank und das Zifferblatt leuchtet', ['spin', 'glow']],
+    ['elixierkueche', 'Elixierküche: eigenes Haus (violetter Turm), beim Arbeiten kreist der Rührstab und die Fläschchen leuchten', ['spin', 'glow']],
+    ['lehmgrube', 'Lehmgrube: eigene Grube mit Dach, beim Arbeiten dreht sich die Seilwinde', ['spin']],
+    ['toepferei', 'Töpferei: eigenes Haus, beim Arbeiten dreht sich die Drehscheibe und der Brennofen glüht und raucht', ['spin', 'glow', 'chimneyTop']],
   ]) {
     const id = await game(page, (t) => {
       const g = window.__game;
@@ -669,7 +673,9 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
           const placed = g.place(t, x, y, 0);
           if (placed === null) continue;
           const b = g.state.buildings.find((item) => item.id === placed);
-          Object.assign(b.prod, { busy: true, timer: 0 });
+          // die Lehmgrube ist ein Rohstoff-Gebäude: Tonerde liegt drin
+          if (t === 'lehmgrube') Object.assign(b.prod, { loaded: true, input: 'tonerde', remaining: 200, timer: 0 });
+          else Object.assign(b.prod, { busy: true, timer: 0 });
           g.camera.distance = 9;
           g.camera.target.set(x + 1, 0, y + 1);
           g.camera.update();
@@ -680,7 +686,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     }, type);
     await sleep(1200);
     const motion = id === null ? null : await game(page, (bid) => window.__game.view3d.motion(bid), id);
-    check(Boolean(motion) && ['spin', 'glow'].every((k) => motion.kinds.includes(k)) && motion.sum > 0, `${text} (${JSON.stringify(motion)})`);
+    check(Boolean(motion) && kinds.every((k) => motion.kinds.includes(k)) && motion.sum > 0, `${text} (${JSON.stringify(motion)})`);
     await shot(`3d-11c-${type}`);
   }
 
@@ -691,7 +697,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     const types = Object.keys(ITEMS).filter((t) => !ITEMS[t].raw && ITEMS[t].price);
     const g = window.__game;
     const p = g.state.plot;
-    const cols = 10; // v0.63.0: 62 Waren – 10 nebeneinander, damit 7 Reihen reichen
+    const cols = 10; // v0.68.0: 68 Waren – 10 nebeneinander, damit 7 Reihen reichen
     const rows = Math.ceil(types.length / cols);
     for (let y0 = p.y; y0 + rows <= p.y + p.height; y0++) {
       for (let x0 = p.x; x0 + cols <= p.x + p.width; x0++) {
@@ -716,7 +722,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     const shapes = await game(page, () => window.__game.view3d.itemShapes());
     const byType = new Map(shapes.map((s) => [s.type, s]));
     const missing = goodsArea.types.filter((t) => !byType.has(t));
-    check(goodsArea.types.length === 62 && missing.length === 0, `Alle ${goodsArea.types.length} Waren liegen auf dem Band und haben eine Form (fehlt: ${missing.join(', ') || '–'})`);
+    check(goodsArea.types.length === 68 && missing.length === 0, `Alle ${goodsArea.types.length} Waren liegen auf dem Band und haben eine Form (fehlt: ${missing.join(', ') || '–'})`);
     const tooBig = shapes.filter((s) => s.size[0] > 0.62 || s.size[2] > 0.62 || s.size[1] > 0.42).map((s) => `${s.type} ${s.size.join('×')}`);
     check(tooBig.length === 0, `Jede Ware passt aufs Band: höchstens 0,62 breit und 0,42 hoch (${tooBig.join(', ') || 'alle passen'})`);
     const heavy = shapes.filter((s) => s.triangles > 900).map((s) => `${s.type} ${s.triangles}`);
