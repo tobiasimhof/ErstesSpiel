@@ -182,16 +182,49 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(!(await page.isVisible('#hud-speed')), 'Testmodus wieder aus');
 
   // ---------- Bauen: Sägewerk ----------
+  // v0.67.0 (Tobias, Chat 37): Die Schnellleiste steht immer unten rechts neben
+  // „🔨 Bauen“ – nur Bilder, in Ruhe halb durchsichtig; „🔨 Bauen“ öffnet sofort
+  // den Katalog („einmal auf bauen drücken und dann direkt das menü offen haben“).
+  const shownTools = () =>
+    page.evaluate(() => [...document.querySelectorAll('#build-bar .build-item')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.tool ?? b.id));
+  const catalogArea = () => page.evaluate(() => document.querySelector('#catalog .catalog-area.active')?.dataset.tab ?? null);
+  let shown = await shownTools();
+  check(
+    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase' && (await page.isVisible('#btn-build')) && (await page.isVisible('#btn-shop')),
+    `Schnellleiste immer da: Förderband, Lagerhaus, Portal, Verschieben, Abreißen, daneben „Bauen“ und links „Laden“ (${shown.join(', ')})`,
+  );
+  const quickLook = await page.evaluate(() => ({
+    opacity: getComputedStyle(document.getElementById('build-bar')).opacity,
+    names: [...document.querySelectorAll('#build-bar .build-name, #build-bar .build-meta')].filter((n) => n.offsetParent !== null).length,
+    titles: [...document.querySelectorAll('#build-bar .build-item')].map((b) => b.title).join(', '),
+    hint: Boolean(document.getElementById('hint')),
+  }));
+  check(
+    quickLook.opacity === '0.55' && quickLook.names === 0 && quickLook.titles === 'Förderband, Lagerhaus, Versandportal, Verschieben, Abreißen' && !quickLook.hint,
+    `In Ruhe halb durchsichtig, nur Bilder (Namen im Titel), kein Hinweis „Ziehen: verschieben …“ mehr (${JSON.stringify(quickLook)})`,
+  );
+  const fitsBar = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('#bottom-bar button')]
+        .filter((b) => b.offsetParent !== null)
+        .filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.left < 0 || r.right > window.innerWidth + 0.5 || b.scrollWidth > b.clientWidth + 1;
+        })
+        .map((b) => b.dataset.tool ?? b.id),
+    );
+  const fits = await fitsBar();
+  check(fits.length === 0, `Alle Knöpfe unten passen auf den Bildschirm${fits.length ? ': ' + fits.join(', ') : ''}`);
   await page.tap('#btn-build');
-  await sleep(80);
-  check(await page.isVisible('#build-bar'), 'Bauleiste öffnet sich');
-  check(!(await page.isVisible('#bottom-bar')), 'Grundleiste ist währenddessen ausgeblendet');
+  await sleep(150);
+  check(await page.isVisible('#modal:not([hidden]) #catalog'), '„🔨 Bauen“ öffnet mit einem Antippen den Katalog');
 
   // v0.10.2: Die Warenbilder der Baukosten sind gezeichnet – auch nachdem der
   // Browser sie weggeworfen hat (Tobias: nach dem Minimieren nur noch Zahlen).
+  // v0.67.0: im Katalog (die Schnellleiste zeigt nur Bilder ohne Kosten)
   const costIcons = () =>
     page.evaluate(() => {
-      const icons = [...document.querySelectorAll('#build-bar .cost-part canvas.item-icon')];
+      const icons = [...document.querySelectorAll('#catalog .cost-part canvas.item-icon')];
       const painted = icons.filter((c) => {
         const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
         for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
@@ -204,46 +237,22 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
       for (const c of document.querySelectorAll('canvas.item-icon')) c.width = c.width; // leert die Zeichnung
     });
   let icons = await costIcons();
-  check(icons.total >= 3 && icons.painted === icons.total, `Bauleiste zeigt die Warenbilder der Baukosten (${icons.painted}/${icons.total})`);
+  check(icons.total >= 3 && icons.painted === icons.total, `Katalog zeigt die Warenbilder der Baukosten (${icons.painted}/${icons.total})`);
   await wipeIcons();
   check((await costIcons()).painted === 0, 'Warenbilder absichtlich gelöscht (wie beim Minimieren)');
-  await page.tap('#build-close');
+  await page.tap('#modal-close');
   await sleep(80);
   await page.tap('#btn-build');
-  await sleep(80);
+  await sleep(120);
   icons = await costIcons();
-  check(icons.painted === icons.total, `Bauleiste neu geöffnet: Warenbilder wieder da (${icons.painted}/${icons.total})`);
+  check(icons.painted === icons.total, `Katalog neu geöffnet: Warenbilder wieder da (${icons.painted}/${icons.total})`);
   await wipeIcons();
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   icons = await costIcons();
   check(icons.painted === icons.total, `Zurück ins Spiel: Warenbilder wieder da (${icons.painted}/${icons.total})`);
   await shot('4-bauleiste');
 
-  // ---------- v0.61.0: Werkzeuge und Katalog „🏭 Gebäude“ (Tobias, Chat 33: Möglichkeit A; v0.62.0 ohne „Zuletzt gebaut“) ----------
-  const shownTools = () =>
-    page.evaluate(() => [...document.querySelectorAll('#build-bar .build-item')].filter((b) => b.offsetParent !== null).map((b) => b.dataset.tool ?? b.id));
-  const catalogArea = () => page.evaluate(() => document.querySelector('#catalog .catalog-area.active')?.dataset.tab ?? null);
-  let shown = await shownTools();
-  check(
-    shown.join(',') === 'belt,lagerhaus,versandportal,area,erase,build-catalog',
-    `Leiste: Förderband, Lagerhaus, Portal, Verschieben, Abreißen und „🏭 Gebäude“ – sonst kein Gebäude (${shown.join(', ')})`,
-  );
-  check(!(await page.isVisible('#build-tabs')) && !(await page.isVisible('#build-recent-label')), 'Keine Reiter und kein „Zuletzt gebaut“ über der Leiste');
-  const fitsBar = () =>
-    page.evaluate(() =>
-      [...document.querySelectorAll('#build-bar button')]
-        .filter((b) => b.offsetParent !== null)
-        .filter((b) => {
-          const r = b.getBoundingClientRect();
-          return r.left < 0 || r.right > window.innerWidth + 0.5 || b.scrollWidth > b.clientWidth + 1;
-        })
-        .map((b) => b.dataset.tool ?? b.id),
-    );
-  const fits = await fitsBar();
-  check(fits.length === 0, `Alle Knöpfe passen auf den Bildschirm, kein Name ragt heraus${fits.length ? ': ' + fits.join(', ') : ''}`);
-  await page.tap('#build-catalog');
-  await sleep(150);
-  check(await page.isVisible('#modal:not([hidden]) #catalog'), '„🏭 Gebäude“ öffnet den Katalog');
+  // ---------- v0.61.0: Katalog „🏭 Gebäude“ (Tobias, Chat 33: Möglichkeit A; v0.62.0 ohne „Zuletzt gebaut“) ----------
   const areaNames = await page.locator('#catalog .catalog-area').allTextContents();
   check(
     areaNames.length === 6 && ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt', 'Zauberei'].every((n, i) => areaNames[i].includes(n)),
@@ -289,21 +298,36 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await shot('4b-katalog-eisen');
   await page.tap('#modal-close');
   await sleep(80);
-  await page.tap('#build-close');
-  await sleep(80);
   await page.tap('#btn-build');
-  await sleep(80);
-  await page.tap('#build-catalog');
   await sleep(120);
   check((await catalogArea()) === 'eisen', 'Katalog merkt sich den zuletzt geöffneten Bereich');
   await page.tap('#modal-close');
   await sleep(80);
-  check(
-    await page.evaluate(() => getComputedStyle(document.getElementById('hint')).opacity === '0'),
-    'Hinweis „Ziehen: verschieben …“ liegt nicht über der Bauleiste',
-  );
-  // Ganz nach unten schieben: Die unterste Reihe der Welt liegt über der Leiste.
+  // v0.67.0 (Tobias, Chat 37): Beim Wischen verschwinden die Knöpfe unten –
+  // „erst wenn man quasi wieder still steht halb durchsichtig erscheinen“
   const stageBox = await page.locator('#game').boundingBox();
+  const bottomLook = () =>
+    page.evaluate(() => ({
+      swiping: document.getElementById('stage').classList.contains('swiping'),
+      bar: Number(getComputedStyle(document.getElementById('bottom-bar')).opacity),
+      quick: getComputedStyle(document.getElementById('build-bar')).opacity,
+    }));
+  {
+    const x0 = stageBox.x + stageBox.width * 0.4;
+    const y = stageBox.y + stageBox.height * 0.5;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y, id: 4 }] });
+    for (let st = 1; st <= 6; st++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + st * 15, y, id: 4 }] });
+    await sleep(350);
+    const during = await bottomLook();
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(800);
+    const after = await bottomLook();
+    check(
+      during.swiping && during.bar < 0.05 && !after.swiping && after.bar === 1 && after.quick === '0.55',
+      `Wischen: die Knöpfe unten verschwinden, in Ruhe kommen sie wieder, die Schnellleiste halb durchsichtig (${JSON.stringify({ during, after })})`,
+    );
+  }
+  // Ganz nach unten schieben: Die unterste Reihe der Welt liegt über der Leiste.
   for (let i = 0; i < 8; i++) {
     const x = stageBox.x + stageBox.width / 2;
     const y0 = stageBox.y + stageBox.height * 0.5;
@@ -325,7 +349,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   check(
     edge.worldBottom <= edge.barTop,
-    `Ganz nach unten geschoben: Die unterste Reihe liegt über der Bauleiste (Reihe ${Math.round(edge.worldBottom)}, Leiste ${Math.round(edge.barTop)})`,
+    `Ganz nach unten geschoben: Die unterste Reihe liegt über der Schnellleiste (Reihe ${Math.round(edge.worldBottom)}, Leiste ${Math.round(edge.barTop)})`,
   );
   await shot('4c-ganz-unten');
   await showTiles(page, [
@@ -335,12 +359,12 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
 
   await tapBuild(page, 'steinbruch');
   await sleep(80);
-  check((await mode(page)) === 'menu' && (await page.textContent('#toast')).includes('ab Level 2'), 'Gesperrtes Gebäude im Katalog antippen sagt, ab welchem Level');
+  check((await mode(page)) === 'normal' && (await page.textContent('#toast')).includes('ab Level 2'), 'Gesperrtes Gebäude im Katalog antippen sagt, ab welchem Level');
   check(!(await page.isVisible('#modal:not([hidden])')), 'Der Katalog geht dabei zu, die Meldung ist zu sehen');
   const toastAbove = await page.evaluate(
-    () => document.getElementById('toast').getBoundingClientRect().bottom <= document.getElementById('build-bar').getBoundingClientRect().top,
+    () => document.getElementById('toast').getBoundingClientRect().bottom <= document.getElementById('bottom-bar').getBoundingClientRect().top,
   );
-  check(toastAbove, 'Die Meldung erscheint über der Bauleiste (nicht darauf)');
+  check(toastAbove, 'Die Meldung erscheint über den Knöpfen unten (nicht darauf)');
   await tapBuild(page, 'saegewerk');
   await sleep(80);
   check((await mode(page)) === 'place', 'Sägewerk wählen startet die Vorschau');
@@ -365,7 +389,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(saw && saw.x === 20 && saw.y === 12, 'Sägewerk wurde gebaut');
   const blocksAfterSaw = await game(page, () => window.__game.state.storage.holzblock);
   check(blocksAfterSaw === pack.blocks - 40, `Sägewerk kostet 40 Holzblöcke (${pack.blocks} → ${blocksAfterSaw})`);
-  check((await mode(page)) === 'menu', 'Nach dem Bauen ist die Bauleiste wieder offen');
+  // v0.67.0 (Tobias, Chat 37): danach die freie Ansicht, „damit man das direkt verbinden kann“
+  check(
+    (await mode(page)) === 'normal' && !(await page.isVisible('#modal:not([hidden])')) && (await page.isVisible('#build-bar .build-item[data-tool="belt"]')),
+    'Nach dem Bauen die freie Ansicht mit der Schnellleiste (kein Katalog)',
+  );
 
   // ---------- Förderbänder ----------
   await page.tap('.build-item[data-tool="belt"]');
@@ -407,7 +435,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await shot('6-foerderbaender');
 
   // ---------- Abreißen ----------
-  await page.tap('#tool-confirm'); // Fertig → Bauleiste
+  await page.tap('#tool-confirm'); // Fertig → freie Ansicht, die Schnellleiste bleibt
   await page.tap('.build-item[data-tool="erase"]');
   await sleep(80);
   check((await mode(page)) === 'erase', 'Abreiß-Modus aktiv');
@@ -417,9 +445,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   ]);
   check((await beltOuts(page, 20, 6)) === null && (await beltOuts(page, 21, 6)) === null, 'Wischen entfernt Bänder');
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
   await sleep(80);
-  check((await mode(page)) === 'normal' && (await page.isVisible('#bottom-bar')), 'Bauleiste schließt, Grundleiste wieder da');
+  check(
+    (await mode(page)) === 'normal' && (await page.isVisible('#btn-build')) && (await page.isVisible('#btn-shop')),
+    '„✓ Fertig“: zurück zur freien Ansicht, „Laden“ und „Bauen“ wieder da',
+  );
 
   // ---------- Band antippen ----------
   await tapTile(page, 13, 6);
@@ -535,8 +565,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   const beltTotal = () => game(page, () => Object.keys(window.__game.state.belts).length);
   const sawBefore = await sawNow();
   const beltsBefore = await beltTotal();
-  await page.tap('#btn-build');
-  await sleep(80);
+  // v0.67.0: direkt aus der Schnellleiste
   await page.tap('.build-item[data-tool="area"]');
   await sleep(80);
   check((await mode(page)) === 'area', 'Werkzeug „Verschieben“: Bereich markieren');
@@ -619,7 +648,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(blocksAfterErase - blocksBeforeErase >= 46, `Baukosten zurück ins Laden-Lager (+${blocksAfterErase - blocksBeforeErase} Holzblöcke)`);
   check(await page.locator('#tool-area-move').isDisabled(), 'Danach ist nichts mehr markiert');
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   // Taste R dreht auch ein ausgewähltes Gebäude
   const rotBefore = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'holzfaeller').rot);
@@ -657,7 +686,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   );
   await tapBuild(page, 'saegewerk');
   await sleep(80);
-  check((await mode(page)) === 'menu' && (await page.textContent('#toast')).includes('fehlen'), 'Sägewerk antippen sagt, was fehlt');
+  check((await mode(page)) === 'normal' && (await page.textContent('#toast')).includes('fehlen'), 'Sägewerk antippen sagt, was fehlt');
   await shot('8-bauleiste-kosten');
   // Holzfäller (10,6) gibt rechts bei (12,6) aus → (13,6) → hinunter bis (13,9) → Versandportal (14,9)
   await page.tap('.build-item[data-tool="belt"]');
@@ -668,7 +697,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     [14, 9],
   ]);
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   check(JSON.stringify(await beltOuts(page, 13, 9)) === '["E"]', 'Band führt ins Start-Versandportal');
   check((await game(page, () => window.__game.state.storage.holzblock)) === 15, '5 Felder Band kosten 5 der 20 Start-Holzblöcke');
@@ -965,7 +994,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     [14, 10],
   ]);
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const placed = await game(page, () => window.__game.state.buildings.map((b) => `${b.type}@${b.x},${b.y}`).sort());
   check(placed.includes('saegewerk@14,10'), `Sägewerk gebaut (${placed.join(' ')})`);
@@ -1012,7 +1041,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     [21, 9],
   ]);
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const iron = await game(page, () => window.__game.state.buildings.map((b) => `${b.type}@${b.x},${b.y}`));
   check(iron.includes('schmelzhuette@18,9') && iron.includes('schmiede@22,9'), `Schmelzhütte und Schmiede gebaut (${iron.join(' ')})`);
@@ -1067,7 +1096,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   );
   await closeCatalog(page);
   await buildAt('zimmerei', 26, 13);
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const zim = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'zimmerei'));
   check(Boolean(zim) && zim.x === 26 && zim.y === 13, `Zimmerei gebaut (${zim ? `${zim.x},${zim.y}` : 'fehlt'})`);
@@ -1140,14 +1169,14 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   // ---------- Bänder leeren (v0.12.0) ----------
   // Zuleitung (23,13)–(25,13) in den oberen Eingang der Zimmerei (26,13), darauf
   // Holzblöcke – die braucht die Zimmerei nicht, der Eingang staut sich.
-  await page.tap('#btn-build');
+  // v0.67.0: direkt aus der Schnellleiste
   await page.tap('.build-item[data-tool="belt"]');
   await touchDragTiles(page, cdp, [
     [23, 13],
     [26, 13],
   ]);
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const feedLine = ['23,13', '24,13', '25,13'];
   check(
@@ -1226,7 +1255,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     [15, 16],
   ]);
   await page.tap('#tool-confirm');
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const storeLine = await game(page, () => {
     const st = window.__game.state;
@@ -1578,7 +1607,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await buildAt('beet', bx, by);
   await buildAt('flachsbreche', bx + 4, by);
   await buildAt('webstube', bx + 4, by + 3);
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const herbs = await game(page, () =>
     window.__game.state.buildings.filter((b) => ['beet', 'flachsbreche', 'webstube'].includes(b.type)).map((b) => `${b.type}@${b.x},${b.y}`),
@@ -1742,7 +1771,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#btn-build');
   await buildAt('beet', bx, by + 3);
   await buildAt('kraeuterstube', bx, by + 6);
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const herbs8 = await game(page, () =>
     window.__game.state.buildings.filter((b) => ['beet', 'kraeuterstube'].includes(b.type)).map((b) => `${b.type}@${b.x},${b.y}`),
@@ -1919,7 +1948,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   ]);
   await page.tap('#tool-confirm');
   await sleep(80);
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const built9 = await game(page, () =>
     window.__game.state.buildings.filter((b) => ['kohlenmeiler', 'schreibstube'].includes(b.type)).map((b) => `${b.type}@${b.x},${b.y}`),
@@ -2236,7 +2265,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   ]);
   await page.tap('#tool-confirm');
   await sleep(80);
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const built11 = await game(page, () => window.__game.state.buildings.filter((b) => b.type === 'uhrmacherei').map((b) => `${b.x},${b.y}`));
   check(built11.includes(`${ux},${uy}`), `Uhrmacherei per Touch gebaut (${built11.join(' | ')})`);
@@ -2342,7 +2371,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   ]);
   await page.tap('#tool-confirm');
   await sleep(80);
-  await page.tap('#build-close');
+  await closeCatalog(page);
   await sleep(80);
   const built12 = await game(page, () => window.__game.state.buildings.filter((b) => b.type === 'apotheke').map((b) => `${b.x},${b.y}`));
   check(built12.includes(`${ax},${ay}`), `Apotheke per Touch gebaut (${built12.join(' | ')})`);
@@ -2748,7 +2777,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Zauberkessel wählen: Vorschau auf freier Fläche');
   await page.tap('#tool-confirm');
   await sleep(150);
-  await page.tap('#build-close').catch(() => {});
+  await closeCatalog(page);
   await sleep(100);
   const kessel = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'zauberkessel'));
   check(Boolean(kessel) && kessel.prod.fuel === 0, 'Zauberkessel gebaut, das Feuer ist kalt');
@@ -2850,7 +2879,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Kräutermühle wählen: Vorschau auf freier Fläche');
   await page.tap('#tool-confirm');
   await sleep(150);
-  await page.tap('#build-close').catch(() => {});
+  await closeCatalog(page);
   await sleep(100);
   const muehle = await game(page, () => {
     const b = window.__game.state.buildings.find((x) => x.type === 'kraeutermuehle');
@@ -3160,7 +3189,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Instrumentenbau wählen: Vorschau auf freier Fläche');
   await page.tap('#tool-confirm');
   await sleep(150);
-  await page.tap('#build-close').catch(() => {});
+  await closeCatalog(page);
   await sleep(100);
   const instrument = await game(page, () => {
     const b = window.__game.state.buildings.find((x) => x.type === 'instrumentenbau');
@@ -3319,7 +3348,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Elixierküche wählen: Vorschau auf freier Fläche');
   await page.tap('#tool-confirm');
   await sleep(150);
-  await page.tap('#build-close').catch(() => {});
+  await closeCatalog(page);
   await sleep(100);
   const elixir = await game(page, () => {
     const b = window.__game.state.buildings.find((x) => x.type === 'elixierkueche');
@@ -3383,7 +3412,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   // ---------- v0.65.0: Techbaum des Magiers „✨ Zauberturm“ ----------
   // Tobias (Chat 34): ein Knopf statt eines Gebäudes, 4 Elemente, mit Waren bezahlt
   await page.tap('#info-close').catch(() => {});
-  await page.tap('#build-close').catch(() => {});
+  await closeCatalog(page);
   await sleep(150);
   const magicHud = await page.evaluate(() => {
     const r = document.getElementById('btn-magic').getBoundingClientRect();
@@ -3716,7 +3745,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     (await page2.isVisible('#menu-save-file')) && (await page2.isVisible('#menu-load-file')),
     'Menü: „💾 Spielstand sichern“ und „📂 Spielstand laden“',
   );
-  const menuBox = await page2.locator('#menu').boundingBox();
+  const menuBox = await page2.locator('#menu .menu-box').boundingBox();
   const viewport = page2.viewportSize();
   check(menuBox.y + menuBox.height <= viewport.height && menuBox.x >= 0, 'Menü passt auf den Bildschirm');
   await shot2('22-menue');
@@ -3894,6 +3923,20 @@ async function runNarrowPhone(browser, baseUrl) {
   let outside = await barFits();
   check(outside.length === 0, `Level 1: alle Knöpfe der Leiste passen auf den Bildschirm${outside.length ? ' – ragt heraus: ' + outside.join(', ') : ''}`);
   await page.screenshot({ path: path.join(OUT, 'handy-schmal-level1.png') });
+  // v0.67.0: Beim Markieren stehen links drei Knöpfe, rechts Schnellleiste und
+  // „✓ Fertig“ – auch auf dem schmalen Handy nebeneinander, ohne Überlappung
+  await closeCatalog(page);
+  await page.tap('#build-bar .build-item[data-tool="area"]');
+  await sleep(150);
+  const areaFit = await page.evaluate(() => {
+    const rs = [...document.querySelectorAll('#bottom-bar button')].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
+    const overlap = rs.some((a, i) => rs.some((b, j) => j > i && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5));
+    return { buttons: rs.length, fits: rs.every((r) => r.left >= 0 && r.right <= innerWidth + 0.5), overlap };
+  });
+  check(areaFit.buttons === 9 && areaFit.fits && !areaFit.overlap, `Bereich markieren: alle Knöpfe unten nebeneinander im Bild (${JSON.stringify(areaFit)})`);
+  await page.screenshot({ path: path.join(OUT, 'handy-schmal-bereich.png') });
+  await page.tap('#tool-confirm');
+  await sleep(100);
   await page.evaluate(() => {
     window.__game.state.shopLevel = 19;
     window.__game.saveNow();

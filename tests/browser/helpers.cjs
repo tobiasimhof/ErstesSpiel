@@ -104,7 +104,7 @@ async function showTiles(page, tiles, margin = 3) {
       const x0 = Math.min(...xs) - m;
       const y0 = Math.min(...ys) - m;
       const rect = { x: x0, y: y0, width: Math.max(...xs) + 1 + m - x0, height: Math.max(...ys) + 1 + m - y0 };
-      const bars = [...document.querySelectorAll('#bottom-bar, #build-bar, #tool-bar')]
+      const bars = [...document.querySelectorAll('#bottom-bar, #build-bar, #tool-bar, #tool-text')]
         .filter((n) => n.offsetParent)
         .map((n) => n.getBoundingClientRect().top);
       const padBottom = bars.length ? Math.max(0, innerHeight - Math.min(...bars)) : 80;
@@ -154,9 +154,10 @@ const game = (page, fn, arg) => page.evaluate(fn, arg);
 // v0.18.0: Gebäude in der Bauleiste antippen. v0.61.0: über den Katalog
 // „🏭 Gebäude“ – Bereich wählen, Kachel antippen (ist der Katalog schon offen,
 // gleich dort); Werkzeuge, Lagerhaus und Portal stehen in der Leiste.
+// v0.67.0: „🔨 Bauen“ öffnet sofort den Katalog (Tobias, Chat 37)
 async function openCatalog(page, tab) {
   if (!(await page.isVisible('#modal:not([hidden]) #catalog'))) {
-    await page.tap('#build-catalog');
+    await page.tap('#btn-build');
     await page.waitForSelector('#modal:not([hidden]) #catalog', { timeout: 5000 });
   }
   if (tab && (await page.getAttribute(`#catalog .catalog-area[data-tab="${tab}"]`, 'aria-selected')) !== 'true') {
@@ -164,10 +165,12 @@ async function openCatalog(page, tab) {
     await sleep(60);
   }
 }
+// v0.67.0: Förderband, Lagerhaus, Portal, Verschieben und Abreißen stehen in
+// der Schnellleiste (ein offener Katalog geht dafür zu), alles andere im Katalog.
 async function tapBuild(page, tool) {
   const inBar = page.locator(`#build-bar .build-item[data-tool="${tool}"]`);
-  const catalogOpen = await page.isVisible('#modal:not([hidden]) #catalog');
-  if (!catalogOpen && (await inBar.isVisible())) {
+  if ((await inBar.count()) > 0) {
+    await closeCatalog(page);
     await inBar.tap();
     return;
   }

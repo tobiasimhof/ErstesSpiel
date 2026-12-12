@@ -10,7 +10,7 @@ import { createStressFactory } from './core/belastungstest.js';
 import { TICK, simulate, tick } from './core/sim.js';
 import { attachInput } from './ui/input.js';
 import { createHud } from './ui/hud.js';
-import { createAudioWindow } from './ui/audio.js';
+import { createAudioControls } from './ui/audio.js';
 import { createCreditsWindow } from './ui/credits.js';
 import { audioDebug, audioStored, audioTest, playSound, setAudio, startAudio } from './ui/sound.js';
 import { createFactorySound } from './ui/factorySound.js';
@@ -259,14 +259,15 @@ function openMagic() {
   magicView.open();
 }
 
-const audioWindow = createAudioWindow({ panels });
+// v0.67.0: Musik und Geräusche stehen direkt im Menü-Fenster
+const audioControls = createAudioControls(document.getElementById('menu-audio'));
 const creditsWindow = createCreditsWindow({ panels });
 const hud = createHud({
   version: VERSION,
-  // v0.48.0: Menü ☰ → „🔊 Audio“
-  onAudio: () => {
+  // v0.67.0: Menü ☰ als Fenster in der Mitte
+  onMenuOpen: () => {
     controller.closeInfo();
-    audioWindow.open();
+    audioControls.refresh();
   },
   // v0.66.0: Menü ☰ → „📜 Mitwirkende“
   onCredits: () => {
@@ -332,7 +333,6 @@ const buildBar = createBuildBar({
   panels,
   onShop: () => controller.openShop(hud),
   onOpenMenu: () => controller.openMenu(),
-  onCloseMenu: () => controller.closeMenu(),
   onSelectTool: (tool) => controller.selectTool(tool),
   onConfirm: () => controller.confirmTool(),
   onRotate: () => controller.rotateTool(),
@@ -431,7 +431,8 @@ attachInput(canvas, {
   },
   // v0.34.0: zwei Finger umeinander drehen die Kamera
   onRotate: (angle) => view3d.cam.rotate(angle),
-  onInteract: () => hud.hideHint(),
+  // v0.67.0: beim Wischen verschwinden die Knöpfe unten, in Ruhe kommen sie wieder
+  onGesture: (active) => buildBar.setSwiping(active),
 });
 
 // v0.34.0: Knöpfe ⟲ ⟳ (oben links) und Tasten Q/E drehen die Kamera um 45°.
@@ -439,7 +440,10 @@ onPress(document.getElementById('btn-turn-left'), () => view3d.turn(-1));
 onPress(document.getElementById('btn-turn-right'), () => view3d.turn(1));
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') controller.back();
+  if (event.key === 'Escape') {
+    if (hud.isMenuOpen()) hud.closeMenu();
+    else controller.back();
+  }
   // v0.11.0 (Tobias spielt mit Tastatur am Tablet): R dreht die Vorschau beim
   // Bauen und Verschieben, sonst das ausgewählte Gebäude oder Band.
   // Strg+R (neu laden) bleibt, wie es ist.

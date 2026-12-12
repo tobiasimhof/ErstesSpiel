@@ -66,7 +66,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-menu');
   await sleep(100);
-  const menuBox = await page.locator('#menu').boundingBox();
+  const menuBox = await page.locator('#menu .menu-box').boundingBox();
   check(
     !(await page.isVisible('#menu-3d')) && !(await page.textContent('#menu')).includes('2D') && menuBox.y + menuBox.height <= vp.height,
     `Menü ☰ ohne Wechsel zur 2D-Welt, passt auf den Bildschirm (${Math.round(menuBox.y + menuBox.height)} ≤ ${vp.height})`,
@@ -163,8 +163,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     [hf.x + 2, portal.y],
     [portal.x - 1, portal.y],
   ];
-  await page.tap('#btn-build');
-  await sleep(150);
+  // v0.67.0: direkt aus der Schnellleiste
   await page.locator('.build-item[data-tool="belt"]').tap();
   await sleep(150);
   const pts = [];
@@ -226,7 +225,6 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   check(moved.x === ghost.ui.x - 2 && moved.y === ghost.ui.y, `Vorschau folgt dem Finger (${ghost.ui.x},${ghost.ui.y} → ${moved.x},${moved.y})`);
   await page.tap('#tool-confirm');
   await sleep(200);
-  if (await page.isVisible('#build-close')) await page.tap('#build-close');
   const saw = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'saegewerk'));
   check(Boolean(saw), 'Sägewerk gebaut');
   await sleep(300);
@@ -298,10 +296,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     [{ x: cx - 40, y: cy }, { x: cx + 40, y: cy }],
   );
 
-  // Abreißen: ein Band-Feld antippen
-  await page.tap('#btn-build');
-  await sleep(150);
-  await page.locator('.build-item[data-tool="erase"]').tap();
+  // Abreißen: ein Band-Feld antippen (v0.67.0: direkt aus der Schnellleiste)
+  await page.locator('#build-bar .build-item[data-tool="erase"]').tap();
   await sleep(150);
   const [ex, ey] = route[2];
   const ep = await tile(ex, ey);
@@ -311,8 +307,29 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await page.tap('#tool-confirm');
   await sleep(150);
 
-  // v0.41.0 (Tobias): Wischen lässt die Bauleiste offen, Antippen der Karte schließt sie
-  check(await page.isVisible('#build-bar'), 'Nach „✓ Fertig“ ist die Bauleiste wieder offen');
+  // v0.67.0 (Tobias, Chat 37): „✓ Fertig“ führt zur freien Ansicht, die
+  // Schnellleiste bleibt; das Werkzeug in der Hand noch einmal antippen legt es
+  // weg; beim Wischen verschwinden die Knöpfe unten und kommen in Ruhe wieder
+  check(
+    (await game(page, () => window.__game.ui.mode)) === 'normal' && (await page.isVisible('#build-bar')) && (await page.isVisible('#btn-build')),
+    'Nach „✓ Fertig“ die freie Ansicht, die Schnellleiste bleibt',
+  );
+  const beltButton = page.locator('#build-bar .build-item[data-tool="belt"]');
+  await beltButton.tap();
+  await sleep(150);
+  const beltOn = await page.evaluate(() => ({
+    mode: window.__game.ui.mode,
+    active: document.querySelector('#build-bar .build-item[data-tool="belt"]').classList.contains('active'),
+    opacity: getComputedStyle(document.getElementById('build-bar')).opacity,
+    shop: !document.getElementById('btn-shop').hidden,
+  }));
+  check(
+    beltOn.mode === 'belt' && beltOn.active && beltOn.opacity === '1' && !beltOn.shop,
+    `Förderband in der Hand: Schnellleiste ganz zu sehen, das Werkzeug dunkel, statt „Laden“ und „Bauen“ nur „✓ Fertig“ (${JSON.stringify(beltOn)})`,
+  );
+  await beltButton.tap();
+  await sleep(150);
+  check((await game(page, () => window.__game.ui.mode)) === 'normal', 'Das Förderband noch einmal antippen legt es weg');
   const freeTile = await game(page, () => {
     const s = window.__game.state;
     const [tx, tz] = window.__game.view3d.target();
@@ -330,18 +347,24 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     return null;
   });
   const fp = await tile(freeTile.x, freeTile.y);
+  const bottomState = () =>
+    page.evaluate(() => ({
+      swiping: document.getElementById('stage').classList.contains('swiping'),
+      bar: Number(getComputedStyle(document.getElementById('bottom-bar')).opacity),
+      quick: getComputedStyle(document.getElementById('build-bar')).opacity,
+    }));
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...fp, id: 8 }] });
   for (let st = 1; st <= 6; st++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: fp.x + st * 10, y: fp.y, id: 8 }] });
+  await sleep(350);
+  const whileSwiping = await bottomState();
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await sleep(150);
-  check((await game(page, () => window.__game.ui.mode)) === 'menu' && (await page.isVisible('#build-bar')), 'Wischen über die Karte lässt die Bauleiste offen');
-  const fp2 = await tile(freeTile.x, freeTile.y);
-  await page.touchscreen.tap(fp2.x, fp2.y);
-  await sleep(200);
+  await sleep(800);
+  const atRest = await bottomState();
   check(
-    (await game(page, () => window.__game.ui.mode)) === 'normal' && !(await page.isVisible('#build-bar')) && (await page.isVisible('#btn-build')),
-    'Antippen der Karte schließt die Bauleiste (unten wieder „Laden“ und „Bauen“)',
+    whileSwiping.swiping && whileSwiping.bar < 0.05 && !atRest.swiping && atRest.bar === 1 && atRest.quick === '0.55',
+    `Wischen: Knöpfe unten weg, in Ruhe wieder da, Schnellleiste halb durchsichtig (${JSON.stringify({ whileSwiping, atRest })})`,
   );
+  await shot('3d-7b-schnellleiste');
 
   // v0.35.0: Bereich markieren, verschieben und drehen – wie im 2D-Spiel
   const areaInfo = () =>
@@ -365,8 +388,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     c.update();
   }, saw0);
   await sleep(200);
-  if (await page.isVisible('#btn-build')) await page.tap('#btn-build');
-  await sleep(150);
+  // v0.67.0: direkt aus der Schnellleiste
   await page.locator('.build-item[data-tool="area"]').tap();
   await sleep(150);
   check((await areaInfo()).mode === 'area', 'Werkzeug „Verschieben“ öffnet „Bereich markieren“');
@@ -453,8 +475,6 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(200);
   check((await areaInfo()).mode === 'area', '„✕ Fertig“ beendet das Kopieren, der Bereich bleibt markiert');
   await page.tap('#tool-confirm');
-  await sleep(150);
-  if (await page.isVisible('#build-close')) await page.tap('#build-close');
   await sleep(150);
 
   // v0.35.0: Fläche kaufen – Schilder an den Seiten, antippen, kaufen
@@ -827,13 +847,29 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(200);
   await page.tap('#btn-menu');
   await sleep(150);
-  const audioMenu = await page.locator('#menu').boundingBox();
+  // v0.67.0 (Tobias, Chat 37): Das Menü ist ein Fenster in der Mitte – links
+  // Einstellungen (Musik, Geräusche, Vollbild), rechts Spielstand, unten
+  // Mitwirkende, Testmodus und Version
+  const menuLook = await page.evaluate(() => {
+    const box = document.querySelector('#menu .menu-box').getBoundingClientRect();
+    const heads = [...document.querySelectorAll('#menu .menu-col h3')].map((h) => h.textContent);
+    const inBox = [...document.querySelectorAll('#menu button')].filter((b) => b.offsetParent).every((b) => {
+      const r = b.getBoundingClientRect();
+      return r.left >= box.left - 0.5 && r.right <= box.right + 0.5 && r.bottom <= box.bottom + 0.5 && b.scrollWidth <= b.clientWidth + 1;
+    });
+    return {
+      centered: Math.abs(box.left + box.width / 2 - innerWidth / 2) < 2 && Math.abs(box.top + box.height / 2 - innerHeight / 2) < 30,
+      fits: box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth,
+      heads: heads.join(', '),
+      inBox,
+      sliders: document.querySelectorAll('#menu-audio input[type="range"]').length,
+      frame: getComputedStyle(document.querySelector('#menu .menu-box')).borderImageSource.includes('panel_brown_corners_a'),
+    };
+  });
   check(
-    (await page.isVisible('#menu-audio')) && (await page.textContent('#menu-audio')).includes('Audio') && (await page.isVisible('#menu-credits')) && audioMenu.y + audioMenu.height <= vp.height,
-    `Menü: „🔊 Audio“ und „📜 Mitwirkende“, Menü passt (${Math.round(audioMenu.y + audioMenu.height)} ≤ ${vp.height})`,
+    menuLook.centered && menuLook.fits && menuLook.heads === 'Einstellungen, Spielstand' && menuLook.inBox && menuLook.sliders === 2 && menuLook.frame && (await page.isVisible('#menu-credits')),
+    `Menü ☰: Fenster in der Mitte im Holzrahmen, „Einstellungen“ mit zwei Reglern und „Spielstand“, alles passt (${JSON.stringify(menuLook)})`,
   );
-  await page.tap('#menu-audio');
-  await sleep(250);
   // v0.66.0 (Tobias, Chat 36): zwei Bereiche, beim ersten Start an, aber leise
   // (Musik 30 %, Geräusche 50 %); neuer Speicherplatz „erstesspiel-audio-2“
   const audioRead = () =>
@@ -844,7 +880,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
       soundValue: document.querySelector('.audio-row[data-part="sound"] .audio-volume-text').textContent,
       stored: JSON.parse(localStorage.getItem('erstesspiel-audio-2')),
       old: localStorage.getItem('erstesspiel-audio'),
-      box: document.querySelector('#modal .modal-box').getBoundingClientRect().toJSON(),
+      box: document.querySelector('#menu .menu-box').getBoundingClientRect().toJSON(),
     }));
   const audioStart = await audioRead();
   check(
@@ -867,7 +903,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     audioChanged.musicValue === '60 %' && audioChanged.sound.includes('aus') && audioChanged.stored.musicVolume === 0.6 && audioChanged.stored.sounds === false && audioChanged.stored.music === true,
     `Musik 60 %, Geräusche aus – gemerkt (${JSON.stringify(audioChanged.stored)})`,
   );
-  check(audioChanged.box.y >= 0 && audioChanged.box.bottom <= vp.height && audioChanged.box.right <= vp.width, 'Fenster „Audio“ passt auf den Bildschirm');
+  check(audioChanged.box.y >= 0 && audioChanged.box.bottom <= vp.height && audioChanged.box.right <= vp.width, 'Menü-Fenster passt auf den Bildschirm');
   await shot('3d-11f-audio');
   // Musik: läuft seit dem ersten Antippen; nach dem Stück 30–60 s Stille, dann
   // ein anderes Stück; aus und wieder an
@@ -900,8 +936,32 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   });
   const audioBack = await audioRead();
   check(JSON.stringify(audioBack.stored) === JSON.stringify({ music: true, musicVolume: 0.3, sounds: true, soundVolume: 0.5 }), 'Audio wieder wie am Anfang');
-  await page.tap('#modal-close');
+  // v0.67.0: Vollbild als Schalter im Fenster – das Fenster bleibt dabei offen
+  const fullBefore = await page.textContent('#menu-fullscreen');
+  await page.tap('#menu-fullscreen');
+  await sleep(400);
+  const fullAfter = await page.evaluate(() => ({
+    text: document.getElementById('menu-fullscreen').textContent,
+    on: Boolean(document.fullscreenElement),
+    menuOpen: !document.getElementById('menu').hidden,
+  }));
+  check(
+    fullBefore === '⛶ Vollbild: aus' && fullAfter.menuOpen && fullAfter.text === `⛶ Vollbild: ${fullAfter.on ? 'an' : 'aus'}`,
+    `„⛶ Vollbild“ ist ein Schalter im Fenster, das Fenster bleibt offen (${JSON.stringify(fullAfter)})`,
+  );
+  if (fullAfter.on) {
+    await page.tap('#menu-fullscreen');
+    await sleep(400);
+  }
+  // ✕ schließt das Menü, daneben tippen auch
+  await page.tap('#menu-close');
   await sleep(150);
+  check(!(await page.isVisible('#menu')), '✕ schließt das Menü');
+  await page.tap('#btn-menu');
+  await sleep(150);
+  await page.mouse.click(8, vp.height / 2);
+  await sleep(150);
+  check(!(await page.isVisible('#menu')), 'Daneben tippen schließt das Menü');
   // v0.66.0: „📜 Mitwirkende“ – alle Namen
   await page.tap('#btn-menu');
   await sleep(150);
@@ -920,26 +980,22 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await shot('3d-11g-mitwirkende');
   await page.tap('#modal-close');
   await sleep(150);
-  // v0.49.0: Bauleiste und Leisten im selben Stil – Holzknöpfe, ✕ rot.
-  // v0.61.0: „🏭 Gebäude“ grün; im Katalog der offene Bereich dunkles Holz, die
-  // anderen hell.
-  await page.tap('#btn-build');
-  await sleep(300);
+  // v0.49.0: Leisten im selben Stil – Holzknöpfe. v0.67.0: die Schnellleiste
+  // aus Holzknöpfen mit Bildern; „Bauen“ öffnet sofort den Katalog.
   const barLook = await page.evaluate(() => {
     const src = (sel) => getComputedStyle(document.querySelector(sel)).borderImageSource.split('/').pop().replace(/["')]/g, '');
-    const bar = [...document.querySelectorAll('#build-bar button')].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
+    const bar = [...document.querySelectorAll('#bottom-bar button')].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
     return {
-      catalog: src('#build-catalog'),
       tool: src('#build-bar .build-item[data-tool="belt"]'),
-      close: src('#build-close'),
+      build: src('#btn-build'),
       menu: src('#btn-menu'),
       shop: src('#btn-shop'),
       barFits: bar.every((r) => r.left >= 0 && r.right <= innerWidth),
     };
   });
   check(
-    barLook.catalog === 'button_green.png' && barLook.tool === 'button_brown.png' && barLook.close === 'button_red.png' && barLook.menu === 'button_brown.png' && barLook.shop === 'button_brown.png' && barLook.barFits,
-    `Bauleiste und Leisten: Holzknöpfe, „Gebäude“ grün, ✕ rot, alles im Bild (${JSON.stringify(barLook)})`,
+    barLook.tool === 'button_brown.png' && barLook.build === 'button_brown.png' && barLook.menu === 'button_brown.png' && barLook.shop === 'button_brown.png' && barLook.barFits,
+    `Knöpfe unten und oben: Holzknöpfe, alles im Bild (${JSON.stringify(barLook)})`,
   );
   await shot('3d-11g-bauleiste');
   await openCatalog(page, 'stein');
@@ -953,8 +1009,6 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   );
   await shot('3d-11h-katalog');
   await page.tap('#modal-close');
-  await sleep(150);
-  await page.tap('#build-close');
   await sleep(200);
 
   // v0.54.0: Gespeichert wird auf dem Platz des früheren 3D-Tests, die alte 2D-Fabrik bleibt
@@ -984,7 +1038,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(150);
   await page.tap('#btn-menu');
   await sleep(100);
-  const stressMenu = await page.locator('#menu').boundingBox();
+  const stressMenu = await page.locator('#menu .menu-box').boundingBox();
   check((await page.isVisible('#menu-stress')) && stressMenu.y + stressMenu.height <= vp.height, `Testmodus: „🏭 Belastungstest“ im Menü, Menü passt (${Math.round(stressMenu.y + stressMenu.height)} ≤ ${vp.height})`);
   const ownBuildings = await game(page, () => window.__game.state.buildings.length);
   await page.tap('#menu-stress');

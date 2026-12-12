@@ -11,6 +11,10 @@
 // - onRotate(angle):          v0.34.0: zwei Finger umeinander
 //                             drehen (Bogenmaß seit dem letzten Aufruf)
 // - onInteract():             irgendeine Berührung (z. B. um Hinweise auszublenden)
+// - onGesture(active):        v0.67.0: die Karte wird bewegt (true: Ziehen,
+//                             zwei Finger, Mausrad) bzw. alle Finger sind weg
+//                             (false) – damit die Knöpfe unten beim Wischen
+//                             verschwinden
 // Alle Koordinaten sind CSS-Pixel relativ zum Element.
 
 const TAP_MAX_MOVE = 10; // Pixel, die ein Tippen höchstens wackeln darf
@@ -21,6 +25,7 @@ export function attachInput(element, handlers) {
   const pointers = new Map(); // pointerId -> { x, y }
   let gesture = null; // { startX, startY, startTime, dragging, multi, panOnly }
   let pinch = null; // { dist, midX, midY }
+  let wheelTimer = null;
 
   function localPos(event) {
     const rect = element.getBoundingClientRect();
@@ -53,6 +58,7 @@ export function attachInput(element, handlers) {
       if (gesture && gesture.dragging && !gesture.multi && !gesture.panOnly) h.onDragCancel?.();
       if (gesture) gesture.multi = true;
       pinch = pointers.size >= 2 ? pinchInfo() : null;
+      h.onGesture?.(true);
     }
   });
 
@@ -84,6 +90,7 @@ export function attachInput(element, handlers) {
       if (gesture.panOnly && !gesture.dragging) {
         if (Math.hypot(pos.x - gesture.startX, pos.y - gesture.startY) <= TAP_MAX_MOVE) return;
         gesture.dragging = true;
+        h.onGesture?.(true);
         h.onPan(pos.x - gesture.startX, pos.y - gesture.startY);
         return;
       }
@@ -94,6 +101,7 @@ export function attachInput(element, handlers) {
     if (!gesture.dragging) {
       if (Math.hypot(pos.x - gesture.startX, pos.y - gesture.startY) <= TAP_MAX_MOVE) return;
       gesture.dragging = true;
+      h.onGesture?.(true);
       h.onDragStart(gesture.startX, gesture.startY);
       h.onDragMove(pos.x, pos.y, pos.x - gesture.startX, pos.y - gesture.startY);
       return;
@@ -117,7 +125,10 @@ export function attachInput(element, handlers) {
       }
     }
     pinch = pointers.size >= 2 ? pinchInfo() : null;
-    if (pointers.size === 0) gesture = null;
+    if (pointers.size === 0) {
+      if (g && (g.dragging || g.multi)) h.onGesture?.(false);
+      gesture = null;
+    }
   }
 
   element.addEventListener('pointerup', (event) => endPointer(event, false));
@@ -129,6 +140,9 @@ export function attachInput(element, handlers) {
     (event) => {
       event.preventDefault();
       h.onInteract?.();
+      h.onGesture?.(true);
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => h.onGesture?.(false), 150);
       const pos = localPos(event);
       h.onZoom(pos.x, pos.y, Math.exp(-event.deltaY * 0.0015));
     },
