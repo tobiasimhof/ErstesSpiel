@@ -61,6 +61,108 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf Level 21–23: Stufen im Techbaum, Ton und Stahl (Chat 38, v0.67.2; wartet auf Tobias' Antworten)
+
+**Tobias (Chat 38):** „Ich wollte mit Ton einen neuen Rohstoff einfügen und damit die Fabrik erneuern. … Anschauen was produzieren wir gerade und diese Teile alle in ein Ranking System einordnen. Z.B. Holzblock ist Tier1, weil es noch nicht wirklich verarbeitet wurde, Holzstab ist Tier2 … Ich finde, dass wir rein von der Logik mit Standuhr etc schon "sehr große" fertige Teile haben und ich würde mit Ton diesen Vorgang gerne entschleunigen, damit wir uns mehr auf z.b. Tier 3 - 4 konzentrieren, statt auf Tier 6 oder so. … Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler … Ton könnte genauso teuer wie Eisen sein, Stahl deutlich teurer, um dem Gold entgegen zu wirken.“ (ganz in `GESPRAECHE.md`, Chat 38)
+
+#### 1. Die Stufen heute (Stand v0.67.1)
+
+**Regel:** Rohstoffe und Pflanzen sind Stufe 0; was ein Rohstoff-Gebäude macht (Holzblock, Glas, Holzkohle, Flachsfaser …), Stufe 1; jede andere Ware ist eine Stufe höher als ihre höchste Zutat (Holzstab 2, Zahnradwelle 3, Uhrwerk 4 …). Das Feuer im Zauberkessel zählt nicht mit.
+
+| Stufe | Anzahl | Waren |
+|---|---|---|
+| 1 | 10 | Holzblock, Steinblock, Eisenbarren, Holzkohle, Glas, Flachsfaser, Ringelblüte, Schafgarbenblüte, Kamillenblüte, Farnwedel |
+| 2 | 14 | Holzplatte, Holzstab, Steinplatte, Stein-Zahnrad, Eisenblech, Eisenstange, Verband, Kräuterkompresse, Kräutermischung, Kamillenkissen, Fläschchen, Heilpuder, Linse, Kristallsand |
+| 3 | 13 | Zahnradwelle, Räderwerk, Verstärkte Holzplatte, Scharnier, Schlüssel, Gewichtstein, Heilverband, Mörser, Tinktur, Fernrohr, Lupe, Laterne, Tinte |
+| 4 | 7 | Zirkel, Uhrwerk, Vorhängeschloss, Zeichenbrett, Wundverband, Traumtrank, Heiltrank |
+| 5 | 9 | Reißzeug, Räderuhr, Kastenschloss, Sternenuhr, Heilpäckchen, Lebenstrank, Manatrank, Spieluhr, Gute-Nacht-Korb |
+| 6 | 6 | Reißbrett, Astrolabium, Heilertasche, Schatztruhe, Standuhr, Trank der Jugend |
+| 7 | 2 | Messtisch, Reiseapotheke |
+| 8 | 1 | Landkarte |
+
+- **Länge:** 8 Stufen. Der längste Weg: Eisenerz → Eisenbarren → Eisenblech → Scharnier → Zirkel → Reißzeug → Reißbrett → Messtisch → Landkarte.
+- **Am stärksten:** Stufe 2 (14) und 3 (13); mit Stufe 4 liegen 34 von 62 Waren in der Mitte (55 %).
+- **Die Mitte ist dünn verbunden:** 18 der 34 Mittelwaren gehen in höchstens ein Rezept (z. B. Schlüssel, Gewichtstein, Mörser, Kristallsand; Lupe und Laterne in gar keins) – viele einzelne Fäden, kaum ein Netz.
+- **Taille bei Stufe 4 (7), oben ein Turm:** Stufe 5–8 zusammen 18 Waren (29 %).
+- **Die letzten Level bauen oben an:** Level 19 und 20 brachten 13 Waren, 10 davon auf Stufe 5–8. Die höchste Stufe steigt etwa alle 2–3 Level (Level 3: 2, Level 6: 4, Level 12: 6, Level 20: 8) – deshalb werden die Waren auch sichtbar groß (Standuhr, Schatztruhe, Messtisch).
+- **Gold:** Der Aufschlag auf die Rohstoffe wächst mit der Stufe – im Schnitt Stufe 2 +37 %, 3 +57 %, 4 +85 %, 5 +111 %, 6 +131 %, 7 +156 %, 8 +182 %. Tiefe Waren sind Goldmaschinen; wer auf Stufe 3–4 baut, verdient langsamer.
+
+#### 2. Leitlinien für Ton und Stahl (Vorschlag)
+
+- **Raute** (Tobias: flach anfangen, Mitte dick, oben schmal): neue Rohstoffe auf Stufe 1, neue Grundteile (wie Holzstab und Holzplatte) auf Stufe 2, neue Produkte vor allem auf Stufe 3–4; bis Level 23 höchstens ein Produkt auf Stufe 5, keins darüber. Stufe 6 erst danach, aus der breiten Mitte („damit wir am Ende auch gut Tier 6 Produkte rausbekommen“).
+- **Netz statt Fäden:** jedes neue Grundteil in mindestens 2 Rezepten; die neuen Rezepte verbinden Ton und Stahl mit alten Grundwaren (Flachsfaser, Holzstab, Holzplatte, Glas, Scharnier, Kräutermischung, Ringelblüte).
+- **Wieder kleine Waren:** Topf, Lampe, Messer, Schere, Nadeln, Salbe.
+- **Gold bekommt wieder einen Zweck:** teure Rohstoffe (Tonerde wie Eisenerz 732, Stahlerz etwa 2.200), neue Gebäude und Fläche. Ehrlich: Ein teurer Rohstoff bindet Gold nur, beim Verkauf kommt es mit Aufschlag zurück. Wirklich ausgegeben wird es für Aufstieg, Fläche, Theken und Lager (mit Waren im Zauberturm). Langsamer wird das Gold vor allem, weil Stufe 3–4 weniger Aufschlag bringt.
+- **Alte Maschinen, neue Aufgaben;** neue nur, wo keine alte es kann. Fast alle Kombi-Maschinen sind voll (4 Einstellungen) – deshalb je Level eine neue Kombi-Maschine. Freie Plätze heute: Sägewerk 2, Schmiede 1, Webstube 3, Kräutermühle 3, Kunstschreinerei 2, Elixierküche 1.
+
+#### 3. Level 21 „Die Töpferei“ (Ton) – flach, Stufe 1–3
+
+Geschichte (Entwurf): Der Ort wächst, die neuen Häuser bekommen Ziegeldächer statt Stroh, am Flussufer liegt guter Lehm. Töpferin Frieda (Name Platzhalter) zieht in den Ort.
+
+| Ware | Herstellung | Stufe | Wert (Vorschlag) |
+|---|---|---|---|
+| Tonerde | Händler (ab Level 21): eine Fuhre feuchter Lehm vom Ufer | 0 | 732 (Kauf, wie Eisenerz) |
+| Tonklumpen | **Lehmgrube** (neu, Bereich Stein, Rohstoff-Gebäude): 1 Tonerde → 200 in 15 min, Vorrat 3 | 1 | 4 |
+| Ziegel | **Ofen** (alt, neue Aufgabe): 1 Tonerde → 100 in 15 min | 1 | 8 |
+| Tontopf | **Töpferei** (neu, Bereich Stein, 2 Eingänge) „Töpfe“: 5 Tonklumpen → 1 | 2 | 24 |
+| Kachel | Töpferei „Kacheln“: 5 Tonklumpen + 2 Glas (Glasur) → 1 | 2 | 53 |
+| Öllampe | Töpferei „Öllampen“: 1 Tontopf + 5 Flachsfasern (Docht) → 1 | 3 | 77 |
+| Räucherwerk | **Elixierküche** (alt, 4. Einstellung): 1 Tontopf + 1 Kräutermischung → 1 (Räucherschale für Ambrosius) | 3 | 288 |
+
+- Stein hat danach 5 Gebäude (Tobias, Chat 36: Stein hatte erst 3). Die 4. Einstellung der Töpferei bleibt frei.
+- **Ziegel und Kacheln sind das neue Baumaterial:** Töpferei und die Gebäude von Level 22 und 23 kosten Ziegel und Kacheln (z. B. Töpferei 50 Ziegel + 2 Räderwerke für die Drehscheibe); die Lehmgrube kostet alte Waren, weil es noch keine Ziegel gibt. Der Stein-Zauber (Vorrat 4–6) gilt dann auch für die Lehmgrube.
+- **Aufträge (Idee, auf Masse):** Hilde 500 Ziegel für die Dächer · Frieda 100 Tontöpfe · Wirt Hannes 30 Öllampen · Baumeister Anton 100 Kacheln + 200 Ziegel · Ambrosius 20 Räucherwerk – zusammen etwa 21.000 Gold, darin rund 13 Tonerde (etwa 10.000 Gold). Aufstieg danach 30.000: Die Aufträge bezahlen ihn nicht allein, dafür ist das Gold aus Standuhr und Co. da.
+
+#### 4. Ausblick Level 22 „Die Messerschmiede“ (Stahl) – Stufe 1–4
+
+| Ware | Herstellung | Stufe | Wert |
+|---|---|---|---|
+| Stahlerz | Händler (ab Level 22) | 0 | etwa 2.200 (dreimal Eisenerz) |
+| Stahlbarren | **Schmelzhütte** (alt, neue Aufgabe): 1 Stahlerz → 200 in 15 min | 1 | 12 |
+| Stahldraht | **Schmiede** (alt, 4. Einstellung): 5 Stahlbarren → 1 | 2 | 72 |
+| Klinge | **Messerschmiede** (neu, Bereich Eisen, 2 Eingänge): 5 Stahlbarren → 1 | 2 | 72 |
+| Messer | Messerschmiede: 1 Klinge + 2 Holzstäbe (Griff) | 3 | 101 |
+| Nähnadeln | Messerschmiede: 1 Stahldraht → 5 | 3 | 17 |
+| Schere | Messerschmiede: 2 Klingen + 1 Scharnier | 4 | 691 |
+| Hobel | **Kunstschreinerei** (alt, 3. Einstellung): 1 Klinge + 2 Holzplatten | 3 | 101 |
+
+Ein Messerschmied (Name offen) kommt auf Konrads Rat, das Stahlerz mit den Händlern über den Fluss. **Kein Schmelztiegel als Zwischenschritt:** Stahl aus einem Tiegel (Idee A, v0.65.1) läge zwei Stufen tiefer und alles daraus auch – das Gegenteil der Raute; Tobias' Preisidee (Stahl als teurer Rohstoff) passt besser. Die Töpferei braucht den Tiegel deshalb nicht.
+
+#### 5. Ausblick Level 23 „Das Badehaus“ (alles mischen) – Stufe 3–5
+
+| Ware | Herstellung | Stufe | Wert |
+|---|---|---|---|
+| Salbe | **Badestube** (neu, Bereich Erde, 2 Eingänge, gebaut aus Ziegeln und Kacheln): 1 Tontopf + 5 Ringelblüten (Ringelblumensalbe) | 3 | 101 |
+| Rasierzeug | Badestube: 1 Messer + 1 Salbe | 4 | 242 |
+| Nähzeug | Badestube: 5 Nähnadeln + 10 Flachsfasern (zum Nähen von Wunden) | 4 | 198 |
+| Badertasche | Badestube: 1 Schere + 1 Nähzeug | 5 | 1.067 |
+| Werkzeugkiste | **Kunstschreinerei** (alt, 4. Einstellung): 1 Hobel + 1 Messer (für Zimmermann Jakob) | 4 | 242 |
+
+Ein Bader (Name offen) eröffnet am Fluss eine Badestube: baden, rasieren, Wunden versorgen.
+
+#### 6. Ergebnis nach Level 23 (Entwurf)
+
+| Stufe | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | zusammen |
+|---|---|---|---|---|---|---|---|---|---|
+| heute | 10 | 14 | 13 | 7 | 9 | 6 | 2 | 1 | 62 |
+| nach Level 23 | 13 | 18 | 19 | 11 | 10 | 6 | 2 | 1 | 80 |
+
+- **18 neue Waren:** 3 auf Stufe 1, 4 auf Stufe 2, 6 auf Stufe 3, 4 auf Stufe 4, 1 auf Stufe 5, keine darüber. Die Mitte (Stufe 2–4) wächst von 34 auf 48 Waren, die Spitze (5–8) nur um eine.
+- **Verwendungen:** Tontopf 3 (Öllampe, Räucherwerk, Salbe), Klinge 3 (Messer, Hobel, Schere), Messer 2; 7 alte Waren werden neu gebraucht (Flachsfaser zweimal, Holzstab, Holzplatte, Glas, Scharnier, Kräutermischung, Ringelblüte). Schwach: Kachel (vor allem Baumaterial), Stahldraht (bis Level 23 nur die Nähnadeln; Reserve für Uhrfeder, Kompass, Angelhaken).
+- **Gebäude:** neu Lehmgrube und Töpferei (21), Messerschmiede (22), Badestube (23); alte mit neuen Aufgaben: Ofen, Elixierküche (dann voll), Schmelzhütte, Schmiede (dann voll), Kunstschreinerei (dann voll).
+- **Danach (Level 24+), die schmale Spitze:** wenige Meisterstücke auf Stufe 5–6 aus der breiten Mitte, z. B. Taschenuhr (Uhrfeder aus Stahldraht + Uhrwerk), Kompass (eine Nadel aus Stahldraht, die in einer Schale mit Wasser schwimmt – so sahen die ersten Kompasse aus), Angel (der Ort liegt am Fluss).
+
+#### 7. Fragen an Tobias
+
+1. Passt die Stufen-Regel und das Ziel „bis Level 23 höchstens Stufe 5“?
+2. Level 21 so flach (Stufe 1–3) oder schon ein Produkt auf Stufe 4?
+3. Namen: Tonerde, Tonklumpen, Lehmgrube, Töpferei, Kachel, Räucherwerk; Stahlerz, Messerschmiede; Badestube; Töpferin Frieda, Messerschmied, Bader.
+4. Preise: Tonerde 732 (wie Eisenerz), Stahlerz 2.200 (dreimal so viel) – oder noch teurer?
+5. Gold weiter bremsen? (a) Neue Gebäude kosten Waren **und** Gold (heute nur Waren); (b) Aufstieg 30.000 / 32.500 / 35.000 oder steiler; (c) mehr Fläche ab Level 22 (6. Streifen, z. B. 50.000 je Seite; vorher Belastungstest).
+6. Die Stufe als Spalte im Rechenwerkzeug (`ZAHLEN.md`), damit die Raute immer im Blick bleibt?
+
+**Danach:** Entwurf v0.68.0 Level 21 mit allen Zahlen (Baukosten, Zeiten, Aufträge, Häuser und Warenformen in 3D), dann umsetzen. Spielstand und Tobias' Fabrik (Level 20) bleiben erhalten.
+
 ### v0.67.0 „Bauen und Menü“ – umgesetzt (Chat 37)
 
 **Tobias (Chat 37):** „Finde A besser. bauen unten rechts finde ich gut. Ich finde sie sollten beim wischen verschwinden und erst wenn man quasi wieder still steht halb durchsichtig erscheinen und wenn man auf eins drauf klickt, dann wieder richtig sichtbar, wenn man gerade ein gebäude gebaut hat, dann bleibt erstmal die freie ansich, damit man das direkt verbinden kann. Man kann ja über das kopieren werkzeug allein schon viel bauen, ja setz es so um und stell es live“

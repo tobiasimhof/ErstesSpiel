@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.67.1 – Rückmeldung zu Bauen und Menü, Ausblick Ton (nur Doku) |
-| **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; Klang (v0.66.0) und Bedienung (v0.67.0) fertig; als Nächstes Level 21 „Ton“ – die Produktion grundlegend erneuern |
+| **Aktuelle Version** | v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (nur Doku) |
+| **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; Klang (v0.66.0) und Bedienung (v0.67.0) fertig; als Nächstes Level 21–23 mit Ton und Stahl |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Neuer Chat – Level 21 „Ton“:** Tobias will mit Ton „nochmal grundlegend die ganze Produktion erneuern“. Claude fragt zuerst nach, was er sich darunter vorstellt (welche Straßen, alte Waren und Gebäude, wie weit umbauen), liest dazu Idee A (`PLAENE.md`, Abschnitt „Vorschläge nach Level 20“, v0.65.1: Tonerde, Tongrube, Töpferei; Ziegel, Schmelztiegel, Salbentöpfchen) und `LEVEL.md`, `GEBAEUDE.md`, `WAREN.md`, `ZAHLEN.md`; dann Entwurf und Tobias' OK. Spielstand-Format und Tobias' Fabrik (Level 20) müssen erhalten bleiben. |
+| **Nächster Schritt** | **Tobias' Antworten zum Entwurf Level 21–23** (`PLAENE.md` oben, v0.67.2: Stufen 1–8, Raute, Töpferei, Messerschmiede, Badestube; 6 Fragen). Danach Entwurf v0.68.0 Level 21 mit allen Zahlen, dann umsetzen. Spielstand und Tobias' Fabrik (Level 20) bleiben erhalten. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -25,8 +25,8 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0; seit v0.67.0 mit einem Antippen und Schnellleiste), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0), Klang und Musik (v0.66.0).
-1. **Nach Level 20** (Chat 36, `PLAENE.md`): Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Level 21 mit Ton (A) – Tobias (Chat 37): damit „grundlegend die ganze Produktion erneuern“; Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Oberfläche, Ladebildschirm, Einführung, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0; seit v0.67.0 mit einem Antippen und Schnellleiste), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0), Klang und Musik (v0.66.0).
+1. **Nach Level 20** (Chat 36, `PLAENE.md`): Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Level 21–23 mit Ton und Stahl (Chat 38): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal; Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,10 +58,15 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (12.12.2026, nur Doku)
+
+- **Tobias (Chat 38):** Ton und bald Stahl sollen die Mitte breiter machen: „Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler“; Ton so teuer wie Eisen, Stahl deutlich teurer.
+- **Claude:** 62 Waren in Stufen 1–8 eingeordnet; Entwurf Level 21 „Die Töpferei“, Ausblick 22 „Die Messerschmiede“, 23 „Das Badehaus“ (`PLAENE.md`). **Offen:** 6 Fragen.
+
 ### v0.67.1 – Rückmeldung zu Bauen und Menü (12.12.2026, nur Doku)
 
 - **Tobias (Chat 37):** „Ja, fühlt sich 1000x besser an“; weiter im nächsten Chat, „weil ich mit Ton nochmal grundlegend die ganze Produktion erneuern will“.
-- **Claude:** Doku für den neuen Chat. **Offen:** Was „grundlegend erneuern“ heißt – im nächsten Chat zuerst nachfragen. Gemerkt: Lautstärke-Umrechnung, Welt um die Fabrik (`AUSBLICK.md`).
+- **Claude:** Doku für den neuen Chat; was „grundlegend erneuern“ heißt, hat Tobias in Chat 38 erklärt (v0.67.2).
 
 ### v0.67.0 – Bauen und Menü (12.12.2026)
 

@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' drei Aufgaben (Chat 38): alle Waren in Stufen einordnen, Level 21 mit Ton planen, Ausblick auf Level 22 und 23 mit Stahl. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie zählt man Stufen? → Rohstoffe und Pflanzen 0, was ein Rohstoff-Gebäude macht 1, sonst eine Stufe über der höchsten Zutat; das Feuer im Zauberkessel zählt nicht (nachgerechnet mit einem kleinen Skript aus den Datentabellen, nicht im Spiel).
+- Warum kein Schmelztiegel für Stahl? → Er würde Stahl und alles daraus zwei Stufen tiefer legen; Tobias will die Mitte breiter, nicht den Turm höher.
+- Bremst ein teurer Rohstoff das Gold? → Nur kurz, beim Verkauf kommt es mit Aufschlag zurück; der Aufschlag wächst mit der Stufe, deshalb bremst die Arbeit auf Stufe 3–4.
+
+**Gemacht:**
+- Entwurf in `PLAENE.md` (Stufen-Tabelle, Leitlinien, Level 21 „Die Töpferei“, Ausblick „Die Messerschmiede“ und „Das Badehaus“, 6 Fragen); `STAND.md`, `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.67.2.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.67.1 – Rückmeldung zu Bauen und Menü, Ausblick Ton (12.12.2026, nur Doku)
 
 **Vorgenommen:**
