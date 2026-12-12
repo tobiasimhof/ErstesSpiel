@@ -115,6 +115,7 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
       } catch {
         // Vollbild wurde vom Browser abgelehnt – das Spiel läuft trotzdem weiter.
       }
+      fullscreenLabel(); // gleich zeigen, nicht erst beim nächsten Bild
     });
   } else {
     fullscreenButton.hidden = true;

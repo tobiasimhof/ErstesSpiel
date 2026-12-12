@@ -944,6 +944,9 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   const fullBefore = await page.textContent('#menu-fullscreen');
   await page.tap('#menu-fullscreen');
   await sleep(400);
+  await page
+    .waitForFunction(() => document.getElementById('menu-fullscreen').textContent === `⛶ Vollbild: ${document.fullscreenElement ? 'an' : 'aus'}`, null, { timeout: 8000 })
+    .catch(() => {});
   const fullAfter = await page.evaluate(() => ({
     text: document.getElementById('menu-fullscreen').textContent,
     on: Boolean(document.fullscreenElement),
