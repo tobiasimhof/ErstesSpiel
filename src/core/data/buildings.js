@@ -284,9 +284,11 @@ export const BUILDINGS = {
     icon: '♨️',
     size: [2, 2],
     color: TAB_COLORS.holz,
-    tip: 'Holzstämme werden zu Holzkohle, ab Level 13 Sand zu Glas. Beides kommt am orangen Pfeil heraus – besser nicht mischen.',
+    tip: 'Holzstämme werden zu Holzkohle, ab Level 13 Sand zu Glas, ab Level 21 Tonerde zu Ziegeln. Alles kommt am orangen Pfeil heraus – besser nicht mischen.',
     ports: [{ kind: 'out', x: 1, y: 0, side: 'E' }],
-    production: { kind: 'source', inputs: { holzstamm: 'holzkohle', sand: 'glas' }, amount: 100, duration: 900, capacity: 3 },
+    // v0.68.0: Level 21 (Tobias, Chat 38: „außerdem könnte man den Ton auch im
+    // Ofen verarbeiten“) – 1 Tonerde → 100 Ziegel in 15 Minuten
+    production: { kind: 'source', inputs: { holzstamm: 'holzkohle', sand: 'glas', tonerde: 'ziegel' }, amount: 100, duration: 900, capacity: 3 },
   },
   schreibstube: {
     level: 9,
@@ -402,7 +404,44 @@ export const BUILDINGS = {
       { kind: 'in', x: 0, y: 1, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
-    production: { kind: 'workshop', recipes: ['jugendtrank', 'gutenachtkorb', 'reiseapotheke'] },
+    // v0.68.0: ab Level 21 dazu Räucherwerk (4 Einstellungen, voll)
+    production: { kind: 'workshop', recipes: ['jugendtrank', 'gutenachtkorb', 'reiseapotheke', 'raeucherwerk'] },
+  },
+  // v0.68.0: Level 21 „Die Töpferei“ (Entwurf v0.67.2, Tobias, Chat 38: „Wir
+  // könnten beispielsweise mit einer Lehmgrube starten, die Ton produziert“).
+  // Ein Rohstoff-Gebäude wie der Steinbruch, Bereich „Stein“: 1 Tonerde → 200
+  // Tonklumpen in 15 Minuten, Vorrat 3 (der Stein-Zauber gilt auch hier).
+  // Baukosten aus alten Waren, weil es noch keine Ziegel gibt: 20 Holzplatten
+  // für die Verschalung + 2 Zahnradwellen für die Seilwinde (336 Gold).
+  lehmgrube: {
+    level: 21,
+    name: 'Lehmgrube',
+    cost: { holzplatte: 20, zahnradwelle: 2 },
+    icon: '🪣',
+    size: [2, 2],
+    color: TAB_COLORS.stein,
+    tip: 'Die Tonklumpen kommen am orangen Pfeil heraus.',
+    ports: [{ kind: 'out', x: 1, y: 0, side: 'E' }],
+    production: { kind: 'source', input: 'tonerde', output: 'tonklumpen', amount: 200, duration: 900, capacity: 3 },
+  },
+  // v0.68.0: Töpferin Friedas Töpferei, Bereich „Stein“, 2 Eingänge (für die
+  // Kachel: Tonklumpen und Glas; für die Öllampe: Tontopf und Flachsfasern).
+  // Gebaut aus dem neuen Baumaterial: 50 Ziegel für Haus und Brennofen + 2
+  // Räderwerke für die Drehscheibe (616 Gold, unter 960).
+  toepferei: {
+    level: 21,
+    name: 'Töpferei',
+    cost: { ziegel: 50, raederwerk: 2 },
+    icon: '🏺',
+    size: [2, 2],
+    color: TAB_COLORS.stein,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['tontopf', 'kachel', 'oellampe'] },
   },
   // v0.55.0: Level 15 „Der alte Magier“ – Magier Ambrosius bringt den
   // Zauberkessel mit (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“).
@@ -490,7 +529,8 @@ export const BUILD_TABS = [
   { id: 'holz', name: 'Holz', item: 'holzstamm', color: TAB_COLORS.holz, buildings: ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei'] },
   // v0.55.0: dazu der Zauberkessel (Level 15), v0.57.0 die Kräutermühle (Level 16)
   // v0.63.0: der Zauberkessel zieht in den Bereich „Zauberei“ um
-  { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'kraeutermuehle'] },
+  // v0.68.0: dazu Lehmgrube und Töpferei (Level 21) – Stein hat damit 5 Gebäude
+  { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei'] },
   { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei'] },
   // v0.19.0 (Tobias): Der Reiter heißt „Erde“ – Holz, Stein, Eisen, Erde. Die
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.

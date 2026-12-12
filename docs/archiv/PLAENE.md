@@ -61,6 +61,26 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### v0.68.0 Level 21 „Die Töpferei“ – umgesetzt (Chat 39)
+
+Entwurf v0.67.2 mit Tobias' Antworten (v0.67.3); Tobias (Chat 39): „kannst du gerne anfangen level 21 zu programmieren“, „können wir die aufträge auch gerne auf 4 lassen. der faktor von 1,4 gefällt mir“.
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Tonerde | Händler ab Level 21 | – | 0 | 732 (Kauf) |
+| Tonklumpen | Lehmgrube: 1 Tonerde → 200 | 15 min | 1 | 4 |
+| Ziegel | Ofen: 1 Tonerde → 100 | 15 min | 1 | 8 |
+| Tontopf | Töpferei: 5 Tonklumpen | 10 s | 2 | 24 |
+| Kachel | Töpferei: 5 Tonklumpen + 2 Glas | 20 s | 2 | 53 |
+| Öllampe | Töpferei: 1 Tontopf + 5 Flachsfasern | 20 s | 3 | 77 |
+| Räucherwerk | Elixierküche: 1 Tontopf + 1 Kräutermischung | 30 s | 3 | 288 |
+
+- **Gebäude:** Lehmgrube (Bereich „Stein“, Rohstoff-Gebäude, Vorrat 3, 20 Holzplatten + 2 Zahnradwellen = 336 Gold); Töpferei (Bereich „Stein“, 2 Eingänge, 50 Ziegel + 2 Räderwerke = 616 Gold, 4. Einstellung frei). Ofen und Elixierküche bekommen neue Aufgaben (die Elixierküche ist damit voll). Der Stein-Zauber gilt auch für die Lehmgrube.
+- **Aufträge (gedrosselt):** Hilde 800 Ziegel · Frieda 300 Tontöpfe · Anton 150 Kacheln + 400 Ziegel · Ambrosius 100 Öllampen + 30 Räucherwerk = 41.090 Gold, 26,5 Tonerde, 13 h Maschinenzeit (Level 20: 33.281 Gold, 9,6 h). Gold ×1,2, Zeit ×1,4. Aufstieg auf Level 21: 30.000 Gold, kein Geschenk, keine neue Fläche.
+- **3D:** Lehmgrube als offene Grube mit nassem Lehm und einer Pfütze, darüber ein kleines Dach mit Seilwinde (dreht sich), Eimer, Karren, Spaten; Töpferei als Steinhaus mit Schornstein (raucht), Drehscheibe mit Topf (dreht sich), Regal mit Töpfen und Kachel, Brennofen mit glühender Luke.
+- **Stufe im Rechenwerkzeug:** `ZAHLEN.md` zeigt je Ware die Stufe und darüber die Zahl der Waren je Stufe (nach Level 21: 12 / 16 / 15 / 7 / 9 / 6 / 2 / 1).
+- **Danach:** v0.69.0 „Mehr Fläche“ (6. Streifen je Seite, Preis und Level im Entwurf, vorher Belastungstest auf der größeren Welt); dann Level 22 mit Stahl (Name der Messerschmiede offen: Klingenschmiede, Stahlschmiede, Schleiferei).
+
 ### Antworten zum Entwurf Level 21–23 (Chat 38, v0.67.3)
 
 **Tobias (Chat 38):** „1. Das passt so. Ich finde es gut, dass wir dadurch mehr in die Masse gehen und alte Rohstoffe wieder eingebunden werden. 2. Stufe 21 kann gerne erstmal so flach bleiben. Wir können das aufsteigen mit den aufträgen etwas drosseln. 3. Die Namen gefallen mir auch. Messerschmiede finde ich noch etwas unbeholfen, aber die anderen sind gut. 4. Preise finde ich auch gut. 5. Ich hatte da auch schon an die Fläche gedacht, weil man dadurch wieder viel mehr Produktionsstraßen bauen muss und mit dem zauberer kann man z.b. seine Beete direkt in die Produktion integrieren und dadurch platz sparen. Ich denke der größte Anreiz für mehr Gold ist Platz, damit man mehr bauen kann. 6. Versteh ich nicht so ganz, aber ich habe kaum noch tokens, deswegen speichere gerne alle ab, dann mach ich bei einem neuen Limit direkt wieder weiter“

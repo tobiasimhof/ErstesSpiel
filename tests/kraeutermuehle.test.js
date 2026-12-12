@@ -89,7 +89,8 @@ test('Kräutermühle: Reiter „Stein“, 2 × 2 mit 1 Eingang, 10 Mörser + 4 R
   assert.deepEqual(def.ports.map((p) => p.kind), ['in', 'out']);
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['heilpuder'] });
   // v0.63.0: der Zauberkessel ist in den Bereich „Zauberei“ umgezogen
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle']);
+  // v0.68.0: dahinter Lehmgrube und Töpferei (Level 21)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei']);
   assert.equal(isBuildingUnlocked(levelGame(15), 'kraeutermuehle'), false);
   assert.equal(isBuildingUnlocked(levelGame(16), 'kraeutermuehle'), true);
   assert.deepEqual(unlocksOf(16), { buildings: ['kraeutermuehle'], raws: [], recipes: ['heiltrank'] });

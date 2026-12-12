@@ -1978,6 +1978,229 @@ export function drawItem(ctx, type, cx, cy, size) {
       }
       break;
     }
+    // ---------- v0.68.0: Level 21 „Die Töpferei“ ----------
+    case 'clayheap': {
+      // Tonerde: ein Weidenkorb, darauf ein Haufen feuchter, rotbrauner Lehm
+      ctx.fillStyle = '#a0703c';
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.5, cy - s * 0.02);
+      ctx.lineTo(cx + s * 0.5, cy - s * 0.02);
+      ctx.lineTo(cx + s * 0.38, cy + s * 0.46);
+      ctx.lineTo(cx - s * 0.38, cy + s * 0.46);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(70, 45, 20, 0.45)';
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      for (const dy of [0.14, 0.3]) {
+        ctx.beginPath();
+        ctx.moveTo(cx - s * 0.45, cy + dy * s);
+        ctx.lineTo(cx + s * 0.45, cy + dy * s);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.48, cy);
+      ctx.quadraticCurveTo(cx - s * 0.4, cy - s * 0.42, cx - s * 0.08, cy - s * 0.44);
+      ctx.quadraticCurveTo(cx + s * 0.16, cy - s * 0.56, cx + s * 0.34, cy - s * 0.3);
+      ctx.quadraticCurveTo(cx + s * 0.52, cy - s * 0.18, cx + s * 0.48, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // nasser Glanz
+      ctx.fillStyle = 'rgba(255, 220, 190, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx - s * 0.12, cy - s * 0.3, s * 0.12, s * 0.05, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'claylump': {
+      // Tonklumpen: ein weicher, rundlicher Klumpen mit Fingerdruck
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.46, cy + s * 0.1);
+      ctx.quadraticCurveTo(cx - s * 0.5, cy - s * 0.36, cx - s * 0.08, cy - s * 0.38);
+      ctx.quadraticCurveTo(cx + s * 0.4, cy - s * 0.44, cx + s * 0.46, cy - s * 0.02);
+      ctx.quadraticCurveTo(cx + s * 0.52, cy + s * 0.4, cx + s * 0.04, cy + s * 0.4);
+      ctx.quadraticCurveTo(cx - s * 0.42, cy + s * 0.44, cx - s * 0.46, cy + s * 0.1);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.2);
+      ctx.beginPath();
+      ctx.ellipse(cx + s * 0.08, cy - s * 0.02, s * 0.12, s * 0.08, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 220, 190, 0.4)';
+      ctx.beginPath();
+      ctx.ellipse(cx - s * 0.2, cy - s * 0.2, s * 0.1, s * 0.05, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'brick': {
+      // Ziegel: ein länglicher Backstein, schräg von oben, Oberseite heller
+      const top = shade(def.color, 0.2);
+      ctx.fillStyle = top;
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.52, cy - s * 0.06);
+      ctx.lineTo(cx - s * 0.24, cy - s * 0.3);
+      ctx.lineTo(cx + s * 0.52, cy - s * 0.3);
+      ctx.lineTo(cx + s * 0.24, cy - s * 0.06);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.rect(cx - s * 0.52, cy - s * 0.06, s * 0.76, s * 0.34);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.22);
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.24, cy - s * 0.06);
+      ctx.lineTo(cx + s * 0.52, cy - s * 0.3);
+      ctx.lineTo(cx + s * 0.52, cy + s * 0.04);
+      ctx.lineTo(cx + s * 0.24, cy + s * 0.28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // ein paar Poren im gebrannten Ton
+      ctx.fillStyle = 'rgba(60, 20, 10, 0.35)';
+      for (const [dx, dy] of [[-0.34, 0.06], [-0.1, 0.16], [0.1, 0.04]]) {
+        ctx.beginPath();
+        ctx.arc(cx + dx * s, cy + dy * s, s * 0.03, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    }
+    case 'pot': {
+      // Tontopf: bauchig, mit dickem Rand und dunkler Öffnung
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.3, cy - s * 0.3);
+      ctx.quadraticCurveTo(cx - s * 0.62, cy + s * 0.04, cx - s * 0.22, cy + s * 0.48);
+      ctx.lineTo(cx + s * 0.22, cy + s * 0.48);
+      ctx.quadraticCurveTo(cx + s * 0.62, cy + s * 0.04, cx + s * 0.3, cy - s * 0.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.15);
+      roundRect(ctx, cx - s * 0.36, cy - s * 0.44, s * 0.72, s * 0.16, s * 0.06);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#4a2a18';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - s * 0.4, s * 0.26, s * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // eingeritzte Linie und Glanz
+      ctx.strokeStyle = 'rgba(70, 30, 10, 0.45)';
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.4, cy + s * 0.02);
+      ctx.quadraticCurveTo(cx, cy + s * 0.1, cx + s * 0.4, cy + s * 0.02);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 230, 200, 0.5)';
+      ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.beginPath();
+      ctx.arc(cx, cy + s * 0.06, s * 0.32, Math.PI * 1.05, Math.PI * 1.3);
+      ctx.stroke();
+      break;
+    }
+    case 'tile': {
+      // Kachel: quadratisch, Tonrand, blaugrüne Glasur mit heller Raute
+      ctx.fillStyle = def.clay ?? '#c0703f';
+      roundRect(ctx, cx - s * 0.46, cy - s * 0.46, s * 0.92, s * 0.92, s * 0.08);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      roundRect(ctx, cx - s * 0.36, cy - s * 0.36, s * 0.72, s * 0.72, s * 0.05);
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.stroke();
+      ctx.fillStyle = '#9fd8dc';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - s * 0.22);
+      ctx.lineTo(cx + s * 0.22, cy);
+      ctx.lineTo(cx, cy + s * 0.22);
+      ctx.lineTo(cx - s * 0.22, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      roundRect(ctx, cx - s * 0.3, cy - s * 0.3, s * 0.22, s * 0.1, s * 0.04);
+      ctx.fill();
+      break;
+    }
+    case 'oillamp': {
+      // Öllampe: flache Tonlampe mit Griff links und Schnauze rechts, an der
+      // Schnauze eine warme Flamme
+      ctx.translate(cx, cy);
+      ctx.fillStyle = def.glow ?? '#ffb347';
+      ctx.beginPath();
+      ctx.moveTo(s * 0.42, -s * 0.02);
+      ctx.quadraticCurveTo(s * 0.3, -s * 0.28, s * 0.44, -s * 0.5);
+      ctx.quadraticCurveTo(s * 0.62, -s * 0.24, s * 0.48, -s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.stroke();
+      ctx.fillStyle = '#fff1c2';
+      ctx.beginPath();
+      ctx.ellipse(s * 0.45, -s * 0.1, s * 0.035, s * 0.07, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.arc(-s * 0.46, s * 0.02, s * 0.12, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.4, s * 0.02);
+      ctx.quadraticCurveTo(-s * 0.42, s * 0.34, 0, s * 0.34);
+      ctx.quadraticCurveTo(s * 0.3, s * 0.34, s * 0.5, s * 0.04);
+      ctx.lineTo(s * 0.36, -s * 0.06);
+      ctx.quadraticCurveTo(0, -s * 0.12, -s * 0.4, s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#7a4422';
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.06, s * 0.02, s * 0.12, s * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'incense': {
+      // Räucherwerk: Tonschale mit grünen Kräutern und Glut, darüber Rauch
+      ctx.strokeStyle = 'rgba(120, 112, 100, 0.75)';
+      ctx.lineWidth = Math.max(1.5, s * 0.08);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - s * 0.12);
+      ctx.bezierCurveTo(cx - s * 0.2, cy - s * 0.26, cx + s * 0.2, cy - s * 0.36, cx - s * 0.02, cy - s * 0.54);
+      ctx.stroke();
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = def.herb ?? '#7a8f4a';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - s * 0.06, s * 0.44, s * 0.12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ff7a2a';
+      ctx.beginPath();
+      ctx.arc(cx + s * 0.04, cy - s * 0.08, s * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - s * 0.06, s * 0.44, s * 0.12, 0, Math.PI, 0, true);
+      ctx.quadraticCurveTo(cx + s * 0.44, cy + s * 0.34, cx, cy + s * 0.34);
+      ctx.quadraticCurveTo(cx - s * 0.44, cy + s * 0.34, cx - s * 0.44, cy - s * 0.06);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.2);
+      for (const dx of [-0.24, 0.24]) {
+        roundRect(ctx, cx + dx * s - s * 0.05, cy + s * 0.3, s * 0.1, s * 0.14, s * 0.03);
+        ctx.fill();
+        ctx.stroke();
+      }
+      break;
+    }
     default: {
       ctx.beginPath();
       ctx.arc(cx, cy, s / 2, 0, Math.PI * 2);

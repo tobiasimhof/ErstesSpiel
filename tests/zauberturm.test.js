@@ -52,7 +52,7 @@ const NEW = ['standuhr', 'spieluhr', 'gutenachtkorb', 'jugendtrank', 'reiseapoth
 // ---------- Datentabellen ----------
 
 test('Level 20 „Der Zauberturm“: Geschichte mit Ambrosius, Kaspar, Hannes, Agnes und Anton, Laden wie auf Level 19, Aufstieg 27.500 Gold ohne Geschenk, mehr Fläche (v0.64.0)', () => {
-  assert.equal(MAX_LEVEL, 20);
+  assert.ok(MAX_LEVEL >= 20); // v0.68.0: Level 21 kommt dazu
   const def = LEVELS[20];
   assert.equal(def.name, 'Der Zauberturm');
   for (const word of ['Ambrosius', 'Turm', 'Kaspar', 'Hannes', 'Agnes', 'Anton', 'Landkarte', 'Trank der Jugend']) assert.ok(def.story.includes(word), word);
@@ -83,7 +83,8 @@ test('Elixierküche: neuer Bereich „Zauberei“ (mit dem Zauberkessel), 2 × 2
   assert.deepEqual(def.cost, { steinplatte: 10, glas: 20, linse: 2 });
   assert.equal(worth(def.cost), 588);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2);
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['jugendtrank', 'gutenachtkorb', 'reiseapotheke'] });
+  // v0.68.0: ab Level 21 dazu Räucherwerk (tests/toepferei.test.js)
+  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['jugendtrank', 'gutenachtkorb', 'reiseapotheke', 'raeucherwerk'] });
   const zauberei = BUILD_TABS.find((t) => t.id === 'zauberei');
   assert.deepEqual([zauberei.name, zauberei.buildings], ['Zauberei', ['zauberkessel', 'elixierkueche']]);
   assert.equal(BUILDINGS.zauberkessel.color, TAB_COLORS.zauberei, 'der Zauberkessel bekommt das violette Dach');
@@ -143,7 +144,7 @@ test('Aufträge auf Level 20: Kaspar, Hannes, Ambrosius, Agnes, Anton – zusamm
   for (const type of NEW) assert.ok(quests.some((q) => q.items[type]), type);
 });
 
-test('Aufstieg auf Level 20: 27.500 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 62 × 54, v0.64.0); danach ist Level 20 das höchste', () => {
+test('Aufstieg auf Level 20: 27.500 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 62 × 54, v0.64.0); danach geht es weiter auf Level 21 (v0.68.0)', () => {
   const state = levelGame(19, 30000);
   const before = { ...state.world };
   assert.deepEqual([before.width, before.height], [54, 46]);
@@ -153,8 +154,9 @@ test('Aufstieg auf Level 20: 27.500 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 62, height: 54 });
   state.gold = 100000;
   state.quest.index = levelQuests(20).length;
-  assert.equal(levelUpBlocker(state), 'max');
-  assert.equal(levelUp(state), null);
+  // v0.68.0: Level 21 „Die Töpferei“ – ohne neue Fläche (tests/toepferei.test.js)
+  assert.equal(levelUpBlocker(state), null);
+  assert.deepEqual(levelUp(state), { level: 21, gift: {}, cost: 30000, moreLand: false });
 });
 
 // ---------- Mehr Fläche ab Level 20 (v0.64.0) ----------

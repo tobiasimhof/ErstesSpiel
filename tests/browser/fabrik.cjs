@@ -3534,6 +3534,156 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#info-close').catch(() => {});
   await sleep(100);
 
+  // ---------- Level 21: Die Töpferei (v0.68.0) ----------
+  await page.tap('#btn-level');
+  await sleep(150);
+  for (let i = 0; i < 5; i++) {
+    await page.locator('#modal-content button', { hasText: '🧪 Test: Auftrag erledigen' }).tap();
+    await sleep(200);
+  }
+  const l20done = await page.textContent('#modal-content');
+  check(
+    l20done.includes('5 von 5') &&
+      l20done.includes('Nächstes Level: Level 21 · Die Töpferei') &&
+      l20done.includes('Lehmgrube') &&
+      l20done.includes('Töpferei') &&
+      l20done.includes('Elixierküche: Räucherwerk') &&
+      l20done.includes('Ofen: Ziegel aus Tonerde') &&
+      l20done.includes('Tonerde beim Händler') &&
+      !l20done.includes('🎁'),
+    `Level 20 erledigt; Level 21 kündigt Lehmgrube, Töpferei, Räucherwerk, Ziegel und Tonerde an, ohne Geschenk („${l20done.slice(0, 300)}“)`,
+  );
+  await game(page, () => (window.__game.state.gold += 30000));
+  await sleep(450);
+  await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 21 · 30.000' }).tap();
+  await sleep(150);
+  const letter21 = await readLetter(page);
+  check((await game(page, () => window.__game.state.shopLevel)) === 21, 'Aufstieg auf Level 21 für 30.000 Gold');
+  const lvl21Text = await page.textContent('#modal-content');
+  check(
+    lvl21Text.includes('Level 21 erreicht!') && lvl21Text.includes('Die Töpferei') && lvl21Text.includes('800 Ziegel') && lvl21Text.includes('0 von 4'),
+    'Level 21: Hilde möchte 800 Ziegel, Aufträge 0 von 4',
+  );
+  check(letter21.includes('Laden-Level 21!') && letter21.includes('Töpferei') && letter21.includes('Frieda') && !letter21.includes('Mehr Fläche'), `Schriftrolle: Töpferei und Frieda, keine neue Fläche (${letter21.slice(0, 200)})`);
+  const lvl21World = await game(page, () => ({ ...window.__game.state.world }));
+  check(lvl21World.width === 62 && lvl21World.height === 54, `Level 21: die Welt bleibt 62 × 54 (${lvl21World.width} × ${lvl21World.height})`);
+  await shot('31g-level-21');
+  await page.tap('#modal-close');
+  await sleep(120);
+  // Bereich „Stein“ im Katalog mit Lehmgrube und Töpferei; die Töpferei bauen
+  await game(page, () => {
+    const st = window.__game.state.storage;
+    st.ziegel = (st.ziegel ?? 0) + 50;
+    st.raederwerk = (st.raederwerk ?? 0) + 2;
+  });
+  await page.tap('#btn-build');
+  await sleep(120);
+  await openCatalog(page, 'stein');
+  check(
+    (await catalogTiles(page)).join() === 'steinbruch,steinmetz,kraeutermuehle,lehmgrube,toepferei',
+    `Bereich „Stein“: dazu Lehmgrube und Töpferei (${(await catalogTiles(page)).join(', ')})`,
+  );
+  await shot('31h-katalog-stein');
+  await tapBuild(page, 'toepferei');
+  await sleep(150);
+  if (!(await game(page, () => window.__game.ui.ghost?.valid === true))) {
+    const spot = await game(page, () => {
+      const g = window.__game;
+      const p = g.state.plot;
+      for (let y = p.y; y < p.y + p.height - 1; y++) {
+        for (let x = p.x; x < p.x + p.width - 1; x++) {
+          if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) return [x, y];
+        }
+      }
+      return null;
+    });
+    const ghostAt = await game(page, () => ({ ...window.__game.ui.ghost }));
+    if (spot) {
+      await showTiles(page, [[ghostAt.x, ghostAt.y], spot], 2);
+      await touchDragTiles(page, cdp, [[ghostAt.x, ghostAt.y], spot]);
+      await sleep(150);
+    }
+  }
+  check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Töpferei wählen: Vorschau auf freier Fläche');
+  await page.tap('#tool-confirm');
+  await sleep(150);
+  await closeCatalog(page);
+  await sleep(100);
+  const pottery = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'toepferei');
+    return b && { x: b.x, y: b.y, paid: b.paid, recipe: b.prod.recipe };
+  });
+  check(
+    Boolean(pottery) && pottery.recipe === 'tontopf' && pottery.paid?.ziegel === 50 && pottery.paid?.raederwerk === 2,
+    `Töpferei gebaut für 50 Ziegel + 2 Räderwerke (${JSON.stringify(pottery)})`,
+  );
+  await tapTile(page, pottery.x, pottery.y);
+  await sleep(450);
+  check((await page.textContent('#info-title')) === 'Töpferei', 'Töpferei antippen zeigt Infofenster');
+  check((await page.locator('#info-body .recipe-option').count()) === 2, 'Töpferei: 2 andere Einstellungen zur Auswahl');
+  check((await recipeOption(page, 'kachel').getAttribute('aria-label')) === 'Umstellen auf Kachel: 5 Tonklumpen + 2 Glas', 'Umstellen auf Kachel: 5 Tonklumpen + 2 Glas');
+  check((await recipeOption(page, 'oellampe').getAttribute('aria-label')) === 'Umstellen auf Öllampe: 1 Tontopf + 5 Flachsfasern', 'Umstellen auf Öllampe: 1 Tontopf + 5 Flachsfasern');
+  check((await infoFits(page)).length === 0, `Infofenster der Töpferei: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31i-toepferei');
+  await page.tap('#info-close');
+  await sleep(100);
+  // Lehmgrube: Tonerde im Infofenster kaufen und einlegen
+  const pit = await game(page, () => {
+    const g = window.__game;
+    const p = g.state.plot;
+    for (let y = p.y; y < p.y + p.height - 1; y++) {
+      for (let x = p.x; x < p.x + p.width - 1; x++) {
+        if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) {
+          const id = g.place('lehmgrube', x, y, 0);
+          if (id !== null) return { id, x, y };
+        }
+      }
+    }
+    return null;
+  });
+  check(Boolean(pit), `Lehmgrube auf freie Fläche gesetzt (${JSON.stringify(pit)})`);
+  await centerOn(page, pit.x, pit.y, 3);
+  await sleep(150);
+  await tapTile(page, pit.x, pit.y);
+  await sleep(400);
+  check((await page.textContent('#info-title')) === 'Lehmgrube', 'Lehmgrube antippen zeigt Infofenster');
+  await game(page, () => (window.__game.state.gold += 1000));
+  await sleep(450);
+  await infoButton(page, 'buy:tonerde').tap();
+  await sleep(120);
+  await infoButton(page, 'load:tonerde').tap();
+  await sleep(450);
+  const pitInfo = await infoText(page);
+  check(pitInfo.includes('Vorrat') && pitInfo.includes('Tonklumpen'), `Lehmgrube mit Tonerde: arbeitet und macht Tonklumpen (${pitInfo.slice(0, 160)})`);
+  check((await infoFits(page)).length === 0, `Infofenster der Lehmgrube: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31j-lehmgrube');
+  await page.tap('#info-close').catch(() => {});
+  await sleep(100);
+  // Alle neuen Einstellungen arbeiten (gezählt über „hergestellt“)
+  const made21 = await game(page, () => {
+    const g = window.__game;
+    const find = (type) => g.state.buildings.find((x) => x.type === type);
+    const result = {};
+    for (const [type, recipe, stock, time] of [
+      ['toepferei', 'tontopf', { tonklumpen: 5 }, 11],
+      ['toepferei', 'kachel', { tonklumpen: 5, glas: 2 }, 21],
+      ['toepferei', 'oellampe', { tontopf: 1, flachsfaser: 5 }, 21],
+      ['elixierkueche', 'raeucherwerk', { tontopf: 1, kraeutermischung: 1 }, 31],
+    ]) {
+      const b = find(type);
+      if (!b) continue;
+      const before = g.state.produced?.[recipe] ?? 0;
+      Object.assign(b.prod, { recipe, stock, out: null, busy: false, timer: 0 });
+      g.simulate(time);
+      result[recipe] = (g.state.produced?.[recipe] ?? 0) - before;
+    }
+    return result;
+  });
+  check(
+    ['tontopf', 'kachel', 'oellampe', 'raeucherwerk'].every((k) => made21[k] === 1),
+    `Töpferei und Elixierküche stellen die vier neuen Produkte her (${JSON.stringify(made21)})`,
+  );
+
   await tapTile(page, 3, 3); // Auswahl aufheben (gesperrte Fläche, kein Angebot)
   await page.tap('#info-close').catch(() => {});
   await shot('17-fabrik');

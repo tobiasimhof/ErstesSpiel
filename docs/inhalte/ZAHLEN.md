@@ -28,6 +28,7 @@
 | 18 Die Zauberei | 100 Farnwedel + 13 Lebenstränke + 13 Manatränke + 5 Fernrohre | 27.891 | 8.367 | 1,3 Eisenerz, 2,6 Ringelblumensamen, 2,6 Schafgarbensamen, 3,9 Kamillensamen, 3,6 Sand, 3,3 Farnsporen | 14.428 | 12,4 | 5,4 h | 2 h (Beet: Kamille) | Gold ×1,2, Zeit ×0,7 |
 | 19 Die Landvermessung | 3 Astrolabien + 10 Lupen + 4 Messtische + 20 Laternen + 6 Heilertaschen + 2 Schatztruhen | 33.501 | 10.050 | 6,8 Holzstämme, 1,9 Felsbrocken, 12,3 Eisenerz, 2,6 Leinsamen, 1,2 Ringelblumensamen, 0,6 Schafgarbensamen, 3,4 Sand | 16.127 | 4,4 | 9,4 h | 3,1 h (Schmelzhütte: Eisenerz) | Gold ×1,2, Zeit ×1,8 |
 | 20 Der Zauberturm | 2 Standuhren + 6 Spieluhren + 5 Gute-Nacht-Körbe + 3 Tränke der Jugend + 3 Reiseapotheken + 3 Landkarten + 20 Tinte | 33.281 | 9.985 | 9,7 Holzstämme, 3,7 Felsbrocken, 3,6 Eisenerz, 2,5 Leinsamen, 1,8 Ringelblumensamen, 1,7 Schafgarbensamen, 2,7 Kamillensamen, 2,9 Sand, 0,6 Farnsporen | 13.940 | 9,3 | 9,6 h | 1,7 h (Holzfällerlager: Holzstamm) | Gold ×1, Zeit ×1 |
+| 21 Die Töpferei | 1.200 Ziegel + 300 Tontöpfe + 150 Kacheln + 100 Öllampen + 30 Räucherwerk | 41.090 | 12.327 | 10 Leinsamen, 3 Schafgarbensamen, 3 Kamillensamen, 3 Sand, 26,5 Tonerde | 30.368 | 16 | 13 h | 5 h (Beet: Flachspflanze) | Gold ×1,2, Zeit ×1,4 |
 
 ## Aufstieg und Theken
 
@@ -54,7 +55,8 @@
 | 17 | 22.500 | 23.437 | 96 % | 69 | Reißbrett (1.408) | 193.097 / 579.291 Gold/h (6 Theken) | 6,4 Stück/h = 9.011 Gold/h |
 | 18 | 25.000 | 27.891 | 90 % | 69 | Reißbrett (1.408) | 193.097 / 579.291 Gold/h (6 Theken) | 6,4 Stück/h = 9.011 Gold/h |
 | 19 | 27.500 | 33.501 | 82 % | 69 | Schatztruhe (2.851) | 390.994 / 1.172.983 Gold/h (6 Theken) | 2,9 Stück/h = 8.294 Gold/h |
-| 20 | – (letztes Level) | 33.281 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 20 | 30.000 | 33.281 | 90 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 21 | – (letztes Level) | 41.090 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 
 ## Wofür man Gold ausgibt
 
@@ -98,72 +100,82 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | 19 | Instrumentenbau | 1 Zirkel + 2 Linsen | 950 | 0,5 Eisenerz, 0,2 Sand (586 Gold) |
 | 20 | Kunstschreinerei | 3 Verstärkte Holzplatten + 1 Uhrwerk | 907 | 1,1 Holzstämme, 0,38 Felsbrocken, 0,38 Eisenerz (549 Gold) |
 | 20 | Elixierküche | 10 Steinplatten + 20 Glas + 2 Linsen | 588 | 0,25 Felsbrocken, 0,4 Sand (486 Gold) |
+| 21 | Lehmgrube | 20 Holzplatten + 2 Zahnradwellen | 336 | 1 Holzstamm, 0,25 Felsbrocken (229 Gold) |
+| 21 | Töpferei | 50 Ziegel + 2 Räderwerke | 616 | 0,25 Holzstämme, 0,5 Felsbrocken, 0,5 Tonerde (503 Gold) |
 
 ## Je Ware
 
-*Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
+*Stufe:* Rohstoffe und Pflanzen sind Stufe 0, was ein Rohstoff-Gebäude macht Stufe 1, jede andere Ware eine Stufe höher als ihre höchste Zutat. *Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
 
-| Ware | ab Level | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |
-|---|---|---|---|---|---|---|---|---|
-| Holzblock | 1 | 1 | 0,01 Holzstämme | 0,92 | +9 % | 4,5 s | 4,5 s | 800 |
-| Holzplatte | 1 | 6 | 0,03 Holzstämme | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
-| Holzstab | 1 | 6 | 0,03 Holzstämme | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
-| Steinblock | 2 | 1 | 0,01 Felsbrocken | 0,92 | +9 % | 4,5 s | 4,5 s | 800 |
-| Steinplatte | 2 | 6 | 0,03 Felsbrocken | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
-| Stein-Zahnrad | 2 | 6 | 0,03 Felsbrocken | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
-| Eisenbarren | 3 | 4 | 0,01 Eisenerz | 3,7 | +9 % | 4,5 s | 4,5 s | 3.200 |
-| Eisenblech | 3 | 24 | 0,03 Eisenerz | 18,3 | +31 % | 27,5 s | 22,5 s | 3.840 |
-| Eisenstange | 3 | 24 | 0,03 Eisenerz | 18,3 | +31 % | 27,5 s | 22,5 s | 3.840 |
-| Zahnradwelle | 4 | 108 | 0,25 Holzstämme, 0,13 Felsbrocken | 68,6 | +57 % | 432,5 s | 225 s | 1.728 |
-| Räderwerk | 4 | 108 | 0,13 Holzstämme, 0,25 Felsbrocken | 68,6 | +57 % | 432,5 s | 225 s | 1.728 |
-| Verstärkte Holzplatte | 4 | 216 | 0,25 Holzstämme, 0,13 Eisenerz | 137 | +57 % | 432,5 s | 225 s | 3.456 |
-| Scharnier | 5 | 432 | 0,38 Eisenerz | 275 | +57 % | 432,5 s | 337,5 s | 4.608 |
-| Schlüssel | 5 | 432 | 0,38 Eisenerz | 275 | +57 % | 432,5 s | 337,5 s | 4.608 |
-| Zirkel | 5 | 662 | 0,5 Eisenerz | 366 | +81 % | 600 s | 450 s | 5.296 |
-| Gewichtstein | 6 | 216 | 0,25 Felsbrocken, 0,13 Eisenerz | 137 | +57 % | 432,5 s | 225 s | 3.456 |
-| Uhrwerk | 6 | 259 | 0,38 Holzstämme, 0,38 Felsbrocken | 137 | +89 % | 895 s | 337,5 s | 2.763 |
-| Vorhängeschloss | 6 | 648 | 0,13 Holzstämme, 0,25 Felsbrocken, 0,38 Eisenerz | 343 | +89 % | 895 s | 337,5 s | 6.912 |
-| Flachsfaser | 7 | 8 | 0,02 Leinsamen | 6,4 | +25 % | 12 s | 36 s | 800 |
-| Verband | 7 | 48 | 0,1 Leinsamen | 32 | +50 % | 70 s | 180 s | 960 |
-| Ringelblüte | 8 | 12 | 0,02 Ringelblumensamen | 10 | +20 % | 12 s | 36 s | 1.200 |
-| Heilverband | 8 | 130 | 0,1 Leinsamen, 0,1 Ringelblumensamen | 82 | +59 % | 150 s | 180 s | 2.600 |
-| Kräuterkompresse | 8 | 168 | 0,2 Leinsamen, 0,1 Ringelblumensamen | 114 | +47 % | 200 s | 360 s | 1.680 |
-| Holzkohle | 9 | 2 | 0,01 Holzstämme | 1,8 | +9 % | 9 s | 9 s | 800 |
-| Zeichenbrett | 9 | 355 | 0,25 Holzstämme, 0,13 Eisenerz, 0,2 Leinsamen | 201 | +76 % | 572,5 s | 360 s | 3.550 |
-| Reißzeug | 9 | 818 | 0,1 Holzstämme, 0,5 Eisenerz | 384 | +113 % | 720 s | 450 s | 6.544 |
-| Schafgarbenblüte | 10 | 16 | 0,02 Schafgarbensamen | 13,2 | +21 % | 12 s | 36 s | 1.600 |
-| Wundverband | 10 | 252 | 0,1 Leinsamen, 0,1 Ringelblumensamen, 0,1 Schafgarbensamen | 148 | +70 % | 230 s | 180 s | 5.040 |
-| Räderuhr | 11 | 570 | 0,38 Holzstämme, 0,63 Felsbrocken, 0,13 Eisenerz | 275 | +108 % | 1.387,5 s | 562,5 s | 3.648 |
-| Sternenuhr | 11 | 1.105 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,5 Eisenerz | 503 | +120 % | 1.555 s | 450 s | 8.840 |
-| Kastenschloss | 11 | 1.296 | 0,13 Holzstämme, 0,25 Felsbrocken, 0,75 Eisenerz | 618 | +110 % | 1.387,5 s | 675 s | 6.912 |
-| Kamillenblüte | 12 | 20 | 0,02 Kamillensamen | 16,6 | +20 % | 12 s | 36 s | 2.000 |
-| Kräutermischung | 12 | 216 | 0,1 Schafgarbensamen, 0,1 Kamillensamen | 149 | +45 % | 140 s | 180 s | 4.320 |
-| Kamillenkissen | 12 | 216 | 0,2 Leinsamen, 0,1 Kamillensamen | 147 | +47 % | 200 s | 360 s | 2.160 |
-| Heilpäckchen | 12 | 504 | 0,3 Leinsamen, 0,2 Ringelblumensamen, 0,1 Schafgarbensamen | 262 | +92 % | 460 s | 540 s | 3.360 |
-| Reißbrett | 12 | 1.408 | 0,35 Holzstämme, 0,63 Eisenerz, 0,2 Leinsamen | 586 | +140 % | 1.352,5 s | 562,5 s | 9.011 |
-| Glas | 13 | 12 | 0,01 Sand | 11 | +9 % | 9 s | 9 s | 4.800 |
-| Fläschchen | 13 | 72 | 0,05 Sand | 55 | +31 % | 75 s | 45 s | 5.760 |
-| Mörser | 14 | 43 | 0,13 Holzstämme, 0,03 Felsbrocken | 27,5 | +57 % | 175 s | 112,5 s | 1.376 |
-| Tinktur | 14 | 346 | 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand | 204 | +70 % | 245 s | 180 s | 6.920 |
-| Traumtrank | 15 | 547 | 0,1 Schafgarbensamen, 0,2 Kamillensamen, 0,05 Sand | 287 | +91 % | 365 s | 360 s | 5.470 |
-| Heilpuder | 16 | 72 | 0,1 Ringelblumensamen | 50 | +44 % | 75 s | 180 s | 1.440 |
-| Heiltrank | 16 | 600 | 0,2 Ringelblumensamen, 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand | 304 | +97 % | 455 s | 360 s | 6.000 |
-| Kristallsand | 17 | 72 | 0,05 Sand | 55 | +31 % | 55 s | 45 s | 5.760 |
-| Linse | 17 | 144 | 0,1 Sand | 110 | +31 % | 120 s | 90 s | 5.760 |
-| Fernrohr | 17 | 634 | 0,25 Eisenerz, 0,2 Sand | 403 | +57 % | 575 s | 225 s | 10.144 |
-| Farnwedel | 18 | 24 | 0,02 Farnsporen | 20 | +20 % | 12 s | 36 s | 2.400 |
-| Manatrank | 18 | 841 | 0,1 Schafgarbensamen, 0,2 Kamillensamen, 0,15 Sand | 397 | +112 % | 565 s | 360 s | 8.410 |
-| Lebenstrank | 18 | 876 | 0,2 Ringelblumensamen, 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand, 0,1 Farnsporen | 404 | +117 % | 605 s | 360 s | 8.760 |
-| Laterne | 19 | 216 | 0,13 Eisenerz, 0,05 Sand | 147 | +47 % | 202,5 s | 112,5 s | 6.912 |
-| Lupe | 19 | 317 | 0,13 Eisenerz, 0,1 Sand | 202 | +57 % | 287,5 s | 112,5 s | 10.144 |
-| Heilertasche | 19 | 708 | 0,25 Holzstämme, 0,05 Felsbrocken, 0,3 Leinsamen, 0,2 Ringelblumensamen, 0,1 Schafgarbensamen | 317 | +123 % | 840 s | 540 s | 4.720 |
-| Astrolabium | 19 | 2.087 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,75 Eisenerz, 0,2 Sand | 906 | +130 % | 2.220 s | 675 s | 11.131 |
-| Messtisch | 19 | 2.450 | 0,35 Holzstämme, 0,88 Eisenerz, 0,2 Leinsamen, 0,2 Sand | 989 | +148 % | 2.017,5 s | 787,5 s | 11.200 |
-| Schatztruhe | 19 | 2.851 | 1,4 Holzstämme, 0,25 Felsbrocken, 1,4 Eisenerz | 1.304 | +119 % | 3.610 s | 1.237,5 s | 8.294 |
-| Tinte | 20 | 110 | 0,1 Holzstämme, 0,05 Sand | 73,3 | +50 % | 185 s | 90 s | 4.400 |
-| Spieluhr | 20 | 347 | 0,5 Holzstämme, 0,38 Felsbrocken | 160 | +117 % | 1.077,5 s | 450 s | 2.776 |
-| Gute-Nacht-Korb | 20 | 916 | 0,2 Leinsamen, 0,1 Schafgarbensamen, 0,3 Kamillensamen, 0,05 Sand | 434 | +111 % | 625 s | 540 s | 6.107 |
-| Standuhr | 20 | 1.462 | 1,1 Holzstämme, 0,63 Felsbrocken, 0,5 Eisenerz | 686 | +113 % | 2.775 s | 1.012,5 s | 5.198 |
-| Reiseapotheke | 20 | 1.901 | 0,25 Holzstämme, 0,05 Felsbrocken, 0,3 Leinsamen, 0,4 Ringelblumensamen, 0,2 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand, 0,1 Farnsporen | 721 | +164 % | 1.505 s | 720 s | 9.505 |
-| Trank der Jugend | 20 | 2.060 | 0,2 Ringelblumensamen, 0,2 Schafgarbensamen, 0,3 Kamillensamen, 0,2 Sand, 0,1 Farnsporen | 801 | +157 % | 1.260 s | 540 s | 13.733 |
-| Landkarte | 20 | 3.204 | 0,55 Holzstämme, 0,88 Eisenerz, 0,2 Leinsamen, 0,3 Sand | 1.135 | +182 % | 2.477,5 s | 787,5 s | 14.647 |
+**Waren je Stufe:** Stufe 1: 12 · Stufe 2: 16 · Stufe 3: 15 · Stufe 4: 7 · Stufe 5: 9 · Stufe 6: 6 · Stufe 7: 2 · Stufe 8: 1 (zusammen 68)
+
+| Ware | ab Level | Stufe | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |
+|---|---|---|---|---|---|---|---|---|---|
+| Holzblock | 1 | 1 | 1 | 0,01 Holzstämme | 0,92 | +9 % | 4,5 s | 4,5 s | 800 |
+| Holzplatte | 1 | 2 | 6 | 0,03 Holzstämme | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
+| Holzstab | 1 | 2 | 6 | 0,03 Holzstämme | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
+| Steinblock | 2 | 1 | 1 | 0,01 Felsbrocken | 0,92 | +9 % | 4,5 s | 4,5 s | 800 |
+| Steinplatte | 2 | 2 | 6 | 0,03 Felsbrocken | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
+| Stein-Zahnrad | 2 | 2 | 6 | 0,03 Felsbrocken | 4,6 | +31 % | 27,5 s | 22,5 s | 960 |
+| Eisenbarren | 3 | 1 | 4 | 0,01 Eisenerz | 3,7 | +9 % | 4,5 s | 4,5 s | 3.200 |
+| Eisenblech | 3 | 2 | 24 | 0,03 Eisenerz | 18,3 | +31 % | 27,5 s | 22,5 s | 3.840 |
+| Eisenstange | 3 | 2 | 24 | 0,03 Eisenerz | 18,3 | +31 % | 27,5 s | 22,5 s | 3.840 |
+| Zahnradwelle | 4 | 3 | 108 | 0,25 Holzstämme, 0,13 Felsbrocken | 68,6 | +57 % | 432,5 s | 225 s | 1.728 |
+| Räderwerk | 4 | 3 | 108 | 0,13 Holzstämme, 0,25 Felsbrocken | 68,6 | +57 % | 432,5 s | 225 s | 1.728 |
+| Verstärkte Holzplatte | 4 | 3 | 216 | 0,25 Holzstämme, 0,13 Eisenerz | 137 | +57 % | 432,5 s | 225 s | 3.456 |
+| Scharnier | 5 | 3 | 432 | 0,38 Eisenerz | 275 | +57 % | 432,5 s | 337,5 s | 4.608 |
+| Schlüssel | 5 | 3 | 432 | 0,38 Eisenerz | 275 | +57 % | 432,5 s | 337,5 s | 4.608 |
+| Zirkel | 5 | 4 | 662 | 0,5 Eisenerz | 366 | +81 % | 600 s | 450 s | 5.296 |
+| Gewichtstein | 6 | 3 | 216 | 0,25 Felsbrocken, 0,13 Eisenerz | 137 | +57 % | 432,5 s | 225 s | 3.456 |
+| Uhrwerk | 6 | 4 | 259 | 0,38 Holzstämme, 0,38 Felsbrocken | 137 | +89 % | 895 s | 337,5 s | 2.763 |
+| Vorhängeschloss | 6 | 4 | 648 | 0,13 Holzstämme, 0,25 Felsbrocken, 0,38 Eisenerz | 343 | +89 % | 895 s | 337,5 s | 6.912 |
+| Flachsfaser | 7 | 1 | 8 | 0,02 Leinsamen | 6,4 | +25 % | 12 s | 36 s | 800 |
+| Verband | 7 | 2 | 48 | 0,1 Leinsamen | 32 | +50 % | 70 s | 180 s | 960 |
+| Ringelblüte | 8 | 1 | 12 | 0,02 Ringelblumensamen | 10 | +20 % | 12 s | 36 s | 1.200 |
+| Heilverband | 8 | 3 | 130 | 0,1 Leinsamen, 0,1 Ringelblumensamen | 82 | +59 % | 150 s | 180 s | 2.600 |
+| Kräuterkompresse | 8 | 2 | 168 | 0,2 Leinsamen, 0,1 Ringelblumensamen | 114 | +47 % | 200 s | 360 s | 1.680 |
+| Holzkohle | 9 | 1 | 2 | 0,01 Holzstämme | 1,8 | +9 % | 9 s | 9 s | 800 |
+| Zeichenbrett | 9 | 4 | 355 | 0,25 Holzstämme, 0,13 Eisenerz, 0,2 Leinsamen | 201 | +76 % | 572,5 s | 360 s | 3.550 |
+| Reißzeug | 9 | 5 | 818 | 0,1 Holzstämme, 0,5 Eisenerz | 384 | +113 % | 720 s | 450 s | 6.544 |
+| Schafgarbenblüte | 10 | 1 | 16 | 0,02 Schafgarbensamen | 13,2 | +21 % | 12 s | 36 s | 1.600 |
+| Wundverband | 10 | 4 | 252 | 0,1 Leinsamen, 0,1 Ringelblumensamen, 0,1 Schafgarbensamen | 148 | +70 % | 230 s | 180 s | 5.040 |
+| Räderuhr | 11 | 5 | 570 | 0,38 Holzstämme, 0,63 Felsbrocken, 0,13 Eisenerz | 275 | +108 % | 1.387,5 s | 562,5 s | 3.648 |
+| Sternenuhr | 11 | 5 | 1.105 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,5 Eisenerz | 503 | +120 % | 1.555 s | 450 s | 8.840 |
+| Kastenschloss | 11 | 5 | 1.296 | 0,13 Holzstämme, 0,25 Felsbrocken, 0,75 Eisenerz | 618 | +110 % | 1.387,5 s | 675 s | 6.912 |
+| Kamillenblüte | 12 | 1 | 20 | 0,02 Kamillensamen | 16,6 | +20 % | 12 s | 36 s | 2.000 |
+| Kräutermischung | 12 | 2 | 216 | 0,1 Schafgarbensamen, 0,1 Kamillensamen | 149 | +45 % | 140 s | 180 s | 4.320 |
+| Kamillenkissen | 12 | 2 | 216 | 0,2 Leinsamen, 0,1 Kamillensamen | 147 | +47 % | 200 s | 360 s | 2.160 |
+| Heilpäckchen | 12 | 5 | 504 | 0,3 Leinsamen, 0,2 Ringelblumensamen, 0,1 Schafgarbensamen | 262 | +92 % | 460 s | 540 s | 3.360 |
+| Reißbrett | 12 | 6 | 1.408 | 0,35 Holzstämme, 0,63 Eisenerz, 0,2 Leinsamen | 586 | +140 % | 1.352,5 s | 562,5 s | 9.011 |
+| Glas | 13 | 1 | 12 | 0,01 Sand | 11 | +9 % | 9 s | 9 s | 4.800 |
+| Fläschchen | 13 | 2 | 72 | 0,05 Sand | 55 | +31 % | 75 s | 45 s | 5.760 |
+| Mörser | 14 | 3 | 43 | 0,13 Holzstämme, 0,03 Felsbrocken | 27,5 | +57 % | 175 s | 112,5 s | 1.376 |
+| Tinktur | 14 | 3 | 346 | 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand | 204 | +70 % | 245 s | 180 s | 6.920 |
+| Traumtrank | 15 | 4 | 547 | 0,1 Schafgarbensamen, 0,2 Kamillensamen, 0,05 Sand | 287 | +91 % | 365 s | 360 s | 5.470 |
+| Heilpuder | 16 | 2 | 72 | 0,1 Ringelblumensamen | 50 | +44 % | 75 s | 180 s | 1.440 |
+| Heiltrank | 16 | 4 | 600 | 0,2 Ringelblumensamen, 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand | 304 | +97 % | 455 s | 360 s | 6.000 |
+| Kristallsand | 17 | 2 | 72 | 0,05 Sand | 55 | +31 % | 55 s | 45 s | 5.760 |
+| Linse | 17 | 2 | 144 | 0,1 Sand | 110 | +31 % | 120 s | 90 s | 5.760 |
+| Fernrohr | 17 | 3 | 634 | 0,25 Eisenerz, 0,2 Sand | 403 | +57 % | 575 s | 225 s | 10.144 |
+| Farnwedel | 18 | 1 | 24 | 0,02 Farnsporen | 20 | +20 % | 12 s | 36 s | 2.400 |
+| Manatrank | 18 | 5 | 841 | 0,1 Schafgarbensamen, 0,2 Kamillensamen, 0,15 Sand | 397 | +112 % | 565 s | 360 s | 8.410 |
+| Lebenstrank | 18 | 5 | 876 | 0,2 Ringelblumensamen, 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand, 0,1 Farnsporen | 404 | +117 % | 605 s | 360 s | 8.760 |
+| Laterne | 19 | 3 | 216 | 0,13 Eisenerz, 0,05 Sand | 147 | +47 % | 202,5 s | 112,5 s | 6.912 |
+| Lupe | 19 | 3 | 317 | 0,13 Eisenerz, 0,1 Sand | 202 | +57 % | 287,5 s | 112,5 s | 10.144 |
+| Heilertasche | 19 | 6 | 708 | 0,25 Holzstämme, 0,05 Felsbrocken, 0,3 Leinsamen, 0,2 Ringelblumensamen, 0,1 Schafgarbensamen | 317 | +123 % | 840 s | 540 s | 4.720 |
+| Astrolabium | 19 | 6 | 2.087 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,75 Eisenerz, 0,2 Sand | 906 | +130 % | 2.220 s | 675 s | 11.131 |
+| Messtisch | 19 | 7 | 2.450 | 0,35 Holzstämme, 0,88 Eisenerz, 0,2 Leinsamen, 0,2 Sand | 989 | +148 % | 2.017,5 s | 787,5 s | 11.200 |
+| Schatztruhe | 19 | 6 | 2.851 | 1,4 Holzstämme, 0,25 Felsbrocken, 1,4 Eisenerz | 1.304 | +119 % | 3.610 s | 1.237,5 s | 8.294 |
+| Tinte | 20 | 3 | 110 | 0,1 Holzstämme, 0,05 Sand | 73,3 | +50 % | 185 s | 90 s | 4.400 |
+| Spieluhr | 20 | 5 | 347 | 0,5 Holzstämme, 0,38 Felsbrocken | 160 | +117 % | 1.077,5 s | 450 s | 2.776 |
+| Gute-Nacht-Korb | 20 | 5 | 916 | 0,2 Leinsamen, 0,1 Schafgarbensamen, 0,3 Kamillensamen, 0,05 Sand | 434 | +111 % | 625 s | 540 s | 6.107 |
+| Standuhr | 20 | 6 | 1.462 | 1,1 Holzstämme, 0,63 Felsbrocken, 0,5 Eisenerz | 686 | +113 % | 2.775 s | 1.012,5 s | 5.198 |
+| Reiseapotheke | 20 | 7 | 1.901 | 0,25 Holzstämme, 0,05 Felsbrocken, 0,3 Leinsamen, 0,4 Ringelblumensamen, 0,2 Schafgarbensamen, 0,1 Kamillensamen, 0,05 Sand, 0,1 Farnsporen | 721 | +164 % | 1.505 s | 720 s | 9.505 |
+| Trank der Jugend | 20 | 6 | 2.060 | 0,2 Ringelblumensamen, 0,2 Schafgarbensamen, 0,3 Kamillensamen, 0,2 Sand, 0,1 Farnsporen | 801 | +157 % | 1.260 s | 540 s | 13.733 |
+| Landkarte | 20 | 8 | 3.204 | 0,55 Holzstämme, 0,88 Eisenerz, 0,2 Leinsamen, 0,3 Sand | 1.135 | +182 % | 2.477,5 s | 787,5 s | 14.647 |
+| Tonklumpen | 21 | 1 | 4 | 0,01 Tonerde | 3,7 | +9 % | 4,5 s | 4,5 s | 3.200 |
+| Ziegel | 21 | 1 | 8 | 0,01 Tonerde | 7,3 | +9 % | 9 s | 9 s | 3.200 |
+| Tontopf | 21 | 2 | 24 | 0,03 Tonerde | 18,3 | +31 % | 32,5 s | 22,5 s | 3.840 |
+| Kachel | 21 | 2 | 53 | 0,02 Sand, 0,03 Tonerde | 40,3 | +32 % | 60,5 s | 22,5 s | 8.480 |
+| Öllampe | 21 | 3 | 77 | 0,1 Leinsamen, 0,03 Tonerde | 50,3 | +53 % | 112,5 s | 180 s | 1.540 |
+| Räucherwerk | 21 | 3 | 288 | 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,03 Tonerde | 167 | +72 % | 202,5 s | 180 s | 5.760 |

@@ -4,6 +4,27 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.68.0 – Level 21 „Die Töpferei“ (12.12.2026)
+
+**Vorgenommen:**
+- Level 21 mit Ton nach dem Entwurf v0.67.2 und Tobias' Antworten (v0.67.3): flach (Stufe 1–3), Aufstieg über die Aufträge gedrosselt. Tobias (Chat 39): „kannst du gerne anfangen level 21 zu programmieren“.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie drosseln? → Über große Mengen: Die Aufträge brauchen 1,4-mal so viel Zeit wie Level 20 (13 statt 9,6 Stunden Maschinenzeit), das Gold wächst nur um den üblichen Faktor 1,2. Erst 6 Aufträge geplant, dann wegen Tobias' Regel „2–5 je Level“ 5, auf Tobias' Wunsch („können wir die aufträge auch gerne auf 4 lassen. der faktor von 1,4 gefällt mir“) 4 mit denselben Gesamtmengen.
+- Was kostet die Lehmgrube, wenn es noch keine Ziegel gibt? → Alte Waren (20 Holzplatten + 2 Zahnradwellen); die Töpferei kostet dann schon Ziegel aus dem Ofen.
+- Mehr Fläche gleich mit? → Nein, eigene Version v0.69.0: Die Welt wird größer und sollte vorher auf dem Tablet im Belastungstest laufen.
+- Geräusche für die neuen Häuser? → Keine (nicht besprochen); sie bleiben still wie alle Gebäude ohne Zuordnung.
+
+**Gemacht:**
+- Datentabellen: Tonerde (Händler ab Level 21, 732), Tonklumpen 4, Ziegel 8, Tontopf 24, Kachel 53, Öllampe 77, Räucherwerk 288; Lehmgrube (Rohstoff-Gebäude, Bereich „Stein“), Töpferei (Bereich „Stein“, 2 Eingänge, 3 Einstellungen), Ofen mit Tonerde → Ziegel, Elixierküche mit Räucherwerk (damit voll); Level 21 mit Geschichte, 4 Aufträgen (41.090 Gold) und Aufstieg 30.000; Laden wie Level 20; Stein-Zauber auch für die Lehmgrube.
+- 3D: Häuser für Lehmgrube (Grube mit Dach und drehender Seilwinde) und Töpferei (Steinhaus mit Schornstein, Drehscheibe, Regal, glühender Brennofen); Formen für die 6 neuen Waren auf dem Band; Warenbilder für alle 7 neuen Waren.
+- Rechenwerkzeug: Spalte „Stufe“ je Ware und eine Zeile „Waren je Stufe“ in `ZAHLEN.md` (Frage 6 aus v0.67.2).
+- Tests: neu `tests/toepferei.test.js` (15 Prüfungen); angepasst Reiter, Ofen, Elixierküche, volle Maschinen, Zauber, Level-Tabelle, Aufstiege, Erfahrung, Testpaket, Spielstand, Warenformen (68); Browser-Test: Aufstieg auf Level 21, Katalog „Stein“, Töpferei bauen, Lehmgrube mit Tonerde, alle neuen Einstellungen, Häuser in 3D, 68 Waren auf dem Band.
+
+**Geprüft:**
+- `npm test`: 583 Prüfungen bestanden.
+- Browser-Test parallel (2 Prozessorkerne, 40,5 min): 1.627 Prüfungen bestanden (Durchspielen Tablet 619, Handy 632; 3D Tablet und Handy je 139; Einführung 98). Screenshots angesehen: Level-Fenster mit Hildes 800 Ziegeln, Katalog „Stein“ mit Lehmgrube und Töpferei, Infofenster der Töpferei und der Lehmgrube, beide Häuser in 3D, alle 68 Waren auf dem Band.
+
 ### v0.67.3 – Antworten zum Entwurf Level 21–23 (12.12.2026, nur Doku)
 
 **Vorgenommen:**

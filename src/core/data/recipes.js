@@ -132,4 +132,13 @@ export const RECIPES = {
   tinte: { building: 'schreibstube', label: 'Tinte', inputs: { flaeschchen: 1, holzkohle: 10 }, output: 'tinte', amount: 1, time: 20, level: 20 },
   landkarte: { building: 'instrumentenbau', label: 'Landkarten', inputs: { messtisch: 1, tinte: 2 }, output: 'landkarte', amount: 1, time: 90, level: 20 },
   traumtrank: { building: 'zauberkessel', label: 'Traumtränke', inputs: { tinktur: 1, kamillenbluete: 5 }, fuel: 5, output: 'traumtrank', amount: 1, time: 60, level: 15 },
+  // v0.68.0: Level 21 „Die Töpferei“ (Entwurf v0.67.2/v0.68.0, Tobias, Chat 38)
+  // – flach, Stufe 2–3: Tontopf und Kachel aus Tonklumpen (die Kachel mit Glas
+  // als Glasur), die Öllampe aus Tontopf und Flachsfasern (der Docht). Die 4.
+  // Einstellung der Töpferei bleibt frei. Räucherwerk in der Elixierküche
+  // (damit voll): Tontopf + Kräutermischung, eine Räucherschale für Ambrosius.
+  tontopf: { building: 'toepferei', label: 'Töpfe', inputs: { tonklumpen: 5 }, output: 'tontopf', amount: 1, time: 10 },
+  kachel: { building: 'toepferei', label: 'Kacheln', inputs: { tonklumpen: 5, glas: 2 }, output: 'kachel', amount: 1, time: 20 },
+  oellampe: { building: 'toepferei', label: 'Öllampen', inputs: { tontopf: 1, flachsfaser: 5 }, output: 'oellampe', amount: 1, time: 20 },
+  raeucherwerk: { building: 'elixierkueche', label: 'Räucherwerk', inputs: { tontopf: 1, kraeutermischung: 1 }, output: 'raeucherwerk', amount: 1, time: 30, level: 21 },
 };

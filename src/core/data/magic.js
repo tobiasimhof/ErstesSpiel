@@ -40,7 +40,8 @@ export const MAGIC_ELEMENTS = [
     base: 'Vorrat 3',
     name: 'Stein',
     icon: '🪨',
-    buildings: ['steinbruch'],
+    // v0.68.0: die Lehmgrube (Level 21) gehört zum Stein
+    buildings: ['steinbruch', 'lehmgrube'],
     stages: [
       { cost: { steinplatte: 300, linse: 20 }, text: 'Vorrat 4' },
       { cost: { kristallsand: 100, linse: 30 }, text: 'Vorrat 5' },

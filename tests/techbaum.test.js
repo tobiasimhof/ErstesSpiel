@@ -87,13 +87,13 @@ function bedLine(state, x = 4, y = 4, { belt = true } = {}) {
 
 // ---------- Datentabelle ----------
 
-test('Datentabelle: ab Level 20, vier Elemente – Holz (mit dem Ofen), Stein, Eisen, Pflanzen (Beet und Erntebank), je 3 Stufen', () => {
+test('Datentabelle: ab Level 20, vier Elemente – Holz (mit dem Ofen), Stein (seit v0.68.0 mit der Lehmgrube), Eisen, Pflanzen (Beet und Erntebank), je 3 Stufen', () => {
   assert.equal(MAGIC_LEVEL, 20);
   assert.deepEqual(
     MAGIC_ELEMENTS.map((e) => [e.id, e.buildings]),
     [
       ['holz', ['holzfaeller', 'kohlenmeiler']],
-      ['stein', ['steinbruch']],
+      ['stein', ['steinbruch', 'lehmgrube']],
       ['eisen', ['schmelzhuette']],
       ['pflanzen', ['beet', 'flachsbreche']],
     ],
