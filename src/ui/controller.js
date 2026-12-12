@@ -94,21 +94,20 @@ function herbName(text) {
   return span;
 }
 
+// v0.67.0: kurze Schilder über den Knöpfen (Tobias, Chat 37: die Ansicht nicht stören)
 const TEXT = {
-  place: (name, cost) => `${name} (kostet ${cost}): Vorschau mit dem Finger an die gewünschte Stelle schieben.`,
-  move: (name) => `${name} verschieben: Vorschau an die neue Stelle schieben.`,
-  belt: `Förderband (${costText(BELT_COST)} je Feld): mit einem Finger ziehen. Von einem Band aus ziehen teilt es auf, auf ein Band ziehen führt zusammen. Antippen dreht.`,
-  erase: 'Abreißen: über Förderbänder wischen oder ein Gebäude antippen.',
+  place: (name, cost) => `${name} · kostet ${cost} · Vorschau mit dem Finger schieben`,
+  move: (name) => `${name} verschieben · Vorschau an die neue Stelle schieben`,
+  belt: `➡️ Förderband · ${costText(BELT_COST)} je Feld · mit einem Finger ziehen, Antippen dreht`,
+  erase: '🧹 Abreißen · über Bänder wischen oder ein Gebäude antippen',
   // v0.11.0: Bereich markieren und verschieben
-  area: 'Bereich markieren: mit einem Finger ein Rechteck ziehen oder ein Teil antippen. Zwei Finger bewegen die Karte.',
-  areaMarked: (summary) => `Markiert: ${summary}. Verschieben, kopieren, abreißen oder neu markieren.`,
-  areaMove: 'An die neue Stelle ziehen oder dorthin tippen. ↻ Drehen (Taste R) dreht die ganze Gruppe.',
+  area: '✥ Bereich markieren · Rechteck ziehen oder ein Teil antippen',
+  areaMarked: (summary) => `Markiert: ${summary}`,
+  areaMove: 'An die neue Stelle ziehen oder tippen · ↻ dreht die Gruppe',
   // v0.41.0: Bereich kopieren – was die Kopie kostet und was im Laden-Lager fehlt
   areaCopy: (cost, missing) =>
-    `Kopie kostet ${costText(cost) || 'nichts'}. ` +
-    (Object.keys(missing).length > 0
-      ? `⚠ Es fehlen: ${costText(missing)}.`
-      : 'Hinziehen, „✓ Hier bauen“ – so oft du willst.'),
+    `Kopie kostet ${costText(cost) || 'nichts'}` +
+    (Object.keys(missing).length > 0 ? ` · ⚠ Es fehlen: ${costText(missing)}` : ' · hinziehen, „✓ Hier bauen“ – so oft du willst'),
 };
 
 // "2 Gebäude und 14 Bänder"
@@ -686,16 +685,14 @@ export function createController({
     });
   }
 
-  // ---------- Bauleiste ----------
+  // ---------- Bauen ----------
 
+  // v0.67.0 (Tobias, Chat 37): „🔨 Bauen“ öffnet sofort den Katalog – „ich
+  // möchte einmal auf bauen drücken und dann direkt das menü offen haben“.
   function openMenu() {
     select(null);
     buildBar.updateCosts(state);
-    setMode('menu');
-  }
-
-  function closeMenu() {
-    setMode('normal');
+    buildBar.openCatalog();
   }
 
   function toastLocked(type) {
@@ -710,6 +707,8 @@ export function createController({
   }
 
   function selectTool(tool) {
+    // v0.67.0: das Werkzeug, das man schon in der Hand hat, noch einmal antippen legt es weg
+    if ((tool === 'belt' || tool === 'erase' || tool === 'area') && mode === tool) return setMode('normal');
     if (tool === 'belt') {
       if (affordableCount(state, BELT_COST) < 1) toastMissing(BELT_COST);
       return setMode('belt', { text: TEXT.belt });
@@ -784,7 +783,8 @@ export function createController({
       if (!result) return;
       ui.ghost = null;
       changed();
-      setMode('menu');
+      // v0.67.0 (Tobias, Chat 37): danach die freie Ansicht, „damit man das direkt verbinden kann“
+      setMode('normal');
       buildBar.updateCosts(state);
       playSound('bauen'); // v0.66.0: dumpfes Holz
       panels.toast(`${name} gebaut (−${costText(BUILDINGS[g.type].cost)}).`);
@@ -794,12 +794,8 @@ export function createController({
   function cancelPlace() {
     const movingId = ui.ghost?.movingId ?? null;
     ui.ghost = null;
-    if (movingId) {
-      setMode('normal');
-      select({ kind: 'building', id: movingId });
-    } else {
-      setMode('menu');
-    }
+    setMode('normal');
+    if (movingId) select({ kind: 'building', id: movingId });
   }
 
   function rotateGhost() {
@@ -1011,7 +1007,7 @@ export function createController({
       rotateAreaGhost();
       return true;
     }
-    if (mode !== 'normal' && mode !== 'menu') return false;
+    if (mode !== 'normal') return false;
     const sel = ui.selected;
     if (sel?.kind === 'building') {
       const b = findBuilding(state, sel.id);
@@ -1039,7 +1035,6 @@ export function createController({
 
   return {
     openMenu,
-    closeMenu,
     selectTool,
     openShop,
     rotateKey,
@@ -1048,7 +1043,7 @@ export function createController({
       if (mode === 'place') confirmPlace();
       else if (mode === 'areaMove') confirmAreaMove();
       else if (mode === 'areaCopy') confirmAreaCopy();
-      else if (mode === 'belt' || mode === 'erase' || mode === 'area') setMode('menu');
+      else if (mode === 'belt' || mode === 'erase' || mode === 'area') setMode('normal');
     },
     rotateTool() {
       if (mode === 'place') rotateGhost();
@@ -1057,7 +1052,7 @@ export function createController({
     cancelTool() {
       if (mode === 'place') cancelPlace();
       else if (mode === 'areaMove' || mode === 'areaCopy') cancelAreaMove();
-      else if (mode === 'belt' || mode === 'erase' || mode === 'area') setMode('menu');
+      else if (mode === 'belt' || mode === 'erase' || mode === 'area') setMode('normal');
     },
     areaMoveTool() {
       if (mode === 'area') startAreaMove();
@@ -1077,25 +1072,20 @@ export function createController({
       infoRefresh?.();
       shopView.refresh();
       warehouseView.refresh();
-      if (mode === 'menu') buildBar.updateCosts(state);
+      buildBar.updateCosts(state); // v0.67.0: die Schnellleiste ist immer da
     },
 
     back() {
       if (panels.isModalOpen()) return panels.closeTopmost();
       if (mode === 'place') return cancelPlace();
       if (mode === 'areaMove' || mode === 'areaCopy') return cancelAreaMove();
-      if (mode === 'belt' || mode === 'erase' || mode === 'area') return setMode('menu');
-      if (mode === 'menu') return closeMenu();
+      if (mode === 'belt' || mode === 'erase' || mode === 'area') return setMode('normal');
       select(null);
     },
 
     onTap(sx, sy) {
       const tile = tileAtScreen(sx, sy);
-      if (mode === 'normal' || mode === 'menu') {
-        // v0.41.0 (Tobias): Antippen der Karte schließt die Bauleiste – wie
-        // ein Fenster, das sich beim Tippen daneben schließt. Wischen
-        // verschiebt die Karte weiter, ohne sie zu schließen.
-        if (mode === 'menu') closeMenu();
+      if (mode === 'normal') {
         tapNormal(tile);
       } else if (mode === 'place') {
         if (isOwned(state, tile.x, tile.y)) moveGhostCenterTo(tile);

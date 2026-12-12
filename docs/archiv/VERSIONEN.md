@@ -4,6 +4,26 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.67.0 – Bauen und Menü (12.12.2026)
+
+**Vorgenommen:**
+- Bauen mit einem Antippen und eine Schnellleiste, die beim Wischen nicht stört; das Menü ☰ als Fenster in der Mitte mit Vollbild-Schalter (Entwurf v0.66.3, Tobias' Antworten in Chat 37).
+
+**Fragen, die wir uns gestellt haben:**
+- Woran merkt das Spiel „Wischen“ und „still“? → `input.js` meldet `onGesture(true)`, sobald ein Finger zieht, zwei Finger da sind oder das Mausrad dreht, und `onGesture(false)`, wenn alle Finger weg sind; `buildbar.js` blendet die Knöpfe unten nur in der freien Ansicht aus und 0,22 s nach dem Loslassen wieder ein.
+- Wohin mit den Knöpfen der Werkzeuge? → In dieselbe Zeile: links statt „Laden“ die Knöpfe des Werkzeugs (Markieren, Drehen, Abbrechen), rechts die Schnellleiste und statt „Bauen“ „✓ Fertig“; das Schild schwebt darüber. Auf dem schmalen Handy (740 px) passen alle 9 Knöpfe beim Markieren genau nebeneinander.
+- Wie wird das Menü ein Fenster? → Ein eigenes Fenster (`#menu` mit `.modal`) statt der Klapptafel in der oberen Leiste; die Regler für Musik und Geräusche stehen direkt darin (`createAudioControls`), das eigene Audio-Fenster fällt weg.
+
+**Gemacht:**
+- `index.html` (Knöpfe unten, Schild, Menü-Fenster; Hinweis weg), `ui/buildbar.js` (Schnellleiste, `setSwiping`, Werkzeug markiert), `ui/controller.js` (kein Modus „Bauleiste“ mehr, nach dem Bauen freie Ansicht, Werkzeug noch einmal antippen legt es weg, kurze Schilder), `ui/input.js` (`onGesture`), `ui/hud.js` (Menü-Fenster, Vollbild-Schalter, ✕/daneben/Escape), `ui/audio.js` (`createAudioControls`), `main.js`, `core/data/tutorial.js` (Hilde zeigt aufs Förderband in der Schnellleiste), `style.css`.
+- Tests: Browser – Schnellleiste und Katalog mit einem Antippen, Wischen (weg, wieder da, halb durchsichtig), Werkzeug ganz sichtbar und wieder weglegen, nach dem Bauen freie Ansicht, Menü-Fenster in der Mitte mit zwei Reglern und Vollbild-Schalter, schmales Handy beim Markieren, Hildes Schritt 4 und 5; Hilfen `openCatalog`, `tapBuild`.
+- Doku: `SPIEL.md`, `BEDIENUNG.md`, `TECHNIK.md`, `STAND.md`, Archiv.
+
+**Geprüft:**
+- `npm test`: 568 bestanden.
+- Ganzer Browser-Test parallel (22,5 min, 1.582 bestanden). Durchspielen auf Tablet (601) und Handy mit schmalem Handy (614) und Hildes Einführung (98) ganz grün. In den 3D-Teilen schlugen anfangs 5 Prüfungen an: (1) **echter Fehler** – nach dem Antippen blieb die Schnellleiste ganz zu sehen, weil auf Touch-Geräten der „Maus darüber“-Zustand hängen bleibt (wäre auch auf Tobias' Tablet so gewesen) → das Aufhellen beim Darüberfahren gilt nur noch für echte Mäuse; (2) die Überblendungen (0,12–0,25 s) und der Vollbild-Schalter wurden auf dem langsamen Testrechner zu früh gemessen → die Prüfungen warten jetzt darauf, und der Schalter zeigt den Zustand gleich nach dem Umschalten. Danach beide 3D-Teile wiederholt: Tablet 137, Handy 137 – alle bestanden.
+- Screenshots angesehen (Schnellleiste in Ruhe, mit Werkzeug, beim Markieren auf dem schmalen Handy, Katalog, Menü-Fenster auf Tablet und Handy, Hilde zeigt aufs Förderband). Auf dem Handy brach „Geräusche: an“ im Menü um → Schalter breiter und einzeilig.
+
 ### v0.66.3 – Entwurf „Bauen und Menü“ (12.12.2026, nur Doku)
 
 **Vorgenommen:**

@@ -8,6 +8,12 @@
 // rechts die Gebäude als große Kacheln mit Kosten und dem, was sie herstellen.
 // Damit passen beliebig viele Bereiche und Gebäude auch aufs Handy.
 // v0.62.0 (Tobias, Chat 34): ohne die 3 zuletzt gebauten – „das irgendwie irritiert“.
+// v0.67.0 (Tobias, Chat 37): „ich möchte einmal auf bauen drücken und dann direkt
+// das menü offen haben“ – „🔨 Bauen“ öffnet sofort den Katalog. Die Werkzeuge
+// stehen als Schnellleiste (nur Bilder) immer unten rechts daneben: beim
+// Wischen über die Karte verschwinden sie, in Ruhe sind sie halb durchsichtig,
+// mit einem Werkzeug in der Hand ganz zu sehen. Beim Bauen gibt es statt der
+// breiten Leiste nur ein kurzes Schild und die Knöpfe des Werkzeugs.
 
 import { BELT_COST, BUILDINGS, BUILD_ALWAYS, BUILD_TABS } from '../core/data/buildings.js';
 import { RECIPES } from '../core/data/recipes.js';
@@ -28,6 +34,12 @@ const TOOLS_AFTER = [
 ];
 
 const TOOL_MODES = ['place', 'belt', 'erase', 'area', 'areaMove', 'areaCopy'];
+// Mit einer Vorschau in der Hand (Gebäude, Bereich) ist die Schnellleiste weg.
+const PREVIEW_MODES = ['place', 'areaMove', 'areaCopy'];
+// Welches Werkzeug der Schnellleiste gerade in der Hand ist
+const ACTIVE_TOOL = { belt: 'belt', erase: 'erase', area: 'area' };
+// So lange nach dem Loslassen, bis die Schnellleiste wieder erscheint (ms)
+const SWIPE_SETTLE_MS = 220;
 
 // v0.61.0: Was ein Gebäude herstellt (Waren), für die Kacheln im Katalog – nur,
 // was es bis zum aktuellen Level (bzw. bis zu seinem eigenen Level) gibt.
@@ -102,7 +114,6 @@ export function createBuildBar({
   panels,
   onShop,
   onOpenMenu,
-  onCloseMenu,
   onSelectTool,
   onConfirm,
   onRotate,
@@ -115,10 +126,11 @@ export function createBuildBar({
 }) {
   const stage = document.getElementById('stage');
   const bottomBar = document.getElementById('bottom-bar');
-  const buildBar = document.getElementById('build-bar');
+  const quickBar = document.getElementById('build-bar');
   const toolBar = document.getElementById('tool-bar');
   const toolsBox = document.getElementById('build-tools');
-  const catalogButton = document.getElementById('build-catalog');
+  const shopButton = document.getElementById('btn-shop');
+  const buildButton = document.getElementById('btn-build');
   const toolText = document.getElementById('tool-text');
   const toolRotate = document.getElementById('tool-rotate');
   const toolCancel = document.getElementById('tool-cancel');
@@ -127,24 +139,27 @@ export function createBuildBar({
   const toolAreaCopy = document.getElementById('tool-area-copy');
   const toolAreaErase = document.getElementById('tool-area-erase');
 
-  onPress(document.getElementById('btn-shop'), onShop);
-  onPress(document.getElementById('btn-build'), onOpenMenu);
-  onPress(document.getElementById('build-close'), onCloseMenu);
+  onPress(shopButton, onShop);
+  onPress(buildButton, onOpenMenu);
   onPress(toolRotate, onRotate);
   onPress(toolCancel, onCancel);
   onPress(toolConfirm, onConfirm);
   onPress(toolAreaMove, onAreaMove);
   onPress(toolAreaCopy, onAreaCopy);
   onPress(toolAreaErase, onAreaErase);
-  onPress(catalogButton, () => openCatalog());
 
-  // Links: immer sichtbar
+  // Schnellleiste: immer sichtbar (nur Bilder, der Name steht im Titel)
   const toolEntries = [
     ...TOOLS_BEFORE,
     ...BUILD_ALWAYS.map((type) => buildingEntry(type, { shortName: SHORT_NAMES[type] })),
     ...TOOLS_AFTER,
   ];
-  for (const entry of toolEntries) toolsBox.append(entryButton(entry));
+  for (const entry of toolEntries) {
+    const button = entryButton(entry);
+    button.title = entry.name;
+    button.setAttribute('aria-label', entry.name);
+    toolsBox.append(button);
+  }
 
   const entries = toolEntries;
   for (const entry of entries) onPress(entry.button, () => onSelectTool(entry.tool));
@@ -262,52 +277,57 @@ export function createBuildBar({
     if (lastState) updateCatalog(lastState);
   }
 
-  // Wie hoch die Leisten von unten über die Karte ragen (Bildschirmpixel).
-  // Um so viel lässt sich die Karte nach oben schieben (v0.18.0), damit nichts
+  // Wie hoch die Knöpfe unten über die Karte ragen (Bildschirmpixel). Um so
+  // viel lässt sich die Karte nach oben schieben (v0.18.0), damit nichts
   // dauerhaft verdeckt ist.
   function coverOf(el) {
     const bottom = stage.getBoundingClientRect().bottom;
     return Math.max(0, Math.round(bottom - el.getBoundingClientRect().top));
   }
-  let buildCover = 0;
-  function measure() {
-    const wasHidden = buildBar.hidden;
-    if (wasHidden) {
-      buildBar.style.visibility = 'hidden';
-      buildBar.hidden = false;
-    }
-    buildCover = coverOf(buildBar);
-    if (wasHidden) {
-      buildBar.hidden = true;
-      buildBar.style.visibility = '';
-    }
-  }
-  measure();
 
   let currentMode = 'normal';
-  // Meldungen erscheinen über der gerade sichtbaren Leiste (CSS-Variable).
+  // Meldungen erscheinen über den Knöpfen unten bzw. über dem Schild des
+  // Werkzeugs (CSS-Variablen).
   function placeOverlays() {
-    let cover = coverOf(bottomBar);
-    if (currentMode === 'menu') cover = buildCover;
-    else if (TOOL_MODES.includes(currentMode)) cover = coverOf(toolBar);
+    const row = coverOf(bottomBar);
+    stage.style.setProperty('--bottom-row', `${row}px`);
+    const cover = toolText.hidden ? row : coverOf(toolText);
     stage.style.setProperty('--bottom-ui', `${cover}px`);
   }
 
+  // v0.67.0: Wischen über die Karte – die Knöpfe unten verschwinden und kommen
+  // erst wieder, wenn die Karte stillsteht (Tobias: „erst wenn man quasi
+  // wieder still steht halb durchsichtig erscheinen“).
+  let settleTimer = null;
+  function setSwiping(on) {
+    clearTimeout(settleTimer);
+    if (on) {
+      if (currentMode === 'normal') stage.classList.add('swiping');
+      return;
+    }
+    settleTimer = setTimeout(() => stage.classList.remove('swiping'), SWIPE_SETTLE_MS);
+  }
+
   return {
-    // mode: normal | menu | place | belt | erase | area | areaMove | areaCopy
+    // mode: normal | place | belt | erase | area | areaMove | areaCopy
     // v0.41.0: cancelLabel – beim Kopieren heißt „Abbrechen“ „✕ Fertig“
     setMode(mode, { text = '', confirmLabel = '✓ Fertig', cancelLabel = '✕ Abbrechen' } = {}) {
       currentMode = mode;
       stage.dataset.mode = mode;
-      bottomBar.hidden = mode !== 'normal';
-      // v0.10.2: Warenbilder bei jedem Öffnen neu zeichnen – der Browser darf
-      // sie wegwerfen, wenn die App im Hintergrund war.
-      if (mode === 'menu' && buildBar.hidden) redrawItemIcons(buildBar);
-      buildBar.hidden = mode !== 'menu';
-      if (mode === 'menu') buildCover = coverOf(buildBar);
-      toolBar.hidden = !TOOL_MODES.includes(mode);
+      if (mode !== 'normal') {
+        clearTimeout(settleTimer);
+        stage.classList.remove('swiping');
+      }
+      const tool = TOOL_MODES.includes(mode);
+      const moving = PREVIEW_MODES.includes(mode);
+      shopButton.hidden = tool;
+      buildButton.hidden = tool;
+      quickBar.hidden = moving;
+      for (const entry of entries) entry.button.classList.toggle('active', entry.tool === ACTIVE_TOOL[mode]);
+      toolBar.hidden = !(moving || mode === 'area');
+      toolConfirm.hidden = !tool;
       toolText.textContent = text;
-      const moving = mode === 'place' || mode === 'areaMove' || mode === 'areaCopy';
+      toolText.hidden = !tool || !text;
       toolRotate.hidden = !moving;
       toolCancel.hidden = !moving;
       toolCancel.textContent = cancelLabel;
@@ -323,6 +343,8 @@ export function createBuildBar({
     },
     setText(text) {
       toolText.textContent = text;
+      toolText.hidden = !TOOL_MODES.includes(currentMode) || !text;
+      placeOverlays();
     },
     // Bereich (v0.11.0): Verschieben und Abreißen erst, wenn etwas markiert ist.
     setAreaEnabled(enabled) {
@@ -332,13 +354,18 @@ export function createBuildBar({
     },
     // Neu messen, wenn sich die Bildschirmgröße ändert.
     resize() {
-      measure();
       placeOverlays();
     },
     // Platz, den die Karte unten zusätzlich bekommt (Bildschirmpixel), mit
-    // etwas Luft, damit der Rand des Grundstücks nicht an der Leiste klebt.
+    // etwas Luft, damit der Rand des Grundstücks nicht an den Knöpfen klebt.
     bottomCover() {
-      return buildCover + 8;
+      return coverOf(bottomBar) + 8;
+    },
+    setSwiping,
+    // v0.10.2: Warenbilder neu zeichnen (der Browser darf sie wegwerfen, wenn
+    // die App im Hintergrund war) – jetzt beim Öffnen des Katalogs
+    redrawIcons() {
+      redrawItemIcons(quickBar);
     },
     // v0.61.0: der Bereich, den der Katalog zeigt (gemerkt)
     activeTab() {

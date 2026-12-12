@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.66.3 – Entwurf „Bauen und Menü“ (nur Doku) |
+| **Aktuelle Version** | v0.67.0 – Bauen und Menü |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias' OK** für v0.67.0 „Bauen und Menü“ (`PLAENE.md`, oben): „🔨 Bauen“ öffnet sofort den Katalog, Schnellleiste mit 5 Bildknöpfen immer da, beim Bauen nur ein schmaler Streifen; ☰ öffnet ein Fenster in der Mitte mit Musik, Geräuschen, Vollbild, Spielstand, Mitwirkende. Drei kleine Fragen dort. Danach Level 21 „Ton“. |
+| **Nächster Schritt** | **Tobias probiert** Bauen und Menü auf dem Tablet (ein Antippen auf „🔨 Bauen“, Schnellleiste, Wischen, Menü in der Mitte mit Vollbild-Schalter). Danach **Level 21 „Ton“** (Tongrube, Töpferei; Ziegel, Schmelztiegel, Salbentöpfchen): erst Entwurf, dann Tobias' OK. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -25,7 +25,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0), Klang und Musik (v0.66.0).
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.54.0 (Belastungstest, Level 14, Kenney-Oberfläche, Ladebildschirm, Schriftrolle, Einführung, Feinschliff, ein Spiel ohne 2D-Welt). **Jetzt:** Level 15–20 im Spiel (v0.55.0–v0.60.0, v0.63.0), Browser-Test parallel (v0.56.2), Baumenü mit Katalog (v0.61.0, v0.62.0; seit v0.67.0 mit einem Antippen und Schnellleiste), Lager bis 3.000 (v0.62.0), mehr Fläche ab Level 20 (v0.64.0), Techbaum des Magiers „✨ Zauberturm“ (v0.65.0), Klang und Musik (v0.66.0).
 1. **Nach Level 20** (Chat 36, `PLAENE.md`): Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Level 21 mit Ton (A); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -58,12 +58,12 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.67.0 – Bauen und Menü (12.12.2026)
+
+- **Tobias (Chat 37):** Bauen „nicht mehr so viel spaß“ (zwei Klicks); Menü „in der mitte“; Schnellleiste „beim wischen verschwinden … halb durchsichtig“; nach dem Bauen „die freie ansicht“.
+- **Umgesetzt:** „🔨 Bauen“ öffnet sofort den Katalog; Schnellleiste mit 5 Bildknöpfen unten rechts; beim Bauen nur Schild und Knöpfe des Werkzeugs; Hinweis unten weg; ☰ als Fenster in der Mitte mit Musik, Geräuschen, Vollbild-Schalter, Spielstand. **Offen:** Tobias' Eindruck; danach Level 21.
+
 ### v0.66.3 – Entwurf „Bauen und Menü“ (12.12.2026, nur Doku)
 
 - **Tobias (Chat 37):** Lautstärke bleibt („mir die aktuellen Einstellungen auch reichen“); Bauen „nicht mehr so viel spaß“ – nicht „2x klicken“, Schnellleiste „smoother“; das Menü „in der mitte“, Vollbild im Fenster.
 - **Claude:** Entwurf v0.67.0 in `PLAENE.md` (Katalog mit einem Antippen, Schnellleiste, Menü-Fenster). **Offen:** Tobias' OK, drei Fragen; danach Level 21.
-
-### v0.66.2 – Welt erst einmal nicht, Übersicht (12.12.2026, nur Doku)
-
-- **Tobias (Chat 37):** Fluss, Vögel, Wind, Feuer „erstmal nicht so wichtig“; „Den Boden finde ich gut“; das Drumherum später mit den Gebäuden; „diese Grundstimmung reicht mir schon erstmal fürs weitere Spielen“.
-- **Claude:** Übersicht der nächsten Schritte in `PLAENE.md`, Welt in `AUSBLICK.md` gemerkt. **Offen:** Tobias' Wahl, OK für die Lautstärke.

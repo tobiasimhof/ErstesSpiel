@@ -23,7 +23,7 @@
 //           „when“ immer. Die Oberfläche (src/ui/tutorial.js) prüft „when“:
 //             'info:<Gebäude>'   Infofenster dieses Gebäudes offen
 //             'place:<Gebäude>'  dieses Gebäude wird gerade verschoben
-//             'mode:<Modus>'     Bauleiste ('menu') oder Werkzeug ('belt', …)
+//             'mode:<Modus>'     Werkzeug ('belt', …)
 //             'tool'             irgendein Werkzeug (Leiste unten mit „✓ Fertig“)
 //             'shop:<Reiter>'    Laden mit diesem Reiter offen; 'shop' irgendeiner
 //             'picker', 'amount' Laden: Ware für die Theke bzw. Menge wählen
@@ -94,7 +94,6 @@ export const TUTORIAL = [
         target: 'port:holzfaeller:out',
         text: 'Zieh mit dem Finger von hier – am orangen Pfeil des Holzfällerlagers – bis zum blauen Pfeil des Portals. Danach „✓ Fertig“.',
       },
-      { when: 'mode:menu', target: 'tool:belt', text: `Tippe auf „Förderband“. Ein Feld kostet ${BELT_BLOCKS} Holzblock.` },
       { when: 'tool', target: '#tool-cancel', text: 'Brich das hier mit „✕ Abbrechen“ ab.' },
       { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
       {
@@ -102,7 +101,11 @@ export const TUTORIAL = [
         target: 'building:versandportal',
         text: `Gleich kommen die ersten ${BLOCKS} im Portal an. Kommt nichts an? Das Band muss am blauen Pfeil des Portals enden.`,
       },
-      { target: '#btn-build', text: `Jetzt verbindest du beide mit einem Förderband: Tippe auf „🔨 Bauen“. Es bringt die ${BLOCKS} zum Portal.` },
+      // v0.67.0: Das Förderband steht in der Schnellleiste unten rechts – ein Antippen genügt
+      {
+        target: 'tool:belt',
+        text: `Jetzt verbindest du beide mit einem Förderband: Tippe unten rechts auf ➡️ „Förderband“. Es bringt die ${BLOCKS} zum Portal, ein Feld kostet ${BELT_BLOCKS} Holzblock.`,
+      },
     ],
   },
   {
@@ -111,7 +114,6 @@ export const TUTORIAL = [
     hints: [
       { when: 'shop', target: 'tab:lager', text: 'Tippe auf „📦 Lager“.' },
       { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
-      { when: 'mode:menu', target: '#build-close', text: 'Schließ die Bauleiste mit ✕ und öffne dann den Laden.' },
       { when: 'tool', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“ und öffne dann den Laden.' },
       { target: '#btn-shop', text: `Die ersten ${BLOCKS} sind da! Alles, was ins Versandportal läuft, landet in deinem Laden-Lager. Öffne den Laden.` },
     ],
@@ -126,7 +128,6 @@ export const TUTORIAL = [
       { when: 'shop:theken', target: 'counter:ware', text: 'Tippe bei einer leeren Theke auf „➕ Ware wählen“.' },
       { when: 'shop', target: 'tab:theken', text: `Hier im Lager liegen deine ${BLOCKS}. Verkaufen kannst du sie an einer Theke: Tippe auf „🛒 Theken“.` },
       { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
-      { when: 'mode:menu', target: '#build-close', text: 'Schließ die Bauleiste mit ✕ und öffne dann den Laden.' },
       { when: 'tool', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“ und öffne dann den Laden.' },
       { target: '#btn-shop', text: `Öffne den Laden und leg ${BLOCKS} auf eine Theke – dort kaufen die Kunden.` },
     ],
@@ -138,7 +139,6 @@ export const TUTORIAL = [
       { when: 'shop:haendler', target: 'buy:holzstamm', text: `Kauf einen ${LOG}. Er kommt ins Laden-Lager – von dort legst du ihn ins Holzfällerlager.` },
       { when: 'shop', target: 'tab:haendler', text: 'Dein erstes Gold! Neue Rohstoffe kaufst du beim Händler: Tippe auf „🧺 Händler“.' },
       { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
-      { when: 'mode:menu', target: '#build-close', text: 'Schließ die Bauleiste mit ✕ und öffne dann den Laden.' },
       { when: 'tool', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“ und öffne dann den Laden.' },
       { target: '#btn-shop', text: 'Dein erstes Gold! Neue Rohstoffe kaufst du beim Händler im Laden. Öffne den Laden.' },
     ],
@@ -148,7 +148,6 @@ export const TUTORIAL = [
     done: 'level',
     hints: [
       { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕. Oben bei „Laden-Level“ warten die Aufträge der Bewohner.' },
-      { when: 'mode:menu', target: '#build-close', text: 'Schließ die Bauleiste mit ✕.' },
       { when: 'tool', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“.' },
       { target: '#btn-level', text: 'Zum Schluss: Tippe oben auf „Laden-Level“. Dort warten die Aufträge der Bewohner.' },
     ],

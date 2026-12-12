@@ -142,7 +142,8 @@ async function runTutorial(browser, baseUrl, device) {
   const ghost = await game(page, () => window.__game.ui.ghost);
   check(ghost && ghost.x === hf.x + 5 && ghost.y === hf.y && ghost.valid, `Antippen setzt die Vorschau 2 Felder Platz neben das Holzfällerlager (${ghost?.x}, ${ghost?.y})`);
   await tapRing();
-  l = await expectHint('#btn-build', 'Schritt 4');
+  // v0.67.0: Hilde zeigt gleich auf das Förderband in der Schnellleiste
+  l = await expectHint('tool:belt', 'Schritt 4');
   const portal = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'versandportal'));
   check(portal.x === hf.x + 5 && l.step === 'Schritt 4 von 8', `„✓ Hierhin“ → Portal verschoben, Schritt 4`);
 
@@ -155,9 +156,8 @@ async function runTutorial(browser, baseUrl, device) {
   check(!again.letter && again.tutorial?.id === 'band', `Neu laden: kein Brief, Hilde macht bei Schritt 4 weiter (${again.tutorial?.id})`);
 
   // 4 Förderband
-  await expectHint('#btn-build', 'Schritt 4 nach dem Neuladen');
-  await tapRing();
-  await expectHint('tool:belt', 'Schritt 4, Bauleiste offen');
+  l = await expectHint('tool:belt', 'Schritt 4 nach dem Neuladen');
+  check(l.text.includes('unten rechts') && l.text.includes('Förderband'), `Hilde: „Tippe unten rechts auf ➡️ Förderband“ (${l.text})`);
   await shot('4-bauleiste');
   await tapRing();
   l = await expectHint('port:holzfaeller:out', 'Schritt 4, Band ziehen');
@@ -177,8 +177,6 @@ async function runTutorial(browser, baseUrl, device) {
 
   // 5 Laden-Lager
   await expectHint('#tool-confirm', 'Schritt 5, noch im Bandmodus');
-  await tapRing();
-  await expectHint('#build-close', 'Schritt 5, Bauleiste noch offen');
   await tapRing();
   l = await expectHint('#btn-shop', 'Schritt 5');
   check(l.text.includes('Laden-Lager'), 'Die ersten Holzblöcke sind da → Hilde erklärt das Laden-Lager');

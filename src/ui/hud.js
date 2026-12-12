@@ -2,15 +2,19 @@
 // v0.53.0: aufgeräumt – Bilder pro Sekunde nur im Testmodus, Vollbild und
 // Versionsnummer im Menü (Tobias, Chat 31: „Dann können oben gerne die
 // Buttons weg, die du vorgeschlagen hast“).
+// v0.67.0 (Tobias, Chat 37): Das Menü ☰ ist ein Fenster in der Mitte – „das
+// Main Menu quasi ebenfalls in der mitte … statt dass es am rand wie ein
+// fenster aufgeht“: links Einstellungen (Musik, Geräusche, Vollbild als
+// Schalter), rechts Spielstand, unten Mitwirkende, Testmodus, Version.
 
 import { canLevelUp } from '../core/levels.js';
 import { isMagicOpen } from '../core/magic.js';
 import { canDeliver, levelQuests, questsDone } from '../core/quests.js';
-import { onPress } from './press.js';
+import { onBackdropPress, onPress } from './press.js';
 
 const numberFormat = new Intl.NumberFormat('de-DE');
 
-export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, onLevel, onMagic, onSaveFile, onLoadFile, onStressTest, onAudio, onCredits, stressTest = false }) {
+export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, onLevel, onMagic, onSaveFile, onLoadFile, onStressTest, onMenuOpen, onCredits, stressTest = false }) {
   const gold = document.getElementById('hud-gold');
   const goldGain = document.getElementById('hud-gold-gain');
   const testPackButton = document.getElementById('menu-test-pack');
@@ -22,7 +26,6 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
   const xpFill = document.getElementById('hud-xp-fill');
   const menuButton = document.getElementById('btn-menu');
   const menu = document.getElementById('menu');
-  const hint = document.getElementById('hint');
   const speedBadge = document.getElementById('hud-speed');
   const fpsBadge = document.getElementById('hud-fps');
   const testModeButton = document.getElementById('menu-test-mode');
@@ -33,22 +36,24 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
   function closeMenu() {
     menu.hidden = true;
   }
+  function openMenu() {
+    onMenuOpen?.();
+    fullscreenLabel();
+    menu.hidden = false;
+  }
   // Laden-Level antippen öffnet das Level-Fenster (v0.9.0)
   onPress(levelButton, () => {
     closeMenu();
     onLevel();
   });
-  onPress(menuButton, () => {
-    menu.hidden = !menu.hidden;
-  });
+  onPress(menuButton, () => (menu.hidden ? openMenu() : closeMenu()));
+  onPress(document.getElementById('menu-close'), closeMenu);
+  onBackdropPress(menu, closeMenu); // daneben tippen schließt
   // v0.65.0: Knopf „✨“ öffnet den Zauberturm (ab Level 20)
   const magicButton = document.getElementById('btn-magic');
   onPress(magicButton, () => {
     closeMenu();
     onMagic?.();
-  });
-  document.addEventListener('pointerdown', (event) => {
-    if (!menu.hidden && !menu.contains(event.target) && event.target !== menuButton) closeMenu();
   });
   onPress(testModeButton, () => {
     closeMenu();
@@ -68,12 +73,6 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
   onPress(document.getElementById('stress-exit'), () => {
     location.href = 'index.html';
   });
-  // v0.48.0: Klänge an/aus und Lautstärke (Tobias: „dass wir auch einen
-  // Menüpunkt mit Audio haben, um das ganze zu steuern“)
-  onPress(document.getElementById('menu-audio'), () => {
-    closeMenu();
-    onAudio?.();
-  });
   // v0.22.0: Spielstand als Datei sichern und laden
   onPress(document.getElementById('menu-save-file'), () => {
     closeMenu();
@@ -92,17 +91,20 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
     closeMenu();
     onCredits?.();
   });
-  // Vollbild (Android/PC), seit v0.53.0 im Menü. Ohne Vollbild-Funktion wird
-  // der Knopf ausgeblendet.
+  // Vollbild (Android/PC), seit v0.53.0 im Menü, seit v0.67.0 als Schalter im
+  // Fenster (Tobias: „dann geht das fenster auf und ich kann im fenster dann auf
+  // vollbild stellen“) – das Fenster bleibt dabei offen. Ohne Vollbild-Funktion
+  // (z. B. iPhone) wird der Schalter ausgeblendet.
   const fullscreenButton = document.getElementById('menu-fullscreen');
+  function fullscreenLabel() {
+    const on = Boolean(document.fullscreenElement);
+    fullscreenButton.textContent = `⛶ Vollbild: ${on ? 'an' : 'aus'}`;
+    fullscreenButton.classList.toggle('primary', on);
+  }
   if (document.fullscreenEnabled) {
-    const label = () => {
-      fullscreenButton.textContent = document.fullscreenElement ? '⛶ Vollbild beenden' : '⛶ Vollbild';
-    };
-    label();
-    document.addEventListener('fullscreenchange', label);
+    fullscreenLabel();
+    document.addEventListener('fullscreenchange', fullscreenLabel);
     onPress(fullscreenButton, async () => {
-      closeMenu();
       try {
         if (document.fullscreenElement) {
           await document.exitFullscreen();
@@ -113,6 +115,7 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
       } catch {
         // Vollbild wurde vom Browser abgelehnt – das Spiel läuft trotzdem weiter.
       }
+      fullscreenLabel(); // gleich zeigen, nicht erst beim nächsten Bild
     });
   } else {
     fullscreenButton.hidden = true;
@@ -144,9 +147,6 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
       }
       lastSaleId = id;
     },
-    hideHint() {
-      hint.classList.add('hidden');
-    },
     setTestMode(on, factor) {
       testModeButton.textContent = `⏩ Testmodus: ${on ? 'an' : 'aus'} (Zeit ×${factor})`;
       speedBadge.textContent = `⏩ ×${factor}`;
@@ -160,5 +160,6 @@ export function createHud({ version, onNewGame, onToggleTestMode, onTestPack, on
       fpsBadge.textContent = `🎞️ ${Math.round(fps)} Bilder/s`;
     },
     closeMenu,
+    isMenuOpen: () => !menu.hidden,
   };
 }

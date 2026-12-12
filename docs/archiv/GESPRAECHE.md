@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte, Bauen und Menü (v0.66.0 bis v0.66.3)
+### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte, Bauen und Menü (v0.66.0 bis v0.67.0)
 
 **Tobias:** „Bring dich auf den aktuellen Stand“
 
@@ -25,6 +25,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Okay, danke. Den ton können wir uns merken, weil mir die aktuellen Einstellungen auch reichen. Ich hatte noch 2 neue Punkte bevor ich mit Level 21 weitermachen will. Als erstes das UI: Ich hab bemerkt, dass mir das bauen nicht mehr so viel spaß macht, weil das menu etwas umständlich ist und ich nicht 2x klicken will, um ins baumenu zu kommen. Der nächste Punkte ist das "Main Menu" ich würde gerne alles in Spiel integrieren, sodass wir alle Buttons etc im Spiel haben und ich möchte das Main Menu quasi ebenfalls in der mitte haben, statt dass es am rand wie ein fenster aufgeht. Ich dachte diese beiden Schritte könnten man zusammen machen weil es das UI betrifft. Ich würde gerne das Baumenü und die "schnellbauleiste", also Förderbänder, portale etc irgendwie smoother machen, dass ich jederzeit förderbänder bauen kann, aber die ansicht auch nicht stört, wenn ich gerade am herum swipen bin um alles zu kontrollieren und ich möchte einmal auf bauen drücken und dann direkt das menü offen haben. Genauso wenn ich in den Vollbild wechsle will ich dass ich den Button im Spiel drücke und dann geht das fenster auf und ich kann im fenster dann auf vollbild stellen. Mach mir erst einen logischen Vorschlag wie wir das ganze umsetzen könnten“
 
 **Claude:** Entwurf v0.67.0 „Bauen und Menü“ in `PLAENE.md`: (A) „🔨 Bauen“ öffnet sofort den Katalog; eine Schnellleiste mit fünf kleinen Bildknöpfen (Förderband, Lagerhaus, Portal, Verschieben, Abreißen) unten rechts ist immer da; beim Bauen nur ein schmaler Streifen mit kurzem Schild und „✓ Fertig“; beim Wischen werden die Knöpfe halb durchsichtig; der Hinweis unten fällt weg. (B) ☰ öffnet ein Fenster in der Mitte: links Musik, Geräusche und Vollbild-Schalter, rechts Spielstand, unten Mitwirkende, Testmodus, Version. Drei Fragen (Lage der Schnellleiste, halb durchsichtig, nach dem Bauen). Festgehalten als v0.66.3 (nur Doku).
+
+**Tobias:** „Finde A besser. bauen unten rechts finde ich gut. Ich finde sie sollten beim wischen verschwinden und erst wenn man quasi wieder still steht halb durchsichtig erscheinen und wenn man auf eins drauf klickt, dann wieder richtig sichtbar, wenn man gerade ein gebäude gebaut hat, dann bleibt erstmal die freie ansich, damit man das direkt verbinden kann. Man kann ja über das kopieren werkzeug allein schon viel bauen, ja setz es so um und stell es live“
+
+**Claude:** v0.67.0 umgesetzt: „🔨 Bauen“ öffnet sofort den Katalog; die Schnellleiste steht unten rechts, verschwindet beim Wischen und kommt in Ruhe halb durchsichtig wieder, mit einem Werkzeug in der Hand ganz; nach dem Bauen die freie Ansicht; ☰ als Fenster in der Mitte mit Musik, Geräuschen, Vollbild-Schalter, Spielstand, Mitwirkende und Testmodus. Geprüft und live gestellt.
 
 ### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 
