@@ -4,6 +4,20 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.67.1 – Rückmeldung zu Bauen und Menü, Ausblick Ton (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Rückmeldung zu v0.67.0 festhalten und den neuen Chat vorbereiten. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Was braucht der neue Chat? → `STAND.md` nennt den Einstieg: Level 21 „Ton“, zuerst nachfragen, was Tobias mit „grundlegend die ganze Produktion erneuern“ meint; Ausgangspunkt Idee A (v0.65.1) und die Inhalte-Dateien; Spielstand und Tobias' Fabrik müssen erhalten bleiben.
+
+**Gemacht:**
+- `STAND.md`, `AUSBLICK.md`, `PLAENE.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.67.1.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.67.0 – Bauen und Menü (12.12.2026)
 
 **Vorgenommen:**
