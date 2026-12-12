@@ -154,9 +154,9 @@ test('Aufstieg auf Level 20: 27.500 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 62, height: 54 });
   state.gold = 100000;
   state.quest.index = levelQuests(20).length;
-  // v0.68.0: Level 21 „Die Töpferei“ – ohne neue Fläche (tests/toepferei.test.js)
+  // v0.68.0: Level 21 „Die Töpferei“, seit v0.69.0 mit mehr Fläche (tests/toepferei.test.js)
   assert.equal(levelUpBlocker(state), null);
-  assert.deepEqual(levelUp(state), { level: 21, gift: {}, cost: 30000, moreLand: false });
+  assert.deepEqual(levelUp(state), { level: 21, gift: {}, cost: 30000, moreLand: true });
 });
 
 // ---------- Mehr Fläche ab Level 20 (v0.64.0) ----------
@@ -166,7 +166,7 @@ test('Aufstieg auf Level 20: 27.500 Gold, die Welt rückt an jeder Seite 4 Felde
 // passen so“.
 
 test('Mehr Fläche ab Level 20: je Seite ein 5. Streifen für 25.000 Gold (Reihe 2.000 → 10.000 → 25.000)', () => {
-  assert.deepEqual(LAND_MORE.at(-1), { level: 20, strips: 1, price: 25000 });
+  assert.deepEqual(LAND_MORE.find((m) => m.level === 20), { level: 20, strips: 1, price: 25000 });
   assert.deepEqual([15, 19, 20].map(stripsPerSide), [4, 4, 5]);
   assert.deepEqual([2, 3, 4].map(stripPrice), [2000, 10000, 25000]);
   assert.deepEqual(worldForLevel(20), { x: -12, y: -15, width: 62, height: 54 });

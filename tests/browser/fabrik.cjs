@@ -3550,8 +3550,9 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
       l20done.includes('Elixierküche: Räucherwerk') &&
       l20done.includes('Ofen: Ziegel aus Tonerde') &&
       l20done.includes('Tonerde beim Händler') &&
+      l20done.includes('Mehr Fläche: jede Seite noch einmal erweitern (je 50.000 Gold)') &&
       !l20done.includes('🎁'),
-    `Level 20 erledigt; Level 21 kündigt Lehmgrube, Töpferei, Räucherwerk, Ziegel und Tonerde an, ohne Geschenk („${l20done.slice(0, 300)}“)`,
+    `Level 20 erledigt; Level 21 kündigt Lehmgrube, Töpferei, Räucherwerk, Ziegel, Tonerde und mehr Fläche an, ohne Geschenk („${l20done.slice(0, 300)}“)`,
   );
   await game(page, () => (window.__game.state.gold += 30000));
   await sleep(450);
@@ -3564,9 +3565,20 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     lvl21Text.includes('Level 21 erreicht!') && lvl21Text.includes('Die Töpferei') && lvl21Text.includes('800 Ziegel') && lvl21Text.includes('0 von 4'),
     'Level 21: Hilde möchte 800 Ziegel, Aufträge 0 von 4',
   );
-  check(letter21.includes('Laden-Level 21!') && letter21.includes('Töpferei') && letter21.includes('Frieda') && !letter21.includes('Mehr Fläche'), `Schriftrolle: Töpferei und Frieda, keine neue Fläche (${letter21.slice(0, 200)})`);
+  check(letter21.includes('Laden-Level 21!') && letter21.includes('Töpferei') && letter21.includes('Frieda'), `Schriftrolle: Töpferei und Frieda (${letter21.slice(0, 200)})`);
+  // v0.69.0: Level 21 bringt mehr Fläche (Tobias, Chat 40) – die Welt wächst auf
+  // 70 × 62, die Kamera zeigt die ganze Welt (auf dem Tablet ganz)
   const lvl21World = await game(page, () => ({ ...window.__game.state.world }));
-  check(lvl21World.width === 62 && lvl21World.height === 54, `Level 21: die Welt bleibt 62 × 54 (${lvl21World.width} × ${lvl21World.height})`);
+  check(
+    letter21.includes('Mehr Fläche') && lvl21World.width === 70 && lvl21World.height === 62,
+    `Aufstieg auf Level 21: mehr Fläche, die Welt wächst auf 70 × 62 (${lvl21World.width} × ${lvl21World.height})`,
+  );
+  await sleep(300);
+  const fit21 = await fitsWorld();
+  check(
+    fit21.ok || device.viewport.width < 1000,
+    `Nach dem Aufstieg auf Level 21: ganze Welt ${fit21.ok ? 'im Bild' : 'fast im Bild (Handy)'} (Abstand ${fit21.distance}, Ecken ${fit21.box} auf ${fit21.view})`,
+  );
   await shot('31g-level-21');
   await page.tap('#modal-close');
   await sleep(120);

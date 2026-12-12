@@ -194,7 +194,7 @@ test('Aufstieg auf Level 2: erst alle Aufträge, dann kostet er Gold; dafür gib
   assert.equal(levelUpBlocker(state), 'quests');
 });
 
-test('Level 4 bis 6: Eisenerz als Geschenk (keine Theke mehr, v0.24.0); Level 7 und 8 mit Samen, Level 9 mit Holzstamm, Level 10 mit Schafgarbensamen und mehr Fläche, Level 11 ohne Geschenk für 5.000 Gold, Level 12 für 7.500, Level 13 für 10.000, Level 14 für 12.500, Level 15 für 15.000 mit mehr Fläche, Level 16 für 17.500, Level 17 für 20.000, Level 18 für 22.500, Level 19 für 25.000, Level 20 für 27.500 mit mehr Fläche, Level 21 für 30.000; danach ist Schluss', () => {
+test('Level 4 bis 6: Eisenerz als Geschenk (keine Theke mehr, v0.24.0); Level 7 und 8 mit Samen, Level 9 mit Holzstamm, Level 10 mit Schafgarbensamen und mehr Fläche, Level 11 ohne Geschenk für 5.000 Gold, Level 12 für 7.500, Level 13 für 10.000, Level 14 für 12.500, Level 15 für 15.000 mit mehr Fläche, Level 16 für 17.500, Level 17 für 20.000, Level 18 für 22.500, Level 19 für 25.000, Level 20 für 27.500 mit mehr Fläche, Level 21 für 30.000 mit mehr Fläche; danach ist Schluss', () => {
   const state = createNewGame(3);
   state.shopLevel = 3;
   state.gold = 260000; // v0.59.0/v0.60.0/v0.63.0/v0.68.0: mehr Startgold, damit es bis zum höchsten Level reicht
@@ -237,8 +237,9 @@ test('Level 4 bis 6: Eisenerz als Geschenk (keine Theke mehr, v0.24.0); Level 7 
     // v0.63.0: Level 20 „Der Zauberturm“ – Aufstieg 27.500 Gold (Tobias, Chat 34)
     // v0.64.0: mit mehr Fläche (Tobias, Chat 35)
     { level: 20, gift: {}, cost: 27500, moreLand: true },
-    // v0.68.0: Level 21 „Die Töpferei“ – Aufstieg 30.000 Gold (Entwurf v0.67.2), keine neue Fläche
-    { level: 21, gift: {}, cost: 30000, moreLand: false },
+    // v0.68.0: Level 21 „Die Töpferei“ – Aufstieg 30.000 Gold (Entwurf v0.67.2);
+    // v0.69.0: mit mehr Fläche (Tobias, Chat 40)
+    { level: 21, gift: {}, cost: 30000, moreLand: true },
   ]);
   assert.equal(state.gold, 260000 - 3500 - 1670 - 2000 - 5000 - 7500 - 10000 - 12500 - 15000 - 17500 - 20000 - 22500 - 25000 - 27500 - 30000);
   assert.equal(state.counters.length, 2, 'Theken gibt es nur noch für Gold');

@@ -61,7 +61,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.69.0 „Mehr Fläche“ (Chat 40, v0.68.1)
+### Entwurf v0.69.0 „Mehr Fläche“ (Chat 40, v0.68.1; angenommen – umgesetzt in v0.69.0, siehe unten)
 
 **Tobias (Chat 40):** „Lies dir den aktuellen stand durch. Wir haben level 21 jetzt abgeschlossen“ – Claude versteht: Level 21 ist fertig programmiert und live (v0.68.0, Pages-Lauf erfolgreich wenige Minuten vor dem Chat); gespielt wird es jetzt.
 
@@ -80,6 +80,18 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 1. 50.000 Gold je Streifen – passt der Preis?
 2. Ab Level 21 (gleich nach dem Aufstieg nutzbar, Claudes Empfehlung) oder erst ab Level 22 als Belohnung für den Stahl?
 3. Name für die Messerschmiede: **Klingenschmiede** (Claudes Empfehlung – die Klinge ist ihr Grundteil, daraus Messer, Schere, Hobel), Stahlschmiede (klingt fast wie die alte Schmiede) oder Schleiferei?
+
+**Tobias' Antworten (Chat 40):** „1+2. Ja, ich finde jetzt könnte bis Level 25 bei jeder neuen Stufe nochmal Platz dazu gekommen, damit wir ein Ventil für viel Gold haben. 50.000 passen. Ich fand eher was in richtung stahlschmiede oder schleiferei besser. Ja, kannst du gerne umsetzen“
+
+**Damit gilt:**
+- 6. Streifen je Seite **ab Level 21** für **50.000 Gold** – wie im Entwurf.
+- **Bis Level 25 bringt jedes neue Level einen weiteren Streifen** je Seite („Ventil für viel Gold“). Die Zeilen kommen mit dem jeweiligen Level dazu, der Preis wird bei der Planung jedes Levels festgelegt (Tobias: „50.000 passen“ – ob alle gleich viel kosten oder steigen, ist offen). Die Welt wüchse bis Level 25 auf 102 × 94 Felder, mehr als doppelt so viel wie 70 × 62 – dafür muss die 3D-Ansicht vorher schneller werden (Belastungstest auf dem Tablet ablesen; Hebel: Häuser gleicher Art zusammenfügen, von weitem ohne Schatten).
+- **Name:** nicht Klingenschmiede, sondern **Stahlschmiede oder Schleiferei** – entschieden beim Entwurf von Level 22.
+
+**Umgesetzt in v0.69.0** (wie geplant):
+- `LAND_MORE` bekommt die Zeile Level 21 / 1 Streifen / 50.000 Gold; die Welt wächst beim Aufstieg (`moreLand`, Zeile „🗺️ Mehr Fläche“ in Hildes Brief, „🗺️ Mehr Fläche … je 50.000 Gold“ im Level-Fenster) und beim Laden (`fitWorldToLevel`, Schriftrolle „Neuigkeiten – Mehr Fläche … je 50.000 Gold“ für wer schon auf Level 21 ist). Spielstand-Format bleibt.
+- Kamera höchstens Abstand 130 statt 120, Nebel 170–370 statt 155–340.
+- Belastungstest auf Level 21: 70 × 62, 126 Straßen, 378 Gebäude, 756 Bänder; gemessen siehe `VERSIONEN.md`.
 
 ### v0.68.0 Level 21 „Die Töpferei“ – umgesetzt (Chat 39)
 
