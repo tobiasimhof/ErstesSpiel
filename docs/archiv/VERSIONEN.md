@@ -4,6 +4,20 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.66.2 – Welt erst einmal nicht, Übersicht der nächsten Schritte (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antwort zum Entwurf „Welt“ festhalten und seine Frage beantworten, was als Nächstes auf dem Plan steht. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Was steht noch an? → Aus `STAND.md`, `PLAENE.md` (Durchsicht, Pakete 3–7) und `AUSBLICK.md` (Level 21 „Ton“, Tagesauftrag, Zauber) eine Übersicht mit Empfehlung.
+
+**Gemacht:**
+- `PLAENE.md` (Antwort und Übersicht), `AUSBLICK.md` (Welt gemerkt), `STAND.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.66.2. Die Lautstärke wird damit v0.66.3.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.66.1 – Rückmeldung zum Klang, Entwurf Lautstärke und Welt (12.12.2026, nur Doku)
 
 **Vorgenommen:**

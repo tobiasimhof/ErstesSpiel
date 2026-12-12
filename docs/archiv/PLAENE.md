@@ -61,7 +61,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.66.2 „Lautstärke“ und v0.67.0 „Welt mit Atmosphäre, Teil 1“ (Chat 37, v0.66.1; wartet auf Tobias' OK)
+### Entwurf Lautstärke und v0.67.0 „Welt mit Atmosphäre, Teil 1“ (Chat 37, v0.66.1; beantwortet in v0.66.2: Welt erst einmal nicht, Übersicht am Ende)
 
 **Tobias (Chat 37):** „Alles hört sich sehr gut an. Die pausen sind auch ganz gut und nichts ist zu laut. Allerdings klingt die aktuelle einstellung sehr Laut. Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen. Dann steht beides am Anfang auf 100% bei der aktuellen lautstärke und man kann sich das noch leiser machen. Haben wir genug assets für den nächsten Schritt, wenn ja, dann lass uns weitermachen“
 
@@ -95,6 +95,28 @@ Vögel und Wind leise im Hintergrund; Feuer bei Ofen, Schmelzhütte und Kohlenme
 
 1. Der Fluss **hinten** (oben im Bild) – oder lieber vorne oder an einer Seite?
 2. Das Raster **nur beim Bauen** – oder ganz leicht immer auf dem eigenen Grundstück?
+
+#### Antwort von Tobias und Übersicht der nächsten Schritte (v0.66.2)
+
+**Tobias (Chat 37):** „Das Rauschen vom Fluss, Vögel, Wind und Feuer sind erstmal nicht so wichtig. Wir haben bisher ja schon eine gute Grundstimmung. Den Boden finde ich gut und den Fluss können wir erstmal weglassen. Das können wir uns merken, aber ist denke ich etwas zu fein gedacht. Das drumherum ist mir aktuell nicht so wichtig, weil wir das später mit den Gebäuden, wenn wir diese nochmal überarbeiten, damit die besser und individueller aussehen, machen können. Was steht denn aktuell auf dem Plan was die nächsten Schritte wären ? Ich finde diese Grundstimmung reicht mir schon erstmal fürs weitere Spielen.“
+
+**Damit:** Fluss, Flussrauschen, Vögel, Wind und Feuer kommen erst einmal nicht (gemerkt in `AUSBLICK.md`); das „Drumherum“ (Weg, Steg, Natur, Himmel) später zusammen mit der Überarbeitung der Gebäude. Der Boden (Gras statt Raster) gefällt Tobias – wann, entscheidet er mit der Übersicht. Die Lautstärke (v0.66.3, vorher als v0.66.2 geplant) wartet auf sein OK.
+
+**Übersicht – was auf dem Plan steht** (Claudes Empfehlung: 1. Lautstärke, 2. Level 21 „Ton“, danach Paket 5 oder 3 im Wechsel mit Inhalten):
+
+| | Schritt | Was sich ändert | Was Tobias beisteuert |
+|---|---|---|---|
+| klein | Lautstärke | heutige 30 % / 50 % werden die neuen 100 % | OK |
+| klein | Boden | Gras in mehreren Grüntönen, Raster nur beim Bauen | OK |
+| Inhalt | Level 21 „Ton“ | neuer Stein-Rohstoff Ton: Tongrube, Töpferei; Ziegel, Schmelztiegel (für Stahl), Salbentöpfchen (Chat 36: Idee A) | Entwurf besprechen |
+| Durchsicht 3 | Bewegung und Rückmeldung | Münzen fliegen zur Goldanzeige, Zahlen zählen hoch, Knöpfe federn, Aufstieg mit Konfetti, Gebäude ploppen mit Staubwolke | nichts |
+| Durchsicht 4 | Schrift und Symbole | eigene Schrift; Emojis durch eigene gezeichnete Symbole | Schrift aussuchen |
+| Durchsicht 5 | Übersicht auf großen Fabriken | Schilder kleiner und ruhiger, Bänder schmaler, Waren größer | nichts |
+| Durchsicht 6 | Fenster wie im Spiel | Theken mit Waren, Bewohner mit Bildnis, Hilde mit Gesicht | Bildnisse (Paket) |
+| Durchsicht 7 | Titel, Logo, Ladebildschirm | Name, Logo, App-Symbol | Titel entscheiden |
+| später | Gebäude überarbeiten | individueller, Rückseiten, dazu das Drumherum | – |
+| später | Tagesauftrag, weitere Zauber | als Ergänzung (Chat 36) | – |
+
 
 ### v0.66.0 „Klang und Musik“ – umgesetzt (Chat 37)
 
