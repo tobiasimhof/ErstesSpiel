@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.68.0 – Level 21 „Die Töpferei“ |
+| **Aktuelle Version** | v0.68.1 – Entwurf „Mehr Fläche“ (nur Doku; im Spiel: Level 21 „Die Töpferei“) |
 | **Phase** | M2 – Produktionsketten: Level 1–21 im Spiel (Level 21 mit Ton, v0.68.0); als Nächstes mehr Fläche und Level 22–23 mit Stahl |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias spielt Level 21** (Aufstieg von 20 auf 21 für 30.000 Gold, sein Spielstand bleibt). Danach Entwurf **v0.69.0 „Mehr Fläche“** (6. Streifen je Seite, vorher Belastungstest auf dem Tablet) und Level 22 mit Stahl; Name für die Messerschmiede offen (Vorschläge: Klingenschmiede, Stahlschmiede, Schleiferei). |
+| **Nächster Schritt** | **Tobias' Antworten zum Entwurf v0.69.0 „Mehr Fläche“** (`PLAENE.md`: 6. Streifen je Seite ab Level 21 für 50.000, bis 70 × 62, Belastungstest mit 378 Gebäuden), dann umsetzen; daneben spielt Tobias Level 21. Danach Level 22 mit Stahl; Name der Messerschmiede offen (Empfehlung Klingenschmiede). |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.68.1 – Entwurf „Mehr Fläche“ (12.12.2026, nur Doku)
+
+- **Tobias (Chat 40):** „Wir haben level 21 jetzt abgeschlossen“ (fertig programmiert und live).
+- **Claude:** Entwurf v0.69.0: je Seite ein 6. Streifen ab Level 21 für 50.000 (bis 70 × 62), Zoom bis 130, Belastungstest mit 378 Gebäuden. **Offen:** Preis, ab Level 21 oder 22, Name der Messerschmiede.
+
 ### v0.68.0 – Level 21 „Die Töpferei“ (12.12.2026)
 
 - **Tobias (Chat 39):** „kannst du gerne anfangen level 21 zu programmieren“; „können wir die aufträge auch gerne auf 4 lassen. der faktor von 1,4 gefällt mir“.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 38):** Stufen und Raute „passt so“; Level 21 flach, „das aufsteigen mit den aufträgen etwas drosseln“; Namen gut, nur „Messerschmiede … etwas unbeholfen“; Preise gut; Gold: „der größte Anreiz für mehr Gold ist Platz“. Frage 6 unklar.
 - **Claude:** festgehalten. **Offen:** Entwurf v0.68.0 Level 21.
-
-### v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (12.12.2026, nur Doku)
-
-- **Tobias (Chat 38):** Ton und bald Stahl sollen die Mitte breiter machen: „Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler“; Ton so teuer wie Eisen, Stahl deutlich teurer.
-- **Claude:** 62 Waren in Stufen 1–8 eingeordnet; Entwurf Level 21 „Die Töpferei“, Ausblick 22 „Die Messerschmiede“, 23 „Das Badehaus“ (`PLAENE.md`). **Offen:** 6 Fragen.

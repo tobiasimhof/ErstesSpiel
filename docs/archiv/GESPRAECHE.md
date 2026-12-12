@@ -4,6 +4,12 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 12.12.2026 – Chat 40: Stand nach Level 21, Entwurf „Mehr Fläche“ (v0.68.1)
+
+**Tobias:** „Lies dir den aktuellen stand durch. Wir haben level 21 jetzt abgeschlossen“
+
+**Claude:** Stand v0.68.0 gelesen: Level 21 „Die Töpferei“ ist live (Pages-Lauf erfolgreich, wenige Minuten vor dem Chat), Arbeitsbranch gleich `main`. Verstanden als „fertig programmiert“ – gespielt wird es jetzt. Entwurf v0.69.0 „Mehr Fläche“ in `PLAENE.md`: je Seite ein 6. Streifen ab Level 21 für 50.000 Gold (bis 70 × 62 Felder, etwa 30 % mehr), Herauszoomen bis 130, Belastungstest wächst mit (126 Straßen, 378 Gebäude, geschätzt 1.900–2.000 Zeichenaufrufe statt 1.400). 3 Fragen: Preis, ab Level 21 oder 22, Name für die Messerschmiede (Empfehlung Klingenschmiede). Festgehalten als v0.68.1 (nur Doku).
+
 ### 12.12.2026 – Chat 39: Level 21 „Die Töpferei“ (v0.68.0)
 
 **Tobias:** „Hey, bring dich auf den aktuellen Stand, wenn du alles gelesen hast, kannst du gerne anfangen level 21 zu programmieren“

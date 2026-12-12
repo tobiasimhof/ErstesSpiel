@@ -4,6 +4,17 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.68.1 – Entwurf „Mehr Fläche“ (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Stand nach Level 21 festhalten (Tobias, Chat 40: „Wir haben level 21 jetzt abgeschlossen“) und den nächsten Schritt entwerfen: v0.69.0 „Mehr Fläche“. Spiel unverändert.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf v0.69.0 mit 3 Fragen), `STAND.md`, `GESPRAECHE.md`; Version 0.68.1.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert); Pages-Lauf von v0.68.0 erfolgreich.
+
 ### v0.68.0 – Level 21 „Die Töpferei“ (12.12.2026)
 
 **Vorgenommen:**
