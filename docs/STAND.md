@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (nur Doku) |
+| **Aktuelle Version** | v0.67.3 – Antworten zum Entwurf Level 21–23 (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; Klang (v0.66.0) und Bedienung (v0.67.0) fertig; als Nächstes Level 21–23 mit Ton und Stahl |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias' Antworten zum Entwurf Level 21–23** (`PLAENE.md` oben, v0.67.2: Stufen 1–8, Raute, Töpferei, Messerschmiede, Badestube; 6 Fragen). Danach Entwurf v0.68.0 Level 21 mit allen Zahlen, dann umsetzen. Spielstand und Tobias' Fabrik (Level 20) bleiben erhalten. |
+| **Nächster Schritt** | **Entwurf v0.68.0 Level 21 „Die Töpferei“** mit allen Zahlen (`PLAENE.md` oben: Entwurf v0.67.2 und Tobias' Antworten v0.67.3): flach (Stufe 1–3), Aufstieg über die Aufträge drosseln, mehr Fläche (6. Streifen), neuer Name für die Messerschmiede, Frage 6 (Stufe in `ZAHLEN.md`) einfach erklären; dann OK und umsetzen. Spielstand und Tobias' Fabrik (Level 20) bleiben erhalten. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.67.3 – Antworten zum Entwurf Level 21–23 (12.12.2026, nur Doku)
+
+- **Tobias (Chat 38):** Stufen und Raute „passt so“; Level 21 flach, „das aufsteigen mit den aufträgen etwas drosseln“; Namen gut, nur „Messerschmiede … etwas unbeholfen“; Preise gut; Gold: „der größte Anreiz für mehr Gold ist Platz“. Frage 6 unklar.
+- **Claude:** festgehalten. **Offen:** Entwurf v0.68.0 Level 21.
+
 ### v0.67.2 – Stufen im Techbaum, Entwurf Ton und Stahl (12.12.2026, nur Doku)
 
 - **Tobias (Chat 38):** Ton und bald Stahl sollen die Mitte breiter machen: „Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler“; Ton so teuer wie Eisen, Stahl deutlich teurer.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 37):** „Ja, fühlt sich 1000x besser an“; weiter im nächsten Chat, „weil ich mit Ton nochmal grundlegend die ganze Produktion erneuern will“.
 - **Claude:** Doku für den neuen Chat; was „grundlegend erneuern“ heißt, hat Tobias in Chat 38 erklärt (v0.67.2).
-
-### v0.67.0 – Bauen und Menü (12.12.2026)
-
-- **Tobias (Chat 37):** Bauen „nicht mehr so viel spaß“ (zwei Klicks); Menü „in der mitte“; Schnellleiste „beim wischen verschwinden … halb durchsichtig“; nach dem Bauen „die freie ansicht“.
-- **Umgesetzt:** „🔨 Bauen“ öffnet sofort den Katalog; Schnellleiste mit 5 Bildknöpfen unten rechts; beim Bauen nur Schild und Knöpfe des Werkzeugs; Hinweis unten weg; ☰ als Fenster in der Mitte mit Musik, Geräuschen, Vollbild-Schalter, Spielstand. **Offen:** Tobias' Eindruck; danach Level 21.
