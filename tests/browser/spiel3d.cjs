@@ -1081,7 +1081,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   };
   // v0.64.0: Grenze 1.000 → 1.600 – die Fabrik hat jetzt 270 statt 156 Gebäude
   // (gemessen etwa 1.340 herausgezoomt und 740–820 nah; v0.40.0 kam von 6.200)
-  // v0.69.0: 378 Gebäude auf 70 × 62 – Grenze siehe STRESS_CALLS
+  // v0.69.0: 378 Gebäude auf 70 × 62 – gemessen etwa 1.750–1.780 herausgezoomt,
+  // 1.950 ganz heraus, 980–1.040 nah; Grenze 1.600 → 2.200
   const STRESS_CALLS = 2200;
   const far = await view(70);
   check(far.far && far.dots >= 250 && far.signs === 0 && far.calls < STRESS_CALLS, `Herausgezoomt: nur Statuslichter, ${far.calls} Zeichenaufrufe je Bild (${JSON.stringify(far)})`);

@@ -20,7 +20,8 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 - Tests: neu in `tests/toepferei.test.js` 4 Prüfungen (Preis-Reihe, alle vier Streifen für 200.000, Tobias' Spielstand auf Level 21 mit 62 × 54, Schriftrolle); angepasst Aufstieg auf Level 21 (mehr Fläche), Flächen-Tabelle, Belastungstest; `ZAHLEN.md` neu geschrieben. Browser-Test: Aufstieg auf Level 21 mit „Mehr Fläche … je 50.000 Gold“ und ganzer Welt im Bild, Tobias' Spielstand auf Level 21 (Schriftrolle, Kauf für 50.000), Belastungstest auf 70 × 62.
 
 **Geprüft:**
-- ERGEBNIS
+- `npm test`: 587 Prüfungen bestanden.
+- Browser-Test parallel (4 Prozessorkerne, 24,2 min): 1.629 Prüfungen bestanden (Durchspielen Tablet 620, Handy 633; 3D Tablet und Handy je 139; Einführung 98). Belastungstest: herausgezoomt etwa 1.750–1.780 Zeichenaufrufe (vorher 1.340–1.400), ganz heraus 1.950, nah 980–1.040; Grenze im Browser-Test 1.600 → 2.200. Die ganze Welt passt auf Tablet (Abstand 119–128) und Handy (129,5). Screenshots angesehen: Belastungstest ganz herausgezoomt, Schriftrolle „Neuigkeiten – Mehr Fläche … 50.000 Gold“, Fenster „Fläche kaufen“ mit „ab Level 21 der 6. je 50.000 Gold“, Level 21 nach dem Aufstieg.
 
 ### v0.68.1 – Entwurf „Mehr Fläche“ (12.12.2026, nur Doku)
 
