@@ -2269,6 +2269,8 @@ button.quest-skip:active {
 .menu-audio .audio-toggle {
   flex: 0 0 168px;
   min-width: 0;
+  padding: 0 8px;
+  white-space: nowrap;
 }
 
 .menu-foot {
@@ -2307,7 +2309,7 @@ button.quest-skip:active {
   }
 
   .menu-audio .audio-toggle {
-    flex-basis: 146px;
+    flex-basis: 158px;
   }
 
   .menu-audio input[type='range'] {
