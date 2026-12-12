@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 11.12.2026 – Chat 37: Klang und Musik (v0.66.0)
+### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt (v0.66.0, v0.66.1)
 
 **Tobias:** „Bring dich auf den aktuellen Stand“
 
@@ -13,6 +13,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „OK, Zuordnung passt, mein Name nicht nötig – leg los“
 
 **Claude:** v0.66.0 umgesetzt, geprüft (`npm test`, ganzer Browser-Test) und live gestellt. Nächster Schritt: Tobias hört rein (zu laut, zu leise, zu oft?), dann Paket 2 „Welt“.
+
+**Tobias:** „Alles hört sich sehr gut an. Die pausen sind auch ganz gut und nichts ist zu laut. Allerdings klingt die aktuelle einstellung sehr Laut. Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen. Dann steht beides am Anfang auf 100% bei der aktuellen lautstärke und man kann sich das noch leiser machen. Haben wir genug assets für den nächsten Schritt, wenn ja, dann lass uns weitermachen“
+
+**Claude:** Entwurf in `PLAENE.md` (v0.66.1): v0.66.2 „Lautstärke“ – die heutige Lautstärke wird die neue Höchststufe (Musik 100 % = bisher 30 %, Geräusche 100 % = bisher 50 %), beide am Anfang auf 100 %, die gespeicherte Einstellung wird umgerechnet. Bestandsaufnahme für Paket 2: Fürs Bild reicht es (Gras, Himmel, Licht, Wasser, Wege programmiert Claude; Bäume und Felsen von Kenney sind da; Blumen, Büsche, Schilf als eigene einfache Formen wie im Beet), beim Klang nur der Fluss (`water_flowing`); Vögel, Wind und Feuer fehlen. Vorschlag v0.67.0 „Welt, Teil 1“ ohne neue Dateien, Teil 2 mit Vögeln, Wind und Feuer, sobald sie hochgeladen sind. Zwei Fragen: Fluss hinten? Raster nur beim Bauen? Bitte um OK. Festgehalten als v0.66.1 (nur Doku).
 
 ### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 

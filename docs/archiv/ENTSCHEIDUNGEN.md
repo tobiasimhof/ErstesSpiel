@@ -488,3 +488,5 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 11.12.2026 | Umsetzung von v0.66.0 in einem neuen Chat: nach „Bring dich auf den aktuellen Stand“ fragt Claude nach dem OK und setzt dann um | Tobias (Chat 36) |
 | 11.12.2026 | Zuordnung der Fabrik-Geräusche: Holzfällerlager hackt; Sägewerk, Zimmerei, Kunstschreinerei sägen; Schmiede, Feinschmiede, Schlosserei hämmern; Zauberkessel und Elixierküche blubbern; alle anderen still | Claudes Vorschlag, Tobias (Chat 37): „Zuordnung passt“ |
 | 11.12.2026 | Tobias' Name steht nicht unter „📜 Mitwirkende“ | Tobias (Chat 37): „mein Name nicht nötig“ |
+| 12.12.2026 | Lautstärke: die heutigen 30 % (Musik) und 50 % (Geräusche) werden die neuen 100 %, beide stehen am Anfang auf 100 % | Tobias (Chat 37): „Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen“ |
+| 12.12.2026 | Musik, Pausen (30–60 s) und Geräusche bleiben wie in v0.66.0 | Tobias (Chat 37): „Alles hört sich sehr gut an. Die pausen sind auch ganz gut“ |
