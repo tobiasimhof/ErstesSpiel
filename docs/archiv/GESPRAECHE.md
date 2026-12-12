@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte, Bauen und Menü (v0.66.0 bis v0.67.0)
+### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte, Bauen und Menü (v0.66.0 bis v0.67.1)
 
 **Tobias:** „Bring dich auf den aktuellen Stand“
 
@@ -29,6 +29,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Finde A besser. bauen unten rechts finde ich gut. Ich finde sie sollten beim wischen verschwinden und erst wenn man quasi wieder still steht halb durchsichtig erscheinen und wenn man auf eins drauf klickt, dann wieder richtig sichtbar, wenn man gerade ein gebäude gebaut hat, dann bleibt erstmal die freie ansich, damit man das direkt verbinden kann. Man kann ja über das kopieren werkzeug allein schon viel bauen, ja setz es so um und stell es live“
 
 **Claude:** v0.67.0 umgesetzt: „🔨 Bauen“ öffnet sofort den Katalog; die Schnellleiste steht unten rechts, verschwindet beim Wischen und kommt in Ruhe halb durchsichtig wieder, mit einem Werkzeug in der Hand ganz; nach dem Bauen die freie Ansicht; ☰ als Fenster in der Mitte mit Musik, Geräuschen, Vollbild-Schalter, Spielstand, Mitwirkende und Testmodus. Geprüft und live gestellt.
+
+**Tobias:** „Ja, fühlt sich 1000x besser an. Ich würde im nächsten Chat weitermachen, deswegen schreib deine Doku und dann starte ich im nächsten Chat, weil ich mit Ton nochmal grundlegend die ganze Produktion erneuern will.“
+
+**Claude:** Doku für den neuen Chat geschrieben: `STAND.md` führt zu Level 21 „Ton“ – zuerst nachfragen, was „grundlegend erneuern“ heißt, dann Entwurf. Festgehalten als v0.67.1 (nur Doku).
 
 ### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 
