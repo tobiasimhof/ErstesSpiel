@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.66.1 – Rückmeldung zum Klang, Entwurf Lautstärke und Welt (12.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Rückmeldung zu v0.66.0 festhalten (gut, aber zu laut) und prüfen, ob die Dateien für Paket 2 „Welt“ reichen. Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie werden die heutigen 30 % / 50 % die neuen 100 %, ohne dass Tobias' Einstellung springt? → Höchstlautstärke je Bereich, gespeicherte Werte umrechnen.
+- Reichen die Dateien für Paket 2? → Fürs Bild ja (Kenneys Bäume und Felsen sind da, der Rest wird programmiert); beim Klang nur der Fluss (`water_flowing`), Vögel, Wind und Feuer fehlen.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf v0.66.2 und v0.67.0, Einkaufsliste, zwei Fragen), `STAND.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.66.1.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.66.0 – Klang und Musik (11.12.2026)
 
 **Vorgenommen:**

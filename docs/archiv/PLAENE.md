@@ -61,6 +61,41 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf v0.66.2 „Lautstärke“ und v0.67.0 „Welt mit Atmosphäre, Teil 1“ (Chat 37, v0.66.1; wartet auf Tobias' OK)
+
+**Tobias (Chat 37):** „Alles hört sich sehr gut an. Die pausen sind auch ganz gut und nichts ist zu laut. Allerdings klingt die aktuelle einstellung sehr Laut. Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen. Dann steht beides am Anfang auf 100% bei der aktuellen lautstärke und man kann sich das noch leiser machen. Haben wir genug assets für den nächsten Schritt, wenn ja, dann lass uns weitermachen“
+
+#### v0.66.2 – Lautstärke (klein)
+
+- Die heutige Lautstärke wird die neue Höchststufe: **Musik 100 % = bisher 30 %, Geräusche 100 % = bisher 50 %.** Beide stehen am Anfang auf 100 %; leiser geht wie bisher in Zehnerschritten (jetzt feiner, weil die ganze Strecke im leisen Bereich liegt).
+- Die gespeicherte Einstellung wird umgerechnet (Musik ÷ 0,3, Geräusche ÷ 0,5, höchstens 100 %; an/aus bleibt) – Tobias hört danach genau dasselbe wie jetzt, nur der Regler steht auf 100 %. Keine neue Schriftrolle; wer die Neuigkeit zu Musik und Geräuschen schon hatte, bekommt sie nicht noch einmal.
+- Technik: Höchstlautstärke je Bereich in `sound.js` (`MUSIC_MAX` 0,3, `SOUND_MAX` 0,5), Grundeinstellung 1,0 / 1,0, neuer Speicherplatz mit Umrechnung vom alten; Tests anpassen (`audio.test.js`, Audio-Teil in `spiel3d.cjs`).
+
+#### Bestandsaufnahme Paket 2 „Welt mit Atmosphäre“ – haben wir genug?
+
+- **Bild: ja.** Gras, Himmel, Licht, Wasser und Wege programmiert Claude selbst; Bäume (6 Sorten) und Felsen (4) aus Kenneys Paketen sind schon da; Blumen, Büsche und Schilf als eigene einfache Formen wie die Pflanzen im Beet. Kenneys „Nature Kit“ wäre noch schöner, ist aber nicht nötig.
+- **Klang: nur der Fluss.** `water_flowing` aus „30 CC0 SFX loops“ (rubberduck, CC0) liegt noch im Archiv (git). **Vögel, Wind und Feuer fehlen** – die Park-Dateien waren zu groß (Chat 36).
+
+#### v0.67.0 – Welt, Teil 1 (geht ohne neue Dateien)
+
+1. **Boden:** Gras in mehreren Grüntönen, leicht gefleckt, statt des Rasters; das Raster erscheint nur beim Bauen (Gebäude setzen, Band ziehen, Bereich markieren). Das eigene Grundstück bleibt erkennbar (Zaun, etwas helleres Gras).
+2. **Fluss am hinteren Rand** (Norden, oben im Bild; außerhalb der Welt, er rückt mit, wenn die Welt wächst): Wasser bewegt sich und glitzert, Ufer mit Steinen und Schilf; leises Rauschen, je näher, desto lauter (zählt zu den Geräuschen).
+3. **Ein Weg** aus Erde vom Grundstück zum Fluss, dort ein kleiner Holzsteg.
+4. **Draußen mehr Natur:** Bäume, Felsen, Büsche und Blumen – nie auf bebaubarem Boden.
+5. **Himmel** mit Verlauf (oben blau, am Horizont hell und warm), leichter Dunst in der Ferne, warmes Sonnenlicht.
+- Leistung: Alles Neue wird wie bisher zu wenigen Teilen zusammengefügt; der Belastungstest bleibt unter 1.600 Zeichenaufrufen.
+
+#### Danach – Welt, Teil 2 (sobald die Dateien da sind)
+
+Vögel und Wind leise im Hintergrund; Feuer bei Ofen, Schmelzhütte und Kohlenmeiler beim Heranzoomen.
+
+**Einkaufsliste für Tobias** (alles CC0, je Datei unter 25 MB, am liebsten MP3; hochladen in `upload-klang/`): Vögel (ruhiges Zwitschern, 30–60 s), Wind (leise, 30–60 s), Feuer (Knistern im Ofen oder Kamin, 10–30 s). Quellen ohne Anmeldung: BigSoundBank.com (alles CC0), OpenGameArt („birds“, „wind“, „fire crackling“ – Lizenz CC0 prüfen).
+
+#### Fragen an Tobias
+
+1. Der Fluss **hinten** (oben im Bild) – oder lieber vorne oder an einer Seite?
+2. Das Raster **nur beim Bauen** – oder ganz leicht immer auf dem eigenen Grundstück?
+
 ### v0.66.0 „Klang und Musik“ – umgesetzt (Chat 37)
 
 **Tobias (Chat 37):** „OK, Zuordnung passt, mein Name nicht nötig – leg los“ – umgesetzt nach der endgültigen Fassung unten. Abweichungen und Einzelheiten aus der Umsetzung:
