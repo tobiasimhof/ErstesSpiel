@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte (v0.66.0 bis v0.66.2)
+### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte, Bauen und Menü (v0.66.0 bis v0.66.3)
 
 **Tobias:** „Bring dich auf den aktuellen Stand“
 
@@ -21,6 +21,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Das Rauschen vom Fluss, Vögel, Wind und Feuer sind erstmal nicht so wichtig. Wir haben bisher ja schon eine gute Grundstimmung. Den Boden finde ich gut und den Fluss können wir erstmal weglassen. Das können wir uns merken, aber ist denke ich etwas zu fein gedacht. Das drumherum ist mir aktuell nicht so wichtig, weil wir das später mit den Gebäuden, wenn wir diese nochmal überarbeiten, damit die besser und individueller aussehen, machen können. Was steht denn aktuell auf dem Plan was die nächsten Schritte wären ? Ich finde diese Grundstimmung reicht mir schon erstmal fürs weitere Spielen.“
 
 **Claude:** Festgehalten: Welt erst einmal nicht (gemerkt in `AUSBLICK.md`), das Drumherum später mit den Gebäuden. Übersicht der nächsten Schritte in `PLAENE.md`: klein – Lautstärke, Boden; Inhalt – Level 21 „Ton“; Durchsicht – 3 Bewegung und Rückmeldung, 4 Schrift und Symbole, 5 Übersicht auf großen Fabriken, 6 Fenster wie im Spiel, 7 Titel; später – Gebäude überarbeiten, Tagesauftrag, weitere Zauber. Empfehlung: 1. Lautstärke, 2. Level 21 „Ton“ (Tobias ist mit Level 20 fertig und will weiterspielen), danach Paket 5 oder 3. Festgehalten als v0.66.2 (nur Doku).
+
+**Tobias:** „Okay, danke. Den ton können wir uns merken, weil mir die aktuellen Einstellungen auch reichen. Ich hatte noch 2 neue Punkte bevor ich mit Level 21 weitermachen will. Als erstes das UI: Ich hab bemerkt, dass mir das bauen nicht mehr so viel spaß macht, weil das menu etwas umständlich ist und ich nicht 2x klicken will, um ins baumenu zu kommen. Der nächste Punkte ist das "Main Menu" ich würde gerne alles in Spiel integrieren, sodass wir alle Buttons etc im Spiel haben und ich möchte das Main Menu quasi ebenfalls in der mitte haben, statt dass es am rand wie ein fenster aufgeht. Ich dachte diese beiden Schritte könnten man zusammen machen weil es das UI betrifft. Ich würde gerne das Baumenü und die "schnellbauleiste", also Förderbänder, portale etc irgendwie smoother machen, dass ich jederzeit förderbänder bauen kann, aber die ansicht auch nicht stört, wenn ich gerade am herum swipen bin um alles zu kontrollieren und ich möchte einmal auf bauen drücken und dann direkt das menü offen haben. Genauso wenn ich in den Vollbild wechsle will ich dass ich den Button im Spiel drücke und dann geht das fenster auf und ich kann im fenster dann auf vollbild stellen. Mach mir erst einen logischen Vorschlag wie wir das ganze umsetzen könnten“
+
+**Claude:** Entwurf v0.67.0 „Bauen und Menü“ in `PLAENE.md`: (A) „🔨 Bauen“ öffnet sofort den Katalog; eine Schnellleiste mit fünf kleinen Bildknöpfen (Förderband, Lagerhaus, Portal, Verschieben, Abreißen) unten rechts ist immer da; beim Bauen nur ein schmaler Streifen mit kurzem Schild und „✓ Fertig“; beim Wischen werden die Knöpfe halb durchsichtig; der Hinweis unten fällt weg. (B) ☰ öffnet ein Fenster in der Mitte: links Musik, Geräusche und Vollbild-Schalter, rechts Spielstand, unten Mitwirkende, Testmodus, Version. Drei Fragen (Lage der Schnellleiste, halb durchsichtig, nach dem Bauen). Festgehalten als v0.66.3 (nur Doku).
 
 ### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 

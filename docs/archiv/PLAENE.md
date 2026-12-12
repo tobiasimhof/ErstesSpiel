@@ -61,6 +61,47 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf v0.67.0 „Bauen und Menü“ (Chat 37, v0.66.3; wartet auf Tobias' OK)
+
+**Tobias (Chat 37):** „Okay, danke. Den ton können wir uns merken, weil mir die aktuellen Einstellungen auch reichen. Ich hatte noch 2 neue Punkte bevor ich mit Level 21 weitermachen will. Als erstes das UI: Ich hab bemerkt, dass mir das bauen nicht mehr so viel spaß macht, weil das menu etwas umständlich ist und ich nicht 2x klicken will, um ins baumenu zu kommen. Der nächste Punkte ist das "Main Menu" ich würde gerne alles in Spiel integrieren, sodass wir alle Buttons etc im Spiel haben und ich möchte das Main Menu quasi ebenfalls in der mitte haben, statt dass es am rand wie ein fenster aufgeht. Ich dachte diese beiden Schritte könnten man zusammen machen weil es das UI betrifft. Ich würde gerne das Baumenü und die "schnellbauleiste", also Förderbänder, portale etc irgendwie smoother machen, dass ich jederzeit förderbänder bauen kann, aber die ansicht auch nicht stört, wenn ich gerade am herum swipen bin um alles zu kontrollieren und ich möchte einmal auf bauen drücken und dann direkt das menü offen haben. Genauso wenn ich in den Vollbild wechsle will ich dass ich den Button im Spiel drücke und dann geht das fenster auf und ich kann im fenster dann auf vollbild stellen. Mach mir erst einen logischen Vorschlag wie wir das ganze umsetzen könnten“
+
+**Vorher entschieden:** Die Lautstärke bleibt, wie sie ist (die Umrechnung 30 % → 100 % ist gemerkt, nicht umgesetzt). Level 21 „Ton“ kommt nach diesem Schritt.
+
+**Heute:** „🔨 Bauen“ öffnet eine Leiste über die ganze Breite (Förderband, Lagerhaus, Portal, Verschieben, Abreißen, „🏭 Gebäude“, ✕); erst „🏭 Gebäude“ öffnet den Katalog – zwei Schritte. Beim Bandziehen liegt unten eine breite Leiste mit langem Text und „✓ Fertig“. Das Menü ☰ klappt oben rechts am Rand auf; „🔊 Audio“ ist darin ein eigenes Fenster.
+
+#### A – Bauen in einem Schritt, Schnellleiste immer da
+
+1. **„🔨 Bauen“ öffnet sofort den Katalog** (ein Antippen); der zuletzt offene Bereich bleibt gemerkt. Kachel antippen → Katalog zu → Vorschau mit „↻ Drehen“, „✓ Bauen“, „✕“.
+2. **Schnellleiste, immer sichtbar:** fünf kleine Holzknöpfe nur mit Bild – Förderband, Lagerhaus, Portal, Verschieben, Abreißen – unten rechts neben „🔨 Bauen“. Ein Antippen startet das Werkzeug direkt (Förderband: sofort ziehen). Die Breite Bauleiste fällt weg.
+3. **Beim Bauen nur ein schmaler Streifen** statt der breiten Leiste: unten in der Mitte ein kurzes Schild („➡️ Förderband · 1 Holzblock je Feld“), rechts „✓ Fertig“ – der Rest der Karte bleibt frei.
+4. **Beim Wischen über die Karte** werden die Knöpfe unten halb durchsichtig, beim Loslassen wieder deutlich.
+5. Der Hinweis „Ziehen: verschieben · Zwei Finger …“ unten in der Mitte fällt weg (Hilde erklärt es; der Platz gehört der Schnellleiste).
+6. Hildes Einführung zeigt beim Förderband gleich auf den neuen Knopf.
+
+#### B – Menü in der Mitte, alles darin
+
+1. **☰ öffnet ein Fenster in der Mitte** im Holzstil wie Laden und Level-Fenster, mit ✕.
+2. **Links „Einstellungen“:** Musik und Geräusche (an/aus, Regler – direkt hier, das eigene Audio-Fenster fällt weg) und **„⛶ Vollbild“ als Schalter** (nur, wo das Gerät es kann).
+3. **Rechts „Spielstand“:** 💾 Sichern, 📂 Laden, 🔄 Neues Spiel.
+4. **Unten klein:** 📜 Mitwirkende, ⏩ Testmodus (mit Testpaket und Belastungstest, wenn an), Version.
+
+Skizze (Querformat):
+
+```
+🪙 3.211   ⚖️ Laden-Level 20   ✨                       ☰
+⟲ ⟳
+                        (Fabrik frei)
+⚖️ Laden                       ➡️ 📦 🌀 ✥ 🧹   🔨 Bauen
+```
+
+**Technik:** `buildbar.js` (Leiste wird Schnellleiste, Katalog direkt), `controller.js` (Modi, schmaler Streifen), `hud.js` und `index.html` (Menü-Fenster statt Klappmenü), `audio.js` (Regler im Menü), `tutorial.js`/`data/tutorial.js` (Ziele), `style.css`; Spielstand-Format bleibt. Browser-Tests: `tapBuild`, `openCatalog`, Bauleiste, Menü, Audio, Einführung.
+
+#### Fragen an Tobias
+
+1. Schnellleiste **unten rechts neben „Bauen“** – oder lieber senkrecht am rechten Rand?
+2. Knöpfe beim Wischen **halb durchsichtig** – ja?
+3. Nach dem Bauen eines Gebäudes **zurück zur freien Ansicht** – oder gleich wieder den Katalog öffnen?
+
 ### Entwurf Lautstärke und v0.67.0 „Welt mit Atmosphäre, Teil 1“ (Chat 37, v0.66.1; beantwortet in v0.66.2: Welt erst einmal nicht, Übersicht am Ende)
 
 **Tobias (Chat 37):** „Alles hört sich sehr gut an. Die pausen sind auch ganz gut und nichts ist zu laut. Allerdings klingt die aktuelle einstellung sehr Laut. Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen. Dann steht beides am Anfang auf 100% bei der aktuellen lautstärke und man kann sich das noch leiser machen. Haben wir genug assets für den nächsten Schritt, wenn ja, dann lass uns weitermachen“
