@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.66.1 – Rückmeldung zum Klang, Entwurf Lautstärke und Welt (nur Doku) |
+| **Aktuelle Version** | v0.66.2 – Welt erst einmal nicht, Übersicht der nächsten Schritte (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–20 im Spiel; jetzt wieder Grafik und Oberfläche (Chat 36: Durchsicht) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias' OK** für den Entwurf in `PLAENE.md` (oben): v0.66.2 „Lautstärke“ (heutige 30 % Musik und 50 % Geräusche werden die neuen 100 %) und v0.67.0 „Welt, Teil 1“ (Gras statt Raster, Fluss hinten mit Rauschen, Weg und Steg, mehr Natur draußen, Himmel und warmes Licht); zwei kleine Fragen dort. Vögel, Wind und Feuer fehlen noch – Einkaufsliste ebenda. |
+| **Nächster Schritt** | **Tobias wählt** aus der Übersicht in `PLAENE.md` (Abschnitt „Übersicht der nächsten Schritte“, v0.66.2). Claudes Empfehlung: 1. Lautstärke (v0.66.3: heutige 30 % / 50 % werden die neuen 100 %), 2. Level 21 „Ton“ (erst Entwurf), danach Paket 5 „Übersicht“ oder 3 „Bewegung“ im Wechsel mit Inhalten. Jeder Schritt erst nach Tobias' OK. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -20,7 +20,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 | M0, M1 | Planung, Fabrik-Grundgerüst | erledigt |
 | **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (Level 19 und 20 im Spiel) |
 | M3 | Wirtschaft & Fortschritt | Nachfrage und Trends, Laden-Ausbau mit Waren, evtl. Freischaltpunkte |
-| **M4** | **Optik & Gefühl** | **wieder aufgenommen** (Chat 36): Durchsicht v0.65.3 mit 7 Paketen – Klang und Musik (fertig, v0.66.0), Welt, Rückmeldung, Schrift und Symbole, Übersicht, Fenster, Titel; später Dorf, Rückseiten |
+| **M4** | **Optik & Gefühl** | **wieder aufgenommen** (Chat 36): Durchsicht v0.65.3 mit 7 Paketen – Klang und Musik (fertig, v0.66.0), Welt (später, mit der Überarbeitung der Gebäude), Rückmeldung, Schrift und Symbole, Übersicht, Fenster, Titel; später Dorf, Rückseiten |
 | M5–M7 | Online, Clans & Handel, App | Spielerkonto, Schwarzmarkt, Clans, Android und iOS |
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.66.2 – Welt erst einmal nicht, Übersicht (12.12.2026, nur Doku)
+
+- **Tobias (Chat 37):** Fluss, Vögel, Wind, Feuer „erstmal nicht so wichtig“; „Den Boden finde ich gut“; das Drumherum später mit den Gebäuden; „diese Grundstimmung reicht mir schon erstmal fürs weitere Spielen“.
+- **Claude:** Übersicht der nächsten Schritte in `PLAENE.md`, Welt in `AUSBLICK.md` gemerkt. **Offen:** Tobias' Wahl, OK für die Lautstärke.
+
 ### v0.66.1 – Rückmeldung zum Klang, Entwurf Lautstärke und Welt (12.12.2026, nur Doku)
 
 - **Tobias (Chat 37):** „Alles hört sich sehr gut an“; aber zu laut – „die aktuellen 30% gerne als neue 100%“, ebenso die Geräusche; „Haben wir genug assets für den nächsten Schritt?“
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 37):** „OK, Zuordnung passt, mein Name nicht nötig – leg los“.
 - **Umgesetzt:** Knöpfe still; vier Stücke gemischt mit 30–60 s Stille; Klänge bei Aufstieg, Abgeben, Schriftrolle, Bauen, Verzaubern; arbeitende Werkstätten nah der Bildmitte hörbar (höchstens 4, von weitem still); „🔊 Audio“ mit Musik und Geräuschen (30 % / 50 %); einmal „Neuigkeiten“; „📜 Mitwirkende“. **Offen:** Tobias' Eindruck.
-
-### v0.65.9 – Entwurf „Klang und Musik“ fertig (11.12.2026, nur Doku)
-
-- **Tobias (Chat 36):** alle vier Musikstücke, Handsäge, Blubbern; Start an, aber leise; Pausen „zwischen 30 sek und 60 sek“; Umsetzung im neuen Chat.
-- **Claude:** endgültige Fassung mit Dateien, Zuordnung, Mitwirkenden und Technik in `PLAENE.md`. **Offen:** Tobias' OK im neuen Chat.

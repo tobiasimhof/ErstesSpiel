@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt (v0.66.0, v0.66.1)
+### 11./12.12.2026 – Chat 37: Klang und Musik, Lautstärke, Entwurf Welt, nächste Schritte (v0.66.0 bis v0.66.2)
 
 **Tobias:** „Bring dich auf den aktuellen Stand“
 
@@ -17,6 +17,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Alles hört sich sehr gut an. Die pausen sind auch ganz gut und nichts ist zu laut. Allerdings klingt die aktuelle einstellung sehr Laut. Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen. Dann steht beides am Anfang auf 100% bei der aktuellen lautstärke und man kann sich das noch leiser machen. Haben wir genug assets für den nächsten Schritt, wenn ja, dann lass uns weitermachen“
 
 **Claude:** Entwurf in `PLAENE.md` (v0.66.1): v0.66.2 „Lautstärke“ – die heutige Lautstärke wird die neue Höchststufe (Musik 100 % = bisher 30 %, Geräusche 100 % = bisher 50 %), beide am Anfang auf 100 %, die gespeicherte Einstellung wird umgerechnet. Bestandsaufnahme für Paket 2: Fürs Bild reicht es (Gras, Himmel, Licht, Wasser, Wege programmiert Claude; Bäume und Felsen von Kenney sind da; Blumen, Büsche, Schilf als eigene einfache Formen wie im Beet), beim Klang nur der Fluss (`water_flowing`); Vögel, Wind und Feuer fehlen. Vorschlag v0.67.0 „Welt, Teil 1“ ohne neue Dateien, Teil 2 mit Vögeln, Wind und Feuer, sobald sie hochgeladen sind. Zwei Fragen: Fluss hinten? Raster nur beim Bauen? Bitte um OK. Festgehalten als v0.66.1 (nur Doku).
+
+**Tobias:** „Das Rauschen vom Fluss, Vögel, Wind und Feuer sind erstmal nicht so wichtig. Wir haben bisher ja schon eine gute Grundstimmung. Den Boden finde ich gut und den Fluss können wir erstmal weglassen. Das können wir uns merken, aber ist denke ich etwas zu fein gedacht. Das drumherum ist mir aktuell nicht so wichtig, weil wir das später mit den Gebäuden, wenn wir diese nochmal überarbeiten, damit die besser und individueller aussehen, machen können. Was steht denn aktuell auf dem Plan was die nächsten Schritte wären ? Ich finde diese Grundstimmung reicht mir schon erstmal fürs weitere Spielen.“
+
+**Claude:** Festgehalten: Welt erst einmal nicht (gemerkt in `AUSBLICK.md`), das Drumherum später mit den Gebäuden. Übersicht der nächsten Schritte in `PLAENE.md`: klein – Lautstärke, Boden; Inhalt – Level 21 „Ton“; Durchsicht – 3 Bewegung und Rückmeldung, 4 Schrift und Symbole, 5 Übersicht auf großen Fabriken, 6 Fenster wie im Spiel, 7 Titel; später – Gebäude überarbeiten, Tagesauftrag, weitere Zauber. Empfehlung: 1. Lautstärke, 2. Level 21 „Ton“ (Tobias ist mit Level 20 fertig und will weiterspielen), danach Paket 5 oder 3. Festgehalten als v0.66.2 (nur Doku).
 
 ### 04.12.2026 – Chat 36: Stand, Rückmeldung zum Techbaum, Tagesauftrag, Stein-Rohstoff, Weg zur App, Grafik und Oberfläche, Durchsicht, Klang und Musik (v0.65.1 bis v0.65.9)
 

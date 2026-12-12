@@ -490,3 +490,5 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 11.12.2026 | Tobias' Name steht nicht unter „📜 Mitwirkende“ | Tobias (Chat 37): „mein Name nicht nötig“ |
 | 12.12.2026 | Lautstärke: die heutigen 30 % (Musik) und 50 % (Geräusche) werden die neuen 100 %, beide stehen am Anfang auf 100 % | Tobias (Chat 37): „Ich würde die aktuellen 30% gerne als neue 100% festlegen genauso wie ben Geräuschen“ |
 | 12.12.2026 | Musik, Pausen (30–60 s) und Geräusche bleiben wie in v0.66.0 | Tobias (Chat 37): „Alles hört sich sehr gut an. Die pausen sind auch ganz gut“ |
+| 12.12.2026 | Fluss, Flussrauschen, Vögel, Wind und Feuer erst einmal nicht; gemerkt für später | Tobias (Chat 37): „erstmal nicht so wichtig. Wir haben bisher ja schon eine gute Grundstimmung“ |
+| 12.12.2026 | Die Welt um die Fabrik („das drumherum“) kommt später zusammen mit der Überarbeitung der Gebäude | Tobias (Chat 37): „weil wir das später mit den Gebäuden, wenn wir diese nochmal überarbeiten, … machen können“ |
