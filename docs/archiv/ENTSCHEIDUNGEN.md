@@ -500,3 +500,5 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 12.12.2026 | Menü ☰ als Fenster in der Mitte; Vollbild als Schalter im Fenster | Tobias (Chat 37): „das Main Menu quasi ebenfalls in der mitte“ |
 | 12.12.2026 | Bauen und Menü (v0.67.0) bleiben so | Tobias (Chat 37): „Ja, fühlt sich 1000x besser an“ |
 | 12.12.2026 | Level 21 „Ton“ im nächsten Chat – mit Ton soll die ganze Produktion grundlegend erneuert werden (was das genau heißt, wird dort geklärt) | Tobias (Chat 37): „weil ich mit Ton nochmal grundlegend die ganze Produktion erneuern will“ |
+| 12.12.2026 | Ton und bald Stahl sollen die Mitte des Techbaums breiter machen: flach anfangen, in der Mitte (Stufe 3–4) dick, oben wieder schmal; die Waren sollen nicht immer größer werden | Tobias (Chat 38): „Wir fangen Flach an, werden in der Mitte sehr dick und gegen Ende wieder schmaler“ |
+| 12.12.2026 | Ton so teuer wie Eisen, Stahl deutlich teurer – das viele Gold soll wieder in neue Produktionsstätten und Rohstoffe fließen | Tobias (Chat 38): „um dem Gold entgegen zu wirken“ |
