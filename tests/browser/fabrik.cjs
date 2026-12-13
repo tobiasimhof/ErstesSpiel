@@ -2594,7 +2594,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(!ofenEmpty.sub.includes('je Pflanze'), `Ofen: kein „je Pflanze“ (${ofenEmpty.sub})`);
   check(
     (await infoButton(page, 'load:sand').isVisible()) && (await infoButton(page, 'buy:sand').isVisible()) && (await infoButton(page, 'buy:sand').textContent()).includes('1.100'),
-    'Ofen: Knöpfe „➕ 1 Sand einlegen“ und „🧺 Sand kaufen · 1.100“',
+    'Ofen: Knöpfe „➕ 1 Sand einlegen“ und „Sand kaufen 1.100“',
   );
   check((await infoFits(page)).length === 0, `Infofenster des Ofens mit zwei Rohstoffen: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
   await shot('24b-ofen-leer');
