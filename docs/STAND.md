@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.69.0 – Mehr Fläche ab Level 21 |
-| **Phase** | M2 – Produktionsketten: Level 1–21 im Spiel (Level 21 mit Ton, v0.68.0; mehr Fläche v0.69.0); als Nächstes Level 22–23 mit Stahl |
+| **Aktuelle Version** | v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (nur Doku) |
+| **Phase** | M2 – Produktionsketten: Level 1–21 im Spiel (Level 21 mit Ton, v0.68.0; mehr Fläche v0.69.0); als Nächstes Level 22–23 mit Stahl (Entwurf Level 22 in v0.69.1) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias spielt Level 21** (Aufstieg 30.000, dann je Seite ein 6. Streifen für 50.000, bis 70 × 62) und liest den **Belastungstest** auf dem Tablet ab (378 Gebäude). Danach Entwurf **Level 22 mit Stahl** und einem weiteren Flächenstreifen (bis Level 25 jedes Level einer, Chat 40); Name: Stahlschmiede oder Schleiferei. |
+| **Nächster Schritt** | **Tobias beantwortet 4 Fragen zum Entwurf Level 22** (`PLAENE.md`, Seite „Level 22 Schleiferei“): Name, Preis des 7. Streifens (75.000 oder 50.000), Drosselung (Zeit ×1,3 oder ×1,4), Bilder/s im **Belastungstest** auf 70 × 62. Danach v0.70.0 nach OK. |
 
 **Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -26,7 +26,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
 - **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.68.0 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.69.0 Mehr Fläche ab Level 21**.
-1. **Nach Level 21** (`PLAENE.md`): Level 22–23 mit Stahl (Chat 38), bis Level 25 je Level ein weiterer Flächenstreifen (Chat 40): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+1. **Nach Level 21** (`PLAENE.md`): Level 22 „Die Schleiferei“ (Entwurf v0.69.1) und 23 „Das Badehaus“ (Chat 38), bis Level 25 je Level ein weiterer Flächenstreifen (Chat 40): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (13.12.2026, nur Doku)
+
+- **Tobias (Chat 41):** „plane Level 22 und erstelle eine übersichtliche Übersicht“.
+- **Claude:** Übersicht als Seite und in `PLAENE.md`: Stahlerz 2.200, Stahlbarren aus der Schmelzhütte, Stahldraht in der Schmiede, neue Schleiferei (Klinge, Messer, Nähnadeln, Schere), Hobel in der Kunstschreinerei – Stufe 1–4; 4 Aufträge (50.810 Gold, Zeit ×1,3), Aufstieg 32.500, 7. Streifen (bis 78 × 70). **Offen:** 4 Fragen (Name, Preis, Drosselung, Belastungstest).
+
 ### v0.69.0 – Mehr Fläche ab Level 21 (12.12.2026)
 
 - **Tobias (Chat 40):** „bis Level 25 bei jeder neuen Stufe nochmal Platz …, damit wir ein Ventil für viel Gold haben. 50.000 passen“; Name eher „stahlschmiede oder schleiferei“; „kannst du gerne umsetzen“.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 40):** „Wir haben level 21 jetzt abgeschlossen“ (fertig programmiert und live).
 - **Claude:** Entwurf v0.69.0: je Seite ein 6. Streifen ab Level 21 für 50.000 (bis 70 × 62), Zoom bis 130, Belastungstest mit 378 Gebäuden. **Offen:** Preis, ab Level 21 oder 22, Name der Messerschmiede.
-
-### v0.68.0 – Level 21 „Die Töpferei“ (12.12.2026)
-
-- **Tobias (Chat 39):** „kannst du gerne anfangen level 21 zu programmieren“; „können wir die aufträge auch gerne auf 4 lassen. der faktor von 1,4 gefällt mir“.
-- **Umgesetzt:** Tonerde (732), Lehmgrube, Ziegel im Ofen, Töpferei (Topf, Kachel, Öllampe), Räucherwerk in der Elixierküche, alles Stufe 1–3; 4 Aufträge (Zeit ×1,4, Gold ×1,2), Aufstieg 30.000; Stufe je Ware in `ZAHLEN.md`. **Offen:** Tobias spielt; 6. Flächenstreifen; Name der Messerschmiede.
