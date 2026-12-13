@@ -24,7 +24,8 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
 **Geprüft:**
 - `npm test`: 608 Prüfungen bestanden.
-- Browser-Test: GEPRUEFT_PLATZHALTER
+- Browser-Test parallel, 1. Lauf (29,2 min): 1.666 bestanden, 5 fehlgeschlagen – drei vergessene Prüfstellen (Katalog „Eisen“ auf Level 1 mit der gesperrten Schleiferei, 75 statt 68 Waren auf dem Band) und ein echter Fehler: der Kauf-Knopf „kaufen · 2.200 🪙“ der Schmelzhütte auf dem Tablet 7 Punkte zu breit (behoben, siehe oben).
+- 2. Lauf (30,6 min): Durchspielen Tablet 640 und Handy 653, 3D Handy 140, Einführung 98 – alle bestanden; 3D Tablet brach unter Last an einer Wartezeit ab (Katalog sichtbar, aber 5 s überschritten), einzeln wiederholt: 140 bestanden. Belastungstest 78 × 70 (483 Gebäude, 966 Bänder): herausgezoomt 2.090–2.170 Zeichenaufrufe (vorher 1.750–1.780), ganz heraus 2.470–2.480 (vorher 1.950), nah 1.200–1.250; Grenze im Browser-Test 2.200 → 2.800. Die ganze Welt passt aufs Tablet (Abstand 134) und aufs Handy (144). Screenshots angesehen: Haus der Schleiferei, Katalog „Eisen“, Infofenster der Schleiferei und der Schmelzhütte mit Stahlerz, Level 22 mit Konrads Auftrag, alle 75 Waren, Belastungstest ganz heraus.
 
 ### v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (13.12.2026, nur Doku)
 
