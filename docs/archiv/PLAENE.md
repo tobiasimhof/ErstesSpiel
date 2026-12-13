@@ -61,6 +61,41 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf v0.70.0 Level 22 „Die Schleiferei“ (Chat 41, v0.69.1; offen – Tobias' Antworten fehlen)
+
+**Tobias (Chat 41):** „Bring dich auf den aktuellen Stand, plane Level 22 und erstelle eine übersichtliche Übersicht“. Die Übersicht liegt als Seite vor (Artifact „Level 22 Schleiferei“, privat bei Tobias); hier der Inhalt. Grundlage: Ausblick Level 22 aus v0.67.2 (Tobias, Chat 38: „1. Das passt so“), Name nach Chat 40 („eher was in richtung stahlschmiede oder schleiferei“). Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
+
+**Geschichte (Entwurf):** Händler aus den Bergen bringen Stahlerz über den Fluss. Am Ufer treibt ein Wasserrad einen großen Schleifstein an – Schleifer Lorenz (Name Platzhalter) zieht in den Ort. Bald hat jeder ein eigenes Messer, Jakob einen Hobel und Agnes Nadeln und Schere.
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Stahlerz | Händler ab Level 22 | – | 0 | 2.200 (Kauf, dreimal Eisenerz) |
+| Stahlbarren | **Schmelzhütte** (alt, neue Aufgabe): 1 Stahlerz → 200, auch gemischt mit Eisenerz | 15 min | 1 | 12 |
+| Stahldraht | **Schmiede** (alt, 4. Einstellung – dann voll): 5 Stahlbarren → 1 | 20 s | 2 | 72 |
+| Klinge | **Schleiferei** (neu): 5 Stahlbarren → 1 (geschmiedet und scharf geschliffen) | 30 s | 2 | 72 |
+| Messer | Schleiferei: 1 Klinge + 2 Holzstäbe (Griff) | 30 s | 3 | 101 |
+| Nähnadeln | Schleiferei: 1 Stahldraht → 5 (Spitzen am Schleifstein geschliffen) | 15 s | 3 | 17 je Stück |
+| Hobel | **Kunstschreinerei** (alt, 3. Einstellung): 1 Klinge + 2 Holzplatten | 45 s | 3 | 101 |
+| Schere | Schleiferei: 2 Klingen + 1 Scharnier | 60 s | 4 | 691 |
+
+- **Schleiferei:** Bereich Eisen, 2 × 2, 2 Eingänge, 4 Einstellungen (Klingen, Messer, Nähnadeln, Scheren – gleich voll). Baukosten 50 Ziegel + 2 Zahnradwellen (Mauern und Antrieb des Schleifsteins; 616 Gold, unter 960). In 3D ein Fachwerkhaus mit Wasserrad, davor ein großer Schleifstein, der sich beim Arbeiten dreht und Funken sprüht, ein Wassertrog und ein Brett mit Messern.
+- **Schmelzhütte** nimmt Eisenerz und Stahlerz (wie der Ofen mehrere Rohstoffe); der Eisen-Zauber (Vorrat 4–6) gilt damit auch für Stahl.
+- **Warenformen (Vorschlag):** Stahlerz dunkler Fels mit hellen Glitzerpunkten; Stahlbarren heller und bläulicher als Eisenbarren; Stahldraht eine Drahtrolle; Klinge ohne Griff; Messer mit Holzgriff; Nähnadeln in einem kleinen Nadelbrief; Schere mit runden Griffen; Hobel ein Holzklotz mit Knauf und Klinge.
+- **Aufträge (gedrosselt, viel Masse auf Stufe 3):** Schmied Konrad 200 Stahlbarren + 50 Stahldraht (6.000) · Schleifer Lorenz 200 Messer (20.200) · Zimmermann Jakob 150 Hobel (15.150) · Heilerin Agnes 150 Nähnadeln + 10 Scheren (9.460) = **50.810 Gold**, 17 h Maschinenzeit (Level 21: 41.090 Gold, 13 h → Gold ×1,2, Zeit ×1,3). Rohstoffe 12,3 Stahlerz (27.060 Gold), 17,5 Holzstämme, 3,8 Eisenerz = 32.898 Gold. Engpass einer Straße 4,4 h am Holzfällerlager (Holzstäbe und -platten für Messer und Hobel). Variante genau ×1,4 Zeit: 220 Messer + 160 Hobel = 53.840 Gold (×1,3), 18,2 h.
+- **Aufstieg auf Level 22:** 32.500 Gold (Reihe +2.500); die Aufträge von Level 21 bezahlen ihn zu 79 %. Kein Geschenk.
+- **Raute nach Level 22:** Stufe 1: 13 (+1) · 2: 18 (+2) · 3: 18 (+3) · 4: 8 (+1) · 5–8 unverändert (9 / 6 / 2 / 1) – 75 Waren. Die Klinge geht in 3 Rezepte; wieder gebraucht: Holzstab, Holzplatte, Scharnier, Ziegel (Baumaterial).
+- **Fläche:** je Seite ein 7. Streifen ab Level 22 – 70 × 62 → 78 × 70 (etwa 26 % mehr), Herauszoomen bis 145 statt 130, Belastungstest 161 Straßen / 483 Gebäude statt 126 / 378. Vorschlag 75.000 Gold je Streifen (danach +25.000 je Level bis 150.000 auf Level 25); gleich bleibend wären es 50.000. Ruckelt es schon auf 70 × 62, zuerst eine Version „schneller zeichnen“ (Häuser gleicher Art zusammenfügen, von weitem ohne Schatten), der Streifen danach.
+- **Schwach:** Stahldraht nur in einem Rezept (Level 23 Nähzeug, später Uhrfeder, Kompass, Angelhaken); Kachel fast nur Baumaterial (Vorschlag: Badestube auf Level 23 aus Kacheln); teures Stahlerz bindet Gold nur, langsamer wird es durch den kleineren Aufschlag auf Stufe 3 (57 %).
+- Danach voll: Schmiede, Schleiferei. Frei: Sägewerk 2, Webstube 3, Kräutermühle 3, Kunstschreinerei 1, Töpferei 1. Spielstand-Format voraussichtlich gleich.
+
+**Fragen an Tobias:**
+1. Name: „Die Schleiferei“ mit Schleifer Lorenz (Claudes Empfehlung: unverwechselbar neben Schmiede und Feinschmiede, Schleifstein mit Funken gut zu erkennen) oder „Die Stahlschmiede“? Die Rezepte bleiben gleich.
+2. Preis des 7. Streifens: 75.000 (Empfehlung, dann +25.000 je Level bis 150.000) oder gleich bleibend 50.000?
+3. Aufträge: Mischung mit Gold ×1,2 und Zeit ×1,3 so lassen – oder genau ×1,4 (220 Messer, 160 Hobel, Gold ×1,3)?
+4. Belastungstest auf 70 × 62 abgelesen? Bilder pro Sekunde ganz herausgezoomt?
+
+**Danach:** v0.70.0 Level 22 nach Tobias' OK (Waren, Rezepte, Schleiferei mit Haus in 3D, Aufträge, Fläche); Ausblick Level 23 „Das Badehaus“ wie in v0.67.2.
+
 ### Entwurf v0.69.0 „Mehr Fläche“ (Chat 40, v0.68.1; angenommen – umgesetzt in v0.69.0, siehe unten)
 
 **Tobias (Chat 40):** „Lies dir den aktuellen stand durch. Wir haben level 21 jetzt abgeschlossen“ – Claude versteht: Level 21 ist fertig programmiert und live (v0.68.0, Pages-Lauf erfolgreich wenige Minuten vor dem Chat); gespielt wird es jetzt.

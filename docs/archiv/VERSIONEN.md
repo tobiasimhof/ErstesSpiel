@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (13.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Level 22 mit Stahl planen und als übersichtliche Seite zeigen (Tobias, Chat 41). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Schleiferei oder Stahlschmiede? → Empfehlung Schleiferei (unverwechselbar neben Schmiede und Feinschmiede, in 3D ein Schleifstein mit Funken); Tobias entscheidet. Rezepte wie im Ausblick v0.67.2.
+- Wie stark drosseln? → Mit den Rezeptzeiten des Entwurfs bringen die Waren viel Gold je Sekunde (teures Stahlerz); Masse auf Stufe 3 (Messer, Hobel) ergibt Gold ×1,2 und Zeit ×1,3. Genau ×1,4 ginge nur mit mehr Gold (×1,3).
+- Woher die Zahlen? → `tools/zahlen.mjs` in einer Kopie des Spiels im Arbeitsordner mit den Level-22-Daten; im Projekt nichts geändert.
+
+**Gemacht:**
+- `PLAENE.md` (Entwurf v0.70.0 mit 4 Fragen), `STAND.md`, `AUSBLICK.md` (Zeile Level 22), `GESPRAECHE.md`; Übersichtsseite als Artifact; Version 0.69.1.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.69.0 – Mehr Fläche ab Level 21 (12.12.2026)
 
 **Vorgenommen:**

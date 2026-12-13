@@ -4,6 +4,12 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 13.12.2026 – Chat 41: Entwurf Level 22 „Die Schleiferei“ mit Übersicht (v0.69.1)
+
+**Tobias:** „Bring dich auf den aktuellen Stand, plane Level 22 und erstelle eine übersichtliche Übersicht“
+
+**Claude:** Stand v0.69.0 gelesen (Level 1–21 live, Welt bis 70 × 62, Belastungstest auf dem Tablet noch nicht abgelesen). Entwurf v0.70.0 Level 22 „Die Schleiferei“ als Übersichtsseite (Artifact „Level 22 Schleiferei“) und in `PLAENE.md`: Stahlerz (2.200) → Schmelzhütte → Stahlbarren; Schmiede: Stahldraht; neue Schleiferei (Bereich Eisen, aus 50 Ziegeln + 2 Zahnradwellen): Klingen, Messer, Nähnadeln, Scheren; Kunstschreinerei: Hobel – alles auf Stufe 1–4. Vier Aufträge (Konrad, Schleifer Lorenz, Jakob, Agnes) mit 50.810 Gold und 17 h Maschinenzeit (Gold ×1,2, Zeit ×1,3), Aufstieg 32.500, je Seite ein 7. Flächenstreifen (Vorschlag 75.000, bis 78 × 70). Zahlen mit dem Rechenwerkzeug in einer Kopie nachgerechnet. 4 Fragen: Name (Empfehlung Schleiferei), Preis des Streifens, Drosselung der Aufträge, Bilder/s im Belastungstest. Festgehalten als v0.69.1 (nur Doku).
+
 ### 12.12.2026 – Chat 40: Stand nach Level 21, Entwurf und Umsetzung „Mehr Fläche“ (v0.68.1, v0.69.0)
 
 **Tobias:** „Lies dir den aktuellen stand durch. Wir haben level 21 jetzt abgeschlossen“
