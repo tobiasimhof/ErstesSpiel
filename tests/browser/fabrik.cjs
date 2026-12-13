@@ -280,8 +280,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#catalog .catalog-area[data-tab="eisen"]');
   await sleep(80);
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei',
-    `Bereich „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei',
+    `Bereich „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei, dahinter die gesperrte Schleiferei (v0.70.0) (${(await catalogTiles(page)).join(', ')})`,
   );
   check((await makesOf('schmiede')).join() === 'eisenblech,eisenstange', `Kachel Schmiede: Bleche und Stangen – Fläschchen erst ab Level 13 (${(await makesOf('schmiede')).join(', ')})`);
   const catalogFits = () =>
@@ -2594,7 +2594,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(!ofenEmpty.sub.includes('je Pflanze'), `Ofen: kein „je Pflanze“ (${ofenEmpty.sub})`);
   check(
     (await infoButton(page, 'load:sand').isVisible()) && (await infoButton(page, 'buy:sand').isVisible()) && (await infoButton(page, 'buy:sand').textContent()).includes('1.100'),
-    'Ofen: Knöpfe „➕ 1 Sand einlegen“ und „🧺 Sand kaufen · 1.100“',
+    'Ofen: Knöpfe „➕ 1 Sand einlegen“ und „Sand kaufen 1.100“',
   );
   check((await infoFits(page)).length === 0, `Infofenster des Ofens mit zwei Rohstoffen: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
   await shot('24b-ofen-leer');
@@ -3694,6 +3694,174 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(
     ['tontopf', 'kachel', 'oellampe', 'raeucherwerk'].every((k) => made21[k] === 1),
     `Töpferei und Elixierküche stellen die vier neuen Produkte her (${JSON.stringify(made21)})`,
+  );
+
+  // ---------- Level 22: Die Schleiferei (v0.70.0) ----------
+  await page.tap('#btn-level');
+  await sleep(150);
+  for (let i = 0; i < 4; i++) {
+    await page.locator('#modal-content button', { hasText: '🧪 Test: Auftrag erledigen' }).tap();
+    await sleep(200);
+  }
+  const l21done = await page.textContent('#modal-content');
+  check(
+    l21done.includes('4 von 4') &&
+      l21done.includes('Nächstes Level: Level 22 · Die Schleiferei') &&
+      l21done.includes('Schleiferei') &&
+      l21done.includes('Schmiede: Stahldraht') &&
+      l21done.includes('Kunstschreinerei: Hobel') &&
+      l21done.includes('Schmelzhütte: Stahlbarren aus Stahlerz') &&
+      l21done.includes('Stahlerz beim Händler') &&
+      l21done.includes('Mehr Fläche: jede Seite noch einmal erweitern (je 75.000 Gold)') &&
+      !l21done.includes('🎁'),
+    `Level 21 erledigt; Level 22 kündigt Schleiferei, Stahldraht, Hobel, Stahlbarren, Stahlerz und mehr Fläche an, ohne Geschenk („${l21done.slice(0, 300)}“)`,
+  );
+  await game(page, () => (window.__game.state.gold += 32500));
+  await sleep(450);
+  await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 22 · 32.500' }).tap();
+  await sleep(150);
+  const letter22 = await readLetter(page);
+  check((await game(page, () => window.__game.state.shopLevel)) === 22, 'Aufstieg auf Level 22 für 32.500 Gold');
+  const lvl22Text = await page.textContent('#modal-content');
+  check(
+    lvl22Text.includes('Level 22 erreicht!') && lvl22Text.includes('Die Schleiferei') && lvl22Text.includes('200 Stahlbarren') && lvl22Text.includes('0 von 4'),
+    'Level 22: Konrad möchte 200 Stahlbarren und 50 Stahldraht, Aufträge 0 von 4',
+  );
+  check(letter22.includes('Laden-Level 22!') && letter22.includes('Schleiferei') && letter22.includes('Konrad'), `Schriftrolle: Schleiferei und Konrad (${letter22.slice(0, 200)})`);
+  const lvl22World = await game(page, () => ({ ...window.__game.state.world }));
+  check(
+    letter22.includes('Mehr Fläche') && lvl22World.width === 78 && lvl22World.height === 70,
+    `Aufstieg auf Level 22: mehr Fläche, die Welt wächst auf 78 × 70 (${lvl22World.width} × ${lvl22World.height})`,
+  );
+  await sleep(300);
+  const fit22 = await fitsWorld();
+  check(
+    fit22.ok || device.viewport.width < 1000,
+    `Nach dem Aufstieg auf Level 22: ganze Welt ${fit22.ok ? 'im Bild' : 'fast im Bild (Handy)'} (Abstand ${fit22.distance}, Ecken ${fit22.box} auf ${fit22.view})`,
+  );
+  await shot('31k-level-22');
+  await page.tap('#modal-close');
+  await sleep(120);
+  // Bereich „Eisen“ im Katalog mit der Schleiferei; sie bauen
+  await game(page, () => {
+    const st = window.__game.state.storage;
+    st.ziegel = (st.ziegel ?? 0) + 50;
+    st.zahnradwelle = (st.zahnradwelle ?? 0) + 2;
+  });
+  await page.tap('#btn-build');
+  await sleep(120);
+  await openCatalog(page, 'eisen');
+  check(
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei',
+    `Bereich „Eisen“: dazu die Schleiferei (${(await catalogTiles(page)).join(', ')})`,
+  );
+  await shot('31l-katalog-eisen');
+  await tapBuild(page, 'schleiferei');
+  await sleep(150);
+  if (!(await game(page, () => window.__game.ui.ghost?.valid === true))) {
+    const spot = await game(page, () => {
+      const g = window.__game;
+      const p = g.state.plot;
+      for (let y = p.y; y < p.y + p.height - 1; y++) {
+        for (let x = p.x; x < p.x + p.width - 1; x++) {
+          if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) return [x, y];
+        }
+      }
+      return null;
+    });
+    const ghostAt = await game(page, () => ({ ...window.__game.ui.ghost }));
+    if (spot) {
+      await showTiles(page, [[ghostAt.x, ghostAt.y], spot], 2);
+      await touchDragTiles(page, cdp, [[ghostAt.x, ghostAt.y], spot]);
+      await sleep(150);
+    }
+  }
+  check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Schleiferei wählen: Vorschau auf freier Fläche');
+  await page.tap('#tool-confirm');
+  await sleep(150);
+  await closeCatalog(page);
+  await sleep(100);
+  const grinder = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'schleiferei');
+    return b && { x: b.x, y: b.y, paid: b.paid, recipe: b.prod.recipe };
+  });
+  check(
+    Boolean(grinder) && grinder.recipe === 'klinge' && grinder.paid?.ziegel === 50 && grinder.paid?.zahnradwelle === 2,
+    `Schleiferei gebaut für 50 Ziegel + 2 Zahnradwellen (${JSON.stringify(grinder)})`,
+  );
+  await tapTile(page, grinder.x, grinder.y);
+  await sleep(450);
+  check((await page.textContent('#info-title')) === 'Schleiferei', 'Schleiferei antippen zeigt Infofenster');
+  check((await page.locator('#info-body .recipe-option').count()) === 3, 'Schleiferei: 3 andere Einstellungen zur Auswahl');
+  check((await recipeOption(page, 'messer').getAttribute('aria-label')) === 'Umstellen auf Messer: 1 Klinge + 2 Holzstäbe', 'Umstellen auf Messer: 1 Klinge + 2 Holzstäbe');
+  check((await recipeOption(page, 'naehnadeln').getAttribute('aria-label'))?.startsWith('Umstellen auf Nähnadeln: 1 Stahldraht'), 'Umstellen auf Nähnadeln: 1 Stahldraht');
+  check((await recipeOption(page, 'schere').getAttribute('aria-label')) === 'Umstellen auf Schere: 2 Klingen + 1 Scharnier', 'Umstellen auf Schere: 2 Klingen + 1 Scharnier');
+  check((await infoFits(page)).length === 0, `Infofenster der Schleiferei: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31m-schleiferei');
+  await page.tap('#info-close');
+  await sleep(100);
+  // Schmelzhütte: Stahlerz im Infofenster kaufen und einlegen
+  const smelter = await game(page, () => {
+    const g = window.__game;
+    const p = g.state.plot;
+    for (let y = p.y; y < p.y + p.height - 1; y++) {
+      for (let x = p.x; x < p.x + p.width - 1; x++) {
+        if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) {
+          const id = g.place('schmelzhuette', x, y, 0);
+          if (id !== null) return { id, x, y };
+        }
+      }
+    }
+    return null;
+  });
+  check(Boolean(smelter), `Schmelzhütte auf freie Fläche gesetzt (${JSON.stringify(smelter)})`);
+  await centerOn(page, smelter.x, smelter.y, 3);
+  await sleep(150);
+  await tapTile(page, smelter.x, smelter.y);
+  await sleep(400);
+  check((await page.textContent('#info-title')) === 'Schmelzhütte', 'Schmelzhütte antippen zeigt Infofenster');
+  await game(page, () => (window.__game.state.gold += 3000));
+  await sleep(450);
+  await infoButton(page, 'buy:stahlerz').tap();
+  await sleep(120);
+  await infoButton(page, 'load:stahlerz').tap();
+  await sleep(450);
+  const smelterInfo = await infoText(page);
+  check(smelterInfo.includes('Vorrat') && smelterInfo.includes('Stahlbarren'), `Schmelzhütte mit Stahlerz: arbeitet und macht Stahlbarren (${smelterInfo.slice(0, 160)})`);
+  check((await infoFits(page)).length === 0, `Infofenster der Schmelzhütte: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31n-schmelzhuette-stahl');
+  await page.tap('#info-close').catch(() => {});
+  await sleep(100);
+  // Alle neuen Einstellungen arbeiten (gezählt über „hergestellt“); Schmiede
+  // und Kunstschreinerei gibt es in der Fabrik schon
+  const made22 = await game(page, () => {
+    const g = window.__game;
+    const find = (type) => g.state.buildings.find((x) => x.type === type);
+    const result = {};
+    const original = {};
+    for (const [type, recipe, stock, time] of [
+      ['schmiede', 'stahldraht', { stahlbarren: 5 }, 21],
+      ['schleiferei', 'klinge', { stahlbarren: 5 }, 31],
+      ['schleiferei', 'messer', { klinge: 1, holzstab: 2 }, 31],
+      ['schleiferei', 'naehnadeln', { stahldraht: 1 }, 16],
+      ['schleiferei', 'schere', { klinge: 2, scharnier: 1 }, 61],
+      ['kunstschreinerei', 'hobel', { klinge: 1, holzplatte: 2 }, 46],
+    ]) {
+      const b = find(type);
+      if (!b) continue;
+      original[type] ??= b.prod.recipe;
+      const before = g.state.produced?.[recipe] ?? 0;
+      Object.assign(b.prod, { recipe, stock, out: null, busy: false, timer: 0 });
+      g.simulate(time);
+      result[recipe] = (g.state.produced?.[recipe] ?? 0) - before;
+    }
+    // Schmiede und Kunstschreinerei wieder wie vorher (der Test geht weiter)
+    for (const [type, recipe] of Object.entries(original)) Object.assign(find(type).prod, { recipe, stock: {}, out: null, busy: false, timer: 0 });
+    return result;
+  });
+  check(
+    made22.stahldraht === 1 && made22.klinge === 1 && made22.messer === 1 && made22.naehnadeln === 5 && made22.schere === 1 && made22.hobel === 1,
+    `Schmiede, Schleiferei und Kunstschreinerei stellen die sechs neuen Produkte her (${JSON.stringify(made22)})`,
   );
 
   await tapTile(page, 3, 3); // Auswahl aufheben (gesperrte Fläche, kein Angebot)

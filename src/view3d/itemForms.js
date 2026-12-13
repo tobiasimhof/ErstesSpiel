@@ -496,6 +496,58 @@ export const ITEM_FORMS = {
     ball('#e8e4dc', 0.024, [-0.02, 0.22, 0.01], 7, 5),
     ball('#e8e4dc', 0.018, [0.01, 0.265, -0.01], 6, 4),
   ),
+
+  // ---------- v0.70.0: Level 22 „Die Schleiferei“ ----------
+  // Stahlbarren – wie der Eisenbarren, aber heller und bläulicher, oben eine
+  // glänzende Kante
+  stahlbarren: [box('#bcc9d8', [0.28, 0.1, 0.16], [0, 0.05, 0]), box('#eef3f8', [0.22, 0.012, 0.06], [0, 0.106, -0.02])],
+  // Stahldraht – eine flache Drahtrolle aus mehreren Windungen, das lose Ende
+  // steht ab
+  stahldraht: big(
+    ...[0.012, 0.03, 0.048, 0.066].map((y, i) => ring(i % 2 ? '#c9d3df' : '#b3c0cf', 0.1, 0.012, [0, y, 0], [QUARTER, 0, 0])),
+    box('#b3c0cf', [0.1, 0.012, 0.012], [0.14, 0.066, 0.03], [0, -0.5, 0]),
+  ),
+  // Klinge – flache Stahlklinge ohne Griff: Blatt, Spitze, helle Schneide,
+  // hinten die dunkle Angel
+  klinge: big(
+    box('#d3dce6', [0.24, 0.014, 0.07], [0.02, 0.007, 0]),
+    box('#d3dce6', [0.07, 0.014, 0.07], [0.15, 0.007, -0.012], [0, QUARTER / 2, 0]),
+    box('#f4f8fb', [0.22, 0.016, 0.012], [0.02, 0.008, 0.03]),
+    box('#7a828c', [0.1, 0.014, 0.025], [-0.15, 0.007, -0.01]),
+  ),
+  // Messer – Klinge mit Holzgriff und zwei hellen Nieten
+  messer: big(
+    box('#d3dce6', [0.2, 0.014, 0.06], [0.08, 0.007, 0]),
+    box('#d3dce6', [0.06, 0.014, 0.06], [0.19, 0.007, -0.012], [0, QUARTER / 2, 0]),
+    box('#f4f8fb', [0.18, 0.016, 0.01], [0.08, 0.008, 0.026]),
+    box('#8a5a2b', [0.15, 0.04, 0.05], [-0.1, 0.02, -0.004]),
+    cyl('#e8e4dc', 0.008, 0.008, 0.044, [-0.14, 0.02, -0.004], null, 6),
+    cyl('#e8e4dc', 0.008, 0.008, 0.044, [-0.06, 0.02, -0.004], null, 6),
+  ),
+  // Nähnadeln – ein Nadelbrief aus Papier mit Falz, darauf vier Stahlnadeln
+  naehnadeln: big(
+    box('#e8dcc0', [0.24, 0.012, 0.17], [0, 0.006, 0]),
+    box('#cdbf9f', [0.24, 0.004, 0.01], [0, 0.013, 0.04]),
+    ...[-0.06, -0.02, 0.02, 0.07].map((z) => box('#d3dce6', [0.18, 0.009, 0.009], [0.005, 0.017, z])),
+    ...[-0.06, -0.02, 0.02, 0.07].map((z) => box('#4b5563', [0.012, 0.01, 0.012], [-0.08, 0.018, z])),
+  ),
+  // Schere – zwei gekreuzte Klingen mit goldener Niete, hinten zwei Griffe
+  schere: big(
+    box('#d3dce6', [0.26, 0.014, 0.035], [0.06, 0.008, 0], [0, 0.22, 0]),
+    box('#c9d3df', [0.26, 0.014, 0.035], [0.06, 0.022, 0], [0, -0.22, 0]),
+    cyl('#e0c060', 0.016, 0.016, 0.04, [0.0, 0.02, 0], null, 8),
+    ring('#5b6169', 0.04, 0.012, [-0.12, 0.012, 0.045], [QUARTER, 0, 0]),
+    ring('#5b6169', 0.04, 0.012, [-0.12, 0.012, -0.045], [QUARTER, 0, 0]),
+  ),
+  // Hobel – Holzklotz mit schräg eingesetzter Klinge, vorn ein Knauf, hinten
+  // der Griff
+  hobel: big(
+    box('#b07a45', [0.3, 0.08, 0.12], [0, 0.04, 0]),
+    box('#d3dce6', [0.025, 0.11, 0.08], [0.0, 0.1, 0], [0, 0, -0.5]),
+    box('#8a5a2b', [0.04, 0.05, 0.1], [0.03, 0.105, 0], [0, 0, -0.5]),
+    ball('#8a5a2b', 0.035, [0.11, 0.11, 0], 8, 6),
+    box('#8a5a2b', [0.06, 0.1, 0.04], [-0.11, 0.12, 0], [0, 0, 0.3]),
+  ),
 };
 
 // Die Form einer Ware (fehlt eine, eine Kugel in ihrer Farbe)

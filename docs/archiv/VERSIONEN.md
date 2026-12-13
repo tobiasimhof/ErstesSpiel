@@ -4,6 +4,29 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.70.0 – Level 22 „Die Schleiferei“ (13.12.2026)
+
+**Vorgenommen:**
+- Entwurf v0.69.1 mit Tobias' Antworten (Chat 41): „Schleiferei passt“, „75K passen auch, können gerne bis level 25 auf jeder Stufe mit 25k+ steigen“, „der x,y faktor erstmal egal“, „Ansonsten kannst du gerne anfangen“.
+
+**Fragen, die wir uns gestellt haben:**
+- Tobias möchte weniger Bewohner, je einen für einen Bereich – gleich alle Level umbauen? → Nein, erst ein eigener Entwurf (Regel „erst planen“); Level 22 nimmt die Idee schon auf: kein Schleifer Lorenz, Schmied Konrad (Eisen) bringt den Stahl und gibt zwei der vier Aufträge.
+- Belastungstest nicht abgelesen – trotzdem mehr Fläche? → Ja (Tobias: „ich davon ausgehe, dass es funktioniert“); gemessen wird im Browser-Test.
+- Wie nimmt die Schmelzhütte zwei Rohstoffe? → Wie der Ofen (`inputs`); alte Spielstände mit Eisenerz laden unverändert, kein neues Spielstand-Format.
+- Welches Geräusch? → Hammer wie die Schmiede (die Schleiferei schmiedet ihre Klingen selbst).
+
+**Gemacht:**
+- Datentabellen: `items.js` (Stahlerz 2.200, Stahlbarren 12, Stahldraht 72, Klinge 72, Messer 101, Nähnadeln 17, Schere 691, Hobel 101), `recipes.js` (6 Rezepte), `buildings.js` (Schleiferei im Bereich „Eisen“, 50 Ziegel + 2 Zahnradwellen; Schmelzhütte mit Stahlerz; Schmiede: Stahldraht; Kunstschreinerei: Hobel), `levels.js` (Level 22, Aufstieg 32.500, Konrad, Jakob, Agnes: 50.810 Gold), `shop.js`, `land.js` (Level 22 / 1 Streifen / 75.000).
+- Bilder: Warenbilder (`itemArt.js`: Drahtrolle, Klinge, Messer, Nadelbrief, Schere, Hobel; Stahlerz glitzert hell), 3D-Formen (`itemForms.js`), Haus der Schleiferei (`kenney3d.js`: Esse, Bach mit Wasserrad, Schleifstein über dem Trog, Funken, Bank mit Messern), Geräusch (`factorySound.js`).
+- Kamera bis Abstand 145 (`camera3d.js`), Nebel 190–410 (`scene3d.js`); Belastungstest auf Level 22: 78 × 70, 161 Straßen, 483 Gebäude.
+- Infofenster (`controller.js`): Bei mehreren Rohstoffen heißt der halbe Kauf-Knopf „kaufen 2.200 🪙“ statt „kaufen · 2.200 🪙“ – sonst war er bei der Schmelzhütte auf dem Tablet 7 Punkte zu breit (vom Browser-Test gefunden).
+- Tests: neu `tests/schleiferei.test.js` (21 Prüfungen); angepasst `audio`, `bauleiste`, `belastungstest`, `glashuette`, `karte`, `levels`, `market`, `quests`, `save`, `spital`, `sternwarte`, `toepferei`, `uhrmacherei`, `waren3d`, `zauberturm`; `ZAHLEN.md` neu geschrieben. Browser: `fabrik.cjs` (Aufstieg auf Level 22, 78 × 70, Katalog „Eisen“, Schleiferei bauen und Infofenster, Stahlerz kaufen und einlegen, alle neuen Rezepte), `spiel3d.cjs` (Haus der Schleiferei, 75 Waren, Belastungstest 78 × 70).
+
+**Geprüft:**
+- `npm test`: 608 Prüfungen bestanden.
+- Browser-Test parallel, 1. Lauf (29,2 min): 1.666 bestanden, 5 fehlgeschlagen – drei vergessene Prüfstellen (Katalog „Eisen“ auf Level 1 mit der gesperrten Schleiferei, 75 statt 68 Waren auf dem Band) und ein echter Fehler: der Kauf-Knopf „kaufen · 2.200 🪙“ der Schmelzhütte auf dem Tablet 7 Punkte zu breit (behoben, siehe oben).
+- 2. Lauf (30,6 min): Durchspielen Tablet 640 und Handy 653, 3D Handy 140, Einführung 98 – alle bestanden; 3D Tablet brach unter Last an einer Wartezeit ab (Katalog sichtbar, aber 5 s überschritten), einzeln wiederholt: 140 bestanden. Belastungstest 78 × 70 (483 Gebäude, 966 Bänder): herausgezoomt 2.090–2.170 Zeichenaufrufe (vorher 1.750–1.780), ganz heraus 2.470–2.480 (vorher 1.950), nah 1.200–1.250; Grenze im Browser-Test 2.200 → 2.800. Die ganze Welt passt aufs Tablet (Abstand 134) und aufs Handy (144). Screenshots angesehen: Haus der Schleiferei, Katalog „Eisen“, Infofenster der Schleiferei und der Schmelzhütte mit Stahlerz, Level 22 mit Konrads Auftrag, alle 75 Waren, Belastungstest ganz heraus.
+
 ### v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (13.12.2026, nur Doku)
 
 **Vorgenommen:**

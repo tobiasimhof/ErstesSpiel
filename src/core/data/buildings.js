@@ -80,9 +80,12 @@ export const BUILDINGS = {
     icon: '🔥',
     size: [2, 2],
     color: TAB_COLORS.eisen,
-    tip: 'Die Eisenbarren kommen am orangen Pfeil heraus.',
+    tip: 'Eisenerz wird zu Eisenbarren, ab Level 22 Stahlerz zu Stahlbarren. Beides kommt am orangen Pfeil heraus – besser nicht mischen.',
     ports: [{ kind: 'out', x: 1, y: 0, side: 'E' }],
-    production: { kind: 'source', input: 'eisenerz', output: 'eisenbarren', amount: 200, duration: 900, capacity: 3 },
+    // v0.70.0: Level 22 (Entwurf v0.69.1) – 1 Stahlerz → 200 Stahlbarren in 15
+    // Minuten; wie der Ofen nimmt sie jetzt mehrere Rohstoffe (Vorrat auch
+    // gemischt). Der Eisen-Zauber (Vorrat 4–6) gilt damit auch für Stahl.
+    production: { kind: 'source', inputs: { eisenerz: 'eisenbarren', stahlerz: 'stahlbarren' }, amount: 200, duration: 900, capacity: 3 },
   },
   saegewerk: {
     level: 1,
@@ -120,14 +123,15 @@ export const BUILDINGS = {
     icon: '🔨',
     size: [2, 2],
     color: TAB_COLORS.eisen,
-    tip: 'Eisenbarren (ab Level 13 auch Glas) kommen am blauen Pfeil hinein, die Teile am orangen heraus.',
+    tip: 'Eisenbarren (ab Level 13 auch Glas, ab Level 22 Stahlbarren) kommen am blauen Pfeil hinein, die Teile am orangen heraus.',
     ports: [
       { kind: 'in', x: 0, y: 0, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     // v0.31.0: Level 13 (Tobias, Chat 22: „Gerne in der Schmiede, dann machen
     // wir aus 5x Glas ein Fläschen“) – 3. Einstellung „Fläschchen“ ab Level 13
-    production: { kind: 'workshop', recipes: ['eisenblech', 'eisenstange', 'flaeschchen'] },
+    // v0.70.0: ab Level 22 dazu Stahldraht aus Stahlbarren (4 Einstellungen, voll)
+    production: { kind: 'workshop', recipes: ['eisenblech', 'eisenstange', 'flaeschchen', 'stahldraht'] },
   },
   // v0.10.0: Kombi-Maschinen (Techbaum, Teil 2) – zwei Eingänge links oben und
   // links unten (jeder nimmt jede passende Zutat), Ausgang rechts oben.
@@ -385,7 +389,8 @@ export const BUILDINGS = {
       { kind: 'in', x: 0, y: 1, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
-    production: { kind: 'workshop', recipes: ['standuhr', 'spieluhr'] },
+    // v0.70.0: ab Level 22 dazu Hobel (1 Klinge + 2 Holzplatten); ein Platz frei
+    production: { kind: 'workshop', recipes: ['standuhr', 'spieluhr', 'hobel'] },
   },
   // v0.63.0: Level 20 – Ambrosius' zweite Zaubermaschine (der Zauberkessel ist
   // voll): verbindet fertige Tränke und Kräuterwaren, ohne Feuer. Neuer Bereich
@@ -442,6 +447,27 @@ export const BUILDINGS = {
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     production: { kind: 'workshop', recipes: ['tontopf', 'kachel', 'oellampe'] },
+  },
+  // v0.70.0: Level 22 „Die Schleiferei“ (Entwurf v0.69.1, Tobias, Chat 41:
+  // „Schleiferei passt“). Bereich „Eisen“, 2 Eingänge (für das Messer: Klinge
+  // und Holzstäbe; für die Schere: Klingen und Scharnier). Klingen, Messer,
+  // Nähnadeln, Scheren – damit gleich voll. Gebaut aus dem Baumaterial von
+  // Level 21: 50 Ziegel für die Mauern + 2 Zahnradwellen für den Antrieb des
+  // Schleifsteins (616 Gold, unter 960).
+  schleiferei: {
+    level: 22,
+    name: 'Schleiferei',
+    cost: { ziegel: 50, zahnradwelle: 2 },
+    icon: '🔪',
+    size: [2, 2],
+    color: TAB_COLORS.eisen,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['klinge', 'messer', 'naehnadeln', 'schere'] },
   },
   // v0.55.0: Level 15 „Der alte Magier“ – Magier Ambrosius bringt den
   // Zauberkessel mit (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“).
@@ -531,7 +557,8 @@ export const BUILD_TABS = [
   // v0.63.0: der Zauberkessel zieht in den Bereich „Zauberei“ um
   // v0.68.0: dazu Lehmgrube und Töpferei (Level 21) – Stein hat damit 5 Gebäude
   { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei'] },
-  { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei'] },
+  // v0.70.0: dazu die Schleiferei (Level 22)
+  { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei'] },
   // v0.19.0 (Tobias): Der Reiter heißt „Erde“ – Holz, Stein, Eisen, Erde. Die
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.
   { id: 'kraeuter', name: 'Erde', item: 'ringelblume', color: TAB_COLORS.kraeuter, buildings: ['beet', 'flachsbreche', 'webstube', 'kraeuterstube'] },

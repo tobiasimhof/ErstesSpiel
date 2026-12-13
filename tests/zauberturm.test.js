@@ -71,7 +71,8 @@ test('Kunstschreinerei: Bereich „Holz“, 2 × 2 mit 2 Eingängen, 3 Verstärk
   assert.deepEqual(def.cost, { verstaerkteholzplatte: 3, uhrwerk: 1 });
   assert.equal(worth(def.cost), 907);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['standuhr', 'spieluhr'] });
+  // v0.70.0: ab Level 22 dazu Hobel (tests/schleiferei.test.js)
+  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['standuhr', 'spieluhr', 'hobel'] });
   assert.ok(BUILD_TABS.find((t) => t.id === 'holz').buildings.includes('kunstschreinerei'));
   assert.equal(isBuildingUnlocked(levelGame(19), 'kunstschreinerei'), false);
   assert.equal(isBuildingUnlocked(levelGame(20), 'kunstschreinerei'), true);

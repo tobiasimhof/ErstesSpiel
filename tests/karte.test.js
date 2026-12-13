@@ -87,7 +87,8 @@ test('Rohstoff-Gebäude: leer blass, gefüllt klar, Ring = was vom laufenden Roh
   assert.equal(buildingFace(lager).ring, 0.25);
   for (const type of ['steinbruch', 'schmelzhuette']) {
     const b = placeBuilding(state, type, 14 + (type === 'steinbruch' ? 0 : 4), 6);
-    assert.equal(buildingFace(b).item, productionOf(type).output, type);
+    // v0.70.0: die Schmelzhütte nimmt auch Stahlerz – leer zeigt sie die erste Ware (Eisenbarren)
+    assert.equal(buildingFace(b).item, { steinbruch: 'steinblock', schmelzhuette: 'eisenbarren' }[type], type);
   }
 });
 

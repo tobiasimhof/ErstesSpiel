@@ -44,9 +44,14 @@ export const LAND = {
 // passen“) – das Grundstück wächst bis 70 × 62. Bis Level 25 soll jedes neue
 // Level einen weiteren Streifen bringen (Chat 40: „damit wir ein Ventil für viel
 // Gold haben“); die Zeilen kommen mit dem jeweiligen Level dazu.
+// v0.70.0: Ab Level 22 je Seite ein 7. Streifen für 75.000 Gold (Tobias, Chat 41:
+// „75K passen auch, können gerne bis level 25 auf jeder Stufe mit 25k+
+// steigen“) – das Grundstück wächst bis 78 × 70. Level 23–25: 100.000 /
+// 125.000 / 150.000, die Zeilen kommen mit dem jeweiligen Level.
 export const LAND_MORE = [
   { level: 10, strips: 1, price: 2000 },
   { level: 15, strips: 1, price: 10000 },
   { level: 20, strips: 1, price: 25000 },
   { level: 21, strips: 1, price: 50000 },
+  { level: 22, strips: 1, price: 75000 },
 ];

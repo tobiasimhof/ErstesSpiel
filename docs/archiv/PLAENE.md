@@ -61,7 +61,24 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.70.0 Level 22 „Die Schleiferei“ (Chat 41, v0.69.1; offen – Tobias' Antworten fehlen)
+### Nächster Entwurf: Bewohner je Bereich (Tobias, Chat 41 – Idee, Entwurf folgt)
+
+**Tobias (Chat 41):** „Bei den ganzen Menschen hatte ich gedacht, dass wir die Story etwas abändern und es z.b. bestimmte Personen für bestimmte Bereiche gibt wie z.b. einen Menschen für Holz, einen Menschen für Stein und dann kommen die Menschen ins Dorf und sagen ich zeig dir wie man das macht und dafür produzierst du die Sachen die ich brauche, damit ich mich hier ansiedle. dann sind es weniger personen, die Story ist nicht so komplex.“
+
+- Heute geben 14 Bewohner Aufträge (Jakob, Hilde, Berta, Konrad, Grete, Marta, Anton, Ulrich, Agnes, Klara, Ambrosius, Hannes, Kaspar, Frieda). Die Bereiche des Katalogs (Holz, Stein, Eisen, Erde, Werkstatt, Zauberei) böten je eine Person an – z. B. Jakob (Holz), Berta (Stein, mit Ton), Konrad (Eisen, mit Stahl), Agnes (Erde), Anton oder Kaspar (Werkstatt), Ambrosius (Zauberei), dazu Hilde für den Ort.
+- Für den Entwurf zu klären: Welche Personen bleiben, wer übernimmt welche Level, wie sagt eine Person „ich zeig dir, wie man das macht“ (Schriftrolle beim Aufstieg, Hilfe beim ersten Bau, Verbindung zur Idee „Bewohner als Lehrmeister“), was passiert mit Texten und Tests der Level 1–22. Spielstände bleiben (es ändern sich nur Namen und Texte).
+- Level 22 nimmt die Idee schon auf: Schmied Konrad bringt den Stahl, kein neuer Bewohner.
+
+### v0.70.0 Level 22 „Die Schleiferei“ – umgesetzt (Chat 41)
+
+Entwurf unten mit Tobias' Antworten (Chat 41): „Schleiferei passt“, „75K passen auch, können gerne bis level 25 auf jeder Stufe mit 25k+ steigen“, „daher ist der x,y faktor erstmal egal“, „Ansonsten kannst du gerne anfangen“.
+
+- Wie im Entwurf: Stahlerz (2.200), Schmelzhütte → Stahlbarren (auch gemischt mit Eisenerz), Schmiede → Stahldraht (voll), Schleiferei (Bereich Eisen, 50 Ziegel + 2 Zahnradwellen) mit Klingen, Messer, Nähnadeln, Scheren (voll), Kunstschreinerei → Hobel; Aufstieg 32.500; Aufträge 50.810 Gold (Gold ×1,2, Zeit ×1,3).
+- **Anders als im Entwurf:** kein Schleifer Lorenz – Schmied Konrad bringt den Stahl und gibt die ersten zwei Aufträge (200 Stahlbarren + 50 Stahldraht; 200 Messer), dann Jakob (150 Hobel) und Agnes (150 Nähnadeln + 10 Scheren). Geschichte: Händler aus den Bergen bringen Stahlerz, Konrad kennt es aus seiner Lehrzeit, baut am Ufer die Schleiferei und zeigt, wie man Klingen schmiedet und schärft.
+- **Fläche:** je Seite ein 7. Streifen für 75.000 Gold (bis 78 × 70); Level 23–25 je einer für 100.000 / 125.000 / 150.000 (die Zeilen kommen mit dem Level). Kamera bis 145, Nebel 190–410, Belastungstest 78 × 70 mit 161 Straßen und 483 Gebäuden.
+- **3D und Bilder:** Schleiferei als Steinhaus mit Esse, Bach mit Wasserrad, Schleifstein im Gestell über einem Trog (Rad und Stein drehen sich, Funken leuchten beim Arbeiten), Bank mit Messern; eigene Warenbilder (Drahtrolle, Klinge, Messer, Nadelbrief, Schere, Hobel; Stahlerz glitzert hell) und 3D-Formen; die Schleiferei klingt wie die Schmiede.
+
+### Entwurf v0.70.0 Level 22 „Die Schleiferei“ (Chat 41, v0.69.1; angenommen – umgesetzt in v0.70.0, siehe oben)
 
 **Tobias (Chat 41):** „Bring dich auf den aktuellen Stand, plane Level 22 und erstelle eine übersichtliche Übersicht“. Die Übersicht liegt als Seite vor (Artifact „Level 22 Schleiferei“, privat bei Tobias); hier der Inhalt. Grundlage: Ausblick Level 22 aus v0.67.2 (Tobias, Chat 38: „1. Das passt so“), Name nach Chat 40 („eher was in richtung stahlschmiede oder schleiferei“). Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
 

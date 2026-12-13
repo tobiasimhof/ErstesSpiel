@@ -362,7 +362,9 @@ export function createController({
             // Gibt es nur einen Rohstoff, reicht „Kaufen“ (passt in eine Zeile).
             // v0.31.0: Bei mehreren (Ofen: Holzstamm und Sand) das Warenbild statt
             // 🧺, sonst passt „kaufen · 1.100 🪙“ nicht in den halben Knopf.
-            label: buyable.length > 1 ? [createItemIcon(type, 20), ` kaufen${price}`] : `🧺 Kaufen${price}`,
+            // v0.70.0: ohne „·“ – „kaufen 2.200 🪙“ (Stahlerz) passt sonst auf
+            // dem Tablet nicht in den halben Knopf der Schmelzhütte
+            label: buyable.length > 1 ? [createItemIcon(type, 20), ` kaufen ${numberFormat.format(input.buyPrice)} 🪙`] : `🧺 Kaufen${price}`,
             title: `${input.name} kaufen · ${numberFormat.format(input.buyPrice)} Gold`,
             size: 'half',
             onClick: () => {
