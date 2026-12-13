@@ -218,4 +218,21 @@ export const ITEMS = {
   kachel: { name: 'Kachel', plural: 'Kacheln', price: 53, color: '#2f7f8c', clay: '#c0703f', shape: 'tile' },
   oellampe: { name: 'Öllampe', plural: 'Öllampen', price: 77, color: '#c0703f', glow: '#ffb347', shape: 'oillamp' },
   raeucherwerk: { name: 'Räucherwerk', plural: 'Räucherwerk', price: 288, color: '#a85a35', herb: '#7a8f4a', shape: 'incense' },
+
+  // v0.70.0: Level 22 „Die Schleiferei“ (Entwurf v0.69.1, Tobias, Chat 41:
+  // „Schleiferei passt“; Stahl, Stufe 1–4). Stahlerz kostet dreimal so viel wie
+  // Eisenerz (Tobias, Chat 38: „Stahl deutlich teurer, um dem Gold entgegen zu
+  // wirken“): 2.200 → in der Schmelzhütte 200 Stahlbarren à 12 = 2.400 (+9 %).
+  // Wert = Zutaten × 1,2: Stahldraht und Klinge je 5 Stahlbarren = 60 → 72;
+  // Messer 1 Klinge + 2 Holzstäbe = 84 → 101; Hobel 1 Klinge + 2 Holzplatten =
+  // 84 → 101; Nähnadeln 1 Stahldraht → 5 Stück: 72 × 1,2 ÷ 5 → 17; Schere
+  // 2 Klingen + 1 Scharnier = 576 → 691.
+  stahlerz: { name: 'Stahlerz', plural: 'Stahlerz', raw: true, level: 22, buyPrice: 2200, color: '#4b5563', shape: 'rock', ore: '#d8e6f3' },
+  stahlbarren: { name: 'Stahlbarren', plural: 'Stahlbarren', price: 12, color: '#bcc9d8', shape: 'ingot' },
+  stahldraht: { name: 'Stahldraht', plural: 'Stahldraht', price: 72, color: '#b3c0cf', shape: 'wirecoil' },
+  klinge: { name: 'Klinge', plural: 'Klingen', price: 72, color: '#d3dce6', shape: 'blade' },
+  messer: { name: 'Messer', plural: 'Messer', price: 101, color: '#d3dce6', wood: '#8a5a2b', shape: 'knife' },
+  naehnadeln: { name: 'Nähnadeln', plural: 'Nähnadeln', price: 17, color: '#d3dce6', paper: '#e8dcc0', shape: 'needles' },
+  schere: { name: 'Schere', plural: 'Scheren', price: 691, color: '#d3dce6', shape: 'scissors' },
+  hobel: { name: 'Hobel', plural: 'Hobel', price: 101, color: '#b07a45', blade: '#d3dce6', shape: 'plane' },
 };

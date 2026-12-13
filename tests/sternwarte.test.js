@@ -55,7 +55,8 @@ test('Tobias (Chat 32): Keine Maschine hat mehr als 4 Einstellungen – voll sin
     assert.ok(recipes.length <= 4, `${type}: ${recipes.length} Einstellungen`);
     if (recipes.length === 4) full.push(type);
   }
-  assert.deepEqual(full.sort(), ['apotheke', 'elixierkueche', 'feinschmiede', 'instrumentenbau', 'kraeuterstube', 'schlosserei', 'schreibstube', 'steinmetz', 'uhrmacherei', 'zauberkessel', 'zimmerei']);
+  // v0.70.0: dazu Schmiede (Stahldraht) und Schleiferei
+  assert.deepEqual(full.sort(), ['apotheke', 'elixierkueche', 'feinschmiede', 'instrumentenbau', 'kraeuterstube', 'schleiferei', 'schlosserei', 'schmiede', 'schreibstube', 'steinmetz', 'uhrmacherei', 'zauberkessel', 'zimmerei']);
 });
 
 // ---------- Datentabellen ----------

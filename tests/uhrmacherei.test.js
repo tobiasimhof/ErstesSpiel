@@ -72,7 +72,8 @@ test('Bauleiste: Uhrmacherei im Reiter „Werkstatt“ neben der Schreibstube (T
   // v0.29.0: dazu die Apotheke (Level 12)
   // v0.60.0: dazu der Instrumentenbau (Level 19) – der Reiter ist voll
   assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings.length, 4, '„Eisen“ ist voll');
+  // v0.70.0: seit dem Katalog (v0.61.0) gibt es keine Grenze mehr – dazu die Schleiferei
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings.length, 5);
 });
 
 test('Baukosten: 1 Zirkel + 1 Uhrwerk (921 Gold, höchstens ein Eisenerz als Teile)', () => {

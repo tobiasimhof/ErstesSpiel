@@ -352,6 +352,29 @@ export const LEVELS = {
       { from: 'Magier Ambrosius', text: 'In meinem Turm ist es dunkel und riecht nach altem Staub. Eine Öllampe aus Ton mit einem Docht aus Flachs brennt die ganze Nacht. Und Kräuter, die in einer Tonschale langsam verglimmen, klären die Luft und die Gedanken.', items: { oellampe: 100, raeucherwerk: 30 } },
     ],
   },
+  // v0.70.0: Level 22 (Entwurf v0.69.1, Tobias, Chat 41: „Schleiferei passt“,
+  // „Ansonsten kannst du gerne anfangen“). Stahl, alles auf Stufe 1–4:
+  // Stahlerz, Schmelzhütte → Stahlbarren, Schmiede → Stahldraht, Schleiferei
+  // (Klingen, Messer, Nähnadeln, Scheren), Kunstschreinerei → Hobel.
+  // Kein neuer Bewohner: Tobias (Chat 41) möchte weniger Personen, je eine für
+  // einen Bereich, die zeigt, wie es geht – Schmied Konrad (Eisen) bringt den
+  // Stahl. Viel Masse auf Stufe 3 (Messer, Hobel): Tobias, Chat 41: „ich will,
+  // dass man Zeit investiert, um seine Farmen zu optimieren und immer neue
+  // Straßen baut“ – Gold ×1,2, Zeit ×1,3 gegenüber Level 21.
+  // Aufstieg 32.500 Gold, kein Geschenk; je Seite ein 7. Flächenstreifen für
+  // 75.000 Gold (data/land.js).
+  22: {
+    name: 'Die Schleiferei',
+    story:
+      'Händler aus den Bergen bringen Stahlerz über den Fluss. Schmied Konrad kennt das harte Metall aus seiner Lehrzeit: Am Ufer baut er eine Schleiferei, in der ein Wasserrad den großen Schleifstein dreht, und zeigt dir, wie man Klingen schmiedet und schärft. Bald will jeder im Ort ein eigenes Messer – und Jakob und Agnes haben auch schon Wünsche.',
+    cost: 32500,
+    quests: [
+      { from: 'Schmied Konrad', text: 'Stahl ist härter als Eisen und hält eine Schneide. Schmelz mir Barren daraus, und in der Schmiede ziehen wir Draht – ich zeige dir, wie es geht.', items: { stahlbarren: 200, stahldraht: 50 } },
+      { from: 'Schmied Konrad', text: 'Der Schleifstein dreht sich! Klinge aus Stahl, Griff aus Holz – jeder im Ort will ein eigenes Messer.', items: { messer: 200 } },
+      { from: 'Zimmermann Jakob', text: 'Weißt du noch, meine ersten Bretter, {name}? Mit einem Hobel aus Stahl werden sie endlich glatt.', items: { hobel: 150 } },
+      { from: 'Heilerin Agnes', text: 'Mit feinen Nadeln nähe ich Wunden, und mit einer Schere schneide ich die Verbände zu.', items: { naehnadeln: 150, schere: 10 } },
+    ],
+  },
 };
 
 export const MAX_LEVEL = Math.max(...Object.keys(LEVELS).map(Number));

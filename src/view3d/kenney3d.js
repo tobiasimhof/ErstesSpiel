@@ -827,6 +827,74 @@ function medievalBuilding(lib, building) {
       stones(g, '#a8613f', [[0.12, 0.06, 0.72], [0.02, 0.06, 0.62, 0.8]], 0.08);
       break;
     }
+    case 'schleiferei': {
+      // v0.70.0: Schleiferei (Level 22) – ein Steinhaus mit Dach in der Farbe
+      // des Bereichs „Eisen“ und Schornstein (die Esse raucht beim Arbeiten);
+      // vorn ein Bach mit Wasserrad wie beim Sägewerk, eine Welle treibt den
+      // großen Schleifstein in seinem Holzgestell über einem Wassertrog. Beim
+      // Arbeiten drehen sich Rad und Stein, an der Klinge vor dem Stein
+      // sprühen Funken. Daneben eine Bank mit fertigen Messern, am Eingang
+      // Stahlbarren.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall', 'wall'],
+          W: ['wall', 'wall-window-small'],
+          E: ['wall-window-small', 'wall'],
+          S: ['wall-door', 'wall-window-stone'],
+        },
+      });
+      h.scale.setScalar(0.7);
+      h.position.set(-0.3, 0, -0.36);
+      g.add(h);
+      parts.chimneyTop = chimney(lib, h, { cx: 0.5, cz: -0.5, scale: 0.9, color })
+        .multiplyScalar(0.7)
+        .add(h.position);
+      // Bach und Wasserrad
+      g.add(simpleMesh(new THREE.BoxGeometry(2, 0.04, 0.34), mat('#4f8fb3', { roughness: 0.25 }), { z: 0.82, y: 0.02, shadow: false }));
+      const wheel = put(lib, g, FT, 'watermill', { x: -0.42, y: 0.42, z: 0.8, rot: Math.PI / 2, scale: 0.44, ...opts });
+      parts.wheel = wheel;
+      parts.wheelAxis = 'x';
+      // Schleifstein im Gestell über dem Trog, die Welle läuft zum Rad
+      const sx = 0.46;
+      const sz = 0.46;
+      g.add(plain(new THREE.BoxGeometry(0.5, 0.12, 0.32), '#6a4527', { x: sx, y: 0.06, z: sz }));
+      g.add(plain(new THREE.BoxGeometry(0.44, 0.01, 0.26), '#4f8fb3', { x: sx, y: 0.125, z: sz }));
+      for (const dx of [-0.17, 0.17]) g.add(plain(new THREE.BoxGeometry(0.05, 0.46, 0.06), '#7a5232', { x: sx + dx, y: 0.23, z: sz }));
+      const shaft = plain(new THREE.CylinderGeometry(0.022, 0.022, 0.72, 8), '#5b6169', { x: sx - 0.36, y: 0.42, z: sz });
+      shaft.rotation.z = Math.PI / 2;
+      g.add(shaft);
+      const stone = new THREE.Group();
+      stone.position.set(sx, 0.42, sz);
+      const disc = plain(new THREE.CylinderGeometry(0.27, 0.27, 0.12, 18), '#b9ab8c');
+      disc.rotation.z = Math.PI / 2;
+      stone.add(disc);
+      for (const dx of [-0.062, 0.062]) {
+        const hub = plain(new THREE.CylinderGeometry(0.07, 0.07, 0.01, 10), '#5b6169', { x: dx });
+        hub.rotation.z = Math.PI / 2;
+        stone.add(hub);
+      }
+      stone.add(plain(new THREE.BoxGeometry(0.03, 0.03, 0.1), '#8e7f63', { y: 0.25 }));
+      g.add(stone);
+      parts.spin = [{ obj: stone, axis: 'x', speed: 5 }];
+      // die Klinge am Stein und die Funken (leuchten nur beim Arbeiten)
+      g.add(plain(new THREE.BoxGeometry(0.05, 0.012, 0.18), '#d3dce6', { x: sx, y: 0.47, z: sz + 0.34 }));
+      const sparkMat = mat('#6b5a4a', { emissive: '#ffb347', emissiveIntensity: 1.2 });
+      for (const [dx, dy, dz] of [[0.04, 0.06, 0.3], [-0.05, 0.09, 0.34], [0.08, 0.12, 0.38], [-0.02, 0.15, 0.42], [0.05, 0.03, 0.4]]) {
+        g.add(simpleMesh(new THREE.SphereGeometry(0.018, 6, 4), sparkMat, { x: sx + dx, y: 0.42 + dy, z: sz + dz, shadow: false }));
+      }
+      parts.glow = [sparkMat];
+      // Bank mit fertigen Messern an der Ostseite
+      put(lib, g, FT, 'stall-bench', { x: 0.74, z: -0.36, scale: 0.9, ...opts });
+      for (const dz of [-0.56, -0.36, -0.16]) {
+        g.add(plain(new THREE.BoxGeometry(0.03, 0.012, 0.14), '#d3dce6', { x: 0.74, y: 0.3, z: dz - 0.04 }));
+        g.add(plain(new THREE.BoxGeometry(0.04, 0.03, 0.08), '#8a5a2b', { x: 0.74, y: 0.31, z: dz + 0.07 }));
+      }
+      // Stahlbarren am Eingang
+      for (const [x, y, z] of [[-0.74, 0.05, 0.28], [-0.74, 0.05, 0.42], [-0.74, 0.13, 0.35]]) {
+        g.add(plain(new THREE.BoxGeometry(0.3, 0.08, 0.12), '#bcc9d8', { x, y, z }));
+      }
+      break;
+    }
     case 'lagerhaus': {
       // offener Schuppen auf vier Pfosten, darunter Bretter und ein Karren
       for (const [x, z] of [[-0.88, -0.4], [0.88, -0.4], [-0.88, 0.4], [0.88, 0.4]]) {

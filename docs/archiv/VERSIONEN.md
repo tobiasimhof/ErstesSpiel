@@ -4,6 +4,27 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.70.0 – Level 22 „Die Schleiferei“ (13.12.2026)
+
+**Vorgenommen:**
+- Entwurf v0.69.1 mit Tobias' Antworten (Chat 41): „Schleiferei passt“, „75K passen auch, können gerne bis level 25 auf jeder Stufe mit 25k+ steigen“, „der x,y faktor erstmal egal“, „Ansonsten kannst du gerne anfangen“.
+
+**Fragen, die wir uns gestellt haben:**
+- Tobias möchte weniger Bewohner, je einen für einen Bereich – gleich alle Level umbauen? → Nein, erst ein eigener Entwurf (Regel „erst planen“); Level 22 nimmt die Idee schon auf: kein Schleifer Lorenz, Schmied Konrad (Eisen) bringt den Stahl und gibt zwei der vier Aufträge.
+- Belastungstest nicht abgelesen – trotzdem mehr Fläche? → Ja (Tobias: „ich davon ausgehe, dass es funktioniert“); gemessen wird im Browser-Test.
+- Wie nimmt die Schmelzhütte zwei Rohstoffe? → Wie der Ofen (`inputs`); alte Spielstände mit Eisenerz laden unverändert, kein neues Spielstand-Format.
+- Welches Geräusch? → Hammer wie die Schmiede (die Schleiferei schmiedet ihre Klingen selbst).
+
+**Gemacht:**
+- Datentabellen: `items.js` (Stahlerz 2.200, Stahlbarren 12, Stahldraht 72, Klinge 72, Messer 101, Nähnadeln 17, Schere 691, Hobel 101), `recipes.js` (6 Rezepte), `buildings.js` (Schleiferei im Bereich „Eisen“, 50 Ziegel + 2 Zahnradwellen; Schmelzhütte mit Stahlerz; Schmiede: Stahldraht; Kunstschreinerei: Hobel), `levels.js` (Level 22, Aufstieg 32.500, Konrad, Jakob, Agnes: 50.810 Gold), `shop.js`, `land.js` (Level 22 / 1 Streifen / 75.000).
+- Bilder: Warenbilder (`itemArt.js`: Drahtrolle, Klinge, Messer, Nadelbrief, Schere, Hobel; Stahlerz glitzert hell), 3D-Formen (`itemForms.js`), Haus der Schleiferei (`kenney3d.js`: Esse, Bach mit Wasserrad, Schleifstein über dem Trog, Funken, Bank mit Messern), Geräusch (`factorySound.js`).
+- Kamera bis Abstand 145 (`camera3d.js`), Nebel 190–410 (`scene3d.js`); Belastungstest auf Level 22: 78 × 70, 161 Straßen, 483 Gebäude.
+- Tests: neu `tests/schleiferei.test.js` (21 Prüfungen); angepasst `audio`, `bauleiste`, `belastungstest`, `glashuette`, `karte`, `levels`, `market`, `quests`, `save`, `spital`, `sternwarte`, `toepferei`, `uhrmacherei`, `waren3d`, `zauberturm`; `ZAHLEN.md` neu geschrieben. Browser: `fabrik.cjs` (Aufstieg auf Level 22, 78 × 70, Katalog „Eisen“, Schleiferei bauen und Infofenster, Stahlerz kaufen und einlegen, alle neuen Rezepte), `spiel3d.cjs` (Haus der Schleiferei, 75 Waren, Belastungstest 78 × 70).
+
+**Geprüft:**
+- `npm test`: 608 Prüfungen bestanden.
+- Browser-Test: GEPRUEFT_PLATZHALTER
+
 ### v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (13.12.2026, nur Doku)
 
 **Vorgenommen:**

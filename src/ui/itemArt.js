@@ -1969,7 +1969,8 @@ export function drawItem(ctx, type, cx, cy, size) {
       ctx.fill();
       ctx.stroke();
       if (def.ore) {
-        ctx.fillStyle = '#d98a4a';
+        // v0.70.0: Stahlerz glitzert hell (ore: Farbe), Eisenerz rostrot
+        ctx.fillStyle = typeof def.ore === 'string' ? def.ore : '#d98a4a';
         for (const [dx, dy, r] of [[-0.18, -0.12, 0.09], [0.16, 0.1, 0.08], [0.12, -0.26, 0.06]]) {
           ctx.beginPath();
           ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, Math.PI * 2);
@@ -2199,6 +2200,181 @@ export function drawItem(ctx, type, cx, cy, size) {
         ctx.fill();
         ctx.stroke();
       }
+      break;
+    }
+    // ---------- v0.70.0: Level 22 „Die Schleiferei“ ----------
+    case 'wirecoil': {
+      // Stahldraht: eine Drahtrolle schräg von oben, Windungen als Striche,
+      // rechts das lose Ende
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, s * 0.5, s * 0.36, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, s * 0.22, s * 0.14, 0, 0, Math.PI * 2, true);
+      ctx.fill('evenodd');
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, s * 0.22, s * 0.14, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = shade(def.color, -0.35);
+      ctx.lineWidth = Math.max(1, s * 0.035);
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * s * 0.25, cy + Math.sin(a) * s * 0.16);
+        ctx.lineTo(cx + Math.cos(a) * s * 0.47, cy + Math.sin(a) * s * 0.33);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.44, cy - s * 0.12);
+      ctx.quadraticCurveTo(cx + s * 0.62, cy - s * 0.3, cx + s * 0.5, cy - s * 0.5);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx - s * 0.22, cy - s * 0.22, s * 0.14, s * 0.05, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'blade':
+    case 'knife': {
+      // Klinge: gerader Rücken, gebogene Schneide, hinten die Angel; Messer:
+      // dazu ein Holzgriff mit zwei Nieten
+      const knife = def.shape === 'knife';
+      ctx.translate(cx, cy);
+      ctx.rotate(-Math.PI / 4);
+      const back = knife ? -s * 0.08 : -s * 0.3;
+      ctx.beginPath();
+      ctx.moveTo(back, -s * 0.12);
+      ctx.lineTo(s * 0.58, -s * 0.12);
+      ctx.quadraticCurveTo(s * 0.5, s * 0.14, back, s * 0.14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(back + s * 0.06, s * 0.08);
+      ctx.quadraticCurveTo(s * 0.42, s * 0.08, s * 0.52, -s * 0.06);
+      ctx.stroke();
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      if (knife) {
+        ctx.fillStyle = def.wood ?? '#8a5a2b';
+        roundRect(ctx, -s * 0.6, -s * 0.13, s * 0.52, s * 0.26, s * 0.1);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#e8e4dc';
+        for (const dx of [-0.46, -0.24]) {
+          ctx.beginPath();
+          ctx.arc(dx * s, 0, s * 0.035, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = shade(def.color, -0.3);
+        ctx.fillRect(-s * 0.58, -s * 0.05, s * 0.28, s * 0.1);
+        ctx.strokeRect(-s * 0.58, -s * 0.05, s * 0.28, s * 0.1);
+      }
+      break;
+    }
+    case 'needles': {
+      // Nähnadeln: ein kleiner Nadelbrief aus Papier, drei Nadeln stecken darin
+      ctx.fillStyle = def.paper ?? '#e8dcc0';
+      roundRect(ctx, cx - s * 0.46, cy - s * 0.32, s * 0.92, s * 0.64, s * 0.06);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(120, 90, 50, 0.5)';
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.46, cy + s * 0.12);
+      ctx.lineTo(cx + s * 0.46, cy + s * 0.12);
+      ctx.stroke();
+      ctx.strokeStyle = '#4b5563';
+      for (const dy of [-0.16, -0.02, 0.24]) {
+        ctx.lineWidth = Math.max(2, s * 0.09);
+        ctx.beginPath();
+        ctx.moveTo(cx - s * 0.36, cy + dy * s);
+        ctx.lineTo(cx + s * 0.4, cy + dy * s);
+        ctx.stroke();
+        ctx.strokeStyle = '#eef3f8';
+        ctx.lineWidth = Math.max(1, s * 0.035);
+        ctx.beginPath();
+        ctx.moveTo(cx - s * 0.34, cy + dy * s - s * 0.01);
+        ctx.lineTo(cx + s * 0.36, cy + dy * s - s * 0.01);
+        ctx.stroke();
+        ctx.strokeStyle = '#4b5563';
+        ctx.lineWidth = Math.max(1, s * 0.03);
+        ctx.beginPath();
+        ctx.ellipse(cx - s * 0.3, cy + dy * s, s * 0.035, s * 0.02, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      break;
+    }
+    case 'scissors': {
+      // Schere: zwei gekreuzte Klingen mit Niete, unten zwei runde Griffe
+      ctx.translate(cx, cy);
+      ctx.lineWidth = Math.max(1, s * 0.055);
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.rotate(side * 0.38);
+        ctx.fillStyle = def.color;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.1, s * 0.06);
+        ctx.lineTo(-s * 0.01, -s * 0.56);
+        ctx.lineTo(s * 0.1, s * 0.06);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#5b6169';
+        ctx.beginPath();
+        ctx.ellipse(0, s * 0.3, s * 0.12, s * 0.15, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, s * 0.3, s * 0.06, s * 0.09, 0, 0, Math.PI * 2, true);
+        ctx.fill('evenodd');
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.06);
+        ctx.lineTo(0, s * 0.15);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#e0c060';
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      break;
+    }
+    case 'plane': {
+      // Hobel: Holzklotz von der Seite, oben schräg die Klinge, vorn der Knauf,
+      // hinten der Griff
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.56, cy + s * 0.3);
+      ctx.lineTo(cx + s * 0.56, cy + s * 0.3);
+      ctx.lineTo(cx + s * 0.5, cy - s * 0.02);
+      ctx.lineTo(cx - s * 0.5, cy - s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.15);
+      ctx.beginPath();
+      ctx.arc(cx + s * 0.34, cy - s * 0.1, s * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.46, cy - s * 0.02);
+      ctx.quadraticCurveTo(cx - s * 0.5, cy - s * 0.44, cx - s * 0.24, cy - s * 0.4);
+      ctx.lineTo(cx - s * 0.2, cy - s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.blade ?? '#d3dce6';
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.08, cy + s * 0.3);
+      ctx.lineTo(cx + s * 0.04, cy - s * 0.4);
+      ctx.lineTo(cx + s * 0.16, cy - s * 0.38);
+      ctx.lineTo(cx + s * 0.06, cy + s * 0.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
       break;
     }
     default: {

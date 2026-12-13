@@ -78,7 +78,8 @@ test('Sand: Rohstoff beim Händler ab Level 13 für 1.100 Gold; 100 Glas à 12 =
 });
 
 test('Fläschchen: 3. Einstellung der Schmiede, 5 Glas → 1 Fläschchen, 30 s (Tobias), 72 Gold, erst ab Level 13', () => {
-  assert.deepEqual(BUILDINGS.schmiede.production.recipes, ['eisenblech', 'eisenstange', 'flaeschchen']);
+  // v0.70.0: ab Level 22 dazu Stahldraht (tests/schleiferei.test.js)
+  assert.deepEqual(BUILDINGS.schmiede.production.recipes, ['eisenblech', 'eisenstange', 'flaeschchen', 'stahldraht']);
   const r = RECIPES.flaeschchen;
   assert.deepEqual([r.building, r.label, r.inputs, r.output, r.amount], ['schmiede', 'Fläschchen', { glas: 5 }, 'flaeschchen', 1]);
   assert.equal(r.time, 30, 'Tobias: „von 10s auf 30s erhöhen“');

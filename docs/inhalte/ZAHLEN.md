@@ -29,6 +29,7 @@
 | 19 Die Landvermessung | 3 Astrolabien + 10 Lupen + 4 Messtische + 20 Laternen + 6 Heilertaschen + 2 Schatztruhen | 33.501 | 10.050 | 6,8 Holzstämme, 1,9 Felsbrocken, 12,3 Eisenerz, 2,6 Leinsamen, 1,2 Ringelblumensamen, 0,6 Schafgarbensamen, 3,4 Sand | 16.127 | 4,4 | 9,4 h | 3,1 h (Schmelzhütte: Eisenerz) | Gold ×1,2, Zeit ×1,8 |
 | 20 Der Zauberturm | 2 Standuhren + 6 Spieluhren + 5 Gute-Nacht-Körbe + 3 Tränke der Jugend + 3 Reiseapotheken + 3 Landkarten + 20 Tinte | 33.281 | 9.985 | 9,7 Holzstämme, 3,7 Felsbrocken, 3,6 Eisenerz, 2,5 Leinsamen, 1,8 Ringelblumensamen, 1,7 Schafgarbensamen, 2,7 Kamillensamen, 2,9 Sand, 0,6 Farnsporen | 13.940 | 9,3 | 9,6 h | 1,7 h (Holzfällerlager: Holzstamm) | Gold ×1, Zeit ×1 |
 | 21 Die Töpferei | 1.200 Ziegel + 300 Tontöpfe + 150 Kacheln + 100 Öllampen + 30 Räucherwerk | 41.090 | 12.327 | 10 Leinsamen, 3 Schafgarbensamen, 3 Kamillensamen, 3 Sand, 26,5 Tonerde | 30.368 | 16 | 13 h | 5 h (Beet: Flachspflanze) | Gold ×1,2, Zeit ×1,4 |
+| 22 Die Schleiferei | 200 Stahlbarren + 50 Stahldraht + 200 Messer + 150 Hobel + 150 Nähnadeln + 10 Scheren | 50.810 | 15.243 | 17,5 Holzstämme, 3,8 Eisenerz, 12,3 Stahlerz | 32.898 | – | 17 h | 4,4 h (Holzfällerlager: Holzstamm) | Gold ×1,2, Zeit ×1,3 |
 
 ## Aufstieg und Theken
 
@@ -56,7 +57,8 @@
 | 18 | 25.000 | 27.891 | 90 % | 69 | Reißbrett (1.408) | 193.097 / 579.291 Gold/h (6 Theken) | 6,4 Stück/h = 9.011 Gold/h |
 | 19 | 27.500 | 33.501 | 82 % | 69 | Schatztruhe (2.851) | 390.994 / 1.172.983 Gold/h (6 Theken) | 2,9 Stück/h = 8.294 Gold/h |
 | 20 | 30.000 | 33.281 | 90 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
-| 21 | – (letztes Level) | 41.090 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 21 | 32.500 | 41.090 | 79 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 22 | – (letztes Level) | 50.810 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 
 ## Wofür man Gold ausgibt
 
@@ -72,6 +74,7 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | mehr Fläche (je Seite 1 Streifen) | 15 | 10.000 je Streifen | 40.000 |
 | mehr Fläche (je Seite 1 Streifen) | 20 | 25.000 je Streifen | 100.000 |
 | mehr Fläche (je Seite 1 Streifen) | 21 | 50.000 je Streifen | 200.000 |
+| mehr Fläche (je Seite 1 Streifen) | 22 | 75.000 je Streifen | 300.000 |
 
 ## Neue Gebäude je Level
 
@@ -103,12 +106,13 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | 20 | Elixierküche | 10 Steinplatten + 20 Glas + 2 Linsen | 588 | 0,25 Felsbrocken, 0,4 Sand (486 Gold) |
 | 21 | Lehmgrube | 20 Holzplatten + 2 Zahnradwellen | 336 | 1 Holzstamm, 0,25 Felsbrocken (229 Gold) |
 | 21 | Töpferei | 50 Ziegel + 2 Räderwerke | 616 | 0,25 Holzstämme, 0,5 Felsbrocken, 0,5 Tonerde (503 Gold) |
+| 22 | Schleiferei | 50 Ziegel + 2 Zahnradwellen | 616 | 0,5 Holzstämme, 0,25 Felsbrocken, 0,5 Tonerde (503 Gold) |
 
 ## Je Ware
 
 *Stufe:* Rohstoffe und Pflanzen sind Stufe 0, was ein Rohstoff-Gebäude macht Stufe 1, jede andere Ware eine Stufe höher als ihre höchste Zutat. *Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
 
-**Waren je Stufe:** Stufe 1: 12 · Stufe 2: 16 · Stufe 3: 15 · Stufe 4: 7 · Stufe 5: 9 · Stufe 6: 6 · Stufe 7: 2 · Stufe 8: 1 (zusammen 68)
+**Waren je Stufe:** Stufe 1: 13 · Stufe 2: 18 · Stufe 3: 18 · Stufe 4: 8 · Stufe 5: 9 · Stufe 6: 6 · Stufe 7: 2 · Stufe 8: 1 (zusammen 75)
 
 | Ware | ab Level | Stufe | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |
 |---|---|---|---|---|---|---|---|---|---|
@@ -180,3 +184,10 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | Kachel | 21 | 2 | 53 | 0,02 Sand, 0,03 Tonerde | 40,3 | +32 % | 60,5 s | 22,5 s | 8.480 |
 | Öllampe | 21 | 3 | 77 | 0,1 Leinsamen, 0,03 Tonerde | 50,3 | +53 % | 112,5 s | 180 s | 1.540 |
 | Räucherwerk | 21 | 3 | 288 | 0,1 Schafgarbensamen, 0,1 Kamillensamen, 0,03 Tonerde | 167 | +72 % | 202,5 s | 180 s | 5.760 |
+| Stahlbarren | 22 | 1 | 12 | 0,01 Stahlerz | 11 | +9 % | 4,5 s | 4,5 s | 9.600 |
+| Nähnadeln | 22 | 3 | 17 | 0,01 Stahlerz | 11 | +55 % | 11,5 s | 4,5 s | 13.600 |
+| Stahldraht | 22 | 2 | 72 | 0,03 Stahlerz | 55 | +31 % | 42,5 s | 22,5 s | 11.520 |
+| Klinge | 22 | 2 | 72 | 0,03 Stahlerz | 55 | +31 % | 52,5 s | 30 s | 8.640 |
+| Messer | 22 | 3 | 101 | 0,05 Holzstämme, 0,03 Stahlerz | 64,2 | +57 % | 137,5 s | 45 s | 8.080 |
+| Hobel | 22 | 3 | 101 | 0,05 Holzstämme, 0,03 Stahlerz | 64,2 | +57 % | 152,5 s | 45 s | 8.080 |
+| Schere | 22 | 4 | 691 | 0,38 Eisenerz, 0,05 Stahlerz | 385 | +80 % | 597,5 s | 337,5 s | 7.371 |

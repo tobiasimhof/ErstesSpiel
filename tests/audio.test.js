@@ -122,7 +122,8 @@ test('Zuordnung Gebäude → Geräusch (Tobias: „Zuordnung passt“)', () => {
   assert.deepEqual(bySound, {
     hacken: ['holzfaeller'],
     saege: ['kunstschreinerei', 'saegewerk', 'zimmerei'],
-    hammer: ['feinschmiede', 'schlosserei', 'schmiede'],
+    // v0.70.0: dazu die Schleiferei (sie schmiedet ihre Klingen selbst)
+    hammer: ['feinschmiede', 'schleiferei', 'schlosserei', 'schmiede'],
     blubbern: ['elixierkueche', 'zauberkessel'],
   });
   for (const quiet of ['ofen', 'schmelzhuette', 'steinbruch', 'beet', 'lagerhaus', 'versandportal']) {

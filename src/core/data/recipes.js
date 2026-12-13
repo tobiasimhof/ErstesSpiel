@@ -141,4 +141,18 @@ export const RECIPES = {
   kachel: { building: 'toepferei', label: 'Kacheln', inputs: { tonklumpen: 5, glas: 2 }, output: 'kachel', amount: 1, time: 20 },
   oellampe: { building: 'toepferei', label: 'Öllampen', inputs: { tontopf: 1, flachsfaser: 5 }, output: 'oellampe', amount: 1, time: 20 },
   raeucherwerk: { building: 'elixierkueche', label: 'Räucherwerk', inputs: { tontopf: 1, kraeutermischung: 1 }, output: 'raeucherwerk', amount: 1, time: 30, level: 21 },
+
+  // v0.70.0: Level 22 „Die Schleiferei“ (Entwurf v0.69.1). Stahl ist härter als
+  // Eisen – die Rezepte brauchen länger als Bleche und Stangen (5 s).
+  // Schmiede (alt, 4. Einstellung): Draht ziehen
+  stahldraht: { building: 'schmiede', label: 'Stahldraht', inputs: { stahlbarren: 5 }, output: 'stahldraht', amount: 1, time: 20, level: 22 },
+  // Schleiferei (neu): Klinge geschmiedet und am Schleifstein scharf
+  // geschliffen; Messer mit Holzgriff; Nadeln aus Draht, die Spitzen
+  // geschliffen; Schere aus zwei Klingen mit einem Scharnier als Gelenk
+  klinge: { building: 'schleiferei', label: 'Klingen', inputs: { stahlbarren: 5 }, output: 'klinge', amount: 1, time: 30 },
+  messer: { building: 'schleiferei', label: 'Messer', inputs: { klinge: 1, holzstab: 2 }, output: 'messer', amount: 1, time: 30 },
+  naehnadeln: { building: 'schleiferei', label: 'Nähnadeln', inputs: { stahldraht: 1 }, output: 'naehnadeln', amount: 5, time: 15 },
+  schere: { building: 'schleiferei', label: 'Scheren', inputs: { klinge: 2, scharnier: 1 }, output: 'schere', amount: 1, time: 60 },
+  // Kunstschreinerei (alt, 3. Einstellung): Hobel – Holzklotz mit Klinge
+  hobel: { building: 'kunstschreinerei', label: 'Hobel', inputs: { klinge: 1, holzplatte: 2 }, output: 'hobel', amount: 1, time: 45, level: 22 },
 };

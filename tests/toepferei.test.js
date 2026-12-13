@@ -64,7 +64,7 @@ const NEW = ['tonklumpen', 'ziegel', 'tontopf', 'kachel', 'oellampe', 'raeucherw
 // ---------- Datentabellen ----------
 
 test('Level 21 „Die Töpferei“: Geschichte mit Frieda, Lehm und Ziegeldächern, Laden wie auf Level 20, Aufstieg 30.000 Gold ohne Geschenk, mehr Fläche (v0.69.0)', () => {
-  assert.equal(MAX_LEVEL, 21);
+  assert.ok(MAX_LEVEL >= 21); // v0.70.0: Level 22 kommt dazu
   const def = LEVELS[21];
   assert.equal(def.name, 'Die Töpferei');
   for (const word of ['Frieda', 'Lehm', 'Ziegeldächer', 'Drehscheibe', 'Ambrosius']) assert.ok(def.story.includes(word), word);
@@ -190,7 +190,7 @@ test('Aufträge auf Level 21: vier Aufträge in großen Mengen – zusammen 41.0
   for (const type of ['ziegel', 'tontopf', 'kachel', 'oellampe', 'raeucherwerk']) assert.ok(quests.some((q) => q.items[type]), type);
 });
 
-test('Aufstieg auf Level 21: 30.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 70 × 62, v0.69.0); danach ist Level 21 das höchste', () => {
+test('Aufstieg auf Level 21: 30.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 70 × 62, v0.69.0)', () => {
   const state = levelGame(20, 31000);
   const before = { ...state.world };
   assert.deepEqual([before.width, before.height], [62, 54]);
@@ -198,10 +198,7 @@ test('Aufstieg auf Level 21: 30.000 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(levelUp(state), { level: 21, gift: {}, cost: 30000, moreLand: true });
   assert.equal(state.gold, 1000);
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 70, height: 62 });
-  state.gold = 100000;
-  state.quest.index = levelQuests(21).length;
-  assert.equal(levelUpBlocker(state), 'max');
-  assert.equal(levelUp(state), null);
+  // v0.70.0: danach geht es weiter auf Level 22 (tests/schleiferei.test.js)
 });
 
 // ---------- Mehr Fläche ab Level 21 (v0.69.0) ----------
@@ -210,7 +207,7 @@ test('Aufstieg auf Level 21: 30.000 Gold, die Welt rückt an jeder Seite 4 Felde
 // Platz … damit wir ein Ventil für viel Gold haben. 50.000 passen.“
 
 test('Mehr Fläche ab Level 21: je Seite ein 6. Streifen für 50.000 Gold (Reihe 2.000 → 10.000 → 25.000 → 50.000)', () => {
-  assert.deepEqual(LAND_MORE.at(-1), { level: 21, strips: 1, price: 50000 });
+  assert.deepEqual(LAND_MORE.find((row) => row.level === 21), { level: 21, strips: 1, price: 50000 });
   assert.deepEqual([20, 21].map(stripsPerSide), [5, 6]);
   assert.deepEqual([2, 3, 4, 5].map(stripPrice), [2000, 10000, 25000, 50000]);
 });

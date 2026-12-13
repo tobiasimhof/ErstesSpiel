@@ -377,7 +377,8 @@ test('Testpaket auf Level 6: Kombi-Teile nur je 5 Stück, alle Gebäude aus frü
   // Kunstschreinerei (Verstärkte Holzplatten, Uhrwerk) ist schon baubar
   // v0.68.0: die Töpferei (Level 21) kostet Ziegel; die Lehmgrube (Holzplatten,
   // Zahnradwellen) ist schon baubar
-  assert.deepEqual(late.sort(), ['elixierkueche', 'instrumentenbau', 'kraeutermuehle', 'toepferei']);
+  // v0.70.0: die Schleiferei (Level 22) kostet Ziegel
+  assert.deepEqual(late.sort(), ['elixierkueche', 'instrumentenbau', 'kraeutermuehle', 'schleiferei', 'toepferei']);
   for (const type of BUILD_MENU.filter((t) => !late.includes(t))) assert.ok(canAfford(state, BUILDINGS[type].cost), `${type} baubar`);
 });
 

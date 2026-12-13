@@ -25,6 +25,8 @@ export const FACTORY_SOUNDS = {
   schmiede: HAMMER,
   feinschmiede: HAMMER,
   schlosserei: HAMMER,
+  // v0.70.0: die Schleiferei schmiedet ihre Klingen selbst (Level 22)
+  schleiferei: HAMMER,
   zauberkessel: BUBBLE,
   elixierkueche: BUBBLE,
 };
