@@ -4,6 +4,16 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1 (v0.70.1)
+
+**Tobias:** „Hey, bringe dich auf den aktuellen Stand der Dinge. Ich teste gerade level 22, weil wir das schon implementiert haben. Sag mir was die nächsten Schritte wären“
+
+**Claude:** Stand v0.70.0 gelesen (Level 22 live, Pages-Lauf erfolgreich). Was Level 22 enthält (zum Abhaken beim Testen) und vier nächste Schritte: 1. Tobias spielt Level 21–22, 2. Entwurf „Bewohner je Bereich“, 3. Level 23 „Das Badehaus“, 4. Optik und Gefühl (Durchsicht v0.65.3). Empfehlung: 2 vor 3, sonst bringt Level 23 einen neuen Bader. Erinnerung an den Belastungstest auf dem Tablet.
+
+**Tobias:** „Level 21 hat sich gut angefühlt und level 22 dauert schon etwas länger durch die Aufträge, was ich gut finde. Man kauft Gold und gibt es gleichermaßen für Rohstoffe aus. Ich melde mich, wenn ich level 22 fertig habe. 2. Finde ich eine gute Idee, können wir gerne als nächstes machen. 3. Bei level 23 und den folgenden möchte ich dann, dass die Straßen länger werden von den produkten die wir bereits hergestellt haben und neu kombinieren können, damit die neuen Straßen auch wieder länger werden und man mehr in die breite produzieren muss, weil bestimmte produktionsstraßen nur mit diesem gut gehen z.b. 4. können wir gerne nach hinten schieben. Belastungstest hab ich im Hinterkopf. Fang gerne mit der Story an, aber versetze dich in die Rolle eine Spieleentwicklers und stelle mir RÜckfragen zu Story, sodass wir diese Story in ein Mobile Game anbinden können.“
+
+**Claude:** Bestandsaufnahme (14 Personen geben Aufträge; wer ein Gebäude bringt, bestellt oft nicht) und ein Vorschlag zum Reagieren: Hilde für den Ort und 6 Meister, je einer für einen Bereich des Katalogs (Jakob Holz, Berta Stein mit Ton, Konrad Eisen mit Stahl, Agnes Erde, Kaspar Werkstatt, Ambrosius Zauberei); jeder Meister mit dem Bogen Ankunft → Lehrstunde → Gegenleistung → Ansiedeln. 11 Fragen als Spieleentwickler (wer der Spieler ist, großes Ziel, Besetzung, die übrigen sieben, Lehrstunde, Ansiedeln, Meisterstufe, Sprechblase oder Schriftrolle, Ton, Spielstand und Dorfchronik, später Flussorte und Feste) mit Empfehlungen in `PLAENE.md`. Festgehalten als v0.70.1 (nur Doku).
+
 ### 13.12.2026 – Chat 41: Entwurf Level 22 „Die Schleiferei“ mit Übersicht (v0.69.1)
 
 **Tobias:** „Bring dich auf den aktuellen Stand, plane Level 22 und erstelle eine übersichtliche Übersicht“

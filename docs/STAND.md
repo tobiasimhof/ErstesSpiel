@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.70.0 – Level 22 „Die Schleiferei“ |
+| **Aktuelle Version** | v0.70.1 – Story „Bewohner je Bereich“, Fragen Runde 1 (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–22 im Spiel (21 Ton, 22 Stahl, je mit mehr Fläche); als Nächstes Level 23 „Das Badehaus“ |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias spielt Level 21–22.** Danach Entwurf **„Bewohner je Bereich“** (Tobias, Chat 41: wenige Personen, je eine für Holz, Stein …, die zeigen, wie es geht; Skizze in `PLAENE.md`) und Level 23 „Das Badehaus“ (Streifen 100.000). |
+| **Nächster Schritt** | **Tobias beantwortet die Story-Fragen** (Runde 1, 11 Fragen in `PLAENE.md`) und spielt Level 22 zu Ende. Danach Runde 2 (wer welches Level übernimmt, Texte), dann Level 23 „Das Badehaus“ mit längeren Straßen aus alten Waren (Chat 42). |
 
-**Tobias' Fabrik (3D) – Level 20 abgeschlossen** (Chat 36: „Es hat ein wenig gedauert, aber genau darin soll auch der Reiz liegen“); Schmelzhütte verzaubert, die Beete werden Zauberbeete. Den Link hat er geteilt und wartet auf Meinungen. Zuletzt mit Bild: Level 19, 60.463 Gold.
+**Tobias' Fabrik (3D) – Level 21 abgeschlossen, spielt Level 22** (Chat 42: Level 21 „hat sich gut angefühlt“, Level 22 „dauert schon etwas länger durch die Aufträge, was ich gut finde“). Zuletzt mit Bild: Level 19, 60.463 Gold.
 
 Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus Chat 27) in `docs/archiv/STAND-LANGFASSUNG.md`.
 
@@ -25,8 +25,8 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**.
-1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41), Level 23 „Das Badehaus“ (Chat 38), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche aufs nächste Level (Durchsicht v0.65.3); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1 Story-Fragen.
+1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41, jetzt dran), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -52,23 +52,23 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 13. **Techbaum:** Werkzeuge, Kräuter und Tränke wachsen parallel; höchstens 2 Eingänge und **höchstens 4 Einstellungen je Maschine** (Tobias, Chat 32: „damit wir wissen, ab wann wir neue maschinen einführen müssen“); jedes Produkt entsteht logisch aus seinen Zutaten. Ab Level 19 alles mit allem mischen: mehr neue Produkte je Level, Abwechslung vor Gold (Chat 33).
 14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klang: umgesetzt in v0.66.0 – Tobias (Chat 37): „Alles hört sich sehr gut an“, die Pausen passen; nur insgesamt zu laut: die heutigen 30 % / 50 % werden die neuen 100 % (v0.66.2).
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
-16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 145) – die größte Welt (78 × 70, seit v0.70.0) passt aufs Tablet, knapp aufs Handy. **Belastungstest** (483 Gebäude): Tobias hat ihn nicht abgelesen („ich davon ausgehe, dass es funktioniert“, Chat 41); auf 62 × 54 hatte er 60 Bilder/s. Ruckelt es, Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen.
+16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 145) – die größte Welt (78 × 70, seit v0.70.0) passt aufs Tablet, knapp aufs Handy. **Belastungstest** (483 Gebäude): Tobias hat ihn noch nicht abgelesen (Chat 41; Chat 42: „hab ich im Hinterkopf“); auf 62 × 54 hatte er 60 Bilder/s. Ruckelt es, Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen.
 17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Fenster „übersichtlich“, Wirkung passt (Tobias, Chat 36); die Kosten prüft er noch. Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt.
 18. **App** (Chat 36): vorerst nichts umsetzen (Tobias wollte sich nur informieren; Ziel ist das echte „Spiel aus dem Playstore“-Gefühl, die Web-App „aktuell Quatsch“). Weg ohne Neuschreiben: Android-App (Capacitor), Stores (Google 25 $ und 12 Tester × 14 Tage; Apple 99 $ im Jahr).
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.70.1 – Story „Bewohner je Bereich“, Fragen Runde 1 (14.12.2026, nur Doku)
+
+- **Tobias (Chat 42):** Level 21 gut, Level 22 dauert länger, „was ich gut finde“; Story als Nächstes – „versetze dich in die Rolle eines Spieleentwicklers und stelle mir Rückfragen“, damit sie in ein Mobile Game passt; ab Level 23 längere Straßen aus vorhandenen Waren; Optik später.
+- **Claude:** Vorschlag (Hilde und 6 Meister, je einer für einen Bereich; Ankunft, Lehrstunde, Gegenleistung, Ansiedeln) und 11 Fragen in `PLAENE.md`. **Offen:** Tobias' Antworten.
+
 ### v0.70.0 – Level 22 „Die Schleiferei“ (13.12.2026)
 
 - **Tobias (Chat 41):** „Schleiferei passt“; weniger Bewohner, „bestimmte Personen für bestimmte Bereiche“; „75K passen auch … bis level 25 … mit 25k+ steigen“; Zeit in neue Straßen, „der x,y faktor erstmal egal“; „kannst du gerne anfangen“.
-- **Umgesetzt:** Stahlerz, Stahlbarren, Stahldraht, Schleiferei (Klinge, Messer, Nähnadeln, Schere), Hobel; Konrad statt neuem Schleifer; 7. Streifen 75.000 (bis 78 × 70). **Offen:** Tobias spielt; Entwurf „Bewohner je Bereich“.
+- **Umgesetzt:** Stahlerz, Stahlbarren, Stahldraht, Schleiferei (Klinge, Messer, Nähnadeln, Schere), Hobel; Konrad statt neuem Schleifer; 7. Streifen 75.000 (bis 78 × 70). **Offen:** Tobias spielt Level 22.
 
 ### v0.69.1 – Entwurf Level 22 „Die Schleiferei“ (13.12.2026, nur Doku)
 
 - **Tobias (Chat 41):** „plane Level 22 und erstelle eine übersichtliche Übersicht“.
-- **Claude:** Übersicht als Seite und in `PLAENE.md`: Stahl auf Stufe 1–4, neue Schleiferei, 4 Aufträge (50.810 Gold, Zeit ×1,3), Aufstieg 32.500, 7. Streifen. **Offen:** 4 Fragen (Name, Preis, Drosselung, Belastungstest).
-
-### v0.69.0 – Mehr Fläche ab Level 21 (12.12.2026)
-
-- **Tobias (Chat 40):** „bis Level 25 bei jeder neuen Stufe nochmal Platz …, damit wir ein Ventil für viel Gold haben. 50.000 passen“; Name eher „stahlschmiede oder schleiferei“; „kannst du gerne umsetzen“.
-- **Umgesetzt:** je Seite ein 6. Streifen ab Level 21 für 50.000 (bis 70 × 62), Schriftrolle für wer schon auf 21 ist, Zoom bis 130, Belastungstest mit 378 Gebäuden. **Offen:** Bilder/s auf dem Tablet; Level 22.
+- **Claude:** Übersicht als Seite und in `PLAENE.md`: Stahl auf Stufe 1–4, neue Schleiferei, 4 Aufträge (50.810 Gold, Zeit ×1,3), Aufstieg 32.500, 7. Streifen. Beantwortet in v0.70.0.
