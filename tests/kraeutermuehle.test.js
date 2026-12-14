@@ -42,11 +42,13 @@ const worth = (items) => Object.entries(items).reduce((sum, [t, n]) => sum + ITE
 
 // ---------- Datentabellen ----------
 
-test('Level 16 „Die Kräutermühle“: Geschichte mit Grete und Ambrosius, Laden wie auf Level 15, Aufstieg 17.500 Gold ohne Geschenk', () => {
+test('Level 16 „Die Kräutermühle“: Bertas Idee (Lehrmeisterin), Laden wie auf Level 15, Aufstieg 17.500 Gold ohne Geschenk', () => {
   assert.ok(MAX_LEVEL >= 16); // v0.58.0: Level 17 kommt dazu
   const def = LEVELS[16];
   assert.equal(def.name, 'Die Kräutermühle');
-  assert.ok(def.story.includes('Grete') && def.story.includes('Heilpuder') && def.story.includes('Ambrosius'), def.story);
+  // v0.71.0: neu erzählt – Berta statt Müllerin Grete (Story „Bewohner je Bereich“)
+  assert.ok(def.story.includes('Berta') && def.story.includes('Mahlstein'), def.story);
+  assert.equal(def.teacher.from, 'Steinmetzin Berta');
   assert.equal(def.cost, 17500, 'die Reihe 12.500 → 15.000 → 17.500');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[16], SHOP_LEVELS[15]);
@@ -101,10 +103,10 @@ test('Aufträge auf Level 16: Grete, Agnes, Ambrosius, Hannes – zusammen 19.39
   assert.deepEqual(
     quests.map((q) => [q.from, q.items]),
     [
-      ['Müllerin Grete', { heilpuder: 50 }],
+      ['Steinmetzin Berta', { heilpuder: 50 }],
       ['Heilerin Agnes', { heilpuder: 20, wundverband: 8 }],
       ['Magier Ambrosius', { heiltrank: 10 }],
-      ['Wirt Hannes', { heiltrank: 6, traumtrank: 5 }],
+      ['Bürgermeisterin Hilde', { heiltrank: 6, traumtrank: 5 }],
     ],
   );
   const gold = quests.map((q) => questReward(q).gold).reduce((a, b) => a + b, 0);

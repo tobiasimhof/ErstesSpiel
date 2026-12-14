@@ -47,11 +47,13 @@ const NEW = ['astrolabium', 'messtisch', 'lupe', 'heilertasche', 'schatztruhe', 
 
 // ---------- Datentabellen ----------
 
-test('Level 19 „Die Landvermessung“: Geschichte mit Anton und Kaspar, Laden wie auf Level 18, Aufstieg 25.000 Gold ohne Geschenk', () => {
+test('Level 19 „Die Landvermessung“: Geschichte mit dem Herzog und Kaspar (Lehrmeister), Laden wie auf Level 18, Aufstieg 25.000 Gold ohne Geschenk', () => {
   assert.ok(MAX_LEVEL >= 19, 'v0.63.0: danach Level 20');
   const def = LEVELS[19];
   assert.equal(def.name, 'Die Landvermessung');
-  for (const word of ['Anton', 'Kaspar', 'Messinstrumente', 'Laternen', 'Truhen', 'Heilerin']) assert.ok(def.story.includes(word), word);
+  // v0.71.0: neu erzählt (Story „Bewohner je Bereich“)
+  for (const word of ['Herzog', 'Kaspar', 'Messinstrumente']) assert.ok(def.story.includes(word), word);
+  assert.equal(def.teacher.from, 'Uhrmacher Kaspar');
   assert.equal(def.cost, 25000, 'die Reihe 20.000 → 22.500 → 25.000');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[19], SHOP_LEVELS[18]);
@@ -59,7 +61,7 @@ test('Level 19 „Die Landvermessung“: Geschichte mit Anton und Kaspar, Laden 
   assert.deepEqual(unlocksOf(19), { buildings: ['instrumentenbau'], raws: [], recipes: ['heilertasche', 'schatztruhe', 'laterne'] });
 });
 
-test('Instrumentenbau: Reiter „Werkstatt“ (damit voll), 2 × 2 mit 2 Eingängen, 1 Zirkel + 2 Linsen (950 Gold, unter 960), ab Level 19', () => {
+test('Instrumentenbau: Reiter „Werkstatt“, 2 × 2 mit 2 Eingängen, 1 Zirkel + 2 Linsen (950 Gold, unter 960), ab Level 19', () => {
   const def = BUILDINGS.instrumentenbau;
   assert.deepEqual([def.level, def.size, def.color, def.icon], [19, [2, 2], TAB_COLORS.werkstatt, '🧭']);
   assert.deepEqual(def.cost, { zirkel: 1, linse: 2 });
@@ -69,7 +71,8 @@ test('Instrumentenbau: Reiter „Werkstatt“ (damit voll), 2 × 2 mit 2 Eingän
   // v0.63.0: ab Level 20 dazu Landkarten
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe', 'landkarte'] });
   const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
-  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
+  // v0.71.0: ohne die Apotheke (jetzt „Erde“)
+  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau']);
   assert.equal(isBuildingUnlocked(levelGame(18), 'instrumentenbau'), false);
   assert.equal(isBuildingUnlocked(levelGame(19), 'instrumentenbau'), true);
 });
@@ -115,10 +118,10 @@ test('Aufträge auf Level 19: Kaspar, Anton, Ulrich, Agnes, Marta – zusammen 3
     quests.map((q) => [q.from, q.items]),
     [
       ['Uhrmacher Kaspar', { astrolabium: 3, lupe: 10 }],
-      ['Baumeister Anton', { messtisch: 4 }],
-      ['Torwächter Ulrich', { laterne: 20 }],
+      ['Bürgermeisterin Hilde', { messtisch: 4 }],
+      ['Schmied Konrad', { laterne: 20 }],
       ['Heilerin Agnes', { heilertasche: 6 }],
-      ['Händlerin Marta', { schatztruhe: 2 }],
+      ['Magier Ambrosius', { schatztruhe: 2 }],
     ],
   );
   const gold = quests.map((q) => questReward(q).gold);

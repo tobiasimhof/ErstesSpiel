@@ -3188,3 +3188,66 @@ button.quest-skip:active {
     height: 48px;
   }
 }
+
+/* ---------- v0.71.0: Hildes Chronik (Level-Fenster, Reiter „📖 Chronik“) ----------
+   Kapitel als Überschriften (auch im Reiter „Ort & Level“), je erreichtem Level
+   Geschichte und Lehrmeister, am Ende eines Kapitels Hildes Meilenstein. */
+.chronicle-people {
+  margin: 2px 0 8px;
+  font-weight: 700;
+}
+
+.chronicle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chronicle-chapter {
+  margin: 8px 0 0;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.chronicle-chapter:first-child {
+  margin-top: 0;
+}
+
+.chronicle-topic {
+  margin-left: 8px;
+  font-weight: 400;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.chronicle-entry {
+  padding: 6px 10px;
+  border: 5px solid transparent;
+  border-image: url('../assets/kenney-ui/ui-pack-adventure/button_brown.png') 10 / 5px stretch;
+  background: #fff7e6;
+  background-clip: padding-box;
+}
+
+.chronicle-entry.current {
+  background-color: #fde9a8;
+}
+
+.chronicle-title {
+  font-weight: 700;
+}
+
+.chronicle-entry p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.chronicle-story {
+  font-style: italic;
+}
+
+.chronicle-milestone {
+  padding: 6px 10px;
+  border-left: 4px solid #c92a2a;
+  background: rgba(255, 212, 59, 0.25);
+  font-size: 14px;
+}

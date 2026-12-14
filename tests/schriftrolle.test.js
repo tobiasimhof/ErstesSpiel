@@ -35,10 +35,13 @@ test('Aufstieg auf Level 2: Brief von Hilde mit Bauabschnitt, Neuem, Geschenk un
   assert.equal(letter.from, 'Bürgermeisterin Hilde');
   assert.equal(letter.seal, 'H');
   assert.equal(letter.title, '„Wege und Brunnen“');
-  assert.ok(letter.text.includes('Der Ort wächst'));
+  assert.ok(letter.text.includes('wieder gebaut'), letter.text);
   const rows = rowText(letter);
   assert.ok(rows.includes('Neu: ') && rows.includes('Steinbruch') && rows.includes('Steinmetz'), rows);
-  assert.ok(rows.includes('Geschenk: 1 Felsbrocken liegt im Laden-Lager'), rows);
+  // v0.71.0: Berta zeigt Steinbruch und Steinmetz und bringt den Felsbrocken mit
+  assert.ok(rows.includes('Berta: „Ich bin Berta, Steinmetzin.'), rows);
+  assert.ok(letter.rows.some((r) => r.label === 'Berta' && r.icon.emoji === '👷‍♀️'), 'Berta mit ihrem Zeichen');
+  assert.ok(rows.includes('Geschenk: 1 Felsbrocken liegt im Laden-Lager – mitgebracht von Berta'), rows);
   assert.ok(rows.includes('Erster Auftrag: Steinmetzin Berta: 10 Steinplatten'), rows);
   assert.ok(letter.rows.some((r) => r.icon.item === 'felsbrocken'), 'das Geschenk mit Warenbild');
   assert.ok(!rows.includes('Mehr Fläche'));

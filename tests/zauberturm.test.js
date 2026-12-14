@@ -51,11 +51,13 @@ const NEW = ['standuhr', 'spieluhr', 'gutenachtkorb', 'jugendtrank', 'reiseapoth
 
 // ---------- Datentabellen ----------
 
-test('Level 20 „Der Zauberturm“: Geschichte mit Ambrosius, Kaspar, Hannes, Agnes und Anton, Laden wie auf Level 19, Aufstieg 27.500 Gold ohne Geschenk, mehr Fläche (v0.64.0)', () => {
+test('Level 20 „Der Zauberturm“: Geschichte mit Ambrosius (Lehrmeister) und Jakob, Laden wie auf Level 19, Aufstieg 27.500 Gold ohne Geschenk, mehr Fläche (v0.64.0)', () => {
   assert.ok(MAX_LEVEL >= 20); // v0.68.0: Level 21 kommt dazu
   const def = LEVELS[20];
   assert.equal(def.name, 'Der Zauberturm');
-  for (const word of ['Ambrosius', 'Turm', 'Kaspar', 'Hannes', 'Agnes', 'Anton', 'Landkarte', 'Trank der Jugend']) assert.ok(def.story.includes(word), word);
+  // v0.71.0: neu erzählt – Ambrosius' Turm, Jakobs Kunstschreinerei
+  for (const word of ['Ambrosius', 'Turm', 'verzaubern', 'Jakob', 'Kunstschreinerei']) assert.ok(def.story.includes(word), word);
+  assert.equal(def.teacher.from, 'Magier Ambrosius');
   assert.equal(def.cost, 27500, 'die Reihe 22.500 → 25.000 → 27.500');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[20], SHOP_LEVELS[19]);
@@ -132,10 +134,10 @@ test('Aufträge auf Level 20: Kaspar, Hannes, Ambrosius, Agnes, Anton – zusamm
     quests.map((q) => [q.from, q.items]),
     [
       ['Uhrmacher Kaspar', { standuhr: 2, spieluhr: 6 }],
-      ['Wirt Hannes', { gutenachtkorb: 5 }],
+      ['Zimmermann Jakob', { gutenachtkorb: 5 }],
       ['Magier Ambrosius', { jugendtrank: 3 }],
       ['Heilerin Agnes', { reiseapotheke: 3 }],
-      ['Baumeister Anton', { landkarte: 3, tinte: 20 }],
+      ['Bürgermeisterin Hilde', { landkarte: 3, tinte: 20 }],
     ],
   );
   const gold = quests.map((q) => questReward(q).gold);

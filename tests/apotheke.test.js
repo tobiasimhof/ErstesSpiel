@@ -56,7 +56,8 @@ test('Kamille: Samen 830 Gold, wächst 30 Minuten im Beet, die Erntebank macht 5
 
 test('Apotheke: 2 × 2, zwei Eingänge, Kräutermischung, Kamillenkissen und Heilpäckchen', () => {
   const def = BUILDINGS.apotheke;
-  assert.deepEqual([def.level, def.size, def.color, def.name], [12, [2, 2], TAB_COLORS.werkstatt, 'Apotheke']);
+  // v0.71.0: im Bereich „Erde“ bei Heilerin Agnes, in ihrer Farbe
+  assert.deepEqual([def.level, def.size, def.color, def.name], [12, [2, 2], TAB_COLORS.kraeuter, 'Apotheke']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge (Tobias)');
   assert.equal(def.ports.filter((p) => p.kind === 'out').length, 1);
   // v0.45.0: ab Level 14 als 4. Einstellung die Tinktur (tests/tinktur.test.js)
@@ -99,11 +100,13 @@ test('Wundverband, Kräuterkompresse, Zeichenbrett und Reißzeug werden jetzt we
   }
 });
 
-test('Bauleiste: Apotheke im Reiter „Werkstatt“ (Tobias: „weil die Tränke einen eigenen Reiter bekommen“)', () => {
+// v0.29.0 im Reiter „Werkstatt“ (Tobias, Chat 21: „weil die Tränke einen eigenen
+// Reiter bekommen“); v0.71.0 zieht sie in den Bereich „Erde“ zu Heilerin Agnes
+// (Story „Bewohner je Bereich“, Tobias, Chat 42).
+test('Bauleiste: Apotheke im Bereich „Erde“ bei Agnes (v0.71.0, vorher „Werkstatt“)', () => {
   const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
-  // v0.60.0: dazu der Instrumentenbau (Level 19) – der Reiter ist voll
-  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
-  assert.equal(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings.length, 4, '„Erde“ hat 4 Gebäude');
+  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau']);
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke']);
   // v0.61.0: Seit dem Katalog „🏭 Gebäude“ gibt es keine Grenze von 4 Gebäuden je Bereich mehr.
 });
 
@@ -152,10 +155,10 @@ test('Aufträge auf Level 12: 4 Stück, zusammen 2.722 Erfahrung und 9.072 Gold'
   assert.deepEqual(
     quests.map((q) => [q.from, q.items]),
     [
-      ['Apothekerin Klara', { kamillenbluete: 50 }],
-      ['Apothekerin Klara', { kraeutermischung: 10 }],
-      ['Heilerin Agnes', { kamillenkissen: 5, heilpaeckchen: 4 }],
-      ['Baumeister Anton', { reissbrett: 2 }],
+      ['Heilerin Agnes', { kamillenbluete: 50 }],
+      ['Heilerin Agnes', { kraeutermischung: 10 }],
+      ['Bürgermeisterin Hilde', { kamillenkissen: 5, heilpaeckchen: 4 }],
+      ['Uhrmacher Kaspar', { reissbrett: 2 }],
     ],
   );
   const rewards = quests.map((q) => questReward(q));

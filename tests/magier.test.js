@@ -57,11 +57,12 @@ const worth = (items) => Object.entries(items).reduce((sum, [t, n]) => sum + ITE
 
 // ---------- Datentabellen ----------
 
-test('Level 15 „Der alte Magier“: Geschichte mit Ambrosius, Laden wie auf Level 14, Aufstieg 15.000 Gold ohne Geschenk', () => {
+test('Level 15 „Der alte Magier“: Ambrosius kommt (Lehrmeister), Laden wie auf Level 14, Aufstieg 15.000 Gold ohne Geschenk', () => {
   assert.ok(MAX_LEVEL >= 15); // v0.57.0: Level 16 kommt dazu
   const def = LEVELS[15];
   assert.equal(def.name, 'Der alte Magier');
-  assert.ok(def.story.includes('Ambrosius') && def.story.includes('Zauberkessel'), def.story);
+  assert.ok(def.story.includes('Ambrosius') && def.story.includes('Turm'), def.story);
+  assert.equal(def.teacher.from, 'Magier Ambrosius');
   assert.equal(def.cost, 15000);
   assert.ok(!def.gift, 'kein Geschenk wie seit Level 11');
   assert.deepEqual(SHOP_LEVELS[15], SHOP_LEVELS[14]);
@@ -103,8 +104,8 @@ test('Aufträge auf Level 15: Ambrosius, Wirt Hannes, Klara – zusammen 16.066 
     [
       ['Magier Ambrosius', { holzkohle: 300 }],
       ['Magier Ambrosius', { traumtrank: 10 }],
-      ['Wirt Hannes', { traumtrank: 8, kamillenkissen: 10 }],
-      ['Apothekerin Klara', { tinktur: 10 }],
+      ['Bürgermeisterin Hilde', { traumtrank: 8, kamillenkissen: 10 }],
+      ['Heilerin Agnes', { tinktur: 10 }],
     ],
   );
   const gold = quests.map((q) => questReward(q).gold).reduce((a, b) => a + b, 0);

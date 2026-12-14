@@ -61,11 +61,13 @@ test('Tobias (Chat 32): Keine Maschine hat mehr als 4 Einstellungen – voll sin
 
 // ---------- Datentabellen ----------
 
-test('Level 17 „Die Sternwarte“: Geschichte mit Anton, Berta, Kaspar und Ambrosius, Laden wie auf Level 16, Aufstieg 20.000 Gold ohne Geschenk', () => {
+test('Level 17 „Die Sternwarte“: Geschichte mit Berta (Lehrmeisterin) und Kaspar, Laden wie auf Level 16, Aufstieg 20.000 Gold ohne Geschenk', () => {
   assert.ok(MAX_LEVEL >= 17); // v0.59.0: Level 18 kommt dazu
   const def = LEVELS[17];
   assert.equal(def.name, 'Die Sternwarte');
-  for (const name of ['Anton', 'Berta', 'Kaspar', 'Ambrosius', 'Sternwarte']) assert.ok(def.story.includes(name), name);
+  // v0.71.0: neu erzählt (ohne Baumeister Anton)
+  for (const name of ['Berta', 'Kaspar', 'Sternwarte', 'Linsen']) assert.ok(def.story.includes(name), name);
+  assert.equal(def.teacher.from, 'Steinmetzin Berta');
   assert.equal(def.cost, 20000, 'die Reihe 15.000 → 17.500 → 20.000');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[17], SHOP_LEVELS[16]);
@@ -102,7 +104,7 @@ test('Aufträge auf Level 17: Berta, Kaspar, Anton, Ambrosius – zusammen 23.43
     [
       ['Steinmetzin Berta', { linse: 20 }],
       ['Uhrmacher Kaspar', { fernrohr: 10 }],
-      ['Baumeister Anton', { steinplatte: 300, sternenuhr: 3, fernrohr: 3 }],
+      ['Bürgermeisterin Hilde', { steinplatte: 300, sternenuhr: 3, fernrohr: 3 }],
       ['Magier Ambrosius', { kristallsand: 50, heiltrank: 6 }],
     ],
   );

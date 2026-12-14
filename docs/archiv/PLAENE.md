@@ -61,7 +61,22 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf Story „Bewohner je Bereich“ – Runde 2 überarbeitet: altes Sägewerk, weniger Witz, alle Texte (Chat 42, v0.70.3; Fragen Runde 3 offen)
+### v0.71.0 Die neue Geschichte, Teil 1: die Texte – umgesetzt (Chat 42)
+
+**Tobias' Antworten auf Runde 3 (Chat 42):** „Hat mich bisher noch nicht so überzeugt. Ich würde eher dahin gehen, dass man wie bei coc die Produktionsfläche verändern kann mit Hintergrund oder gebäuden. Einen eigenen Charakter braucht man glaub ich nicht. 1. Ja, der rahmen passt. 2. Ja, fühlt sich besser. 3. Passt jetzt viel besser eher sachlicher und der sarkasmus nicht so offensichlich 4. Ich würde das anders lösen, mit dem aussehen der Produktionsstätte. Du kannst gerne anfangen“
+
+**Umgesetzt wie im Entwurf unten** (Texte, Aufträge, Lehrer und Chronik-Sätze aus der überarbeiteten Seite):
+- `src/core/data/story.js`: Figuren (`PEOPLE`: Titel, Gesicht, Bereich, Ankunftslevel) und Kapitel (`CHAPTERS`: Level von–bis, Thema, Meilenstein, Hildes Satz; Kapitel 4 „Die Stadt“ noch ohne Satz, weil Level 25 fehlt).
+- `levels.js`: neue Auftraggeber und Texte, `teacher` je Level, `giftBy` Level 2–10, Level 5 „Die ersten Händler“, Level 6 „Das Dorftor“. Waren, Mengen und Reihenfolge unverändert, laufende Aufträge bleiben gültig.
+- Aufstiegsbrief: am Kapitelende 🏁 Meilenstein mit Hildes Satz und dem neuen Kapitel, dann der Lehrer mit Gesicht und Satz, das Neue, das Geschenk mit Überbringer.
+- Level-Fenster: Reiter „📖 Chronik“ (wer im Ort wohnt, je Kapitel die erreichten Level), „Ort & Level“ nach Kapiteln, Gesicht im Auftragskopf.
+- Apotheke im Bereich „Erde“; Neuigkeiten für alte Spielstände (Format 23, ohne Umwandlung).
+
+**Abweichungen und Lesarten:** Gesichter statt Werkzeug-Bildern (🌿 für Agnes war schon die Kräuterstube). Level 1 und Jakobs Satz erwähnen das alte Sägewerk schon; das Sägewerk selbst kommt erst mit v0.72.0. Die eigene Figur entfällt; Tobias' Idee „Fläche gestalten wie bei CoC“ steht in `AUSBLICK.md`.
+
+**Als Nächstes (nach Tobias' OK):** v0.72.0 „Die Auftritte“ – Sprechblasen mit Gesicht, Vorspann mit der Namensfrage, altes Sägewerk gratis auf der Fläche mit Jakobs Rückkehr, Lehrstunden mit Pfeil beim ersten Gebäude eines neuen Bereichs. Danach Level 23 „Das Badehaus“, wenn Tobias so weit ist.
+
+### Entwurf Story „Bewohner je Bereich“ – Runde 2 überarbeitet: altes Sägewerk, weniger Witz, alle Texte (Chat 42, v0.70.3; Runde 3 beantwortet, Texte umgesetzt in v0.71.0, siehe oben)
 
 **Tobias' Antworten auf Runde 2 (Chat 42):** „1. Das hat mich beim lesen direkt gestört, dass dann auf einmal eine dritte person ankommt. Ich würde das gerne irgendwie verbinden wollen. Eventuell kann Hilde sagen, schau mal da steht ein verlassenes Sägewerk und dann bekommt man das Gratis und wenn Jakob auftaucht, dann er eventuell sagen "Hey, ihr benutzt mein Sägewerk". 2. Habe ich glaub ich direkt schon mit 1 beantwortet, aber die gratis Rohstoffe bis level 10 sollen bleiben. Die überbringen eventuell die meister als dank. 3. Ich fand die gesamte Story sehr gut durchdacht nur ich finde das die charaktäre so oft in ihren rollen durchkommen. Wenn man 5x etwas mit dem Knie liest ist das ein wenig zu viel meiner meinung nach, das darf gerne weniger kommen. Ansonsten gefallen mir die Namen, die story ist auch in ordnung aber benötigt noch feinschliff. 4. Meistens zu viel 5. so lassen. 6. Ja, das passt so. Ich brauch noch etwas für 23. 7. Die frage versteh ich nicht ganz. Meinst ingame kann man sich ein bestimmtes aussehen selbst erstellen, sodass man immer als eigener charakter angezeigt wird ?“
 
@@ -113,7 +128,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Umsetzen:** v0.71.0 „Die neue Geschichte, Teil 1: die Texte“ – alle Auftraggeber und Texte Level 1–22 wie oben, Hildes Schriftrolle mit den Chronik-Sätzen, Level 5 „Die ersten Händler“, Level 6 „Das Dorftor“, vier Kapitel mit Hildes Meilenstein, Geschenke bis Level 10 als Dank der Meister, Apotheke in den Bereich Erde, „Hildes Chronik“ im Level-Fenster, Schriftrolle „Neuigkeiten“. v0.72.0 „Teil 2: die Auftritte“ – Sprechblase mit Bild unten im Bild (tippen geht weiter, überspringen geht immer), Vorspann mit Namensfrage, neuer Start mit dem alten Sägewerk und Jakobs Rückkehr (nur neue Spiele), Lehrstunde mit Pfeil beim ersten Gebäude der anderen Bereiche (Steinbruch, Schmelzhütte, Beet, Schreibstube, Zauberkessel). Danach Level 23 „Das Badehaus“, wenn Tobias mit Level 22 durch ist. Spielstand bleibt; wer schon weiter ist, bekommt keine Lehrstunden nachträglich, liest aber alles in der Chronik.
 
-**Für später** (unverändert): Meisterstufe, Häuser im Dorf (die leeren Hütten füllen sich), Flussorte und Feste, Armee, eigene Figur.
+**Für später** (unverändert): Meisterstufe, Häuser im Dorf (die leeren Hütten füllen sich), Flussorte und Feste, Armee; die eigene Figur entfällt (Runde 3).
 
 **Fragen an Tobias (Runde 3):**
 1. Der verlassene Ort: früher ein Dorf, alle fortgezogen, Hilde ist geblieben; mit dir kommt wieder Leben hinein und die leeren Hütten füllen sich. Passt dieser Rahmen?

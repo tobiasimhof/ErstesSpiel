@@ -14,21 +14,36 @@ import { RECIPES } from '../core/data/recipes.js';
 import { TUTORIAL_STEPS } from '../core/tutorial.js';
 import { LEVELS } from '../core/levels.js';
 import { currentQuest } from '../core/quests.js';
+import { chapterEndedBefore, chapterOf } from '../core/data/story.js';
 import { costText, fillName, itemCount, numberFormat } from './format.js';
-import { unlockText } from './levels.js';
+import { giftFromText, teacherOf, unlockText } from './levels.js';
 
 const HILDE = { from: 'Bürgermeisterin Hilde', seal: 'H' };
 const GAME = { from: 'Neues im Spiel', seal: '★' };
 
-// Aufstieg: Bauabschnitt mit Geschichte, was neu ist, Geschenk, Fläche, erster Auftrag
+// Aufstieg: Bauabschnitt mit Geschichte, was neu ist, Geschenk, Fläche, erster Auftrag.
+// v0.71.0 (Story „Bewohner je Bereich“, Tobias, Chat 42): dazu der
+// Lehrmeister mit seinem Satz, am Anfang eines Kapitels Hildes Meilenstein,
+// und wer das Geschenk bringt.
 export function levelUpLetter(state, { level, gift, moreLand }) {
   const def = LEVELS[level] ?? {};
-  const rows = unlockText(level)
-    .split(' · ')
-    .filter(Boolean)
-    .map((text) => ({ icon: { emoji: '🔓' }, label: 'Neu', text }));
+  const rows = [];
+  const ended = chapterEndedBefore(level);
+  if (ended) {
+    const next = chapterOf(level);
+    const begins = next ? ` Jetzt beginnt Kapitel ${next.number}: „${next.name}“.` : '';
+    rows.push({ icon: { emoji: '🏁' }, label: ended.milestone, text: `„${ended.text}“${begins}` });
+  }
+  const teacher = teacherOf(level, state.playerName);
+  if (teacher) rows.push({ icon: { emoji: teacher.icon }, label: teacher.name, text: `„${teacher.text}“` });
+  for (const text of unlockText(level).split(' · ').filter(Boolean)) rows.push({ icon: { emoji: '🔓' }, label: 'Neu', text });
+  const giftFrom = giftFromText(level);
   for (const [type, n] of Object.entries(gift ?? {})) {
-    rows.push({ icon: { item: type }, label: 'Geschenk', text: `${itemCount(type, n)} ${n === 1 ? 'liegt' : 'liegen'} im Laden-Lager` });
+    rows.push({
+      icon: { item: type },
+      label: 'Geschenk',
+      text: `${itemCount(type, n)} ${n === 1 ? 'liegt' : 'liegen'} im Laden-Lager${giftFrom ? ` – ${giftFrom}` : ''}`,
+    });
   }
   if (moreLand) rows.push({ icon: { emoji: '🗺️' }, label: 'Mehr Fläche', text: 'Tippe auf die ＋-Schilder am Rand.' });
   const quest = currentQuest(state);
@@ -102,7 +117,8 @@ export function tutorialWelcomeLetter(state) {
   return {
     ...HILDE,
     banner: fillName('Willkommen, {name}!', state.playerName) || 'Willkommen!',
-    text: 'Schön, dass du da bist! Am Fluss wächst unser kleiner Ort, und du führst den neuen Laden: Aus Rohstoffen machst du Waren, verkaufst sie und baust mit dem Gold deine Fabrik aus.',
+    // v0.71.0: Der Ort war verlassen, nur Hilde ist geblieben (Tobias, Chat 42)
+    text: 'Schön, dass du da bist! Seit alle fortgezogen sind, wohne ich allein im Ort. Mit deinem Laden kommt wieder Leben her: Aus Rohstoffen machst du Waren, verkaufst sie und baust mit dem Gold deine Fabrik aus.',
     rows: [
       { icon: { emoji: '🎓' }, label: 'Einführung', text: `In ${TUTORIAL_STEPS - 1} kleinen Schritten zeige ich dir, wie alles läuft. Ein gelber Pfeil zeigt dir, wo du tippst.` },
       { icon: { emoji: '⏭️' }, label: 'Dein Tempo', text: 'Mach es selbst, oder lies mit „Weiter ›“ einfach weiter. Mit ✕ klappst du mich weg, „Beenden“ beendet die Einführung.' },

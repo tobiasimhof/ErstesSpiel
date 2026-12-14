@@ -1,8 +1,11 @@
 // Fenster „Laden-Level“ (v0.9.0, seit v0.13.0 mit Aufträgen):
 // - Reiter „📜 Aufträge“: Geschichte des Bauabschnitts, Leiste „Aufträge für
 //   Level 15 · 1 von 4“ (v0.56.0, vorher Erfahrung), der aktuelle Auftrag mit „✓ Abgeben“ und der Aufstieg (kostet Gold).
-// - Reiter „🏘️ Ort & Level“: alle Bauabschnitte des Ortes und was sie
-//   freischalten.
+// - Reiter „📖 Chronik“ (v0.71.0, Story „Bewohner je Bereich“, Tobias,
+//   Chat 42): Hildes Chronik zum Nachlesen – wer im Ort wohnt, je Kapitel die
+//   erreichten Level mit Geschichte und Lehrmeister, die Meilensteine.
+// - Reiter „🏘️ Ort & Level“: alle Bauabschnitte des Ortes nach Kapiteln und
+//   was sie freischalten.
 //
 // Wie das Laden-Fenster wird es regelmäßig aktualisiert (die Fabrik läuft
 // weiter). Knöpfe werden dabei nicht neu erzeugt, nur geändert – neu
@@ -14,6 +17,7 @@ import { RECIPES } from '../core/data/recipes.js';
 import { landMoreAt } from '../core/land.js';
 import { LEVELS, MAX_LEVEL, levelUp, levelUpBlocker, nextLevelCost, unlocksOf } from '../core/levels.js';
 import { COUNTERS, COUNTER_SIZE_NAMES, SHOP_LEVELS } from '../core/data/shop.js';
+import { CHAPTERS, PEOPLE, personOf } from '../core/data/story.js';
 import {
   canDeliver,
   canSkipQuest,
@@ -87,8 +91,33 @@ export function levelTitle(level) {
   return `Level ${level} · ${LEVELS[level]?.name ?? ''}`;
 }
 
+// v0.71.0 (Tobias, Chat 42: „Die überbringen eventuell die meister als
+// dank“): wer das Geschenk eines Levels bringt – „mitgebracht von Berta“,
+// „von Konrad als Dank“ oder ''
+export function giftFromText(level) {
+  const by = LEVELS[level]?.giftBy;
+  const person = personOf(by?.from);
+  if (!person) return '';
+  return by.thanks ? `von ${person.name} als Dank` : `mitgebracht von ${person.name}`;
+}
+
+// v0.71.0: das Zeichen der Figur vor ihrem Namen („⚒️ Schmied Konrad“)
+export function personIcon(from) {
+  return personOf(from)?.icon ?? '🧑';
+}
+
+// v0.71.0: Satz des Lehrmeisters eines Levels mit Zeichen und Namen –
+// { icon, name, text } oder null
+export function teacherOf(level, playerName = '') {
+  const teacher = LEVELS[level]?.teacher;
+  const person = personOf(teacher?.from);
+  if (!person) return null;
+  return { icon: person.icon, name: person.name, text: fillName(teacher.text, playerName) };
+}
+
 const TABS = [
   { key: 'quests', label: '📜 Aufträge' },
+  { key: 'chronik', label: '📖 Chronik' },
   { key: 'town', label: '🏘️ Ort & Level' },
 ];
 
@@ -106,7 +135,7 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
   function buildQuests(body, { makeButton }) {
     const level = state.shopLevel;
     const next = LEVELS[level + 1] ? level + 1 : null;
-    body.append(el('p', 'level-story', LEVELS[level].story));
+    body.append(el('p', 'level-story', fillName(LEVELS[level].story, state.playerName)));
 
     // Leiste der Aufträge (v0.56.0, Tobias: „einfach 1 von 4“ statt Erfahrung)
     const xpBox = el('div', 'xp-box');
@@ -141,7 +170,7 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
       const reward = questReward(quest);
       const card = el('div', 'quest-card');
       const head = el('div', 'quest-head');
-      head.append(el('span', 'quest-from', `🧑 ${quest.from}`), el('span', 'quest-number', `Auftrag ${number} von ${total}`));
+      head.append(el('span', 'quest-from', `${personIcon(quest.from)} ${quest.from}`), el('span', 'quest-number', `Auftrag ${number} von ${total}`));
       card.append(head, el('p', 'quest-text', `„${fillName(quest.text, state.playerName)}“`));
       const list = el('div', 'goal-list');
       for (const [type, need] of Object.entries(quest.items)) {
@@ -221,10 +250,11 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
     if (next) {
       const box = el('div', 'level-reward');
       const gift = costText(LEVELS[next].gift);
+      const giftFrom = giftFromText(next);
       box.append(
         el('div', 'level-next', `Nächstes Level: ${levelTitle(next)}`),
         el('div', null, `Neu: ${unlockText(next)}`),
-        gift ? el('div', null, `🎁 Gratis: ${gift}`) : '',
+        gift ? el('div', null, `🎁 Gratis: ${gift}${giftFrom ? `, ${giftFrom}` : ''}`) : '',
       );
       button = makeButton({
         label: `⬆ Aufsteigen auf Level ${next} · ${numberFormat.format(nextLevelCost(state))} 🪙`,
@@ -274,6 +304,40 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
     };
   }
 
+  // ---------- Reiter „Chronik“ (v0.71.0) ----------
+
+  function buildChronicle(body) {
+    const level = state.shopLevel;
+    const people = Object.values(PEOPLE).filter((p) => p.arrives <= level);
+    body.append(
+      el(
+        'p',
+        'chronicle-people',
+        `Im Ort wohnen: ${people.map((p) => `${p.icon} ${p.name}`).join(' · ')}${state.playerName ? ` und du, ${state.playerName}` : ' und du'}.`,
+      ),
+    );
+    const list = el('div', 'chronicle');
+    CHAPTERS.forEach((chapter, i) => {
+      if (chapter.from > level) return;
+      const head = el('div', 'chronicle-chapter', `Kapitel ${i + 1} · ${chapter.name}`);
+      head.append(el('span', 'chronicle-topic', chapter.topic));
+      list.append(head);
+      for (let l = chapter.from; l <= Math.min(chapter.to, level); l++) {
+        const entry = el('div', 'chronicle-entry');
+        entry.classList.toggle('current', l === level);
+        entry.append(el('div', 'chronicle-title', levelTitle(l)), el('p', 'chronicle-story', fillName(LEVELS[l].story, state.playerName)));
+        const teacher = teacherOf(l, state.playerName);
+        if (teacher) entry.append(el('p', 'chronicle-teacher', `${teacher.icon} ${teacher.name}: „${teacher.text}“`));
+        list.append(entry);
+      }
+      if (level > chapter.to && chapter.text) {
+        list.append(el('div', 'chronicle-milestone', `🏁 ${chapter.milestone} – Hilde: „${chapter.text}“`));
+      }
+    });
+    body.append(list);
+    return () => {};
+  }
+
   // ---------- Reiter „Ort & Level“ ----------
 
   function buildTown(body, { makeButton }) {
@@ -291,11 +355,14 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
       el(
         'p',
         'modal-meta',
-        'Dein Laden liegt in einem kleinen Ort am Fluss, der wächst. Jedes Level ist ein Bauabschnitt: Die Bewohner geben Aufträge; sind alle erledigt, kannst du das nächste Level freischalten – kaufen musst du es mit Gold. Jedes Level bringt neue Gebäude, Rezepte oder mehr Platz – bis Level 10 auch zu Beginn einen Rohstoff gratis.',
+        'Dein Laden liegt in einem Ort am Fluss, der fast verlassen war und jetzt wieder wächst. Jedes Level ist ein Bauabschnitt: Hilde und die Meister geben Aufträge; sind alle erledigt, kannst du das nächste Level freischalten – kaufen musst du es mit Gold. Jedes Level bringt neue Gebäude, Rezepte oder mehr Platz – bis Level 10 auch einen Rohstoff, den ein Meister mitbringt.',
       ),
     );
     const list = el('div', 'level-list');
     for (let level = 1; level <= MAX_LEVEL; level++) {
+      // v0.71.0: die Kapitel als Überschriften
+      const chapterIndex = CHAPTERS.findIndex((c) => c.from === level);
+      if (chapterIndex >= 0) list.append(el('div', 'chronicle-chapter', `Kapitel ${chapterIndex + 1} · ${CHAPTERS[chapterIndex].name}`));
       const row = el('div', 'level-row');
       const status = level < state.shopLevel ? '✅' : level === state.shopLevel ? '▶' : '🔒';
       row.classList.toggle('current', level === state.shopLevel);
@@ -320,7 +387,7 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
     const s = sig();
     if (force || !section || section.sig !== s) {
       refs.body.replaceChildren();
-      const build = tab === 'quests' ? buildQuests : buildTown;
+      const build = tab === 'quests' ? buildQuests : tab === 'chronik' ? buildChronicle : buildTown;
       section = { sig: s, update: build(refs.body, refs.helpers) };
     }
     section.update();

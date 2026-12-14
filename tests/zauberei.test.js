@@ -50,7 +50,9 @@ test('Level 18 „Die Zauberei“: Geschichte mit Ambrosius, Farn und den zwei T
   assert.ok(MAX_LEVEL >= 18); // v0.60.0: Level 19 kommt dazu
   const def = LEVELS[18];
   assert.equal(def.name, 'Die Zauberei');
-  for (const word of ['Ambrosius', 'Farn', 'Kristallsand', 'Lebenstrank', 'Manatrank']) assert.ok(def.story.includes(word), word);
+  // v0.71.0: neu erzählt, kürzer
+  for (const word of ['Ambrosius', 'Farn', 'Zauberei', 'Tränke']) assert.ok(def.story.includes(word), word);
+  assert.equal(def.teacher.from, 'Magier Ambrosius');
   assert.equal(def.cost, 22500, 'die Reihe 17.500 → 20.000 → 22.500');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[18], SHOP_LEVELS[17]);

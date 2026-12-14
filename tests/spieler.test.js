@@ -80,8 +80,9 @@ test('Texte mit dem Namen: „Tobias\' Laden“, Hilde begrüßt mit Namen', () 
   assert.equal(possessive('Fritz'), "Fritz'");
   const hilde = LEVELS[1].quests.find((q) => q.from === 'Bürgermeisterin Hilde');
   assert.ok(hilde.text.includes('{name}'), 'Hilde begrüßt im ersten Level mit Namen');
-  assert.ok(fillName(hilde.text, 'Tobias').startsWith('Willkommen im Ort, Tobias!'));
-  assert.ok(fillName(hilde.text, '').startsWith('Willkommen im Ort!'), 'ohne Namen fällt der Platzhalter weg');
+  // v0.71.0: neu erzählt
+  assert.ok(fillName(hilde.text, 'Tobias').startsWith('Schön, dass du bleibst, Tobias!'));
+  assert.ok(fillName(hilde.text, '').startsWith('Schön, dass du bleibst!'), 'ohne Namen fällt der Platzhalter weg');
   for (const level of Object.values(LEVELS)) {
     for (const quest of level.quests ?? []) assert.ok(!fillName(quest.text, '').includes('{'), quest.text);
   }

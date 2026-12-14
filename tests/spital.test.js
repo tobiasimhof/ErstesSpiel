@@ -121,7 +121,7 @@ test('Aufträge auf Level 10: 4 Stück aus beiden Bereichen, zusammen 2.116 Erfa
       ['Heilerin Agnes', { schafgarbenbluete: 50 }],
       ['Heilerin Agnes', { wundverband: 5 }],
       ['Bürgermeisterin Hilde', { vorhaengeschloss: 2 }],
-      ['Torwächter Ulrich', { wundverband: 8, kraeuterkompresse: 10 }],
+      ['Zimmermann Jakob', { wundverband: 8, kraeuterkompresse: 10 }],
     ],
   );
   const rewards = quests.map((q) => questReward(q));

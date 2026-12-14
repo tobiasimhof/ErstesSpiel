@@ -36,10 +36,10 @@ function level8() {
   return state;
 }
 
-test('Reiter „Erde“: Name geändert, Kennung und Gebäude bleiben (gemerkter Reiter passt weiter)', () => {
+test('Reiter „Erde“: Name geändert, Kennung bleibt (gemerkter Reiter passt weiter); v0.71.0 dazu die Apotheke', () => {
   const tab = BUILD_TABS.find((t) => t.id === 'kraeuter');
   assert.equal(tab.name, 'Erde');
-  assert.deepEqual(tab.buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube']);
+  assert.deepEqual(tab.buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke']);
 });
 
 test('Jedes Gebäude hat einen kurzen Tipp und keine lange Beschreibung mehr', () => {

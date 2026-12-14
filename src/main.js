@@ -538,6 +538,12 @@ function showStartToasts() {
         ? `Neu: Jede Theke hat ihre eigenen Kunden, und ab Level 4 kaufen sie langsamer. Jeder Laden beginnt mit ${COUNTERS.start} Theken – weitere kaufst du mit Gold im Laden, Reiter „Theken“ (die ${COUNTERS.start + 1}. für ${numberFormat.format(COUNTERS.prices[0])} Gold).`
         : '',
       from < 19 ? 'Neu: Dein Name steht über deinem Laden – ändern kannst du ihn im Laden mit ✏️.' : '',
+      // v0.71.0: Story „Bewohner je Bereich“ (Tobias, Chat 42)
+      from < 23
+        ? 'Neu: Die Geschichte ist neu erzählt. Der Ort am Fluss war verlassen, nur Hilde ist geblieben. Sechs Meister ziehen nach und nach zu, jeder für einen Bereich, und geben mit Hilde alle Aufträge. Deine Aufträge bleiben, wie sie sind.'
+        : '',
+      from < 23 ? 'Neu: Hildes Chronik im Level-Fenster (Reiter „📖 Chronik“) erzählt alles von Anfang an, in vier Kapiteln.' : '',
+      from < 23 ? 'Neu: Die Apotheke steht jetzt im Bereich „Erde“, bei Heilerin Agnes.' : '',
       ...(loaded.notes ?? []),
       loaded.worldGrew ? moreLandNote(state.shopLevel) : '',
       loaded.counterNote ?? '',

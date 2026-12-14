@@ -4,6 +4,33 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.71.0 – Die neue Geschichte, Teil 1: die Texte (14.12.2026)
+
+**Vorgenommen:**
+- Die in Chat 42 geplante Geschichte ins Spiel bringen, zunächst nur als Text: neue Auftraggeber, Briefe, Kapitel und eine Chronik (Tobias, Chat 42: „Du kannst gerne anfangen“). Die Auftritte (Sprechblasen, Vorspann, altes Sägewerk, Lehrstunden mit Pfeil) folgen in v0.72.0.
+
+**Fragen, die wir uns gestellt haben:**
+- Bleiben laufende Aufträge gültig? → Ja. Der Spielstand merkt sich nur die Nummer des Auftrags; Waren, Mengen und Reihenfolge bleiben gleich, nur Auftraggeber und Text ändern sich (per Skript mit der alten Fassung verglichen).
+- Braucht der Spielstand ein neues Format? → Format 23 ohne Umwandlung, nur damit alte Spielstände einmal die Neuigkeiten sehen.
+- Welche Gesichter? → Gesichter statt Werkzeug-Bildern (👵 🧔 👷‍♀️ 👨‍🏭 👩‍⚕️ 🧐 🧙), weil 🌿 für Agnes schon das Bild der Kräuterstube war; ein Test prüft, dass kein Gesicht wie ein Gebäude aussieht.
+- Wo steht die Apotheke? → Im Bereich „Erde“ bei Heilerin Agnes; „Werkstatt“ gehört Uhrmacher Kaspar (Schreibstube, Uhrmacherei, Instrumentenbau).
+- Was ist mit dem alten Sägewerk? → Der Text von Level 1 und Jakobs Satz („He, ihr benutzt ja mein Sägewerk!“) erwähnen es schon; das Sägewerk selbst steht erst ab v0.72.0 gratis auf der Fläche.
+
+**Gemacht:**
+- `src/core/data/story.js` (neu): sieben Figuren mit Titel, Gesicht, Bereich und Ankunftslevel (`PEOPLE`), vier Kapitel mit Thema, Meilenstein und Hildes Satz (`CHAPTERS`), `fullName`, `personOf`, `chapterOf`, `chapterEndedBefore`.
+- `src/core/data/levels.js`: alle 87 Auftraggeber und Texte und alle Geschichten aus der Seite „Geschichte Runde 2“ (überarbeitet) übernommen; je Level ein Lehrer (`teacher: { from, text }`), Level 2–10 `giftBy` (wer das Geschenk bringt, mitgebracht oder als Dank); Level 5 „Die ersten Händler“, Level 6 „Das Dorftor“. Waren, Mengen, Kosten und Geschenke unverändert.
+- `src/core/data/buildings.js`: Apotheke im Bereich „Erde“ (Farbe, `BUILD_TABS`).
+- `src/ui/levels.js`: Reiter „📖 Chronik“ (wer im Ort wohnt, je Kapitel die erreichten Level mit Geschichte und Lehrer-Satz, am Kapitelende Hildes Meilenstein); Gesicht im Auftragskopf; Geschenk mit „mitgebracht von …“ bzw. „von … als Dank“; „Ort & Level“ nach Kapiteln.
+- `src/ui/letters.js`: Aufstiegsbrief mit Meilenstein-Zeile (🏁) am Kapitelende, Lehrer-Zeile mit Gesicht und Satz, Geschenk mit Überbringer; neuer Begrüßungstext (Hilde wohnt allein im Ort).
+- `src/main.js`: drei Neuigkeiten für Spielstände vor Format 23; `src/core/save.js` `SAVE_VERSION = 23`; `src/style.css` Chronik.
+- Tests: `tests/geschichte.test.js` (neu, 9 Tests: Figuren und Bereiche, Gesichter, Auftraggeber schon angekommen und Zahl je Figur, Lehrer je Level, Kapitel, Geschenke passend zum Rohstoff, Eigenarten höchstens zweimal, alte Namen nie, Brief Level 7, Format 23); Auftraggeber-Listen, Geschichten und Bereiche in 20 Testdateien angepasst; Browser-Test: Chronik auf Level 3, Brief Level 7, Apotheke im Bereich „Erde“, Neuigkeiten aus Format 22.
+- Doku: `STAND.md`, `SPIEL.md` (roter Faden, vier Kapitel), `LEVEL.md` (Auftraggeber, Geschenke, neuer Abschnitt „Die Geschichte“), `BEDIENUNG.md`, `GEBAEUDE.md`, `AUSBLICK.md` (Fläche gestalten statt eigener Figur), `TECHNIK.md`, Archiv; Version 0.71.0.
+
+**Geprüft:**
+- `npm test`: 617 von 617.
+- Eigener Durchlauf im Browser (Tablet und Handy): Brief Level 7 (Ortsschild, Agnes, Leinsamen, scrollt auf dem Handy), Neuigkeiten eines alten Spielstands, Jakobs Auftrag in Level 22 mit Namen, Chronik, „Ort & Level“ – keine Fehler.
+- Browser-Test (`npm run test:browser`): läuft (Ergebnis folgt vor dem Merge).
+
 ### v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (14.12.2026, nur Doku)
 
 **Vorgenommen:**

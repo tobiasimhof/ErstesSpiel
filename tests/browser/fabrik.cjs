@@ -956,10 +956,24 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   const town = await page.textContent('#modal-content');
   check(
-    town.includes('✅ Level 2 · Wege und Brunnen') && town.includes('▶ Level 3 · Die Dorfschmiede') && town.includes('🔒 Level 6 · Das Stadttor'),
-    'Reiter „Ort & Level“ zeigt die Bauabschnitte des Ortes',
+    town.includes('✅ Level 2 · Wege und Brunnen') && town.includes('▶ Level 3 · Die Dorfschmiede') && town.includes('🔒 Level 6 · Das Dorftor') && town.includes('Kapitel 2 · Das Dorf'),
+    'Reiter „Ort & Level“ zeigt die Bauabschnitte des Ortes nach Kapiteln (v0.71.0: Level 6 „Das Dorftor“)',
   );
   await shot('10f-ort');
+  // v0.71.0: Hildes Chronik (Story „Bewohner je Bereich“, Tobias, Chat 42)
+  await page.tap('#modal-content .tab[data-tab="chronik"]');
+  await sleep(120);
+  const chronicle = await page.textContent('#modal-content');
+  check(
+    chronicle.includes('Im Ort wohnen: 👵 Hilde · 🧔 Jakob · 👷‍♀️ Berta · 👨‍🏭 Konrad und du, Tester.') &&
+      chronicle.includes('Kapitel 1 · Die Siedlung') &&
+      chronicle.includes('Level 3 · Die Dorfschmiede') &&
+      chronicle.includes('Konrad: „Ich bin Konrad, Schmied') &&
+      !chronicle.includes('Level 4 ·') &&
+      !chronicle.includes('Kapitel 2'),
+    `Reiter „📖 Chronik“: wer im Ort wohnt, Kapitel 1 bis Level 3 mit Lehrmeistern (${chronicle.slice(0, 200)})`,
+  );
+  await shot('10g-chronik');
   await page.tap('#modal-close');
 
   // ---------- Händler ----------
@@ -1434,8 +1448,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(lvl6.level === 6 && lvl6.counters === 2, `Level 6 mit weiter 2 Verkaufstheken (${JSON.stringify(lvl6)})`);
   const lvl6Text = await page.textContent('#modal-content');
   check(
-    lvl6Text.includes('Torwächter Ulrich') && lvl6Text.includes('Gewichtsteine') && lvl6Text.includes('Nächstes Level: Level 7 · Die Heilstube'),
-    'Level 6: Aufträge fürs Stadttor, danach kommt Level 7 „Die Heilstube“',
+    lvl6Text.includes('Schmied Konrad') && lvl6Text.includes('Gewichtsteine') && lvl6Text.includes('Nächstes Level: Level 7 · Die Heilstube'),
+    'Level 6: Konrads Aufträge fürs Dorftor, danach kommt Level 7 „Die Heilstube“',
   );
   await shot('15-level-6');
   // v0.15.0: Test-Knopf – zählt als abgegeben, ohne Waren und ohne Gold
@@ -1466,7 +1480,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   const allSkipped = await page.textContent('#modal-content');
   check(
     allSkipped.includes('Alle Aufträge dieses Bauabschnitts sind erledigt') && allSkipped.includes('4 von 4'),
-    'Alle 4 Aufträge vom Stadttor per Test-Knopf erledigt, Leiste voll',
+    'Alle 4 Aufträge vom Dorftor per Test-Knopf erledigt, Leiste voll',
   );
   check((await page.locator('#modal-content button.quest-skip').count()) === 0, 'Ohne Auftrag kein Test-Knopf mehr');
   // v0.16.0: Aufsteigen auf Level 7 „Die Heilstube“ (1.000 Gold; das Gold
@@ -1480,7 +1494,12 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(450);
   await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 7 · 1.000' }).tap();
   await sleep(150);
-  await readLetter(page); // v0.51.0: Schriftrolle zum Aufstieg
+  const letter7 = await readLetter(page); // v0.51.0: Schriftrolle zum Aufstieg
+  // v0.71.0: Ende von Kapitel 1 mit Hildes Meilenstein, Agnes kommt und bringt den Leinsamen mit
+  check(
+    letter7.includes('Ortsschild') && letter7.includes('Kapitel 2: „Das Dorf“') && letter7.includes('Ich bin Agnes, Heilerin') && letter7.includes('mitgebracht von Agnes'),
+    `Schriftrolle Level 7: Ortsschild, Kapitel 2, Agnes mit Leinsamen (${letter7.slice(0, 200)})`,
+  );
   const lvl7 = await game(page, () => ({
     level: window.__game.state.shopLevel,
     seeds: window.__game.state.storage.leinsamen ?? 0,
@@ -2248,13 +2267,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(80);
   await openCatalog(page, 'werkstatt');
   const werkstatt11 = await catalogTiles(page);
-  // v0.29.0: dahinter die Apotheke, auf Level 11 noch mit Schloss
-  const apoLocked11 = await page.locator('#catalog .build-item[data-tool="apotheke"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 12'));
-  // v0.60.0: ganz hinten der Instrumentenbau (Level 19)
+  // v0.60.0: dahinter der Instrumentenbau (Level 19); v0.71.0: die Apotheke steht im Bereich „Erde“
   const instLocked11 = await page.locator('#catalog .build-item[data-tool="instrumentenbau"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 19'));
   check(
-    werkstatt11.join() === 'schreibstube,uhrmacherei,apotheke,instrumentenbau' && apoLocked11 && instLocked11,
-    `Bereich „Werkstatt“: Schreibstube und Uhrmacherei, dahinter Apotheke („🔒 Level 12“) und Instrumentenbau („🔒 Level 19“) (${werkstatt11.join(', ')})`,
+    werkstatt11.join() === 'schreibstube,uhrmacherei,instrumentenbau' && instLocked11,
+    `Bereich „Werkstatt“: Schreibstube und Uhrmacherei, dahinter der Instrumentenbau („🔒 Level 19“) (${werkstatt11.join(', ')})`,
   );
   const catFits11 = await catalogFits();
   check(catFits11.inView && catFits11.outside.length === 0, `Katalog „Werkstatt“ passt auf den Bildschirm (${JSON.stringify(catFits11)})`);
@@ -2319,7 +2336,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   const lvl12Text = await page.textContent('#modal-content');
   check(
     lvl12Text.includes('Level 12 erreicht!') && !lvl12Text.includes('Gratis im Laden-Lager') && lvl12Text.includes('Die Apotheke') && lvl12Text.includes('50 Kamillenblüten') && lvl12Text.includes('0 von 4'),
-    'Level 12: Klara möchte 50 Kamillenblüten, Aufträge 0 von 4, kein „Gratis“',
+    'Level 12: Agnes möchte 50 Kamillenblüten, Aufträge 0 von 4, kein „Gratis“',
   );
   await shot('19t-level-12');
   await page.tap('#modal-close');
@@ -2359,15 +2376,16 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   });
   await page.tap('#btn-build');
   await sleep(80);
-  await openCatalog(page, 'werkstatt');
-  const werkstatt12 = await catalogTiles(page);
-  check(werkstatt12.join() === 'schreibstube,uhrmacherei,apotheke,instrumentenbau', `Bereich „Werkstatt“: Schreibstube, Uhrmacherei, Apotheke, Instrumentenbau (${werkstatt12.join(', ')})`);
+  // v0.71.0: Die Apotheke gehört Heilerin Agnes und steht im Bereich „Erde“
+  await openCatalog(page, 'kraeuter');
+  const erde12 = await catalogTiles(page);
+  check(erde12.join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke', `Bereich „Erde“: Beet, Erntebank, Webstube, Kräuterstube, Apotheke (${erde12.join(', ')})`);
   const catFits12 = await catalogFits();
-  check(catFits12.inView && catFits12.outside.length === 0, `Katalog „Werkstatt“ mit drei offenen Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits12)})`);
-  await shot('19u-werkstatt-apotheke');
+  check(catFits12.inView && catFits12.outside.length === 0, `Katalog „Erde“ mit fünf offenen Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits12)})`);
+  await shot('19u-erde-apotheke');
   await tapBuild(page, 'apotheke');
   await sleep(80);
-  check((await mode(page)) === 'place' && (await tabOf(page, 'apotheke')) === 'werkstatt', 'Apotheke steht im Bereich „Werkstatt“');
+  check((await mode(page)) === 'place' && (await tabOf(page, 'apotheke')) === 'kraeuter', 'Apotheke steht im Bereich „Erde“');
   const g12 = await game(page, () => ({ ...window.__game.ui.ghost }));
   await touchDragTiles(page, cdp, [
     [g12.x, g12.y],
@@ -2677,7 +2695,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   const lvl14Text = await page.textContent('#modal-content');
   check(
     lvl14Text.includes('Level 14 erreicht!') && lvl14Text.includes('Die Tinktur') && lvl14Text.includes('15 Mörser') && lvl14Text.includes('0 von 4'),
-    'Level 14: Klara möchte 15 Mörser, Aufträge 0 von 4',
+    'Level 14: Agnes möchte 15 Mörser, Aufträge 0 von 4',
   );
   await shot('25a-level-14');
   await page.tap('#modal-close');
@@ -2846,9 +2864,9 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   const lvl16Text = await page.textContent('#modal-content');
   check(
     lvl16Text.includes('Level 16 erreicht!') && lvl16Text.includes('Die Kräutermühle') && lvl16Text.includes('50 Heilpuder') && lvl16Text.includes('0 von 4'),
-    'Level 16: Grete möchte 50 Heilpuder, Aufträge 0 von 4',
+    'Level 16: Berta möchte 50 Heilpuder, Aufträge 0 von 4',
   );
-  check(letter16.includes('Laden-Level 16!') && letter16.includes('Kräutermühle') && letter16.includes('Grete'), `Schriftrolle: Grete und die Kräutermühle (${letter16.slice(0, 200)})`);
+  check(letter16.includes('Laden-Level 16!') && letter16.includes('Kräutermühle') && letter16.includes('Berta'), `Schriftrolle: Berta und die Kräutermühle (${letter16.slice(0, 200)})`);
   await shot('27a-level-16');
   await page.tap('#modal-close');
   await sleep(120);
@@ -3565,7 +3583,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     lvl21Text.includes('Level 21 erreicht!') && lvl21Text.includes('Die Töpferei') && lvl21Text.includes('800 Ziegel') && lvl21Text.includes('0 von 4'),
     'Level 21: Hilde möchte 800 Ziegel, Aufträge 0 von 4',
   );
-  check(letter21.includes('Laden-Level 21!') && letter21.includes('Töpferei') && letter21.includes('Frieda'), `Schriftrolle: Töpferei und Frieda (${letter21.slice(0, 200)})`);
+  check(letter21.includes('Laden-Level 21!') && letter21.includes('Töpferei') && letter21.includes('Berta'), `Schriftrolle: Töpferei und Berta (${letter21.slice(0, 200)})`);
   // v0.69.0: Level 21 bringt mehr Fläche (Tobias, Chat 40) – die Welt wächst auf
   // 70 × 62, die Kamera zeigt die ganze Welt (auf dem Tablet ganz)
   const lvl21World = await game(page, () => ({ ...window.__game.state.world }));
@@ -4038,7 +4056,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     localStorage.setItem(key, JSON.stringify(data));
     return data.saveVersion;
   });
-  check(backdated === 22, `Spielstand-Version 22 (${backdated})`); // v0.65.0: Techbaum des Magiers
+  check(backdated === 23, `Spielstand-Version 23 (${backdated})`); // v0.71.0: Geschichte neu erzählt
   await page2.goto(baseUrl);
   await waitForGame(page2);
   await page2.waitForFunction(() => !window.__game.isCatchingUp(), null, { timeout: 20000 });
@@ -4103,7 +4121,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await download.saveAs(backupPath);
   const backupData = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
   check(
-    backupData.saveVersion === 22 && backupData.state.buildings.length === saved.buildings && Math.abs(Date.now() - backupData.savedAt) < 60000,
+    backupData.saveVersion === 23 && backupData.state.buildings.length === saved.buildings && Math.abs(Date.now() - backupData.savedAt) < 60000,
     `Datei enthält den Spielstand (Format ${backupData.saveVersion}, ${backupData.state.buildings.length} Gebäude)`,
   );
   await sleep(100);
