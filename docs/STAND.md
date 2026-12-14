@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.71.0 – Die neue Geschichte, Teil 1: die Texte |
+| **Aktuelle Version** | v0.71.1 – Entwurf v0.72.0 „Die Auftritte“ (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–22 im Spiel (21 Ton, 22 Stahl, je mit mehr Fläche); als Nächstes Level 23 „Das Badehaus“ |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias liest die neue Geschichte** (Neuigkeiten, Reiter „📖 Chronik“) und gibt das OK für v0.72.0 „Die Auftritte“ (Sprechblasen, Vorspann, altes Sägewerk, Lehrstunden mit Pfeil); Level 23 „Das Badehaus“, wenn Tobias so weit ist (Chat 42). |
+| **Nächster Schritt** | **Tobias beantwortet die 5 Fragen zum Entwurf v0.72.0** (Seite „Entwurf v0.72.0 Die Auftritte“, `PLAENE.md`) und gibt das OK; vorgeschlagen: v0.72.0 „Der neue Anfang“, v0.73.0 „Die Lehrstunden“, dann Level 23 „Das Badehaus“ (Chat 42). |
 
 **Tobias' Fabrik (3D) – Level 21 abgeschlossen, spielt Level 22** (Chat 42: Level 21 „hat sich gut angefühlt“, Level 22 „dauert schon etwas länger durch die Aufträge, was ich gut finde“).
 
@@ -25,7 +25,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story geplant, **v0.71.0 neue Geschichte (Texte)**.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story geplant, **v0.71.0 neue Geschichte (Texte)**, v0.71.1 Entwurf v0.72.0.
 1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41; Texte fertig, Auftritte in v0.72.0), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -58,17 +58,17 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.71.1 – Entwurf v0.72.0 „Die Auftritte“ (14.12.2026, nur Doku)
+
+- **Tobias (Chat 42):** „Ja, plane v0.72.0 und zeig mir den Entwurf“.
+- **Claude:** Seite mit nachgebauten Bildschirmen: Sprechblase, Vorspann mit Namensfrage, altes Sägewerk, Jakobs Rückkehr, Stäbe-Lektion, „Du bleibst doch?“, Meister nach dem Aufstiegsbrief; Lehrstunden als v0.73.0. **Offen:** 5 Fragen, OK.
+
 ### v0.71.0 – Die neue Geschichte, Teil 1: die Texte (14.12.2026)
 
 - **Tobias (Chat 42):** Rahmen und Jakobs Rückkehr passen, der Ton „eher sachlicher und der sarkasmus nicht so offensichlich“; keine eigene Figur, lieber die Fläche gestalten wie bei CoC; „Du kannst gerne anfangen“.
-- **Claude:** neue Auftraggeber und Texte für Level 1–22 (Hilde und 6 Meister), Level 5 „Die ersten Händler“, 6 „Das Dorftor“, 4 Kapitel mit Meilenstein im Aufstiegsbrief, Geschenke bis Level 10 vom Meister, Reiter „📖 Chronik“, Apotheke im Bereich „Erde“, Neuigkeiten für alte Spielstände (Format 23). **Offen:** OK für v0.72.0.
+- **Claude:** neue Auftraggeber und Texte für Level 1–22 (Hilde und 6 Meister), Level 5 „Die ersten Händler“, 6 „Das Dorftor“, 4 Kapitel mit Meilenstein im Aufstiegsbrief, Geschenke bis Level 10 vom Meister, Reiter „📖 Chronik“, Apotheke im Bereich „Erde“, Neuigkeiten für alte Spielstände (Format 23). Entwurf v0.72.0 in v0.71.1.
 
 ### v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (14.12.2026, nur Doku)
 
-- **Tobias (Chat 42):** Jakob soll nicht plötzlich dastehen – ein verlassenes Sägewerk, „Hey, ihr benutzt mein Sägewerk“; Geschenke bis Level 10 bleiben, „die meister als dank“; Eigenarten zu oft, Witz „Meistens zu viel“; Level 23 später.
+- **Tobias (Chat 42):** ein verlassenes Sägewerk, „Hey, ihr benutzt mein Sägewerk“; Geschenke „die meister als dank“; Witz „Meistens zu viel“.
 - **Claude:** alle 87 Texte schlichter, verlassener Ort, Geschenke vom Meister. Beantwortet in v0.71.0.
-
-### v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (14.12.2026, nur Doku)
-
-- **Tobias (Chat 42):** Hilde wohnt allein im Ort; Kapitel; Kaspar, Apotheke zu Agnes; „leicht sarkastisch“.
-- **Claude:** Seite „Geschichte Runde 2“: Figuren, Vorspann, 4 Kapitel, 87 Aufträge neu verteilt. Beantwortet in v0.70.3.

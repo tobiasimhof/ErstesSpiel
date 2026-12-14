@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel (v0.70.1–v0.71.0)
+### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel, Entwurf „Die Auftritte“ (v0.70.1–v0.71.1)
 
 **Tobias:** „Hey, bringe dich auf den aktuellen Stand der Dinge. Ich teste gerade level 22, weil wir das schon implementiert haben. Sag mir was die nächsten Schritte wären“
 
@@ -25,6 +25,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Hat mich bisher noch nicht so überzeugt. Ich würde eher dahin gehen, dass man wie bei coc die Produktionsfläche verändern kann mit Hintergrund oder gebäuden. Einen eigenen Charakter braucht man glaub ich nicht. 1. Ja, der rahmen passt. 2. Ja, fühlt sich besser. 3. Passt jetzt viel besser eher sachlicher und der sarkasmus nicht so offensichlich 4. Ich würde das anders lösen, mit dem aussehen der Produktionsstätte. Du kannst gerne anfangen“
 
 **Claude:** v0.71.0 „Die neue Geschichte, Teil 1: die Texte“ umgesetzt wie geplant: neue Datei `story.js` mit den sieben Figuren (Gesichter statt Werkzeug-Bildern, weil 🌿 schon die Kräuterstube war) und den vier Kapiteln; alle 87 Auftraggeber und Texte und die Geschichten aus der Seite übernommen, ohne Waren oder Mengen zu ändern (laufende Aufträge bleiben gültig); je Level ein Lehrer, Geschenke bis Level 10 „mitgebracht von …“ oder „als Dank“; Level 5 „Die ersten Händler“, Level 6 „Das Dorftor“; im Aufstiegsbrief am Kapitelende Hildes Meilenstein; Reiter „📖 Chronik“ im Level-Fenster; Apotheke im Bereich „Erde“; Neuigkeiten für alte Spielstände (Format 23). Die eigene Figur ist gestrichen, Tobias' Idee (Fläche gestalten wie bei CoC) steht in `AUSBLICK.md`. Hinweis an Tobias: Level 1 und Jakobs Satz erwähnen das alte Sägewerk schon, das selbst erst mit v0.72.0 kommt.
+
+**Tobias:** „Ja, plane v0.72.0 und zeig mir den Entwurf“
+
+**Claude:** Entwurf als Seite „Entwurf v0.72.0 Die Auftritte“ mit nachgebauten Spielbildschirmen: Sprechblase in zwei Entwürfen (A breit unten mit großem Gesicht, empfohlen; B kleines Fenster in der Ecke), Vorspann mit zwei Erzähltafeln und Hildes Namensfrage statt Ladebildschirm-Feld und Begrüßungsbrief, das alte Sägewerk als neuer Schritt 7 nach dem Händler, Jakobs Rückkehr beim ersten Brett, Stäbe-Lektion bei seinem zweiten Auftrag, Hildes „Du bleibst doch?“ vor dem Zaun, beim Aufstieg erst Hildes Brief und dann der Meister in der Sprechblase. Vorschlag: zwei Versionen, v0.72.0 „Der neue Anfang“ und v0.73.0 „Die Lehrstunden“, danach Level 23. 5 Fragen. Festgehalten als v0.71.1 (nur Doku).
 
 ### 13.12.2026 – Chat 41: Entwurf Level 22 „Die Schleiferei“ mit Übersicht (v0.69.1)
 
