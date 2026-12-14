@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (14.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten auf Runde 1 festhalten und Runde 2 machen: jedes Level mit Lehrmeister, Aufträgen und Texten (Tobias, Chat 42). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wer zeigt den ersten Schritt? → Hilde (Tobias: sie wohnt allein dort); Jakob kommt nach der Anleitung als erster Zuzug (Frage 1).
+- Reichen 39 Holzblöcke für das Sägewerk direkt nach dem Start? → Nicht sicher: Das Förderband (1 Block je Feld) und die Theke in der Anleitung verbrauchen Blöcke. Vorschlag: Jakob bringt 40 mit (Frage 2).
+- Was passiert mit angefangenen Aufträgen? → Reihenfolge, Waren und Mengen bleiben gleich, nur Auftraggeber und Texte ändern sich; ein laufender Auftrag bleibt gültig.
+- Wie viele Aufträge je Figur? → Hilde 21, Agnes 19, Konrad 12, Jakob, Kaspar und Ambrosius je 9, Berta 8 (Frage 5).
+
+**Gemacht:**
+- Seite „Geschichte Runde 2“ (Artifact, privat) und `PLAENE.md` (Figuren, Vorspann, Kapitel, Tabelle aller Level, Probetexte, Umsetzung, 7 Fragen); `STAND.md` (v0.69.1 fällt weg), `AUSBLICK.md` (Armee), `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.70.2. Texte im Schreibmodus des Humanizer-Checks geschrieben (ohne Doppelpunkt-Sätze, Komma vor „und“ nur wo nötig).
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert); die Seite im Browser breit und in Handygröße angesehen (keine Skriptfehler, 23 Level, 87 Aufträge).
+
 ### v0.70.1 – Story „Bewohner je Bereich“, Fragen Runde 1 (14.12.2026, nur Doku)
 
 **Vorgenommen:**
