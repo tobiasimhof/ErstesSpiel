@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.72.0 – Der neue Anfang (Sprechblase, Vorspann, altes Sägewerk) |
+| **Aktuelle Version** | v0.72.1 – Entwurf Level 23 „Das Badehaus“ (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–22 im Spiel (21 Ton, 22 Stahl, je mit mehr Fläche); als Nächstes Level 23 „Das Badehaus“ |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias schaut sich den neuen Anfang an** (neues Spiel nach dem Sichern, oder „🎓 Einführung ansehen“); danach v0.73.0 „Die Lehrstunden“ (Berta, Konrad, Agnes, Kaspar, Ambrosius mit Pfeil, erst planen), dann Level 23 „Das Badehaus“ (Chat 42). |
+| **Nächster Schritt** | **Tobias beantwortet die 4 Fragen zum Entwurf Level 23** (Seite „Level 23 Badehaus“, `PLAENE.md`) und gibt das OK; vorgeschlagen: Level 23 als v0.73.0, danach „Die Lehrstunden“ (v0.74.0). Den neuen Anfang (v0.72.0) schaut er sich noch an. |
 
 **Tobias' Fabrik (3D) – Level 21 abgeschlossen, spielt Level 22** (Chat 42: Level 21 „hat sich gut angefühlt“, Level 22 „dauert schon etwas länger durch die Aufträge, was ich gut finde“).
 
@@ -25,8 +25,8 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story geplant, **v0.71.0 neue Geschichte (Texte)**, **v0.72.0 der neue Anfang**.
-1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41; Texte und Anfang fertig, Lehrstunden in v0.73.0), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story geplant, **v0.71.0 neue Geschichte (Texte)**, **v0.72.0 der neue Anfang**, v0.72.1 Entwurf Level 23.
+1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41; Texte und Anfang fertig, Lehrstunden in v0.73.0), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42; Entwurf v0.72.1), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,17 +58,17 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.72.1 – Entwurf Level 23 „Das Badehaus“ (14.12.2026, nur Doku)
+
+- **Tobias (Chat 43):** „zeige mir den Plan für lvl 23“.
+- **Claude:** Seite „Level 23 Badehaus“: Badestube (Agnes, Bereich Erde) mit Salbe, Rasierzeug, Nähzeug, Badertasche; Zwirn (Webstube), Werkzeugkiste (Kunstschreinerei); längere Straßen aus vorhandenen Waren; 4 Aufträge (62.170 Gold), Aufstieg 35.000, 8. Streifen 100.000. **Offen:** 4 Fragen, OK.
+
 ### v0.72.0 – Der neue Anfang (14.12.2026)
 
 - **Tobias (Chat 42):** „1. Ja passt 2. Version A 3. A 4. A 5. Ja passt bei mir alles so … DU kannst gerne anfangen“.
-- **Claude:** Sprechblase (breit unten, großes Gesicht), Vorspann mit Hildes Namensfrage, altes Sägewerk im neuen Spiel, Jakob beim ersten Brett, Jakobs Lektion „Stäbe“, Hildes „Du bleibst doch?“, nach dem Aufstiegsbrief spricht der Meister; Format 24. **Offen:** Tobias' Eindruck, Plan für v0.73.0.
+- **Claude:** Sprechblase (breit unten, großes Gesicht), Vorspann mit Hildes Namensfrage, altes Sägewerk im neuen Spiel, Jakob beim ersten Brett, Jakobs Lektion „Stäbe“, Hildes „Du bleibst doch?“, nach dem Aufstiegsbrief spricht der Meister; Format 24. **Offen:** Tobias' Eindruck.
 
 ### v0.71.1 – Entwurf v0.72.0 „Die Auftritte“ (14.12.2026, nur Doku)
 
 - **Tobias (Chat 42):** „Ja, plane v0.72.0 und zeig mir den Entwurf“.
 - **Claude:** Seite mit nachgebauten Bildschirmen: Sprechblase, Vorspann mit Namensfrage, altes Sägewerk, Jakobs Rückkehr, Stäbe-Lektion, „Du bleibst doch?“, Meister nach dem Aufstiegsbrief; Lehrstunden als v0.73.0. Beantwortet in v0.72.0.
-
-### v0.71.0 – Die neue Geschichte, Teil 1: die Texte (14.12.2026)
-
-- **Tobias (Chat 42):** Rahmen passt, Ton „eher sachlicher“; keine eigene Figur, lieber die Fläche gestalten wie bei CoC.
-- **Claude:** neue Auftraggeber und Texte für Level 1–22, Level 5 und 6 umbenannt, 4 Kapitel mit Meilenstein, Geschenke vom Meister, Reiter „📖 Chronik“, Apotheke im Bereich „Erde“ (Format 23).

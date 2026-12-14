@@ -61,6 +61,41 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf Level 23 „Das Badehaus“ (Chat 43, v0.72.1; offen)
+
+**Tobias (Chat 43):** „Bringe dich auf den aktuellen Stand und zeige mir den Plan für lvl 23“. Die Übersicht liegt als Seite vor (Artifact „Level 23 Badehaus“, privat bei Tobias, gleicher Aufbau wie „Level 22 Schleiferei“); hier der Inhalt. Grundlage: Ausblick Level 23 aus v0.67.2 (Tobias, Chat 38: „Das passt so“), Tobias' Wunsch für Level 23 (Chat 42: „dass die Straßen länger werden von den produkten die wir bereits hergestellt haben und neu kombinieren können … und man mehr in die breite produzieren muss“), eine Person je Bereich (Agnes statt eines neuen Baders), 8. Flächenstreifen 100.000 (Chat 41). Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
+
+**Geschichte:** Hildes Chronik: „Wer den ganzen Tag an Ofen, Esse und Drehscheibe steht, will abends ins warme Wasser. Agnes baut am Fluss ein Badehaus.“ Lehrerin Agnes nach dem Aufstiegsbrief (Satz aus der Story-Planung, Chat 42): „Am Fluss baue ich ein Badehaus, zum Baden, Rasieren und Wundenversorgen.“ Kein neuer Bewohner.
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Zwirn | **Webstube** (alt, 2. Einstellung): 5 Flachsfasern → 1 (gedrehter Leinenfaden) | 10 s | 2 | 48 |
+| Salbe | **Badestube** (neu): 1 Tontopf + 1 Heilpuder (Ringelblumensalbe) | 20 s | 3 | 115 |
+| Nähzeug | Badestube: 5 Nähnadeln + 2 Zwirn | 30 s | 4 | 217 |
+| Rasierzeug | Badestube: 1 Messer + 1 Salbe | 45 s | 4 | 259 |
+| Werkzeugkiste | **Kunstschreinerei** (alt, 4. Einstellung – dann voll): 1 Hobel + 1 Messer | 45 s | 4 | 242 |
+| Badertasche | Badestube: 1 Schere + 1 Nähzeug | 60 s | 5 | 1.090 |
+
+- **Länger als im Ausblick aus Chat 38** (Tobias' Wunsch aus Chat 42): Die Salbe nimmt Heilpuder aus der Kräutermühle statt 5 Ringelblüten (vorher 101), das Nähzeug Zwirn aus der Webstube statt 10 Flachsfasern (vorher 198) – zwei alte Maschinen werden wieder gebraucht, beide Straßen einen Schritt länger. Rasierzeug 259 statt 242, Badertasche 1.090 statt 1.067. Die kurze Fassung bleibt als Möglichkeit (Frage 1).
+- **Badestube:** Bereich Erde (Agnes), 2 × 2, 2 Eingänge, 4 Einstellungen (Salben, Rasierzeug, Nähzeug, Badertaschen – gleich voll). Baukosten 30 Ziegel + 4 Kacheln (Mauern und gekacheltes Becken; 452 Gold, unter 480 wie die anderen Gebäude der Erde). In 3D ein Steinhaus mit grünem Dach, davor ein Holzzuber, aus dem beim Arbeiten Dampf steigt, ein Kessel über dem Feuer, eine Leine mit Tüchern, über der Tür eine Messingschüssel (das alte Zeichen der Bader); Klang: Blubbern wie Kessel und Elixierküche.
+- **Kräutermühle:** keine neue Einstellung, ihr Heilpuder geht jetzt auch in die Salbe.
+- **Warenformen (Vorschlag):** Zwirn Holzspule mit hellem Faden; Salbe kleiner Tontiegel mit Deckel und goldgelber Salbe; Nähzeug Leinenrolle mit Nadeln und Zwirnspule; Rasierzeug Rasiermesser mit Holzgriff neben einem Salbentiegel; Werkzeugkiste offene Holzkiste mit Tragegriff, Hobel und Messer darin; Badertasche brauner Lederbeutel mit Schnalle, aus dem Scherengriffe schauen (anders als die Heilertasche).
+- **Straßen** (so viele Gebäude, dass die letzte Maschine nie wartet, ohne Wege): Rasierzeug (80/h) 16 Gebäude aus vier Bereichen – 1 Holzfällerlager, 1 Sägewerk (Stäbe); 1 Schmelzhütte, 1 Schleiferei (Klingen), 1 Schleiferei (Messer); 1 Lehmgrube, 1 Töpferei; 4 Beete Ringelblume, 2 Erntebänke, 1 Kräutermühle; 1 Badestube (Salben), 1 Badestube (Rasierzeug). Werkzeugkiste (80/h) 10 – 2 Holzfällerlager, Sägewerk Platten und Stäbe, 1 Schmelzhütte, 2 Schleifereien Klingen, 1 Messer, je 1 Kunstschreinerei für Hobel und Kisten. Badertasche (60/h) 25 – 6 Schmelzhütten Eisen fürs Scharnier (75 Eisenbarren je Stück), Schmiede Bleche und Stangen, Feinschmiede; Stahl für Klingen, Scheren, Draht, Nadeln; 6 Beete Flachs, 2 Erntebänke, Webstube; 2 Badestuben. Salbe (180/h) 17 – 2 Lehmgruben, Töpferei, 9 Beete Ringelblume, 3 Erntebänke, Kräutermühle, Badestube (mit Zauberbeeten Stufe 3 nur 3 Beete). Nähzeug (120/h) 21 – Schmelzhütte, Schmiede (Draht), Schleiferei (Nadeln), 12 Beete Flachs, 4 Erntebänke, Webstube, Badestube.
+- **Aufträge:** Heilerin Agnes 100 Salben (11.500; „Ringelblumensalbe hilft bei Schrammen, Blasen und rissigen Händen. Im Badehaus brauche ich jeden Tag einen Topf davon.“) · Bürgermeisterin Hilde 50 Rasierzeug + 100 Kacheln (18.250; „Das Becken im Badehaus wird gekachelt. Und bevor der Herzog wiederkommt, ist jeder im Ort ordentlich rasiert.“) · Zimmermann Jakob 80 Werkzeugkisten (19.360; „Auf den Baustellen liegt mein Werkzeug überall herum. Jede bekommt eine Kiste mit Hobel und Messer.“) · Heilerin Agnes 8 Badertaschen + 20 Nähzeug (13.060; „Wer Wunden näht, braucht Nadel, Zwirn und Schere griffbereit. Eine Tasche für jeden Weg zu den Kranken.“) = **62.170 Gold**, 20,2 h Maschinenzeit (Level 22: 50.810, 17 h → Gold ×1,2, Zeit ×1,2), dazu 20,6 Pflanzen (15 Ringelblumen, 5,6 Flachs). Rohstoffe 6,4 Stahlerz, 6,3 Tonerde, 15 Ringelblumensamen, 5,6 Leinsamen, 10,5 Holzstämme, 3 Eisenerz, 2 Sand = 34.155 Gold. Engpass einer Straße 7,5 h im Beet (Ringelblume). Mehr Zeit nur über mehr Masse: 100 statt 80 Werkzeugkisten = Gold und Zeit je ×1,3. Kurze Fassung (Chat 38) mit denselben Aufträgen: 59.356 Gold, 19,4 h.
+- **Aufstieg auf Level 23:** 35.000 Gold (Reihe +2.500); die Aufträge von Level 22 bezahlen ihn zu 69 %. Kein Geschenk.
+- **Raute nach Level 23:** Stufe 1: 13 · 2: 19 (+1) · 3: 19 (+1) · 4: 11 (+3) · 5: 10 (+1) · 6–8 unverändert (6 / 2 / 1) – 81 Waren. Wieder gebraucht: Tontopf (3 Rezepte), Heilpuder (2), Flachsfaser, Messer (2), Hobel, Nähnadeln, Schere, Ziegel und Kacheln.
+- **Fläche:** je Seite ein 8. Streifen ab Level 23 für 100.000 Gold – 78 × 70 → 86 × 78 (etwa 23 % mehr), Herauszoomen bis etwa 160 statt 145, Belastungstest geschätzt rund 200 Straßen / 590 Gebäude statt 161 / 483. Ruckelt es schon auf 78 × 70, zuerst eine Version „schneller zeichnen“.
+- **Schwach:** viele Ringelblumen (gewollt „in die Breite“, Zauberbeete helfen); Stahldraht weiter nur in den Nadeln, die Kachel in keinem Rezept (aber Auftrag und Baumaterial) – Level 24: Uhrfeder (Taschenuhr), Angelhaken (Angel mit Zwirn als Schnur), Kompass.
+- Danach voll: Badestube, Kunstschreinerei. Frei: Sägewerk 2, Webstube 2, Kräutermühle 3, Töpferei 1. Spielstand-Format voraussichtlich gleich.
+
+**Fragen an Tobias:**
+1. Längere Straßen (Salbe aus Heilpuder, Nähzeug mit Zwirn aus der Webstube) – Claudes Empfehlung – oder die kurze Fassung aus Chat 38?
+2. Aufträge (62.170 Gold, Gold und Zeit ×1,2, rund 21 Pflanzen) so – oder mehr Masse (100 Werkzeugkisten, ×1,3)?
+3. Reihenfolge: Level 23 jetzt als v0.73.0 und „Die Lehrstunden“ danach als v0.74.0 (Empfehlung: Tobias' Fabrik braucht nach Level 22 das nächste Level, die Lehrstunden zeigen sich nur in einem neuen Spiel) – oder erst die Lehrstunden? Schon den neuen Anfang (v0.72.0) angesehen?
+4. Belastungstest auf 78 × 70 (483 Gebäude) abgelesen – wie viele Bilder pro Sekunde ganz herausgezoomt?
+
+**Danach:** Level 23 nach Tobias' OK (Waren, Rezepte, Badestube mit Haus in 3D, Warenbilder und -formen, Aufträge, Geschichte, 8. Streifen); Spielstand und Tobias' Fabrik bleiben erhalten.
+
 ### v0.72.0 Der neue Anfang – umgesetzt (Chat 42)
 
 **Tobias' Antworten (Chat 42):** „1. Ja passt 2. Version A 3. A 4. A 5. Ja passt bei mir alles so. Ich wollte mir eh das "Tutorial" nochmal anschauen. DU kannst gerne anfangen“
