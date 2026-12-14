@@ -12,8 +12,8 @@
 | 2 Wege und Brunnen | 30 Steinplatten + 10 Stein-Zahnräder + 10 Holzstäbe | 300 | 90 | 0,25 Holzstämme, 1 Felsbrocken | 229 | – | 23 min | 15 min (Steinbruch: Felsbrocken) | Gold ×1,1, Zeit ×1,1 |
 | 3 Die Dorfschmiede | 15 Eisenstangen + 5 Eisenbleche + 10 Holzplatten | 540 | 162 | 0,25 Holzstämme, 0,5 Eisenerz | 412 | – | 14 min | 7,5 min (Schmelzhütte: Eisenerz) | Gold ×1,8, Zeit ×0,6 |
 | 4 Die Mühle am Fluss | 6 Zahnradwellen + 12 Räderwerke + 2 Verstärkte Holzplatten | 2.376 | 714 | 3,5 Holzstämme, 3,8 Felsbrocken, 0,25 Eisenerz | 1.510 | – | 2,4 h | 56 min (Steinbruch: Felsbrocken) | Gold ×4,4, Zeit ×10,5 |
-| 5 Der Markt | 5 Scharniere + 5 Schlüssel + 1 Zirkel | 4.982 | 1.495 | 4,3 Eisenerz | 3.111 | – | 1,4 h | 1,1 h (Schmelzhütte: Eisenerz) | Gold ×2,1, Zeit ×0,6 |
-| 6 Das Stadttor | 8 Gewichtsteine + 6 Vorhängeschlösser + 2 Uhrwerke | 6.134 | 1.840 | 1,5 Holzstämme, 4,3 Felsbrocken, 3,3 Eisenerz | 3.431 | – | 3 h | 1,1 h (Steinbruch: Felsbrocken) | Gold ×1,2, Zeit ×2,2 |
+| 5 Die ersten Händler | 5 Scharniere + 5 Schlüssel + 1 Zirkel | 4.982 | 1.495 | 4,3 Eisenerz | 3.111 | – | 1,4 h | 1,1 h (Schmelzhütte: Eisenerz) | Gold ×2,1, Zeit ×0,6 |
+| 6 Das Dorftor | 8 Gewichtsteine + 6 Vorhängeschlösser + 2 Uhrwerke | 6.134 | 1.840 | 1,5 Holzstämme, 4,3 Felsbrocken, 3,3 Eisenerz | 3.431 | – | 3 h | 1,1 h (Steinbruch: Felsbrocken) | Gold ×1,2, Zeit ×2,2 |
 | 7 Die Heilstube | 40 Verbände + 100 Flachsfasern | 2.720 | 816 | 6 Leinsamen | 1.920 | 6 | 1,1 h | 3 h (Beet: Flachspflanze) | Gold ×0,4, Zeit ×0,4 |
 | 8 Der Kräutergarten | 50 Ringelblüten + 15 Heilverbände + 5 Kräuterkompressen + 20 Verbände | 4.350 | 1.305 | 4,5 Leinsamen, 3 Ringelblumensamen | 2.940 | 7,5 | 1,5 h | 2,3 h (Beet: Flachspflanze) | Gold ×1,6, Zeit ×1,3 |
 | 9 Die Schreibstube | 50 Holzkohle + 7 Zeichenbretter + 2 Reißzeuge + 10 Heilverbände | 5.521 | 1.657 | 2,5 Holzstämme, 1,9 Eisenerz, 2,4 Leinsamen, 1 Ringelblumensamen | 3.089 | 3,4 | 2,1 h | 1,2 h (Beet: Flachspflanze) | Gold ×1,3, Zeit ×1,4 |

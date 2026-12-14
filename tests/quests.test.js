@@ -284,7 +284,7 @@ test('Spielstand aus v0.12 (Version 10): neue Namen überall, Aufträge beginnen
   assert.equal(s.belts['17,10'].item.type, 'zahnradwelle');
   assert.deepEqual(s.quest, { index: 0, xp: 0 });
   assert.equal(s.xpTotal, 0);
-  assert.equal(currentQuest(s).from, 'Torwächter Ulrich', 'Aufträge von Level 6');
+  assert.equal(currentQuest(s).from, 'Schmied Konrad', 'Aufträge von Level 6 (v0.71.0: Konrad statt Torwächter Ulrich)');
 });
 
 test('Ungültige Aufträge im Spielstand werden erkannt', () => {

@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3 (v0.70.1–v0.70.3)
+### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel (v0.70.1–v0.71.0)
 
 **Tobias:** „Hey, bringe dich auf den aktuellen Stand der Dinge. Ich teste gerade level 22, weil wir das schon implementiert haben. Sag mir was die nächsten Schritte wären“
 
@@ -21,6 +21,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „1. Das hat mich beim lesen direkt gestört, dass dann auf einmal eine dritte person ankommt. Ich würde das gerne irgendwie verbinden wollen. Eventuell kann Hilde sagen, schau mal da steht ein verlassenes Sägewerk und dann bekommt man das Gratis und wenn Jakob auftaucht, dann er eventuell sagen "Hey, ihr benutzt mein Sägewerk". 2. Habe ich glaub ich direkt schon mit 1 beantwortet, aber die gratis Rohstoffe bis level 10 sollen bleiben. Die überbringen eventuell die meister als dank. 3. Ich fand die gesamte Story sehr gut durchdacht nur ich finde das die charaktäre so oft in ihren rollen durchkommen. Wenn man 5x etwas mit dem Knie liest ist das ein wenig zu viel meiner meinung nach, das darf gerne weniger kommen. Ansonsten gefallen mir die Namen, die story ist auch in ordnung aber benötigt noch feinschliff. 4. Meistens zu viel 5. so lassen. 6. Ja, das passt so. Ich brauch noch etwas für 23. 7. Die frage versteh ich nicht ganz. Meinst ingame kann man sich ein bestimmtes aussehen selbst erstellen, sodass man immer als eigener charakter angezeigt wird ?“
 
 **Claude:** Runde 2 überarbeitet (Seite „Geschichte Runde 2“ ersetzt, `PLAENE.md`): Der Ort ist verlassen, nur Hilde ist geblieben; das alte Sägewerk steht gratis auf der Fläche, Hilde zeigt es, und sobald es Holzplatten macht, kommt Jakob zurück („He, ihr benutzt ja mein Sägewerk!“) und zeigt das Umstellen auf Stäbe. Die Geschenke bis Level 10 bleiben und kommen vom Meister des Rohstoffs. Eigenarten leiser und seltener (Knie 3 → 1, Gertrud 8 → 2, Holz gegen Stein 9 → 2; 16 von 121 Texten mit Augenzwinkern). Diesmal alle 87 Auftragstexte, die Chronik-Sätze und die Sätze der Lehrmeister ausgeschrieben. Frage 7 erklärt (ja: eigene Figur aus Gesicht, Haare, Kleidung, Farbe, im Vorspann, in Gesprächen, später vor dem Haus und online). 5 Fragen in Runde 3, darunter das OK für v0.71.0. Festgehalten als v0.70.3 (nur Doku).
+
+**Tobias:** „Hat mich bisher noch nicht so überzeugt. Ich würde eher dahin gehen, dass man wie bei coc die Produktionsfläche verändern kann mit Hintergrund oder gebäuden. Einen eigenen Charakter braucht man glaub ich nicht. 1. Ja, der rahmen passt. 2. Ja, fühlt sich besser. 3. Passt jetzt viel besser eher sachlicher und der sarkasmus nicht so offensichlich 4. Ich würde das anders lösen, mit dem aussehen der Produktionsstätte. Du kannst gerne anfangen“
+
+**Claude:** v0.71.0 „Die neue Geschichte, Teil 1: die Texte“ umgesetzt wie geplant: neue Datei `story.js` mit den sieben Figuren (Gesichter statt Werkzeug-Bildern, weil 🌿 schon die Kräuterstube war) und den vier Kapiteln; alle 87 Auftraggeber und Texte und die Geschichten aus der Seite übernommen, ohne Waren oder Mengen zu ändern (laufende Aufträge bleiben gültig); je Level ein Lehrer, Geschenke bis Level 10 „mitgebracht von …“ oder „als Dank“; Level 5 „Die ersten Händler“, Level 6 „Das Dorftor“; im Aufstiegsbrief am Kapitelende Hildes Meilenstein; Reiter „📖 Chronik“ im Level-Fenster; Apotheke im Bereich „Erde“; Neuigkeiten für alte Spielstände (Format 23). Die eigene Figur ist gestrichen, Tobias' Idee (Fläche gestalten wie bei CoC) steht in `AUSBLICK.md`. Hinweis an Tobias: Level 1 und Jakobs Satz erwähnen das alte Sägewerk schon, das selbst erst mit v0.72.0 kommt.
 
 ### 13.12.2026 – Chat 41: Entwurf Level 22 „Die Schleiferei“ mit Übersicht (v0.69.1)
 

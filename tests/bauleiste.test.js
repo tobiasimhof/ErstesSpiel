@@ -44,9 +44,10 @@ test('Einteilung der Reiter (Tobias): Kombi-Maschinen beim Stoff, zu dem sie pas
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei']);
   // v0.70.0: dazu die Schleiferei (Level 22)
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei']);
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube']);
-  // v0.60.0: dazu der Instrumentenbau (Level 19) – der Reiter ist voll
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau']);
+  // v0.71.0: die Apotheke zieht von „Werkstatt“ nach „Erde“ (zu Heilerin Agnes)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke']);
+  // v0.60.0: dazu der Instrumentenbau (Level 19)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau']);
   // v0.63.0: Bereich „Zauberei“ mit Zauberkessel und Elixierküche
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'zauberei').buildings, ['zauberkessel', 'elixierkueche']);
   assert.equal(tabOf.zimmerei, 'holz');

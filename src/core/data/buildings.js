@@ -335,14 +335,15 @@ export const BUILDINGS = {
   // Reiter Werkstatt machen, weil die Tränke einen eigenen Reiter bekommen.“;
   // „Erde“ hat schon 4 Gebäude). Baukosten 1 Verstärkte Holzplatte + 1
   // Gewichtstein – Regal und Apothekerwaage (432 Gold, unter den 480 für
-  // Kräuter-Gebäude, nur Werkzeug-Waren).
+  // Kräuter-Gebäude, nur Werkzeug-Waren). v0.71.0: im Bereich „Erde“ bei
+  // Heilerin Agnes, in ihrer Farbe (Story „Bewohner je Bereich“, Tobias, Chat 42).
   apotheke: {
     level: 12,
     name: 'Apotheke',
     cost: { verstaerkteholzplatte: 1, gewichtstein: 1 },
     icon: '⚗️',
     size: [2, 2],
-    color: TAB_COLORS.werkstatt,
+    color: TAB_COLORS.kraeuter,
     tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
     ports: [
       { kind: 'in', x: 0, y: 0, side: 'W' },
@@ -561,14 +562,17 @@ export const BUILD_TABS = [
   { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei'] },
   // v0.19.0 (Tobias): Der Reiter heißt „Erde“ – Holz, Stein, Eisen, Erde. Die
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.
-  { id: 'kraeuter', name: 'Erde', item: 'ringelblume', color: TAB_COLORS.kraeuter, buildings: ['beet', 'flachsbreche', 'webstube', 'kraeuterstube'] },
+  // v0.71.0 (Tobias, Chat 42): dazu die Apotheke – sie gehört Heilerin Agnes,
+  // der Meisterin der Erde (data/story.js)
+  { id: 'kraeuter', name: 'Erde', item: 'ringelblume', color: TAB_COLORS.kraeuter, buildings: ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke'] },
   // v0.26.0: Die Werkzeuge wachsen ab Level 9 weiter (Tobias, Chat 19). Ihre
   // neuen Maschinen verarbeiten Waren aus mehreren Reitern und passen zu keinem
   // Stoff; je Reiter passen höchstens 4 Gebäude aufs Handy – deshalb ein
   // eigener Reiter (Schreibstube, Uhrmacherei). v0.29.0: dazu die Apotheke
   // (Tobias, Chat 21) – die Tränke bekommen später einen eigenen Reiter.
-  // v0.60.0: dazu der Instrumentenbau (Level 19) – damit ist der Reiter voll.
-  { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'apotheke', 'instrumentenbau'] },
+  // v0.60.0: dazu der Instrumentenbau (Level 19). v0.71.0: Die Apotheke
+  // zieht in den Bereich „Erde“ (Uhrmacher Kaspar ist der Meister der Werkstatt).
+  { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'instrumentenbau'] },
   // v0.63.0: Bereich „Zauberei“ (Tobias, Chat 34: „Neuer Bereich Zauberei wäre
   // gut, dann können wir den Hexenkessel auch dort hinschieben“) – Zauberkessel
   // und Elixierküche; später auch weitere Maschinen des Magiers

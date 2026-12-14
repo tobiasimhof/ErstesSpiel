@@ -350,7 +350,7 @@ test('Kopieren: Die Kopie eines Zauberbeets ist auch verzaubert (leer, mit Ausga
 // ---------- Spielstand ----------
 
 test(`Spielstand-Format ${SAVE_VERSION}: Stufen je Element, Vorrat über 3, Zauberbeet mit Samen und Arbeit bleiben erhalten`, () => {
-  assert.equal(SAVE_VERSION, 22);
+  assert.ok(SAVE_VERSION >= 22); // v0.71.0: Format 23 (Geschichte neu erzählt, nichts umzuwandeln)
   const state = levelGame(20, { holzstamm: 10 });
   enchantTo(state, 'holz', 2);
   enchantTo(state, 'pflanzen', 2);

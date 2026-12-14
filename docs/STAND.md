@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (nur Doku) |
+| **Aktuelle Version** | v0.71.0 – Die neue Geschichte, Teil 1: die Texte |
 | **Phase** | M2 – Produktionsketten: Level 1–22 im Spiel (21 Ton, 22 Stahl, je mit mehr Fläche); als Nächstes Level 23 „Das Badehaus“ |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias beantwortet Runde 3** der Story (5 Fragen in `PLAENE.md`, Seite „Geschichte Runde 2“, überarbeitet) und gibt das OK für v0.71.0 (die Texte), dann v0.72.0 (die Auftritte); Level 23 „Das Badehaus“, wenn Tobias so weit ist (Chat 42). |
+| **Nächster Schritt** | **Tobias liest die neue Geschichte** (Neuigkeiten, Reiter „📖 Chronik“) und gibt das OK für v0.72.0 „Die Auftritte“ (Sprechblasen, Vorspann, altes Sägewerk, Lehrstunden mit Pfeil); Level 23 „Das Badehaus“, wenn Tobias so weit ist (Chat 42). |
 
-**Tobias' Fabrik (3D) – Level 21 abgeschlossen, spielt Level 22** (Chat 42: Level 21 „hat sich gut angefühlt“, Level 22 „dauert schon etwas länger durch die Aufträge, was ich gut finde“). Zuletzt mit Bild: Level 19, 60.463 Gold.
+**Tobias' Fabrik (3D) – Level 21 abgeschlossen, spielt Level 22** (Chat 42: Level 21 „hat sich gut angefühlt“, Level 22 „dauert schon etwas länger durch die Aufträge, was ich gut finde“).
 
 Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus Chat 27) in `docs/archiv/STAND-LANGFASSUNG.md`.
 
@@ -25,9 +25,9 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story.
-1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41, jetzt dran), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
-2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story geplant, **v0.71.0 neue Geschichte (Texte)**.
+1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41; Texte fertig, Auftritte in v0.72.0), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
 
@@ -50,7 +50,7 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 11. **Vor v1.0:** Test-Knopf entfernen (`QUEST_TEST_SKIP = false`). Später: Schwarzmarkt, verbundene Läden, Arbeitstitel.
 12. **Anderen das Spiel zeigen:** geht seit v0.22.0 (eigene Geräte oder sichern → neues Spiel → laden; seit v0.50.0 mit eigenem Namen, seit v0.52.0 mit Hildes Einführung).
 13. **Techbaum:** Werkzeuge, Kräuter und Tränke wachsen parallel; höchstens 2 Eingänge und **höchstens 4 Einstellungen je Maschine** (Tobias, Chat 32: „damit wir wissen, ab wann wir neue maschinen einführen müssen“); jedes Produkt entsteht logisch aus seinen Zutaten. Ab Level 19 alles mit allem mischen: mehr neue Produkte je Level, Abwechslung vor Gold (Chat 33).
-14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klang: umgesetzt in v0.66.0 – Tobias (Chat 37): „Alles hört sich sehr gut an“, die Pausen passen; nur insgesamt zu laut: die heutigen 30 % / 50 % werden die neuen 100 % (v0.66.2).
+14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klang: fertig (v0.66.0, leiser in v0.66.2; Tobias, Chat 37: „Alles hört sich sehr gut an“).
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
 16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 145) – die größte Welt (78 × 70, seit v0.70.0) passt aufs Tablet, knapp aufs Handy. **Belastungstest** (483 Gebäude): Tobias hat ihn noch nicht abgelesen (Chat 41; Chat 42: „hab ich im Hinterkopf“); auf 62 × 54 hatte er 60 Bilder/s. Ruckelt es, Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen.
 17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Fenster „übersichtlich“, Wirkung passt (Tobias, Chat 36); die Kosten prüft er noch. Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt.
@@ -58,17 +58,17 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.71.0 – Die neue Geschichte, Teil 1: die Texte (14.12.2026)
+
+- **Tobias (Chat 42):** Rahmen und Jakobs Rückkehr passen, der Ton „eher sachlicher und der sarkasmus nicht so offensichlich“; keine eigene Figur, lieber die Fläche gestalten wie bei CoC; „Du kannst gerne anfangen“.
+- **Claude:** neue Auftraggeber und Texte für Level 1–22 (Hilde und 6 Meister), Level 5 „Die ersten Händler“, 6 „Das Dorftor“, 4 Kapitel mit Meilenstein im Aufstiegsbrief, Geschenke bis Level 10 vom Meister, Reiter „📖 Chronik“, Apotheke im Bereich „Erde“, Neuigkeiten für alte Spielstände (Format 23). **Offen:** OK für v0.72.0.
+
 ### v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (14.12.2026, nur Doku)
 
 - **Tobias (Chat 42):** Jakob soll nicht plötzlich dastehen – ein verlassenes Sägewerk, „Hey, ihr benutzt mein Sägewerk“; Geschenke bis Level 10 bleiben, „die meister als dank“; Eigenarten zu oft, Witz „Meistens zu viel“; Level 23 später.
-- **Claude:** Seite ersetzt, alle 87 Texte schlichter (16 von 121 mit Augenzwinkern), verlassener Ort, Geschenke vom Meister. **Offen:** 5 Fragen (Runde 3), OK für v0.71.0.
+- **Claude:** alle 87 Texte schlichter, verlassener Ort, Geschenke vom Meister. Beantwortet in v0.71.0.
 
 ### v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (14.12.2026, nur Doku)
 
-- **Tobias (Chat 42):** Traum von einer Stadt, Hilde wohnt allein dort und zeigt den ersten Schritt; Kapitel; Kaspar, Apotheke zu Agnes, sieben fallen weg; Schub fürs Sägewerk; „leicht sarkastisch“; Idee Armee.
-- **Claude:** Seite „Geschichte Runde 2“ und `PLAENE.md`: Figuren mit Eigenarten, Vorspann, 4 Kapitel, alle 87 Aufträge neu verteilt, Probetexte Level 1–6, zwei Versionen. Beantwortet in v0.70.3.
-
-### v0.70.1 – Story „Bewohner je Bereich“, Fragen Runde 1 (14.12.2026, nur Doku)
-
-- **Tobias (Chat 42):** Level 22 dauert länger, „was ich gut finde“; Story als Nächstes, mit Rückfragen „in der Rolle eines Spieleentwicklers“; ab Level 23 längere Straßen aus vorhandenen Waren; Optik später.
-- **Claude:** Hilde und 6 Meister (Ankunft, Lehrstunde, Gegenleistung, Ansiedeln), 11 Fragen. Beantwortet in v0.70.2.
+- **Tobias (Chat 42):** Hilde wohnt allein im Ort; Kapitel; Kaspar, Apotheke zu Agnes; „leicht sarkastisch“.
+- **Claude:** Seite „Geschichte Runde 2“: Figuren, Vorspann, 4 Kapitel, 87 Aufträge neu verteilt. Beantwortet in v0.70.3.

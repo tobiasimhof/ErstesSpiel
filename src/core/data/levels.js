@@ -12,14 +12,27 @@
 // data/buildings.js) und bei den Rohstoffen (level in data/items.js).
 //
 // name:   Bauabschnitt des Ortes (Überschrift des Levels)
-// story:  ein, zwei Sätze, was im Ort gerade passiert
+// story:  ein, zwei Sätze, was im Ort gerade passiert (steht in Hildes
+//         Schriftrolle zum Aufstieg und in Hildes Chronik)
+// teacher: v0.71.0 – der Lehrmeister des Levels zeigt, was neu ist
+//         (from: wer, text: was er dabei sagt; Schriftrolle und Chronik)
 // cost:   so viel Gold kostet der Aufstieg auf dieses Level
 // gift:   gibt es beim Aufstieg gratis ins Laden-Lager (zu Beginn jedes
 //         Levels ein Rohstoff; Level 1: der Holzstamm im Startvorrat)
+// giftBy: v0.71.0 (Tobias, Chat 42: „Die überbringen eventuell die meister
+//         als dank“) – wer das Geschenk bringt: mitgebracht bei der Ankunft
+//         (thanks: false) oder als Dank (thanks: true)
 // quests: Aufträge, die man AUF diesem Level erledigt. Sind alle abgegeben,
 //         geht der Aufstieg auf das nächste Level.
 //         from: wer bestellt, text: wofür, items: was abgegeben wird.
 //         „{name}“ im Text wird zum Namen des Spielers (v0.50.0).
+//
+// v0.71.0: Die Geschichte ist neu erzählt (data/story.js): Hilde und sechs
+// Meister geben alle Aufträge, die Texte sind schlichter. Reihenfolge, Waren
+// und Mengen sind gleich geblieben, deshalb bleibt ein angefangener Auftrag
+// gültig (gespeichert wird nur seine Nummer). Wer früher bestellt hat (Grete,
+// Marta, Anton, Ulrich, Klara, Hannes, Frieda), steht in den Kommentaren der
+// Level und in docs/archiv/PLAENE.md.
 // Mengen sind Platzhalter (Tobias: Man soll für die Stückzahl schon ein wenig
 // in die Masse gehen müssen).
 // v0.23.0: Aufstiegspreise durch 3 wie alle Preise, auf 10 gerundet
@@ -28,71 +41,88 @@
 export const LEVELS = {
   1: {
     name: 'Die ersten Hütten',
-    story: 'Am Fluss entsteht ein kleiner Ort. Die ersten Familien brauchen Hütten – und du hast das Holz.',
+    story:
+      'Am Fluss stehen ein paar leere Hütten, ein altes Sägewerk und Hildes Haus. Mit dir kommt wieder Leben in den Ort.',
+    teacher: { from: 'Zimmermann Jakob', text: 'He, ihr benutzt ja mein Sägewerk! Ich war nur ein paar Jahre weg.' },
     quests: [
-      { from: 'Zimmermann Jakob', text: 'Ich baue die erste Hütte am Fluss. Für die Wände brauche ich Holzplatten.', items: { holzplatte: 5 } },
-      { from: 'Zimmermann Jakob', text: 'Das Dach ruht auf Holzstäben. Bringst du mir welche?', items: { holzstab: 10 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Willkommen im Ort, {name}! Die Weide braucht einen Zaun, bevor uns die Ziegen davonlaufen.', items: { holzstab: 20, holzplatte: 10 } },
+      { from: 'Zimmermann Jakob', text: 'Meine alte Hütte hat Löcher in den Wänden. Mit Holzplatten mache ich sie wieder dicht.', items: { holzplatte: 5 } },
+      { from: 'Zimmermann Jakob', text: 'Das Dach braucht neue Balken, bevor der Regen kommt. Mein Knie sagt, er kommt bald.', items: { holzstab: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Schön, dass du bleibst, {name}! Der Zaun um die alte Weide ist umgefallen. Bauen wir ihn neu, dann können wieder Tiere darauf.', items: { holzstab: 20, holzplatte: 10 } },
     ],
   },
   2: {
     name: 'Wege und Brunnen',
-    story: 'Der Ort wächst. Die Wege versinken im Matsch, und Wasser holt man noch mit Eimern am Fluss.',
+    story:
+      'Es spricht sich herum, dass am Fluss wieder gebaut wird. Steinmetzin Berta kommt mit einem Felsbrocken auf dem Karren.',
+    teacher: { from: 'Steinmetzin Berta', text: 'Ich bin Berta, Steinmetzin. Ich hab gehört, hier wird wieder gebaut. Mit Holz allein wird das aber nichts.' },
     cost: 30,
     gift: { felsbrocken: 1 },
+    giftBy: { from: 'Steinmetzin Berta', thanks: false },
     quests: [
-      { from: 'Steinmetzin Berta', text: 'Der Weg zum Fluss wird gepflastert. Dafür brauche ich Steinplatten.', items: { steinplatte: 10 } },
-      { from: 'Steinmetzin Berta', text: 'Die Winde für den neuen Brunnen läuft über Zahnräder.', items: { steinzahnrad: 10 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Der Dorfplatz bekommt einen Brunnen mit einem kleinen Holzdach.', items: { steinplatte: 20, holzstab: 10 } },
+      { from: 'Steinmetzin Berta', text: 'Der Weg zum Fluss ist bei jedem Regen Matsch. Mit Steinplatten bleibt er fest.', items: { steinplatte: 10 } },
+      { from: 'Steinmetzin Berta', text: 'Der alte Brunnen bekommt eine neue Winde. Zahnräder aus Stein halten im Wasser am längsten.', items: { steinzahnrad: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Der Brunnen auf dem Dorfplatz bekommt eine Einfassung und ein kleines Dach. Dann muss niemand mehr Wasser am Fluss holen.', items: { steinplatte: 20, holzstab: 10 } },
     ],
   },
   3: {
     name: 'Die Dorfschmiede',
-    story: 'Mit dem Eisen kommt ein Schmied in den Ort. Werkzeug, Beschläge, Pflüge – alle wollen jetzt etwas aus Eisen.',
+    story:
+      'Wo gebaut wird, braucht man Werkzeug. Schmied Konrad kommt aus dem Nachbartal, mit Eisenerz, Amboss und Hammer.',
+    teacher: { from: 'Schmied Konrad', text: 'Ich bin Konrad, Schmied, und das ist Gertrud, mein Hammer. Wir zeigen dir, wie aus Erz Eisen wird.' },
     cost: 80,
     gift: { eisenerz: 1 },
+    giftBy: { from: 'Schmied Konrad', thanks: false },
     quests: [
-      { from: 'Schmied Konrad', text: 'Meine Esse brennt! Für Hämmer und Zangen brauche ich Eisenstangen.', items: { eisenstange: 5 } },
-      { from: 'Schmied Konrad', text: 'Die Truhen im Rathaus bekommen Beschläge aus Eisenblech.', items: { eisenblech: 5 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Die Bauern brauchen neue Pflüge – Eisen für die Schar, Holz für den Rahmen.', items: { eisenstange: 10, holzplatte: 10 } },
+      { from: 'Schmied Konrad', text: 'Für Zangen und Meißel brauche ich Eisenstangen.', items: { eisenstange: 5 } },
+      { from: 'Schmied Konrad', text: 'Die Türen im Ort bekommen Beschläge aus Eisenblech, damit sie länger halten.', items: { eisenblech: 5 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Für die Felder brauchen wir Pflüge, Eisen für die Schar und Holz für den Rahmen.', items: { eisenstange: 10, holzplatte: 10 } },
     ],
   },
   // Ab Level 4 schaltet jedes Level eine Kombi-Maschine frei (v0.10.0). Einen
   // vierten Rohstoff gibt es nicht, deshalb gibt es jeweils 1 Eisenerz.
   4: {
     name: 'Die Mühle am Fluss',
-    story: 'Das Korn muss gemahlen werden. Müllerin Grete baut eine Mühle am Fluss – mit Wellen und Räderwerken aus deiner Zimmerei.',
+    story:
+      'Die Felder tragen wieder Korn. Jakob baut eine Mühle am Fluss, das Wasser treibt das Rad.',
+    teacher: { from: 'Zimmermann Jakob', text: 'Holz kann mehr als Bretter. In der Zimmerei baust du Wellen und Räder für die Mühle.' },
     cost: 170,
     gift: { eisenerz: 1 },
+    giftBy: { from: 'Schmied Konrad', thanks: true },
     quests: [
-      { from: 'Müllerin Grete', text: 'Das Mühlrad dreht sich schon. Jetzt fehlen die Wellen, die seine Kraft ins Haus tragen.', items: { zahnradwelle: 2 } },
-      { from: 'Müllerin Grete', text: 'Für das Mahlwerk brauche ich Räderwerke – viele kleine Räder, die ineinandergreifen.', items: { raederwerk: 4 } },
-      { from: 'Müllerin Grete', text: 'Die Mühlentür muss Wind und Wetter aushalten.', items: { verstaerkteholzplatte: 2 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Die Mühle läuft so gut, dass der Ort eine zweite will. Grete braucht noch einmal alles – in größerer Menge.', items: { raederwerk: 8, zahnradwelle: 4 } },
+      { from: 'Zimmermann Jakob', text: 'Das Mühlrad dreht sich schon. Jetzt fehlen die Wellen, die seine Kraft ins Haus tragen.', items: { zahnradwelle: 2 } },
+      { from: 'Zimmermann Jakob', text: 'Fürs Mahlwerk brauche ich Räderwerke, viele kleine Räder, die ineinandergreifen.', items: { raederwerk: 4 } },
+      { from: 'Zimmermann Jakob', text: 'Die Mühlentür muss Wind und Wetter aushalten.', items: { verstaerkteholzplatte: 2 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Die Mühle läuft so gut, dass der Ort eine zweite will. Jakob braucht noch einmal alles, nur mehr davon.', items: { raederwerk: 8, zahnradwelle: 4 } },
     ],
   },
   5: {
-    name: 'Der Markt',
-    story: 'Händler kommen in den Ort, und mit ihnen Marktstände, Kassen und große Pläne.',
+    name: 'Die ersten Händler',
+    story:
+      'Ein Ort mit Mühle spricht sich herum. Die ersten Händler kommen und wollen Stände für einen Markttag.',
+    teacher: { from: 'Schmied Konrad', text: 'Für feine Arbeit gibt es die Feinschmiede. Dort entstehen Scharniere, Schlüssel und Zirkel.' },
     cost: 330,
     gift: { eisenerz: 1 },
+    giftBy: { from: 'Schmied Konrad', thanks: true },
     quests: [
-      { from: 'Händlerin Marta', text: 'Meine Marktstände bekommen Klappen, die man hochklappen kann.', items: { scharnier: 2 } },
-      { from: 'Händlerin Marta', text: 'Jede Kasse auf dem Markt braucht einen Schlüssel.', items: { schluessel: 2 } },
-      { from: 'Baumeister Anton', text: 'Ich vermesse den neuen Marktplatz. Ohne Zirkel geht das nicht.', items: { zirkel: 1 } },
-      { from: 'Händlerin Marta', text: 'Zum ersten Markttag will jeder Händler einen eigenen Stand mit Kasse.', items: { scharnier: 3, schluessel: 3 } },
+      { from: 'Schmied Konrad', text: 'Die Händler wollen Marktstände mit Klappen, die man hochklappen kann.', items: { scharnier: 2 } },
+      { from: 'Schmied Konrad', text: 'Jede Kasse auf dem Markt braucht einen Schlüssel.', items: { schluessel: 2 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Ich vermesse den Platz für den ersten Markttag. Ohne Zirkel wird das schief.', items: { zirkel: 1 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Zum ersten Markttag kommen mehr Händler, als wir Einwohner haben. Jeder will einen Stand mit Kasse.', items: { scharnier: 3, schluessel: 3 } },
     ],
   },
   6: {
-    name: 'Das Stadttor',
-    story: 'Aus dem Dorf wird eine kleine Stadt. Sie bekommt eine Mauer, ein Tor mit Zugbrücke und einen Torturm mit Uhr.',
+    name: 'Das Dorftor',
+    story:
+      'Wo Händler sind, kommen auch Räuber. Der Ort bekommt eine Mauer, ein Tor mit Zugbrücke und eine Uhr darüber.',
+    teacher: { from: 'Schmied Konrad', text: 'In der Schlosserei entstehen Schlösser, Gegengewichte und Uhrwerke. Man merkt sie erst, wenn sie fehlen.' },
     cost: 670,
     gift: { eisenerz: 1 },
+    giftBy: { from: 'Schmied Konrad', thanks: true },
     quests: [
-      { from: 'Torwächter Ulrich', text: 'Die Zugbrücke hebt sich nur mit Gegengewichten.', items: { gewichtstein: 4 } },
-      { from: 'Torwächter Ulrich', text: 'Nachts wird das Tor verschlossen – am besten doppelt.', items: { vorhaengeschloss: 2 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Der Torturm bekommt eine Uhr, damit das Tor pünktlich schließt.', items: { uhrwerk: 2 } },
-      { from: 'Torwächter Ulrich', text: 'Die ganze Stadtmauer bekommt Pforten – jede mit Schloss und Gegengewicht.', items: { vorhaengeschloss: 4, gewichtstein: 4 } },
+      { from: 'Schmied Konrad', text: 'Die Zugbrücke hebt sich nur mit Gegengewichten.', items: { gewichtstein: 4 } },
+      { from: 'Schmied Konrad', text: 'Nachts wird das Tor verschlossen, am besten doppelt.', items: { vorhaengeschloss: 2 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Über das Tor kommt eine Uhr, damit es pünktlich schließt.', items: { uhrwerk: 2 } },
+      { from: 'Steinmetzin Berta', text: 'Die Mauer steht. Jetzt brauchen die Pforten Schlösser und Gegengewichte.', items: { vorhaengeschloss: 4, gewichtstein: 4 } },
     ],
   },
   // v0.16.0: Das Kräuter-Kapitel beginnt (Tobias, Chat 11) – wieder einfach,
@@ -101,13 +131,15 @@ export const LEVELS = {
   7: {
     name: 'Die Heilstube',
     story:
-      'Vor dem neuen Stadttor rasten Reisende, Händler und Wachen – und manche kommen verletzt an. Heilerin Agnes zieht in den Ort und richtet eine Heilstube ein. Was sie braucht, wächst auf dem Feld: Flachs.',
+      'Vor dem Tor rasten Reisende, und manche kommen verletzt an. Heilerin Agnes zieht in den Ort. Was sie braucht, wächst auf dem Feld.',
+    teacher: { from: 'Heilerin Agnes', text: 'Ich bin Agnes, Heilerin. Wo so viel gesägt und gehämmert wird, braucht es jemanden wie mich.' },
     cost: 1000,
     gift: { leinsamen: 1 },
+    giftBy: { from: 'Heilerin Agnes', thanks: false },
     quests: [
-      { from: 'Heilerin Agnes', text: 'Ich richte am Stadttor eine Heilstube ein. Für den Anfang brauche ich saubere Verbände.', items: { verband: 5 } },
+      { from: 'Heilerin Agnes', text: 'Ich richte eine Heilstube ein. Für den Anfang brauche ich saubere Verbände.', items: { verband: 5 } },
       { from: 'Heilerin Agnes', text: 'Aus Flachsfasern zupfe ich weiche Polster für die Wunden.', items: { flachsfaser: 50 } },
-      { from: 'Torwächter Ulrich', text: 'Meine Wachen holen sich beim Üben Schrammen. Die Wachstube soll einen eigenen Vorrat haben.', items: { verband: 15 } },
+      { from: 'Schmied Konrad', text: 'Beim Schmieden verbrennt man sich schnell. Ein Vorrat Verbände in der Schmiede wäre gut.', items: { verband: 15 } },
       { from: 'Bürgermeisterin Hilde', text: 'Zum Markttag kommen viele Reisende. Agnes braucht einen großen Vorrat.', items: { verband: 20, flachsfaser: 50 } },
     ],
   },
@@ -115,14 +147,17 @@ export const LEVELS = {
   // Eingängen (Tobias, Chat 11). Teurer, bringt aber mehr.
   8: {
     name: 'Der Kräutergarten',
-    story: 'Die Heilstube ist voll. Agnes legt hinter dem Haus einen Kräutergarten an – die Ringelblume heilt Wunden schneller als jeder Verband allein.',
+    story:
+      'Agnes legt hinter der Heilstube einen Kräutergarten an. Die Ringelblume lässt Wunden schneller heilen.',
+    teacher: { from: 'Heilerin Agnes', text: 'Ringelblumen lassen Wunden schneller heilen. Ich zeig dir, wie man sie verarbeitet.' },
     cost: 1330,
     gift: { ringelblumensamen: 1 },
+    giftBy: { from: 'Heilerin Agnes', thanks: true },
     quests: [
-      { from: 'Heilerin Agnes', text: 'Hinter der Heilstube lege ich einen Kräutergarten an. Bring mir getrocknete Ringelblüten.', items: { ringelbluete: 50 } },
-      { from: 'Heilerin Agnes', text: 'Verband und Ringelblüten zusammen ergeben einen Heilverband – damit heilen Wunden schneller.', items: { heilverband: 5 } },
-      { from: 'Torwächter Ulrich', text: 'Nach dem Turnier haben meine Wachen Beulen und Prellungen. Kräuterkompressen lindern das.', items: { kraeuterkompresse: 5 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Der Ort baut ein kleines Spital. Agnes braucht einen Vorrat für die Kranken.', items: { heilverband: 10, verband: 20 } },
+      { from: 'Heilerin Agnes', text: 'Bring mir getrocknete Ringelblüten für meinen Vorrat.', items: { ringelbluete: 50 } },
+      { from: 'Heilerin Agnes', text: 'Verband und Ringelblüten zusammen ergeben einen Heilverband.', items: { heilverband: 5 } },
+      { from: 'Steinmetzin Berta', text: 'Ein Steinblock ist mir auf den Fuß gefallen. Agnes sagt, Kräuterkompressen helfen.', items: { kraeuterkompresse: 5 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Der Ort plant ein kleines Spital. Agnes braucht dafür einen Vorrat.', items: { heilverband: 10, verband: 20 } },
     ],
   },
   // v0.26.0: Level 9 (Tobias, Chat 19): Die Werkzeuge wachsen weiter, während
@@ -133,14 +168,16 @@ export const LEVELS = {
   9: {
     name: 'Die Schreibstube',
     story:
-      'Die Stadt wächst schneller, als man bauen kann. Baumeister Anton richtet eine Schreibstube ein und zeichnet Pläne für Spital, Rathaus und eine Ratsuhr – mit Zirkel und Holzkohle aus dem neuen Ofen.',
+      'Der Ort wächst schneller, als man bauen kann. Uhrmacher Kaspar kommt und zeichnet Pläne, Jakob baut einen Ofen für Holzkohle.',
+    teacher: { from: 'Uhrmacher Kaspar', text: 'Ich bin Kaspar, Uhrmacher. Ich wollte um zwölf hier sein und es ist genau zwölf.' },
     cost: 1670,
     gift: { holzstamm: 1 },
+    giftBy: { from: 'Zimmermann Jakob', thanks: true },
     quests: [
       { from: 'Schmied Konrad', text: 'Holzkohle brennt heißer als Holz. Für meine Esse will ich nichts anderes mehr.', items: { holzkohle: 50 } },
-      { from: 'Baumeister Anton', text: 'In der Schreibstube fehlen Zeichenbretter – mit Leinen bespannt, damit die Kohle darauf hält.', items: { zeichenbrett: 3 } },
-      { from: 'Baumeister Anton', text: 'Meine Gehilfen brauchen eigenes Reißzeug: Zirkel und Zeichenkohle im Etui.', items: { reisszeug: 2 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Anton zeichnet das Spital. Bis es steht, braucht Agnes Heilverbände – und Anton noch mehr Zeichenbretter.', items: { zeichenbrett: 4, heilverband: 10 } },
+      { from: 'Uhrmacher Kaspar', text: 'Bevor ich etwas baue, zeichne ich es. Dafür brauche ich Zeichenbretter.', items: { zeichenbrett: 3 } },
+      { from: 'Uhrmacher Kaspar', text: 'Zirkel und Zeichenkohle im Etui, damit jeder Strich sitzt.', items: { reisszeug: 2 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Kaspar zeichnet Pläne für ein Spital. Bis es steht, braucht Agnes Heilverbände.', items: { zeichenbrett: 4, heilverband: 10 } },
     ],
   },
   // v0.27.0: Level 10 (Entwurf v0.25.1, Tobias, Chat 20: „Ja, darfst du.“) –
@@ -149,14 +186,16 @@ export const LEVELS = {
   10: {
     name: 'Das Spital',
     story:
-      'Antons Pläne sind gebaut: Am Stadttor steht jetzt ein Spital. Agnes pflegt dort Kranke und Verwundete und braucht ein Kraut, das Blut stillt – die Schafgarbe. Der Ort wächst über seine alten Grenzen hinaus.',
+      'Kaspars Pläne sind gebaut, am Tor steht ein Spital. Agnes braucht ein Kraut, das Blut stillt, die Schafgarbe.',
+    teacher: { from: 'Heilerin Agnes', text: 'Schafgarbe stillt Blut. Bei euch Handwerkern brauche ich davon einen ganzen Sack.' },
     cost: 2000,
     gift: { schafgarbensamen: 1 },
+    giftBy: { from: 'Heilerin Agnes', thanks: true },
     quests: [
-      { from: 'Heilerin Agnes', text: 'Das Spital ist fertig. Ich brauche Schafgarbe – sie stillt Blut wie kein anderes Kraut.', items: { schafgarbenbluete: 50 } },
-      { from: 'Heilerin Agnes', text: 'Heilverband und Schafgarbe zusammen ergeben einen Wundverband – für tiefe Schnitte.', items: { wundverband: 5 } },
+      { from: 'Heilerin Agnes', text: 'Für das Spital brauche ich Schafgarbe, getrocknet und gebündelt.', items: { schafgarbenbluete: 50 } },
+      { from: 'Heilerin Agnes', text: 'Heilverband und Schafgarbe ergeben einen Wundverband für tiefe Schnitte.', items: { wundverband: 5 } },
       { from: 'Bürgermeisterin Hilde', text: 'Die Arzneien im Spital gehören hinter Schloss und Riegel.', items: { vorhaengeschloss: 2 } },
-      { from: 'Torwächter Ulrich', text: 'Räuber haben einen Händlerzug überfallen. Ich bringe die Verwundeten ins Spital.', items: { wundverband: 8, kraeuterkompresse: 10 } },
+      { from: 'Zimmermann Jakob', text: 'Räuber haben einen Händlerzug überfallen. Ich habe die Verletzten auf meinem Karren hergebracht.', items: { wundverband: 8, kraeuterkompresse: 10 } },
     ],
   },
   // v0.28.0: Level 11 (Entwurf v0.25.1, Tobias, Chat 20) – ein Werkzeug-Level.
@@ -166,13 +205,14 @@ export const LEVELS = {
   11: {
     name: 'Die Uhrmacherei',
     story:
-      'Das Rathaus ist fertig, und Antons Pläne zeigen eine Ratsuhr. Uhrmacher Kaspar zieht in den Ort – er hat bei Ulrichs Schlossern gelernt und baut Uhren, Schlösser und sogar eine Uhr, die Sonne, Mond und Sterne zeigt.',
+      'Das Rathaus ist fertig und soll eine Uhr bekommen. Kaspar richtet seine Uhrmacherei ein.',
+    teacher: { from: 'Uhrmacher Kaspar', text: 'In der Uhrmacherei zeig ich dir, wie Räder und Federn die Zeit messen.' },
     cost: 5000,
     quests: [
-      { from: 'Bürgermeisterin Hilde', text: 'Das Rathaus bekommt eine Ratsuhr. Uhrmacher Kaspar braucht zwei Räderuhren als Vorlage.', items: { raederuhr: 2 } },
-      { from: 'Händlerin Marta', text: 'Meine Tageskasse braucht ein Schloss mit eigenem Schlüssel.', items: { kastenschloss: 2 } },
-      { from: 'Baumeister Anton', text: 'Im Rathausturm soll eine Sternenuhr Sonne, Mond und Sterne zeigen.', items: { sternenuhr: 1 } },
-      { from: 'Heilerin Agnes', text: 'Im Spital zählt jede Stunde – ich brauche Uhren und Wundverbände.', items: { raederuhr: 2, wundverband: 10 } },
+      { from: 'Uhrmacher Kaspar', text: 'Für die Ratsuhr baue ich zuerst zwei Räderuhren als Vorlage.', items: { raederuhr: 2 } },
+      { from: 'Uhrmacher Kaspar', text: 'Meine Werkstatt bekommt Schlösser mit eigenem Schlüssel.', items: { kastenschloss: 2 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Im Rathausturm soll eine Uhr Sonne, Mond und Sterne zeigen.', items: { sternenuhr: 1 } },
+      { from: 'Heilerin Agnes', text: 'Im Spital zählt jede Stunde. Ich brauche Uhren und Wundverbände.', items: { raederuhr: 2, wundverband: 10 } },
     ],
   },
   // v0.29.0: Level 12 (Entwurf v0.29.0, Tobias, Chat 21) – Abschluss des
@@ -182,13 +222,14 @@ export const LEVELS = {
   12: {
     name: 'Die Apotheke',
     story:
-      'Neben dem Spital eröffnet Apothekerin Klara ihre Apotheke. Sie mischt Kräuter, näht Kamillenkissen für die Kranken und packt Heilpäckchen für Reisende. Baumeister Anton plant schon eine Glashütte – Klara braucht Fläschchen.',
+      'Neben dem Spital eröffnet Agnes eine Apotheke. Sie mischt Kräuter, näht Kissen für die Kranken und packt Päckchen für Reisende.',
+    teacher: { from: 'Heilerin Agnes', text: 'Die Apotheke kommt gleich neben das Spital. Dort mische ich Kräuter zu Arznei.' },
     cost: 7500,
     quests: [
-      { from: 'Apothekerin Klara', text: 'Meine Apotheke braucht als Erstes getrocknete Kamille – für Tee, der beruhigt.', items: { kamillenbluete: 50 } },
-      { from: 'Apothekerin Klara', text: 'Aus Schafgarbe und Kamille mische ich meine Grundrezepte.', items: { kraeutermischung: 10 } },
-      { from: 'Heilerin Agnes', text: 'Im Spital schlafen die Kranken schlecht – und für Wege übers Land brauche ich Heilpäckchen.', items: { kamillenkissen: 5, heilpaeckchen: 4 } },
-      { from: 'Baumeister Anton', text: 'Für Klaras Fläschchen plane ich eine Glashütte – dafür brauche ich richtige Reißbretter.', items: { reissbrett: 2 } },
+      { from: 'Heilerin Agnes', text: 'Für die Apotheke brauche ich zuerst getrocknete Kamille, für Tee, der beruhigt.', items: { kamillenbluete: 50 } },
+      { from: 'Heilerin Agnes', text: 'Aus Schafgarbe und Kamille mische ich meine Grundrezepte.', items: { kraeutermischung: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Zum Markt kommen Reisende von weit her. Für unterwegs sollen sie Heilpäckchen und Kissen bekommen.', items: { kamillenkissen: 5, heilpaeckchen: 4 } },
+      { from: 'Uhrmacher Kaspar', text: 'Für die Glashütte zeichne ich große Pläne. Dafür brauche ich richtige Reißbretter.', items: { reissbrett: 2 } },
     ],
   },
   // v0.31.0: Level 13 (Entwurf v0.30.3, Tobias, Chat 22: „Klingt alles sehr
@@ -199,13 +240,14 @@ export const LEVELS = {
   13: {
     name: 'Die Glashütte',
     story:
-      'Antons Glashütte am Fluss ist fertig. Schmied Konrad heizt seinen Ofen jetzt so stark, dass Sand zu Glas schmilzt, und bläst in der Schmiede daraus Fläschchen. Endlich kann Apothekerin Klara ihre Kräuter abfüllen – und sie träumt schon von ihrem ersten Trank.',
+      'Konrad heizt seinen Ofen so stark, dass Sand zu Glas schmilzt. Endlich kann Agnes ihre Kräuter in Fläschchen abfüllen.',
+    teacher: { from: 'Schmied Konrad', text: 'Wenn das Feuer heiß genug ist, schmilzt Sand zu Glas. Daraus blase ich Fläschchen.' },
     cost: 10000,
     quests: [
-      { from: 'Schmied Konrad', text: 'Mein Ofen ist heiß genug für Sand! Bring mir Glas, damit ich sehe, ob es klar wird.', items: { glas: 50 } },
-      { from: 'Apothekerin Klara', text: 'Endlich Fläschchen! Jetzt kann ich Tee und Säfte abfüllen.', items: { flaeschchen: 25 } },
-      { from: 'Baumeister Anton', text: 'Die Sternenuhren im Rathausturm bekommen Glas vor das Zifferblatt.', items: { glas: 100, sternenuhr: 2 } },
-      { from: 'Apothekerin Klara', text: 'Für meinen ersten Trank brauche ich viele Fläschchen und Kräutermischungen.', items: { flaeschchen: 20, kraeutermischung: 15 } },
+      { from: 'Schmied Konrad', text: 'Bring mir Glas aus dem Ofen, damit ich sehe, ob es klar wird.', items: { glas: 50 } },
+      { from: 'Heilerin Agnes', text: 'Endlich Fläschchen! Jetzt kann ich Tee und Säfte abfüllen.', items: { flaeschchen: 25 } },
+      { from: 'Uhrmacher Kaspar', text: 'Die Sternenuhren im Rathausturm bekommen Glas vor das Zifferblatt.', items: { glas: 100, sternenuhr: 2 } },
+      { from: 'Heilerin Agnes', text: 'Ich habe eine Idee für etwas Neues. Dafür brauche ich viele Fläschchen und Kräutermischungen.', items: { flaeschchen: 20, kraeutermischung: 15 } },
     ],
   },
   // v0.45.0: Level 14 (Entwurf v0.45.0, Tobias, Chat 27: „Ja, die Rezepte
@@ -216,13 +258,14 @@ export const LEVELS = {
   14: {
     name: 'Die Tinktur',
     story:
-      'Klara hat einen Weg gefunden, die Kraft der Kräuter in Fläschchen einzufangen: zerrieben im Mörser, angesetzt im Glas. Der Duft ihrer Tinkturen zieht durch den Ort – und bald weit darüber hinaus.',
+      'Agnes fängt die Kraft der Kräuter in Fläschchen ein, zerrieben im Mörser und angesetzt im Glas. Der Duft zieht weit über den Ort hinaus.',
+    teacher: { from: 'Heilerin Agnes', text: 'Im Mörser zerrieben und im Fläschchen angesetzt wirkt das Kraut doppelt.' },
     cost: 12500,
     quests: [
-      { from: 'Apothekerin Klara', text: 'Bevor ich Tinkturen ansetzen kann, muss ich die Kräuter fein zerreiben. Dafür brauche ich Mörser – Schale aus Stein, Stößel aus Holz.', items: { moerser: 15 } },
-      { from: 'Apothekerin Klara', text: 'Fläschchen, Kräutermischung und ein wenig Geduld: meine ersten Tinkturen! Bringst du mir welche für das Regal?', items: { tinktur: 10 } },
-      { from: 'Müllerin Grete', text: 'Klaras Mörser bringen mich auf eine Idee: Könnte man Kräuter nicht auch mit Wasserkraft mahlen? Ich will es ausprobieren.', items: { moerser: 20, raederwerk: 10 } },
-      { from: 'Heilerin Agnes', text: 'Im Spital wirken die Tinkturen Wunder. Für die Kranken im ganzen Tal brauche ich einen Vorrat – und Wundverbände dazu.', items: { tinktur: 15, wundverband: 8 } },
+      { from: 'Heilerin Agnes', text: 'Bevor ich Tinkturen ansetze, muss ich die Kräuter zerreiben. Dafür brauche ich Mörser.', items: { moerser: 15 } },
+      { from: 'Heilerin Agnes', text: 'Meine ersten Tinkturen! Bringst du mir welche für das Regal?', items: { tinktur: 10 } },
+      { from: 'Steinmetzin Berta', text: 'Kräuter könnte man auch mit Wasserkraft mahlen. Mahlsteine kenne ich, lass es mich versuchen.', items: { moerser: 20, raederwerk: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Die Tinkturen helfen im ganzen Tal. Agnes braucht einen Vorrat für die Nachbardörfer.', items: { tinktur: 15, wundverband: 8 } },
     ],
   },
   // v0.55.0: Level 15 (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“,
@@ -233,13 +276,14 @@ export const LEVELS = {
   15: {
     name: 'Der alte Magier',
     story:
-      'Der Duft von Klaras Tinkturen hat einen Fremden angelockt: Ambrosius, ein alter Magier, bezieht den leeren Turm am Fluss. Er bringt einen Zauberkessel mit – und alte Rezepte, für die man Tinktur, Kräuter und ein gutes Feuer braucht.',
+      'Der Duft der Tinkturen lockt einen Fremden an. Ambrosius, ein alter Magier, bezieht den leeren Turm am Fluss.',
+    teacher: { from: 'Magier Ambrosius', text: 'Ich bin Ambrosius, Magier. Der Duft eurer Tinkturen hat mich hergeführt, glaube ich.' },
     cost: 15000,
     quests: [
-      { from: 'Magier Ambrosius', text: 'Ohne Feuer kein Trank. Mein Kessel frisst Holzkohle – bring mir einen ordentlichen Vorrat, dann zeige ich dir, wie man ihn anheizt.', items: { holzkohle: 300 } },
-      { from: 'Magier Ambrosius', text: 'Tinktur, Kamille und ein gutes Feuer: Das ist der Traumtrank. Zeig mir, dass du ihn brauen kannst.', items: { traumtrank: 10 } },
-      { from: 'Wirt Hannes', text: 'Seit sich Klaras Tinkturen herumsprechen, ist mein Gasthaus voll – und meine Gäste schlafen schlecht. Traumtränke und Kamillenkissen, bitte!', items: { traumtrank: 8, kamillenkissen: 10 } },
-      { from: 'Apothekerin Klara', text: 'Der alte Ambrosius kauft mir alle Tinkturen weg! Ich brauche Nachschub für mein Regal.', items: { tinktur: 10 } },
+      { from: 'Magier Ambrosius', text: 'Ohne Feuer kein Trank. Mein Kessel braucht einen ordentlichen Vorrat Holzkohle.', items: { holzkohle: 300 } },
+      { from: 'Magier Ambrosius', text: 'Tinktur, Kamille und ein gutes Feuer ergeben den Traumtrank. Zeig mir, dass du ihn brauen kannst.', items: { traumtrank: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Seit dem Markt ist das Gasthaus voll und die Gäste schlafen schlecht. Traumtränke und Kissen würden helfen.', items: { traumtrank: 8, kamillenkissen: 10 } },
+      { from: 'Heilerin Agnes', text: 'Ambrosius kauft mir alle Tinkturen weg. Ich brauche Nachschub für mein Regal.', items: { tinktur: 10 } },
     ],
   },
   // v0.57.0: Level 16 (Entwurf v0.57.0, Tobias, Chat 32: „Ja, das passt alles
@@ -249,13 +293,14 @@ export const LEVELS = {
   16: {
     name: 'Die Kräutermühle',
     story:
-      'Gretes Idee hat funktioniert: Neben ihrer Kornmühle am Fluss dreht sich jetzt ein kleiner Mahlstein nur für Kräuter. Er mahlt Ringelblüten zu feinem, goldenem Heilpuder – und Ambrosius weiß sofort, was er daraus braut.',
+      'Bertas Idee hat funktioniert. Neben der Mühle dreht sich jetzt ein Mahlstein nur für Kräuter.',
+    teacher: { from: 'Steinmetzin Berta', text: 'Ein Mahlstein nur für Kräuter. Er mahlt Ringelblüten zu feinem Heilpuder.' },
     cost: 17500,
     quests: [
-      { from: 'Müllerin Grete', text: 'Meine Kräutermühle läuft! Zeig mir, wie fein dein Heilpuder wird – ich will ihn im ganzen Tal verkaufen.', items: { heilpuder: 50 } },
-      { from: 'Heilerin Agnes', text: 'Heilpuder auf die Wunde, ein Verband darüber: So heilt sie doppelt so schnell. Bringst du mir beides?', items: { heilpuder: 20, wundverband: 8 } },
-      { from: 'Magier Ambrosius', text: 'Tinktur und Heilpuder, langsam über dem Feuer gerührt: der Heiltrank. Eines Tages wird er die Grundlage für etwas viel Größeres.', items: { heiltrank: 10 } },
-      { from: 'Wirt Hannes', text: 'Die Reisenden in meinem Gasthaus wollen beides: Heiltränke für den Weg und Traumtränke für die Nacht.', items: { heiltrank: 6, traumtrank: 5 } },
+      { from: 'Steinmetzin Berta', text: 'Zeig mir, wie fein dein Heilpuder wird. Ich will ihn im ganzen Tal verkaufen.', items: { heilpuder: 50 } },
+      { from: 'Heilerin Agnes', text: 'Heilpuder auf die Wunde, ein Verband darüber, so heilt sie doppelt so schnell.', items: { heilpuder: 20, wundverband: 8 } },
+      { from: 'Magier Ambrosius', text: 'Tinktur und Heilpuder, langsam über dem Feuer gerührt, ergeben den Heiltrank.', items: { heiltrank: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Die Reisenden im Gasthaus wollen Heiltränke für den Weg und Traumtränke für die Nacht.', items: { heiltrank: 6, traumtrank: 5 } },
     ],
   },
   // v0.58.0: Level 17 (Entwurf v0.58.0, Tobias, Chat 32: „Level 17 sieht bisher
@@ -266,13 +311,14 @@ export const LEVELS = {
   17: {
     name: 'Die Sternwarte',
     story:
-      'Kaspars Sternenuhr hat den Ort neugierig gemacht: Auf dem Hügel über dem Fluss baut Anton eine Sternwarte. Berta schleift dafür Linsen aus Glas, Kaspar baut Fernrohre daraus – und Ambrosius sammelt den feinen, glitzernden Staub, der beim Schleifen übrig bleibt.',
+      'Auf dem Hügel über dem Fluss entsteht eine Sternwarte. Berta schleift Linsen, Kaspar baut Fernrohre daraus.',
+    teacher: { from: 'Steinmetzin Berta', text: 'Glas schleifen ist feiner als Stein hauen. Für die Sternwarte brauche ich klare Linsen.' },
     cost: 20000,
     quests: [
-      { from: 'Steinmetzin Berta', text: 'Glas schleifen ist feiner als Stein hauen. Zeig mir, dass deine Linsen klar genug für die Sternwarte sind.', items: { linse: 20 } },
-      { from: 'Uhrmacher Kaspar', text: 'Ein Rohr aus Eisenblech, vorn eine Linse, hinten eine Linse – und plötzlich ist der Mond ganz nah. Ich brauche Fernrohre!', items: { fernrohr: 10 } },
-      { from: 'Baumeister Anton', text: 'Die Sternwarte steht! Für den Turm fehlen noch Steinplatten, Sternenuhren und Fernrohre.', items: { steinplatte: 300, sternenuhr: 3, fernrohr: 3 } },
-      { from: 'Magier Ambrosius', text: 'Der Staub vom Linsenschleifen glitzert wie Sternenlicht. Sammle ihn für mich – ich habe eine Idee für einen ganz besonderen Trank.', items: { kristallsand: 50, heiltrank: 6 } },
+      { from: 'Steinmetzin Berta', text: 'Zeig mir, dass deine Linsen klar genug für die Sternwarte sind.', items: { linse: 20 } },
+      { from: 'Uhrmacher Kaspar', text: 'Mit zwei Linsen in einem Rohr ist der Mond ganz nah.', items: { fernrohr: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Die Sternwarte steht! Für den Turm fehlen noch Steinplatten, Sternenuhren und Fernrohre.', items: { steinplatte: 300, sternenuhr: 3, fernrohr: 3 } },
+      { from: 'Magier Ambrosius', text: 'Der Staub vom Linsenschleifen glitzert wie Sternenlicht. Sammle ihn für mich, ich habe eine Idee.', items: { kristallsand: 50, heiltrank: 6 } },
     ],
   },
   // v0.59.0: Level 18 (Entwurf v0.59.0, Tobias, Chat 33: „Ja, können wir auch
@@ -283,13 +329,14 @@ export const LEVELS = {
   18: {
     name: 'Die Zauberei',
     story:
-      'Ambrosius\' Turm ist zu klein geworden: Am Waldrand, wo im Schatten der Farn wächst, richtet er eine Zauberei ein. Mit Farn und Kristallsand will er die zwei mächtigsten Tränke brauen, die das Tal je gesehen hat – den Lebenstrank und den Manatrank.',
+      'Am Waldrand, wo im Schatten der Farn wächst, richtet Ambrosius eine Zauberei ein. Er will die zwei mächtigsten Tränke des Tals brauen.',
+    teacher: { from: 'Magier Ambrosius', text: 'Im Schatten des Waldes wächst Farn. Wofür ich ihn brauche, fällt mir gleich wieder ein.' },
     cost: 22500,
     quests: [
-      { from: 'Magier Ambrosius', text: 'Im Schatten des Waldes wächst Farn. Säe ihn in deinen Beeten und bring mir die Wedel, frisch geerntet.', items: { farnwedel: 100 } },
-      { from: 'Heilerin Agnes', text: 'Ein Heiltrank schließt Wunden. Ein Lebenstrank gibt den Kranken ihre ganze Kraft zurück.', items: { lebenstrank: 8 } },
-      { from: 'Magier Ambrosius', text: 'Traumtrank und Kristallsand, langsam über dem Feuer: der Manatrank. Er schenkt jedem Zauberer neue Kraft.', items: { manatrank: 8 } },
-      { from: 'Bürgermeisterin Hilde', text: 'Der Ort feiert das große Fest der Zauberei! Auf dem Hügel schauen alle durch Fernrohre in die Sterne, und Ambrosius verteilt seine Tränke.', items: { lebenstrank: 5, manatrank: 5, fernrohr: 5 } },
+      { from: 'Magier Ambrosius', text: 'Säe Farn in deinen Beeten und bring mir die Wedel, frisch geerntet.', items: { farnwedel: 100 } },
+      { from: 'Heilerin Agnes', text: 'Ein Lebenstrank gibt den Kranken ihre ganze Kraft zurück.', items: { lebenstrank: 8 } },
+      { from: 'Magier Ambrosius', text: 'Traumtrank und Kristallsand ergeben den Manatrank. Er schenkt jedem Zauberer neue Kraft.', items: { manatrank: 8 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Der Herzog kommt zum Fest der Zauberei. Gefällt ihm, was er sieht, werden wir eine Stadt.', items: { lebenstrank: 5, manatrank: 5, fernrohr: 5 } },
     ],
   },
   // v0.60.0: Level 19 (Entwurf v0.60.0, 2. Fassung, Tobias, Chat 33: „Die neuen
@@ -301,14 +348,15 @@ export const LEVELS = {
   19: {
     name: 'Die Landvermessung',
     story:
-      'Der Ort ist so gewachsen, dass niemand mehr weiß, wo ein Feld aufhört und das nächste anfängt. Anton vermisst das ganze Tal, und Kaspar baut neben seiner Uhrmacherei eine Werkstatt für Messinstrumente. Überall im Ort braucht man auf einmal Neues: Laternen für die dunklen Gassen, Truhen für die Händler, Taschen für die Heilerin.',
+      'Der Herzog will eine Karte des ganzen Tals. Kaspar baut eine Werkstatt für Messinstrumente, und überall im Ort wird Neues gebraucht.',
+    teacher: { from: 'Uhrmacher Kaspar', text: 'Mit Instrumenten vermessen wir das ganze Tal, Feld für Feld.' },
     cost: 25000,
     quests: [
-      { from: 'Uhrmacher Kaspar', text: 'Meine Uhrmacherei ist voll, also baue ich nebenan weiter! Zuerst Lupen für die feinen Arbeiten – und dann Astrolabien: Sternenuhr und Fernrohr in einem Gerät.', items: { astrolabium: 3, lupe: 10 } },
-      { from: 'Baumeister Anton', text: 'Ein Reißbrett auf drei Beinen, darauf ein Fernrohr: Mit Messtischen zeichne ich das ganze Tal auf, Feld für Feld.', items: { messtisch: 4 } },
-      { from: 'Torwächter Ulrich', text: 'Der Ort ist so groß geworden, dass ich nachts die Gassen nicht mehr überblicke. Laternen aus Eisenblech und Glas, an jede Ecke eine!', items: { laterne: 20 } },
-      { from: 'Heilerin Agnes', text: 'Ich wandere jetzt zu den Kranken. In einer Heilertasche habe ich alles dabei: das Heilpäckchen und Mörser für frische Kräuter.', items: { heilertasche: 6 } },
-      { from: 'Händlerin Marta', text: 'Seit so viele Reisende kommen, klingelt meine Kasse. Ich brauche Truhen mit einem richtigen Kastenschloss!', items: { schatztruhe: 2 } },
+      { from: 'Uhrmacher Kaspar', text: 'Zuerst Lupen für die feinen Arbeiten, dann Astrolabien, Sternenuhr und Fernrohr in einem Gerät.', items: { astrolabium: 3, lupe: 10 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Der Herzog will eine Karte des Tals, bevor er das Stadtrecht unterschreibt.', items: { messtisch: 4 } },
+      { from: 'Schmied Konrad', text: 'Die Gassen sind nachts dunkel. An jede Ecke gehört eine Laterne.', items: { laterne: 20 } },
+      { from: 'Heilerin Agnes', text: 'Ich gehe jetzt zu den Kranken nach Hause. In einer Heilertasche habe ich alles dabei.', items: { heilertasche: 6 } },
+      { from: 'Magier Ambrosius', text: 'Meine Zauberbücher brauchen eine Truhe mit einem richtigen Schloss.', items: { schatztruhe: 2 } },
     ],
   },
   // v0.63.0: Level 20 (Entwurf v0.61.1, Tobias, Chat 34: „Neue Maschinen
@@ -320,14 +368,15 @@ export const LEVELS = {
   20: {
     name: 'Der Zauberturm',
     story:
-      'Magier Ambrosius baut am Ortsrand einen Turm, und der ganze Ort feiert mit. Kaspar baut Uhren fürs Rathaus und Spieluhren für den Jahrmarkt, Wirt Hannes will seine Gäste gut schlafen lassen, Heilerin Agnes geht auf Reisen, und Anton zeichnet aus seinen Messungen die erste Landkarte des Tals. Ambrosius selbst sucht den Trank der Jugend – und verspricht, bald eure Werkstätten zu verzaubern.',
+      'Ambrosius baut am Ortsrand einen Turm und verspricht, die Werkstätten zu verzaubern. Jakob eröffnet eine Kunstschreinerei.',
+    teacher: { from: 'Magier Ambrosius', text: 'Ein Turm für meine Zauber und daneben eine Küche für Elixiere. Dann kann ich auch eure Werkstätten verzaubern.' },
     cost: 27500,
     quests: [
-      { from: 'Uhrmacher Kaspar', text: 'Das Rathaus bekommt Standuhren, so hoch wie ein Mann! Und aus meinen Uhrwerken werden Spieluhren für den Jahrmarkt.', items: { standuhr: 2, spieluhr: 6 } },
-      { from: 'Wirt Hannes', text: 'Meine Gäste sollen schlafen wie die Murmeltiere: ein Kamillenkissen und ein Traumtrank in einem Korb, auf jedes Zimmer einer.', items: { gutenachtkorb: 5 } },
-      { from: 'Magier Ambrosius', text: 'Lebenstrank und Manatrank, in einem Glas vereint – das ist der Trank der Jugend! Ich brauche ihn für meinen Turm.', items: { jugendtrank: 3 } },
-      { from: 'Heilerin Agnes', text: 'Ich reise jetzt in die Nachbardörfer. In eine Reiseapotheke passen meine Heilertasche und ein Lebenstrank für den Notfall.', items: { reiseapotheke: 3 } },
-      { from: 'Baumeister Anton', text: 'Aus meinen Messungen wird endlich eine Landkarte des ganzen Tals – dafür brauche ich Messtische und viel Tinte.', items: { landkarte: 3, tinte: 20 } },
+      { from: 'Uhrmacher Kaspar', text: 'Das Rathaus bekommt Standuhren, so hoch wie ein Mann. Aus meinen Uhrwerken werden Spieluhren für den Jahrmarkt.', items: { standuhr: 2, spieluhr: 6 } },
+      { from: 'Zimmermann Jakob', text: 'Im Gasthaus sollen die Gäste gut schlafen. Auf jedes Zimmer kommt ein Korb mit Kissen und Traumtrank.', items: { gutenachtkorb: 5 } },
+      { from: 'Magier Ambrosius', text: 'Lebenstrank und Manatrank in einem Glas ergeben den Trank der Jugend. Ich brauche ihn für meinen Turm.', items: { jugendtrank: 3 } },
+      { from: 'Heilerin Agnes', text: 'Ich reise in die Nachbardörfer. In eine Reiseapotheke passen Heilertasche und Lebenstrank.', items: { reiseapotheke: 3 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Aus Kaspars Messungen wird die erste Landkarte des Tals. Der Herzog bekommt ein Exemplar.', items: { landkarte: 3, tinte: 20 } },
     ],
   },
   // v0.68.0: Level 21 (Entwurf v0.67.2 und v0.68.0, Tobias, Chat 38: „Stufe 21
@@ -343,13 +392,14 @@ export const LEVELS = {
   21: {
     name: 'Die Töpferei',
     story:
-      'Der Ort wächst weiter und die neuen Häuser sollen Ziegeldächer statt Stroh bekommen. Am Flussufer liegt guter Lehm. Töpferin Frieda zieht in den Ort, gräbt eine Lehmgrube und stellt ihre Drehscheibe auf. Bald gibt es Töpfe, Kacheln und Öllampen – und Ambrosius hat schon eine Idee für seinen Turm.',
+      'Die neuen Häuser sollen Ziegeldächer bekommen, am Ufer liegt guter Lehm. Berta gräbt eine Lehmgrube und stellt eine Drehscheibe auf.',
+    teacher: { from: 'Steinmetzin Berta', text: 'Ton ist weicher Stein. Ich zeig dir die Lehmgrube und die Töpferei.' },
     cost: 30000,
     quests: [
-      { from: 'Bürgermeisterin Hilde', text: 'Strohdächer brennen beim kleinsten Funken. Die neuen Häuser bekommen Ziegeldächer – brenn mir Ziegel aus dem Lehm vom Ufer!', items: { ziegel: 800 } },
-      { from: 'Töpferin Frieda', text: 'Meine Drehscheibe steht! Jeder im Ort braucht Töpfe für Mehl, Wasser und Eingemachtes. Zeig mir, was deine Töpferei schafft.', items: { tontopf: 300 } },
-      { from: 'Baumeister Anton', text: 'Das Rathaus bekommt einen Kachelofen und die Dächer am Markt warten auf Ziegel. Glasierte Kacheln halten die Wärme stundenlang.', items: { kachel: 150, ziegel: 400 } },
-      { from: 'Magier Ambrosius', text: 'In meinem Turm ist es dunkel und riecht nach altem Staub. Eine Öllampe aus Ton mit einem Docht aus Flachs brennt die ganze Nacht. Und Kräuter, die in einer Tonschale langsam verglimmen, klären die Luft und die Gedanken.', items: { oellampe: 100, raeucherwerk: 30 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Strohdächer brennen beim kleinsten Funken. Die neuen Häuser bekommen Ziegeldächer.', items: { ziegel: 800 } },
+      { from: 'Steinmetzin Berta', text: 'Jeder im Ort braucht Töpfe für Mehl, Wasser und Eingemachtes.', items: { tontopf: 300 } },
+      { from: 'Zimmermann Jakob', text: 'Ich will einen Kachelofen in die Werkstatt. Ja, aus Ton. Sag Berta nichts.', items: { kachel: 150, ziegel: 400 } },
+      { from: 'Magier Ambrosius', text: 'In meinem Turm ist es dunkel. Öllampen brennen die ganze Nacht und Räucherwerk klärt die Luft.', items: { oellampe: 100, raeucherwerk: 30 } },
     ],
   },
   // v0.70.0: Level 22 (Entwurf v0.69.1, Tobias, Chat 41: „Schleiferei passt“,
@@ -366,13 +416,14 @@ export const LEVELS = {
   22: {
     name: 'Die Schleiferei',
     story:
-      'Händler aus den Bergen bringen Stahlerz über den Fluss. Schmied Konrad kennt das harte Metall aus seiner Lehrzeit: Am Ufer baut er eine Schleiferei, in der ein Wasserrad den großen Schleifstein dreht, und zeigt dir, wie man Klingen schmiedet und schärft. Bald will jeder im Ort ein eigenes Messer – und Jakob und Agnes haben auch schon Wünsche.',
+      'Händler aus den Bergen bringen Stahlerz über den Fluss. Konrad baut am Ufer eine Schleiferei mit einem großen Schleifstein.',
+    teacher: { from: 'Schmied Konrad', text: 'Stahl ist härter als Eisen und hält eine Schneide. Gertrud ist übrigens auch aus Stahl.' },
     cost: 32500,
     quests: [
-      { from: 'Schmied Konrad', text: 'Stahl ist härter als Eisen und hält eine Schneide. Schmelz mir Barren daraus, und in der Schmiede ziehen wir Draht – ich zeige dir, wie es geht.', items: { stahlbarren: 200, stahldraht: 50 } },
-      { from: 'Schmied Konrad', text: 'Der Schleifstein dreht sich! Klinge aus Stahl, Griff aus Holz – jeder im Ort will ein eigenes Messer.', items: { messer: 200 } },
+      { from: 'Schmied Konrad', text: 'Schmelz mir Stahlbarren. In der Schmiede ziehen wir dann Draht daraus.', items: { stahlbarren: 200, stahldraht: 50 } },
+      { from: 'Schmied Konrad', text: 'Der Schleifstein dreht sich! Jeder im Ort will ein eigenes Messer.', items: { messer: 200 } },
       { from: 'Zimmermann Jakob', text: 'Weißt du noch, meine ersten Bretter, {name}? Mit einem Hobel aus Stahl werden sie endlich glatt.', items: { hobel: 150 } },
-      { from: 'Heilerin Agnes', text: 'Mit feinen Nadeln nähe ich Wunden, und mit einer Schere schneide ich die Verbände zu.', items: { naehnadeln: 150, schere: 10 } },
+      { from: 'Heilerin Agnes', text: 'Mit feinen Nadeln nähe ich Wunden, mit der Schere schneide ich die Verbände zu.', items: { naehnadeln: 150, schere: 10 } },
     ],
   },
 };

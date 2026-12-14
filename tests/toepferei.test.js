@@ -63,11 +63,13 @@ const NEW = ['tonklumpen', 'ziegel', 'tontopf', 'kachel', 'oellampe', 'raeucherw
 
 // ---------- Datentabellen ----------
 
-test('Level 21 „Die Töpferei“: Geschichte mit Frieda, Lehm und Ziegeldächern, Laden wie auf Level 20, Aufstieg 30.000 Gold ohne Geschenk, mehr Fläche (v0.69.0)', () => {
+test('Level 21 „Die Töpferei“: Berta (Lehrmeisterin), Lehm und Ziegeldächer, Laden wie auf Level 20, Aufstieg 30.000 Gold ohne Geschenk, mehr Fläche (v0.69.0)', () => {
   assert.ok(MAX_LEVEL >= 21); // v0.70.0: Level 22 kommt dazu
   const def = LEVELS[21];
   assert.equal(def.name, 'Die Töpferei');
-  for (const word of ['Frieda', 'Lehm', 'Ziegeldächer', 'Drehscheibe', 'Ambrosius']) assert.ok(def.story.includes(word), word);
+  // v0.71.0: neu erzählt – Berta statt Töpferin Frieda
+  for (const word of ['Berta', 'Lehm', 'Ziegeldächer', 'Drehscheibe']) assert.ok(def.story.includes(word), word);
+  assert.equal(def.teacher.from, 'Steinmetzin Berta');
   assert.equal(def.cost, 30000, 'die Reihe 25.000 → 27.500 → 30.000');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[21], SHOP_LEVELS[20]);
@@ -178,8 +180,8 @@ test('Aufträge auf Level 21: vier Aufträge in großen Mengen – zusammen 41.0
     quests.map((q) => [q.from, q.items]),
     [
       ['Bürgermeisterin Hilde', { ziegel: 800 }],
-      ['Töpferin Frieda', { tontopf: 300 }],
-      ['Baumeister Anton', { kachel: 150, ziegel: 400 }],
+      ['Steinmetzin Berta', { tontopf: 300 }],
+      ['Zimmermann Jakob', { kachel: 150, ziegel: 400 }],
       ['Magier Ambrosius', { oellampe: 100, raeucherwerk: 30 }],
     ],
   );

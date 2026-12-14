@@ -149,9 +149,9 @@ test('Aufträge auf Level 13: 4 Stück, zusammen 3.147 Erfahrung und 10.490 Gold
     quests.map((q) => [q.from, q.items]),
     [
       ['Schmied Konrad', { glas: 50 }],
-      ['Apothekerin Klara', { flaeschchen: 25 }],
-      ['Baumeister Anton', { glas: 100, sternenuhr: 2 }],
-      ['Apothekerin Klara', { flaeschchen: 20, kraeutermischung: 15 }],
+      ['Heilerin Agnes', { flaeschchen: 25 }],
+      ['Uhrmacher Kaspar', { glas: 100, sternenuhr: 2 }],
+      ['Heilerin Agnes', { flaeschchen: 20, kraeutermischung: 15 }],
     ],
   );
   const rewards = quests.map((q) => questReward(q));

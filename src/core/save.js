@@ -87,7 +87,11 @@ import { isValidPlayerName } from './player.js';
 import { isValidTutorial } from './tutorial.js';
 import { MAGIC_IDS, createMagicState, magicOfType, maxStage, syncMagic } from './magic.js';
 
-export const SAVE_VERSION = 22;
+// v0.71.0: Format 23 – die Geschichte ist neu erzählt (Story „Bewohner je
+// Bereich“). Am Spielstand ändert sich nichts (Aufträge sind nach ihrer Nummer
+// gespeichert); das neue Format sorgt dafür, dass main.js die Neuigkeiten
+// einmal zeigt.
+export const SAVE_VERSION = 23;
 
 // v0.13.0 (Tobias): Namen, die zu den Zutaten passen. Rezepte und Werte bleiben.
 const RENAMED_V11 = {
@@ -285,6 +289,7 @@ function migrate(state, from, notes = []) {
       if (isObj(b?.prod) && productionOf(b.type)?.kind === 'garden') Object.assign(b.prod, { queue: [], making: null, remaining: 0, work: 0, out: null });
     }
   }
+  // v0.70 → v0.71: nichts umzuwandeln (siehe SAVE_VERSION)
   return state;
 }
 

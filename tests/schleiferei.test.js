@@ -70,7 +70,9 @@ test('Level 22 „Die Schleiferei“: Konrad bringt den Stahl, Laden wie auf Lev
   assert.equal(MAX_LEVEL, 22);
   const def = LEVELS[22];
   assert.equal(def.name, 'Die Schleiferei');
-  for (const word of ['Stahlerz', 'Konrad', 'Schleiferei', 'Wasserrad', 'Schleifstein', 'Messer']) assert.ok(def.story.includes(word), word);
+  // v0.71.0: neu erzählt, kürzer
+  for (const word of ['Stahlerz', 'Konrad', 'Schleiferei', 'Schleifstein']) assert.ok(def.story.includes(word), word);
+  assert.equal(def.teacher.from, 'Schmied Konrad');
   assert.equal(def.cost, 32500, 'die Reihe 27.500 → 30.000 → 32.500');
   assert.equal(def.gift, undefined, 'kein Geschenk');
   assert.deepEqual(SHOP_LEVELS[22], SHOP_LEVELS[21]);

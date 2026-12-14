@@ -1203,6 +1203,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     data.state.world = { ...w20 };
     data.state.plot = { ...w20 };
     data.state.gold = 120000;
+    // v0.71.0: wie bei Tobias – ein Spielstand von vor der neuen Geschichte (Format 22)
+    data.saveVersion = 22;
     localStorage.setItem(key, JSON.stringify(data));
     // v0.66.0: wie bei Tobias – die neue Audio-Einstellung gibt es noch nicht
     localStorage.removeItem('erstesspiel-audio-2');
@@ -1222,6 +1224,11 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   );
   // v0.66.0 (Tobias, Chat 36): in derselben Rolle einmal „Musik und Geräusche“ mit dem Weg zum Audio-Fenster
   check(news.text.includes('Musik und Geräusche') && news.text.includes('☰ → „🔊 Audio“'), 'Neuigkeiten: Musik und Geräusche, leiser oder aus im Menü ☰ → „🔊 Audio“');
+  // v0.71.0: in derselben Rolle einmal die neue Geschichte, Hildes Chronik und die Apotheke bei „Erde“
+  check(
+    news.text.includes('Die Geschichte ist neu erzählt') && news.text.includes('Hildes Chronik') && news.text.includes('Die Apotheke steht jetzt im Bereich „Erde“'),
+    `Neuigkeiten: neue Geschichte, Chronik, Apotheke (${news.text.slice(0, 120)})`,
+  );
   await page3.screenshot({ path: path.join(OUT, `${device.name}-3d-15-mehr-flaeche-neuigkeiten.png`) });
   await readLetter(page3);
   const grown = await game(page3, () => ({ world: { ...window.__game.state.world }, plot: { ...window.__game.state.plot }, signs: window.__game.view3d.landSigns().map((sign) => sign.side).join(',') }));

@@ -95,7 +95,9 @@ test('Level 14 schaltet frei: Mörser in der Zimmerei, Tinktur in der Apotheke �
 test('Level 14 „Die Tinktur“: Aufstieg 12.500 Gold, kein Geschenk, keine neue Fläche', () => {
   const def = LEVELS[14];
   assert.equal(def.name, 'Die Tinktur');
-  assert.ok(def.story.includes('Mörser') && def.story.includes('Tinktur'));
+  // v0.71.0: neu erzählt – Agnes statt Apothekerin Klara
+  assert.ok(def.story.includes('Mörser') && def.story.includes('Agnes'), def.story);
+  assert.equal(def.teacher.from, 'Heilerin Agnes');
   assert.equal(def.cost, 12500);
   assert.equal(def.gift, undefined);
   const state = levelGame(13, 13000);
@@ -120,10 +122,10 @@ test('Aufträge auf Level 14: 4 Stück, zusammen 3.976 Erfahrung und 13.251 Gold
   assert.deepEqual(
     quests.map((q) => [q.from, q.items]),
     [
-      ['Apothekerin Klara', { moerser: 15 }],
-      ['Apothekerin Klara', { tinktur: 10 }],
-      ['Müllerin Grete', { moerser: 20, raederwerk: 10 }],
-      ['Heilerin Agnes', { tinktur: 15, wundverband: 8 }],
+      ['Heilerin Agnes', { moerser: 15 }],
+      ['Heilerin Agnes', { tinktur: 10 }],
+      ['Steinmetzin Berta', { moerser: 20, raederwerk: 10 }],
+      ['Bürgermeisterin Hilde', { tinktur: 15, wundverband: 8 }],
     ],
   );
   const rewards = quests.map((q) => questReward(q));
