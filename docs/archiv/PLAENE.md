@@ -61,6 +61,43 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf v0.72.0 „Die Auftritte“ (Chat 42, v0.71.1; Fragen offen)
+
+**Tobias (Chat 42):** „Ja, plane v0.72.0 und zeig mir den Entwurf“
+
+**Seite:** „Entwurf v0.72.0 Die Auftritte“ (Artifact, privat bei Tobias) mit nachgebauten Spielbildschirmen (Handy quer); hier der Inhalt.
+
+**Vorschlag Aufteilung:** v0.72.0 „Der neue Anfang“ (Sprechblase, Vorspann mit Namensfrage, altes Sägewerk mit Jakobs Rückkehr, Stäbe-Lektion, Hildes „Du bleibst doch?“, Meister sprechen nach dem Aufstieg), dann v0.73.0 „Die Lehrstunden“, danach Level 23.
+
+**Die Sprechblase:** Eine Figur sagt 1–2 Sätze; Tippen oder „Weiter ›“ zeigt den nächsten, mehrere Sätze sind ein kleines Gespräch (Punkte). Die Fabrik läuft weiter. Gesicht erst als Spielbild (👵 🧔 …) auf einem Kreis in der Farbe des Bereichs, echte Bildnisse später. Entwurf A: breit unten mit großem Gesicht und Namensschild (*Empfehlung*); Entwurf B: kleines Fenster in der Ecke wie Hildes Einführung. Die Schriftrolle bleibt für Aufstieg und Neuigkeiten.
+
+**Der neue Anfang (neues Spiel):**
+- Ladebildschirm wie heute, ohne Namensfeld.
+- V1 Vorspann (Erzähltext ohne Gesicht, „Überspringen“ springt zu Hilde): „Du träumst von einer großen Stadt am Fluss, mit Türmen und einem Markt, auf dem nachts noch Laternen brennen. Bis jetzt hast du einen Karren, eine Axt und einen Holzstamm.“
+- V2: „Am Fluss findest du einen verlassenen Ort mit ein paar leeren Hütten und einem alten Sägewerk. Nur in einem Haus brennt Licht.“ Die Kamera gleitet über die Fläche zum alten Sägewerk.
+- V3 Hilde: „Besuch! Ich bin Hilde, die Bürgermeisterin. Seit alle fortgezogen sind, bin ich auch die einzige Einwohnerin. Und wer bist du?“ – Namensfeld in der Sprechblase, „✓ Das bin ich“.
+- V4 Hilde (statt Begrüßungsbrief): „Tobias. Schön, dass du da bist. Eine Stadt willst du bauen? Dann fangen wir mit Holz an. Den ersten Schritt zeig ich dir.“
+- Schritte 1–6 wie heute (Holzstamm einlegen, Portal verschieben, Förderband, Laden-Lager, Theke, Händler).
+- 7 (neu) Das alte Sägewerk steht beim Start gratis auf der Fläche (ein normales Sägewerk, gehört dir; Abreißen gibt wie immer 40 Holzblöcke). Hilde: „Siehst du das alte Sägewerk? Es gehört niemandem mehr. Zieh ein Band vom Holzfällerlager dorthin, dann macht es aus Blöcken Bretter.“ Pfeil aufs Band am Holzfällerlager, dann auf den Eingang des Sägewerks, danach vom Ausgang zurück zum Portal-Band; das Band teilt sich (jeder zweite Block ins Sägewerk). Erledigt beim ersten Brett.
+- 8 (neu) Jakob in der Sprechblase: „He, ihr benutzt ja mein Sägewerk! Ich war nur ein paar Jahre weg.“ · „Wenn hier wieder gearbeitet wird, bleibe ich. Für den Anfang brauche ich Bretter für meine Hütte.“
+- 9 Aufträge wie heute (Pfeil auf „Laden-Level“).
+- 10 Hilde (statt Brief „Jetzt bist du dran!“): „Gut gemacht, Tobias! Jetzt kennst du die Grundlagen. Die Einführung findest du jederzeit wieder unter „Ort & Level“.“
+
+**Später in Level 1:** Beginnt Jakobs zweiter Auftrag (10 Holzstäbe): „Jetzt brauche ich Stäbe für das Dach. Ich zeig dir, wie man das Sägewerk umstellt.“ – Pfeil aufs Sägewerk, dann auf „Stäbe“. Sind die Stäbe abgegeben, vor Hildes Zaun: „Zwei neue Einwohner und ein neues Dach. So viel war hier seit Jahren nicht los.“ · „Du bleibst doch, Tobias? Ich habe dir einen Platz für ein Haus aufgeschrieben. Wenn sich herumspricht, dass hier wieder gearbeitet wird, kommen bestimmt noch mehr.“ (Geändert gegenüber Runde 2: „ein neues Dach“ statt „ein neuer Zaun“, weil der Zaun erst danach kommt.)
+
+**Beim Aufstieg:** Hildes Brief wie heute, aber ohne die Zeile mit dem Satz des Meisters; nach „✓ Gelesen“ spricht der Meister selbst (Neuankömmlinge stellen sich vor, sonst der Satz des Lehrers). Die Chronik behält alle Sätze.
+
+**Dein Spielstand (Level 22):** nichts geht verloren; das alte Sägewerk nur in neuen Spielen; Neuigkeiten-Rolle; „🎓 Einführung ansehen“ zeigt den neuen Anfang (Hilde zeigt dabei auf eines der vorhandenen Sägewerke). Stäbe-Lektion und „Du bleibst doch?“ nur in einem neuen Spiel. Spielstand-Format 24 (zwei Schritte mehr in der Einführung, gemerkt wird, welche Auftritte schon waren).
+
+**Ausblick v0.73.0 „Die Lehrstunden“** (erstes Gebäude eines neuen Bereichs, angeboten mit „🎓 Zeig’s mir“ / „Kann ich schon“, kleines Fenster mit Gesicht, Pfeil und Ring, in der Chronik wiederholbar): Berta L2 (Steinbruch, Felsbrocken, Steinmetz, Bänder → erste Steinplatte), Konrad L3 (Schmelzhütte, Eisenerz, Schmiede, Bänder → erste Eisenstange), Agnes L7 (Beet, Leinsamen, 30 Minuten, ernten, Erntebank, Webstube → erster Verband), Kaspar L9 (Schreibstube mit Verstärkten Holzplatten und Flachsfasern → erstes Zeichenbrett), Ambrosius L15 (Zauberkessel, Feuerfach mit Holzkohle, Tinktur und Kamillenblüten → erster Traumtrank).
+
+**Fragen an Tobias:**
+1. Zwei Versionen (v0.72.0 der Anfang, v0.73.0 die Lehrstunden), danach Level 23? *Empfehlung: ja.*
+2. Sprechblase A (breit unten, großes Gesicht) oder B (kleines Fenster in der Ecke)? *Empfehlung: A.*
+3. Vorspann-Bild: a) Erzähltext über der Fläche, Kamera gleitet zum Sägewerk; b) dazu schon leere Hütten und Hildes Haus vor dem Zaun. *Empfehlung: a, die Häuser mit „Fläche gestalten“.*
+4. Meister beim Aufstieg: a) Brief nur von Hilde, der Meister spricht danach; b) zusätzlich im Brief. *Empfehlung: a.*
+5. Passen Ablauf und Texte des Anfangs?
+
 ### v0.71.0 Die neue Geschichte, Teil 1: die Texte – umgesetzt (Chat 42)
 
 **Tobias' Antworten auf Runde 3 (Chat 42):** „Hat mich bisher noch nicht so überzeugt. Ich würde eher dahin gehen, dass man wie bei coc die Produktionsfläche verändern kann mit Hintergrund oder gebäuden. Einen eigenen Charakter braucht man glaub ich nicht. 1. Ja, der rahmen passt. 2. Ja, fühlt sich besser. 3. Passt jetzt viel besser eher sachlicher und der sarkasmus nicht so offensichlich 4. Ich würde das anders lösen, mit dem aussehen der Produktionsstätte. Du kannst gerne anfangen“

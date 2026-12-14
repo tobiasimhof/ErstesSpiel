@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.71.1 – Entwurf v0.72.0 „Die Auftritte“ (14.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Den Entwurf für v0.72.0 zeigen: wie Hilde und die Meister im Spiel selbst auftreten (Tobias, Chat 42: „Ja, plane v0.72.0 und zeig mir den Entwurf“). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wo passt das alte Sägewerk in Hildes Einführung? → Nach dem Händler als neuer Schritt 7: Die ersten Schritte (Blöcke ins Portal, verkaufen, Gold, einkaufen) bleiben einfach; das Band vom Holzfällerlager teilt sich dann zum Sägewerk.
+- Wann zeigt Jakob die Stäbe? → Wenn sein zweiter Auftrag (10 Holzstäbe) beginnt, nicht schon bei der Ankunft (da braucht er Platten).
+- Wann fragt Hilde „Du bleibst doch?“ → Nach Jakobs Stäben, vor ihrem Zaun-Auftrag („Schön, dass du bleibst“); deshalb „ein neues Dach“ statt „ein neuer Zaun“.
+- Alles in einer Version? → Vorschlag: zwei (v0.72.0 der Anfang, v0.73.0 die Lehrstunden).
+
+**Gemacht:**
+- Seite „Entwurf v0.72.0 Die Auftritte“ mit nachgebauten Spielbildschirmen (Sprechblase A und B, Vorspann, Namensfrage, Brief und Meister-Blase), dem neuen Anfang Szene für Szene, Level 1, Aufstieg, Spielstand, Ausblick Lehrstunden und 5 Fragen; `PLAENE.md` (ganzer Inhalt), `STAND.md` (v0.70.2 fällt weg), `GESPRAECHE.md`; Version 0.71.1.
+
+**Geprüft:**
+- Seite im Browser (breit und Handy): keine Fehler, kein seitliches Überlaufen. `npm test`.
+
 ### v0.71.0 – Die neue Geschichte, Teil 1: die Texte (14.12.2026)
 
 **Vorgenommen:**
