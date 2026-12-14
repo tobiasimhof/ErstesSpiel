@@ -29,7 +29,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 **Geprüft:**
 - `npm test`: 617 von 617.
 - Eigener Durchlauf im Browser (Tablet und Handy): Brief Level 7 (Ortsschild, Agnes, Leinsamen, scrollt auf dem Handy), Neuigkeiten eines alten Spielstands, Jakobs Auftrag in Level 22 mit Namen, Chronik, „Ort & Level“ – keine Fehler.
-- Browser-Test (`npm run test:browser`): läuft (Ergebnis folgt vor dem Merge).
+- Browser-Test (`npm run test:browser`): alle 5 Teile bestanden (1.677 Prüfungen, 26 Minuten), darunter die neue Chronik auf Level 3, der Brief zu Level 7, die Apotheke im Bereich „Erde“ und die Neuigkeiten aus Format 22. Screenshots angesehen: Briefe, Chronik und Katalog auf Tablet und Handy in Ordnung.
 
 ### v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (14.12.2026, nur Doku)
 
