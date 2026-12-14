@@ -37,7 +37,16 @@ const START_BUILDINGS = [
   { type: 'versandportal', x: 14, y: 9 },
 ];
 
-export function createNewGame(seed) {
+// v0.72.0 „Der neue Anfang“ (Tobias, Chat 42: „schau mal da steht ein
+// verlassenes Sägewerk und dann bekommt man das Gratis“): In einem neuen Spiel
+// steht unterhalb von Holzfällerlager und Portal das alte Sägewerk – ein ganz normales
+// Sägewerk, das dem Spieler gehört (Abreißen gibt wie immer die Baukosten).
+// Es lässt den Weg vom Holzfällerlager zum Portal frei, auch wenn man das
+// Portal nicht verschiebt. Hilde zeigt es nach dem Händler (data/tutorial.js).
+// Nur im echten Spiel (main.js); die Regeltests starten ohne es.
+export const OLD_SAWMILL = { type: 'saegewerk', x: 13, y: 11 };
+
+export function createNewGame(seed, { oldSawmill = false } = {}) {
   const state = {
     gold: START_GOLD,
     shopLevel: 1,
@@ -71,7 +80,7 @@ export function createNewGame(seed) {
     // v0.65.0: Techbaum des Magiers – Stufe je Element (0 = nicht verzaubert)
     magic: createMagicState(),
   };
-  for (const start of START_BUILDINGS) {
+  for (const start of oldSawmill ? [...START_BUILDINGS, OLD_SAWMILL] : START_BUILDINGS) {
     state.buildings.push({
       id: state.nextBuildingId++,
       type: start.type,

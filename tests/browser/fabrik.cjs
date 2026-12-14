@@ -38,6 +38,7 @@ const {
   mode,
   waitForGame,
   readLetter,
+  finishTalk,
   setDevice,
 } = require('./helpers.cjs');
 
@@ -926,6 +927,20 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#letter-ok');
   await sleep(700);
   check(!(await page.isVisible('#letter')), '„✓ Gelesen“ rollt die Schriftrolle zu');
+  // v0.72.0 (Tobias, Chat 42): Danach spricht Berta selbst in der Sprechblase
+  const berta = await page.evaluate(() => ({
+    open: !document.getElementById('talk').hidden,
+    who: document.getElementById('talk-name').textContent,
+    text: document.getElementById('talk-text').textContent,
+    box: document.getElementById('talk-bubble').getBoundingClientRect().toJSON(),
+  }));
+  check(
+    berta.open && berta.who === 'Steinmetzin Berta' && berta.text.startsWith('Ich bin Berta, Steinmetzin.') && berta.box.bottom <= vp2.height && berta.box.left >= 0 && berta.box.right <= vp2.width,
+    `Nach dem Brief stellt sich Berta in der Sprechblase vor (${berta.who}: ${berta.text})`,
+  );
+  check(!letter2.text.includes('Ich bin Berta'), 'Ihr Satz steht nicht mehr im Brief');
+  await shot('10d2-berta');
+  check((await finishTalk(page)).length === 1 && !(await game(page, () => window.__game.talk())), '„Weiter ›“ schließt die Sprechblase');
   const lvl2 = await game(page, () => ({ level: window.__game.state.shopLevel, rocks: window.__game.state.storage.felsbrocken ?? 0, gold: window.__game.state.gold }));
   check(lvl2.level === 2 && lvl2.rocks === 1, `Aufgestiegen auf Level 2, Gratis-Felsbrocken im Lager (${JSON.stringify(lvl2)})`);
   check(lvl2.gold >= goldBeforeUp - 30 && lvl2.gold <= goldBeforeUp - 30 + 70, `Der Aufstieg kostet 30 Gold (${goldBeforeUp} → ${lvl2.gold})`);
@@ -4056,7 +4071,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     localStorage.setItem(key, JSON.stringify(data));
     return data.saveVersion;
   });
-  check(backdated === 23, `Spielstand-Version 23 (${backdated})`); // v0.71.0: Geschichte neu erzählt
+  check(backdated === 24, `Spielstand-Version 24 (${backdated})`); // v0.72.0: der neue Anfang
   await page2.goto(baseUrl);
   await waitForGame(page2);
   await page2.waitForFunction(() => !window.__game.isCatchingUp(), null, { timeout: 20000 });
@@ -4121,7 +4136,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await download.saveAs(backupPath);
   const backupData = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
   check(
-    backupData.saveVersion === 23 && backupData.state.buildings.length === saved.buildings && Math.abs(Date.now() - backupData.savedAt) < 60000,
+    backupData.saveVersion === 24 && backupData.state.buildings.length === saved.buildings && Math.abs(Date.now() - backupData.savedAt) < 60000,
     `Datei enthält den Spielstand (Format ${backupData.saveVersion}, ${backupData.state.buildings.length} Gebäude)`,
   );
   await sleep(100);

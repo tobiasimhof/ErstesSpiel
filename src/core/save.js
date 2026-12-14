@@ -91,7 +91,12 @@ import { MAGIC_IDS, createMagicState, magicOfType, maxStage, syncMagic } from '.
 // Bereich“). Am Spielstand ändert sich nichts (Aufträge sind nach ihrer Nummer
 // gespeichert); das neue Format sorgt dafür, dass main.js die Neuigkeiten
 // einmal zeigt.
-export const SAVE_VERSION = 23;
+// v0.72.0: Format 24 – „Der neue Anfang“: Die Einführung hat statt des
+// Begrüßungsbriefs einen Vorspann (Gespräch, Ereignis 'vorspann' statt
+// 'brief') und zwei Schritte mehr (altes Sägewerk, Jakob) vor dem letzten;
+// eine Führung kann auch eine Lektion sein (tutorial.guide). Wer gerade in der
+// Einführung ist, bleibt an seiner Stelle.
+export const SAVE_VERSION = 24;
 
 // v0.13.0 (Tobias): Namen, die zu den Zutaten passen. Rezepte und Werte bleiben.
 const RENAMED_V11 = {
@@ -290,6 +295,13 @@ function migrate(state, from, notes = []) {
     }
   }
   // v0.70 → v0.71: nichts umzuwandeln (siehe SAVE_VERSION)
+  // v0.71 → v0.72: Einführung mit Vorspann – der letzte Schritt (Aufträge,
+  // bisher Nummer 7) ist jetzt Nummer 9, der Brief heißt jetzt Vorspann
+  if (from < 24 && isObj(state?.tutorial)) {
+    const t = state.tutorial;
+    if (t.step === 7) t.step = 9;
+    if (Array.isArray(t.seen)) t.seen = t.seen.map((e) => (e === 'brief' ? 'vorspann' : e));
+  }
   return state;
 }
 

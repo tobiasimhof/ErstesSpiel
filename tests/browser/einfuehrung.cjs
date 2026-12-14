@@ -1,12 +1,15 @@
 // Browser-Test v0.52.0: Einführung mit Bürgermeisterin Hilde (Tobias, Chat 29).
-// Ein neues Spiel: Begrüßungsbrief, dann alle Schritte – getippt
+// v0.72.0 „Der neue Anfang“: Vorspann mit Namensfrage (Sprechblase), das alte
+// Sägewerk, Jakobs Rückkehr, Hildes Schlusssatz, Jakobs Lektion „Stäbe“ und
+// Hildes „Du bleibst doch?“.
+// Ein neues Spiel: Vorspann, dann alle Schritte – getippt
 // wird immer dorthin, wohin Hildes Pfeil und Ring zeigen. Geprüft wird, dass
 // das Fenster das Ziel nicht verdeckt, dass Neuladen den Schritt behält, der
 // Abschlussbrief, „🎓 Einführung ansehen“, Wegklappen, „Weiter ›“ und
 // „Beenden“.
 
 const path = require('node:path');
-const { OUT, check, sleep, game, waitForGame, readLetter, setDevice, tilePos } = require('./helpers.cjs');
+const { OUT, check, sleep, game, waitForGame, finishTalk, passPrologue, setDevice, tilePos } = require('./helpers.cjs');
 
 // Fenster, Ring und Pfeil auf dem Bildschirm
 const look = (page) =>
@@ -94,26 +97,86 @@ async function runTutorial(browser, baseUrl, device) {
   await page.goto(baseUrl);
   await waitForGame(page, { name: 'Tobias', tutorial: 'keep', timeout: 60000 });
 
-  // 1 Begrüßungsbrief
-  await page.waitForFunction(() => document.getElementById('letter')?.classList.contains('open'), null, { timeout: 5000 });
-  await sleep(700);
-  const hello = await page.evaluate(() => ({
-    banner: document.getElementById('letter-banner').textContent,
-    ok: document.getElementById('letter-ok').textContent,
-    hilde: !document.getElementById('hilde').hidden,
-    tutorial: window.__game.tutorial(),
-  }));
+  // talk: was die Sprechblase gerade zeigt
+  const talkNow = () =>
+    page.evaluate(() => {
+      const t = document.getElementById('talk');
+      if (t.hidden) return null;
+      const r = document.getElementById('talk-bubble').getBoundingClientRect();
+      return {
+        who: document.getElementById('talk-name').textContent,
+        text: document.getElementById('talk-text').textContent,
+        narrator: document.getElementById('talk-bubble').classList.contains('narrator'),
+        name: Boolean(document.querySelector('#talk #name-input')),
+        box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+        hilde: !document.getElementById('hilde').hidden,
+      };
+    });
+  // Mit dem Finger eine Strecke über mehrere Felder ziehen (Ecken in points)
+  async function dragTiles(points) {
+    const pts = [];
+    for (const [x, y] of points) pts.push(await tile(x, y));
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...pts[0], id: 8 }] });
+    for (let i = 1; i < pts.length; i++) {
+      for (let s2 = 1; s2 <= 8; s2++) {
+        const t = s2 / 8;
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * t, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * t, id: 8 }],
+        });
+      }
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await sleep(200);
+  }
+
+  // 1 Vorspann (v0.72.0): zwei Erzähltexte, dann Hilde mit der Namensfrage
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 8000 });
+  await sleep(500);
+  let say = await talkNow();
+  const startTutorial = await game(page, () => window.__game.tutorial());
   check(
-    hello.banner === 'Willkommen, Tobias!' && hello.ok.includes('Los geht') && !hello.hilde && hello.tutorial?.step === 0,
-    `Neues Spiel: Hildes Begrüßungsbrief mit Namen und „${hello.ok}“, ihr kleines Fenster wartet`,
+    say?.narrator && say.text.startsWith('Du träumst von einer großen Stadt') && !say.hilde && startTutorial?.id === 'vorspann' && inView(say.box),
+    `Neues Spiel: Vorspann als Erzähltext, Hildes Fenster wartet („${say?.text.slice(0, 40)}…“)`,
   );
-  await shot('1-brief');
-  await readLetter(page);
+  await shot('1-vorspann');
+  const camBefore = await game(page, () => window.__game.view3d.target());
+  await page.tap('#talk-next');
+  await sleep(3000); // die Kamera gleitet zum alten Sägewerk
+  say = await talkNow();
+  const camAfter = await game(page, () => window.__game.view3d.target());
+  const sawPos = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'saegewerk');
+    return [b.x + 1, b.y + 1];
+  });
+  const dist = (c) => Math.hypot(c[0] - sawPos[0], c[1] - sawPos[1]);
+  check(
+    say.text.includes('alten Sägewerk') && dist(camAfter) < 0.5 && dist(camAfter) <= dist(camBefore),
+    `Zweiter Erzähltext, die Kamera gleitet zum alten Sägewerk (${camBefore.map((v) => v.toFixed(1))} → ${camAfter.map((v) => v.toFixed(1))})`,
+  );
+  await shot('1b-saegewerk');
+  await page.tap('#talk-next');
+  await sleep(250);
+  say = await talkNow();
+  check(say.who === 'Bürgermeisterin Hilde' && !say.narrator && say.text.startsWith('Besuch! Ich bin Hilde'), `Hilde mit Gesicht und Namen: „${say.text.slice(0, 40)}…“`);
+  // Antippen der Blase geht auch weiter
+  await page.touchscreen.tap((say.box.left + say.box.right) / 2, say.box.top + 30);
+  await sleep(250);
+  say = await talkNow();
+  check(say.name && say.text === 'Und wer bist du?', 'Antippen der Blase: Hilde fragt nach dem Namen, mit Feld');
+  await shot('1c-name');
+  await page.fill('#name-input', 'Tobias');
+  await page.tap('#name-ok');
+  await sleep(250);
+  say = await talkNow();
+  check(say.text.startsWith('Tobias. Schön, dass du da bist.') && (await game(page, () => window.__game.state.playerName)) === 'Tobias', `Name übernommen, Hilde: „${say.text.slice(0, 45)}…“`);
+  await page.tap('#talk-next');
+  await sleep(300);
 
   // 2 Holzstamm einlegen
   let at = await ids();
   let l = await expectHint('building:holzfaeller', 'Schritt 2');
-  check(l.step === 'Schritt 2 von 8' && l.text.includes('200 Holzblöcke'), `Nach „▶ Los geht’s“ Schritt 2 mit Pfeil und Ring am Holzfällerlager`);
+  check(l.step === 'Schritt 2 von 10' && l.text.includes('200 Holzblöcke') && !(await talkNow()), `Nach dem Vorspann Schritt 2 mit Pfeil und Ring am Holzfällerlager`);
   const house = await game(page, (i) => window.__game.view3d.building(i), at.holzfaeller);
   check(house.x > l.ring.left && house.x < l.ring.right && house.y > l.ring.top && house.y < l.ring.bottom, 'Der Ring liegt um das Holzfällerlager');
   await shot('2-holzfaeller');
@@ -127,7 +190,7 @@ async function runTutorial(browser, baseUrl, device) {
   // 3 Versandportal verschieben
   l = await expectHint('building:versandportal', 'Schritt 3');
   check(
-    (await game(page, (i) => window.__game.state.buildings.find((b) => b.id === i).prod.loaded, at.holzfaeller)) && l.step === 'Schritt 3 von 8',
+    (await game(page, (i) => window.__game.state.buildings.find((b) => b.id === i).prod.loaded, at.holzfaeller)) && l.step === 'Schritt 3 von 10',
     'Eingelegt → Hilde springt von selbst zu Schritt 3',
   );
   await tapBuilding(at.versandportal);
@@ -145,15 +208,15 @@ async function runTutorial(browser, baseUrl, device) {
   // v0.67.0: Hilde zeigt gleich auf das Förderband in der Schnellleiste
   l = await expectHint('tool:belt', 'Schritt 4');
   const portal = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'versandportal'));
-  check(portal.x === hf.x + 5 && l.step === 'Schritt 4 von 8', `„✓ Hierhin“ → Portal verschoben, Schritt 4`);
+  check(portal.x === hf.x + 5 && l.step === 'Schritt 4 von 10', `„✓ Hierhin“ → Portal verschoben, Schritt 4`);
 
   // Neu laden: die Einführung macht dort weiter (ohne Brief)
   await game(page, () => window.__game.saveNow());
   await page.reload();
   await waitForGame(page, { tutorial: 'keep', timeout: 60000 });
   await sleep(600);
-  const again = await page.evaluate(() => ({ letter: !document.getElementById('letter').hidden, tutorial: window.__game.tutorial() }));
-  check(!again.letter && again.tutorial?.id === 'band', `Neu laden: kein Brief, Hilde macht bei Schritt 4 weiter (${again.tutorial?.id})`);
+  const again = await page.evaluate(() => ({ letter: !document.getElementById('letter').hidden, talk: !document.getElementById('talk').hidden, tutorial: window.__game.tutorial() }));
+  check(!again.letter && !again.talk && again.tutorial?.id === 'band', `Neu laden: kein Brief, kein Vorspann, Hilde macht bei Schritt 4 weiter (${again.tutorial?.id})`);
 
   // 4 Förderband
   l = await expectHint('tool:belt', 'Schritt 4 nach dem Neuladen');
@@ -230,29 +293,122 @@ async function runTutorial(browser, baseUrl, device) {
   await tapRing();
   check((await game(page, () => window.__game.state.storage.holzstamm ?? 0)) === logs + 1, 'Einen Holzstamm gekauft');
 
-  // 8 Aufträge
+  // 8 Das alte Sägewerk (v0.72.0)
   await expectHint('#modal-close', 'Schritt 8, Laden noch offen');
   await tapRing();
-  await expectHint('#btn-level', 'Schritt 8');
-  await shot('8-level');
+  l = await expectHint('tool:belt', 'Schritt 8');
+  check(l.step === 'Schritt 8 von 10' && l.text.startsWith('Siehst du das alte Sägewerk?'), `Hilde zeigt das alte Sägewerk: „${l.text.slice(0, 50)}…“`);
+  await shot('8-saegewerk');
+  await game(page, () => (window.__game.state.storage.holzblock = (window.__game.state.storage.holzblock ?? 0) + 30)); // genug Holzblöcke für die Bänder
   await tapRing();
-  await page.waitForFunction(() => document.getElementById('letter')?.classList.contains('open'), null, { timeout: 5000 });
-  await sleep(700);
-  const bye = await page.evaluate(() => ({ text: document.getElementById('letter').textContent, ok: document.getElementById('letter-ok').textContent }));
+  l = await expectHint('port:saegewerk:in', 'Schritt 8, Band zum Eingang');
+  const saw = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'saegewerk'));
+  const inTile = await tile(saw.x - 1, saw.y);
+  check(inTile.x > l.ring.left && inTile.x < l.ring.right && inTile.y > l.ring.top && inTile.y < l.ring.bottom, 'Der Ring liegt um das Feld vor dem blauen Eingang des Sägewerks');
+  await shot('8b-eingang');
+  // vom ersten Band am Holzfällerlager hinunter und hinein
+  await dragTiles([
+    [hf.x + 2, hf.y],
+    [saw.x - 1, hf.y],
+    [saw.x - 1, saw.y],
+    [saw.x, saw.y],
+  ]);
+  l = await expectHint('port:saegewerk:out', 'Schritt 8, Band vom Ausgang');
+  check((await game(page, () => window.__game.state.belts['12,6'].outs.slice().sort().join())) === 'E,S', 'Das Band am Holzfällerlager teilt sich (zum Portal und zum Sägewerk)');
+  // vom Ausgang hinauf zurück aufs Band vor dem Portal
+  await dragTiles([
+    [saw.x + 2, saw.y],
+    [saw.x + 2, hf.y + 1],
+    [hf.x + 4, hf.y + 1],
+    [hf.x + 4, hf.y],
+  ]);
+  l = await expectHint('#tool-confirm', 'Schritt 8, beide Bänder liegen');
+  await tapRing();
+  l = await expectHint('building:saegewerk', 'Schritt 8, warten aufs erste Brett');
+  await game(page, () => window.__game.simulate(90));
+
+  // 9 Jakob kommt zurück
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 6000 });
+  await sleep(300);
+  say = await talkNow();
   check(
-    bye.text.includes('Jetzt bist du dran!') && bye.text.includes('Zimmermann Jakob') && bye.text.includes('Sägewerk') && bye.text.includes('Ort & Level'),
-    `Abschlussbrief: erster Auftrag, Tipp zum Sägewerk, wo man die Einführung wiederfindet („${bye.ok}“)`,
+    say.who === 'Zimmermann Jakob' && say.text.startsWith('He, ihr benutzt ja mein Sägewerk!') && !say.hilde && (await game(page, () => window.__game.state.produced.holzplatte ?? 0)) > 0,
+    `Das erste Brett ist fertig → Jakob kommt zurück: „${say.text}“`,
   );
-  await shot('9-abschluss');
-  await readLetter(page);
+  await shot('9-jakob');
+  const jakob = await finishTalk(page);
+  check(jakob.length === 2 && jakob[1].includes('Bretter für meine Hütte'), `Jakob: zwei Sätze (${jakob.join(' / ')})`);
+
+  // 10 Aufträge, danach Hildes Schlusssatz
+  await expectHint('#btn-level', 'Schritt 10');
+  await shot('10-level');
+  await tapRing();
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 5000 });
+  await sleep(300);
+  say = await talkNow();
+  check(say.who === 'Bürgermeisterin Hilde' && say.text.startsWith('Gut gemacht, Tobias!') && say.text.includes('Ort & Level'), `Abschluss: Hilde in der Sprechblase („${say.text.slice(0, 60)}…“)`);
+  await shot('10b-abschluss');
+  await finishTalk(page);
   const done = await page.evaluate(() => ({
     tutorial: window.__game.tutorial(),
     hilde: !document.getElementById('hilde').hidden || !document.getElementById('hilde-ring').hidden,
     level: !document.getElementById('modal').hidden,
+    text: document.getElementById('modal-content').textContent,
   }));
   await game(page, () => window.__game.saveNow());
   const stored = await game(page, () => JSON.parse(localStorage.getItem('erstesspiel-spielstand-3d-test')).state.tutorial);
-  check(done.tutorial === null && stored === null && !done.hilde && done.level, 'Danach ist die Einführung fertig (auch im Spielstand), das Level-Fenster mit den Aufträgen ist offen');
+  check(
+    done.tutorial === null && stored === null && !done.hilde && done.level && done.text.includes('Zimmermann Jakob'),
+    'Danach ist die Einführung fertig (auch im Spielstand), das Level-Fenster zeigt Jakobs Auftrag',
+  );
+
+  // v0.72.0: Jakobs Lektion „Stäbe“ – sein erster Auftrag ist abgegeben, das Fenster zu
+  await page.locator('#modal-content button.quest-skip').first().tap();
+  await sleep(300);
+  check(!(await game(page, () => window.__game.talk())), 'Solange das Level-Fenster offen ist, wartet Jakob');
+  await page.tap('#modal-close');
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 5000 });
+  await sleep(300);
+  say = await talkNow();
+  check(say.who === 'Zimmermann Jakob' && say.text.includes('Stäbe'), `Fenster zu → Jakob: „${say.text}“`);
+  await finishTalk(page);
+  l = await expectHint('building:saegewerk', 'Lektion Stäbe');
+  const lesson = await page.evaluate(() => ({
+    who: document.getElementById('hilde-name').textContent,
+    seal: document.querySelector('#hilde .hilde-seal').textContent,
+    guide: document.getElementById('hilde').dataset.guide,
+  }));
+  check(
+    lesson.who === 'Zimmermann Jakob' && lesson.seal === '🧔' && lesson.guide === 'staebe' && l.step === 'Lektion' && l.tutorial?.guide === 'staebe',
+    `Jakobs Lektion im kleinen Fenster mit seinem Gesicht (${lesson.who}, ${l.step})`,
+  );
+  await shot('11-lektion');
+  await tapRing();
+  l = await expectHint('recipe:holzstab', 'Lektion Stäbe, Infofenster');
+  await shot('11b-lektion-stab');
+  await tapRing();
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 5000 });
+  await sleep(300);
+  say = await talkNow();
+  const sawNow = await game(page, () => window.__game.state.buildings.find((b) => b.type === 'saegewerk').prod.recipe);
+  check(sawNow === 'holzstab' && say.who === 'Zimmermann Jakob' && say.text.startsWith('Genau so.') && (await game(page, () => window.__game.tutorial())) === null, `Umgestellt → Lektion fertig, Jakob: „${say.text}“`);
+  await finishTalk(page);
+
+  // v0.72.0: Hilde fragt „Du bleibst doch?“, bevor ihr Zaun-Auftrag kommt
+  await page.tap('#btn-level');
+  await sleep(300);
+  await page.locator('#modal-content button.quest-skip').first().tap();
+  await sleep(300);
+  await page.tap('#modal-close');
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 5000 });
+  const stay = await finishTalk(page);
+  check(
+    stay.length === 2 && stay[0].includes('neues Dach') && stay[1].startsWith('Du bleibst doch, Tobias?'),
+    `Hilde: „${stay.join(' / ').slice(0, 90)}…“`,
+  );
+  await page.tap('#btn-level');
+  await sleep(300);
+  check((await page.textContent('#modal-content')).includes('Schön, dass du bleibst, Tobias!'), 'Ihr Zaun-Auftrag antwortet darauf');
 
   // „🎓 Einführung ansehen“, Wegklappen, „Weiter ›“, „Beenden“
   await page.tap('#modal-content .tab[data-tab="town"]');
@@ -260,7 +416,7 @@ async function runTutorial(browser, baseUrl, device) {
   check(await page.isVisible('#level-tutorial'), 'Level-Fenster, Reiter „Ort & Level“: „🎓 Einführung ansehen“');
   await shot('10-ansehen');
   await page.tap('#level-tutorial');
-  await readLetter(page);
+  await passPrologue(page, 'Tobias');
   l = await expectHint('building:holzfaeller', 'Ansehen: Schritt 2');
   check(l.tutorial?.review === true && (await page.isHidden('#modal')), 'Ansehen beginnt von vorn (Fabrik liefert schon: Lieferungen zählen nicht), das Level-Fenster ist zu');
   await page.tap('#hilde-close');
@@ -274,7 +430,7 @@ async function runTutorial(browser, baseUrl, device) {
   check(l.box && !l.mini, 'Antippen holt Hildes Fenster zurück');
   await page.tap('#hilde-next');
   l = await expectHint('building:versandportal', 'Weiter ›');
-  check(l.step === 'Schritt 3 von 8', '„Weiter ›“ überspringt Schritt 2');
+  check(l.step === 'Schritt 3 von 10', '„Weiter ›“ überspringt Schritt 2');
   await page.tap('#hilde-end');
   await page.waitForSelector('#dialog:not([hidden])');
   await sleep(150);

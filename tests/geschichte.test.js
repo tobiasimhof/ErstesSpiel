@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { BUILDINGS, BUILD_TABS } from '../src/core/data/buildings.js';
 import { ITEMS } from '../src/core/data/items.js';
 import { LEVELS, MAX_LEVEL } from '../src/core/data/levels.js';
-import { CHAPTERS, PEOPLE, chapterEndedBefore, chapterOf, fullName, personOf } from '../src/core/data/story.js';
+import { CHAPTERS, PEOPLE, chapterEndedBefore, chapterOf, fullName, personOf, questTalk, teacherTalk } from '../src/core/data/story.js';
 import { SAVE_VERSION, deserializeGame, serializeGame } from '../src/core/save.js';
 import { createNewGame } from '../src/core/state.js';
 import { levelUpLetter } from '../src/ui/letters.js';
@@ -134,21 +134,25 @@ test('Sachlicher Ton: jede Eigenart höchstens zweimal, die alten Bewohner komme
   }
 });
 
-test('Schriftrolle zum Aufstieg auf Level 7: Ortsschild, Agnes kommt, Leinsamen mitgebracht', () => {
+test('Schriftrolle zum Aufstieg auf Level 7: Ortsschild, Leinsamen mitgebracht; danach spricht Agnes selbst', () => {
   const state = createNewGame(1);
   state.shopLevel = 7;
   state.playerName = 'Tobias';
   const letter = levelUpLetter(state, { level: 7, gift: { leinsamen: 1 } });
   const rows = letter.rows.map((r) => `${r.label}: ${r.text}`);
   assert.ok(rows[0].startsWith('Ortsschild: „Wir haben wieder eine Mauer und ein Tor.') && rows[0].endsWith('Jetzt beginnt Kapitel 2: „Das Dorf“.'), rows[0]);
-  assert.ok(rows[1].startsWith('Agnes: „Ich bin Agnes, Heilerin.'), rows[1]);
+  // v0.72.0: Der Satz des Meisters steht nicht mehr im Brief – er spricht nach „✓ Gelesen“ selbst
+  assert.ok(!rows.some((r) => r.startsWith('Agnes:')), rows.join(' | '));
+  assert.deepEqual(teacherTalk(7), [{ who: 'agnes', text: LEVELS[7].teacher.text }]);
+  assert.ok(teacherTalk(7)[0].text.startsWith('Ich bin Agnes, Heilerin.'));
+  for (const level of Object.keys(LEVELS).map(Number)) assert.equal(teacherTalk(level).length, 1, `Level ${level}: ein Meister spricht`);
   assert.ok(rows.includes('Geschenk: 1 Leinsamen liegt im Laden-Lager – mitgebracht von Agnes'), rows.join(' | '));
   const eight = levelUpLetter(state, { level: 8, gift: { ringelblumensamen: 1 } });
   assert.ok(!eight.rows.some((r) => r.icon.emoji === '🏁'), 'Meilensteine nur am Anfang eines Kapitels');
 });
 
 test('Spielstand-Format 23: nichts umzuwandeln, ein angefangener Auftrag bleibt gültig', () => {
-  assert.equal(SAVE_VERSION, 23);
+  assert.ok(SAVE_VERSION >= 23); // v0.72.0: Format 24
   const state = createNewGame(1);
   state.shopLevel = 22;
   state.quest = { index: 2, xp: 0 };
@@ -159,4 +163,20 @@ test('Spielstand-Format 23: nichts umzuwandeln, ein angefangener Auftrag bleibt 
   assert.deepEqual(loaded.state.quest, { index: 2, xp: 0 });
   assert.equal(LEVELS[22].quests[2].from, 'Zimmermann Jakob', 'Auftrag 3 von Level 22: Jakobs Hobel wie vorher');
   assert.equal(deserializeGame(serializeGame(loaded.state)).migratedFrom, undefined);
+});
+
+// v0.72.0 „Der neue Anfang“ (Tobias, Chat 42)
+test('Gespräche zu Aufträgen in Level 1: Jakob zeigt die Stäbe, Hilde fragt „Du bleibst doch?“ vor ihrem Zaun', () => {
+  const staebe = questTalk(1, 1);
+  assert.equal(staebe.guide, 'staebe');
+  assert.ok(LEVELS[1].quests[1].items.holzstab > 0 && personOf(LEVELS[1].quests[1].from) === PEOPLE.jakob, 'der zweite Auftrag sind Jakobs Stäbe');
+  assert.ok(staebe.talk[0].text.includes('Stäbe') && staebe.talk.every((l) => l.who === 'jakob'));
+  const stay = questTalk(1, 2);
+  assert.equal(stay.guide, undefined);
+  assert.ok(stay.talk.every((l) => l.who === 'hilde'));
+  assert.ok(stay.talk[0].text.includes('neues Dach'), 'der Zaun kommt erst danach');
+  assert.ok(stay.talk[1].text.startsWith('Du bleibst doch, {name}?'));
+  assert.ok(LEVELS[1].quests[2].text.startsWith('Schön, dass du bleibst'), 'Hildes Zaun-Auftrag antwortet darauf');
+  assert.equal(questTalk(1, 0), null);
+  assert.equal(questTalk(2, 1), null);
 });

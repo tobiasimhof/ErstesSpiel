@@ -28,6 +28,8 @@ const {
   mode,
   waitForGame,
   skipTutorial,
+  finishTalk,
+  removeOldSawmill,
   readLetter,
   setDevice,
 } = require('./helpers.cjs');
@@ -90,25 +92,50 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     image: getComputedStyle(document.getElementById('loading')).backgroundImage,
   }));
   check(firstLook.shown && firstLook.title === 'Factory' && firstLook.image.includes('ladebild.jpg'), `Ladebildschirm beim Start: Titel und Bild aus der 3D-Welt (${firstLook.title})`);
-  await page.waitForSelector('#loading-name:not([hidden])', { timeout: 30000 });
-  await sleep(200);
-  const askLook = await page.evaluate(() => ({
-    title: document.querySelector('#loading-name h2').textContent,
-    value: document.getElementById('name-input').value,
-    bar: !document.getElementById('loading-progress').hidden,
-    input: document.getElementById('name-input').getBoundingClientRect().bottom,
+  // v0.72.0 „Der neue Anfang“: Der Ladebildschirm fragt nicht mehr nach dem
+  // Namen – das tut Hilde im Vorspann (Sprechblase), der Name vom Gerät steht
+  // schon im Feld.
+  await page.waitForFunction(() => document.getElementById('loading').hidden, null, { timeout: 30000 });
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 8000 });
+  await sleep(400);
+  const prologue = await page.evaluate(() => ({
+    asked: !document.getElementById('loading-name').hidden,
+    narrator: document.getElementById('talk-bubble').classList.contains('narrator'),
+    text: document.getElementById('talk-text').textContent,
+    dim: document.getElementById('talk').classList.contains('dimmed'),
+    skip: !document.getElementById('talk-skip').hidden,
   }));
   check(
-    askLook.title === '👋 Willkommen!' && askLook.value === 'Tester' && !askLook.bar && askLook.input < vp.height * 0.7,
-    `Erster Start: „Willkommen! Wie heißt du?“ oben (Feld endet bei ${Math.round(askLook.input)} von ${vp.height}), der Name vom Gerät steht schon drin (${askLook.value})`,
+    !prologue.asked && prologue.narrator && prologue.dim && prologue.skip && prologue.text.startsWith('Du träumst von einer großen Stadt am Fluss'),
+    `Erster Start: Vorspann als Erzähltext über der abgedunkelten Fläche, mit „Überspringen“ („${prologue.text.slice(0, 50)}…“)`,
+  );
+  await shot('3d-0a-vorspann');
+  await page.tap('#talk-skip');
+  await sleep(250);
+  const hilde = await page.evaluate(() => ({ who: document.getElementById('talk-name').textContent, text: document.getElementById('talk-text').textContent }));
+  check(hilde.who === 'Bürgermeisterin Hilde' && hilde.text.startsWith('Besuch! Ich bin Hilde'), `„Überspringen“ springt zu Hilde (${hilde.text})`);
+  await page.tap('#talk-next');
+  await sleep(250);
+  const askLook = await page.evaluate(() => ({
+    text: document.getElementById('talk-text').textContent,
+    value: document.getElementById('name-input').value,
+    next: !document.getElementById('talk-next').hidden,
+    input: document.getElementById('name-input').getBoundingClientRect().toJSON(),
+  }));
+  check(
+    askLook.text === 'Und wer bist du?' && askLook.value === 'Tester' && !askLook.next && askLook.input.bottom <= vp.height && askLook.input.top >= 0,
+    `Hilde fragt „Und wer bist du?“, der Name vom Gerät steht schon im Feld (${askLook.value}), ohne „Weiter ›“`,
   );
   await shot('3d-0a-name');
   await page.fill('#name-input', '   ');
-  check(await page.isDisabled('#name-ok'), 'Ohne Namen geht es nicht los (Knopf aus)');
+  check(await page.isDisabled('#name-ok'), 'Ohne Namen geht es nicht weiter (Knopf aus)');
   await page.fill('#name-input', 'Tobias');
-  check(!(await page.isDisabled('#name-ok')), 'Mit Namen ist der Knopf „▶ Los geht\'s“ an');
+  check(!(await page.isDisabled('#name-ok')), 'Mit Namen ist der Knopf „✓ Das bin ich“ an');
   await page.tap('#name-ok');
-  await page.waitForFunction(() => document.getElementById('loading').hidden, null, { timeout: 10000 });
+  await sleep(250);
+  const greet = await page.evaluate(() => document.getElementById('talk-text').textContent);
+  check(greet.startsWith('Tobias. Schön, dass du da bist.'), `Hilde spricht dich mit Namen an („${greet.slice(0, 40)}…“)`);
+  await finishTalk(page);
   // v0.52.0: Hildes Einführung prüft tests/browser/einfuehrung.cjs – hier gleich beenden
   await skipTutorial(page);
   const named = await game(page, () => ({ name: window.__game.state.playerName, stored: JSON.parse(localStorage.getItem('erstesspiel-spielstand-3d-test')).state.playerName }));
@@ -126,13 +153,15 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     fps: !document.getElementById('hud-fps').hidden,
   }));
   check(
-    start.level === 1 && start.gold === 500 && JSON.stringify(start.types) === '["holzfaeller","versandportal"]',
-    `Eigener Spielstand ab Level 1: 500 Gold, Holzfällerlager und Versandportal (${JSON.stringify(start)})`,
+    start.level === 1 && start.gold === 500 && JSON.stringify(start.types) === '["holzfaeller","saegewerk","versandportal"]',
+    `Eigener Spielstand ab Level 1: 500 Gold, Holzfällerlager, Versandportal und das alte Sägewerk (${JSON.stringify(start)})`,
   );
   // v0.37.0: 33 Modelle (die nur von der Grafik-Probe gebrauchten sind entfernt)
   // v0.40.0: keine Bäume mehr auf der Welt (sie ragten aus Häusern, Tobias, Chat 25)
   check((await game(page, () => window.__game.view3d.treesInWorld())) === 0, 'Bäume und Felsen stehen nur außerhalb der Welt');
-  check(start.models >= 30 && !start.loading && start.counts.buildings === 2, `Kenneys Modelle geladen (${start.models}), beide Gebäude in 3D`);
+  check(start.models >= 30 && !start.loading && start.counts.buildings === 3, `Kenneys Modelle geladen (${start.models}), alle drei Gebäude in 3D`);
+  // Die weiteren Prüfungen rechnen ohne das alte Sägewerk (wie vor v0.72.0)
+  await removeOldSawmill(page);
   check(start.version === `Version ${expectedVersion}` && start.turn, `Versionsnummer im Menü, Dreh-Knöpfe ⟲ ⟳ sichtbar (${start.version})`);
   // v0.53.0: Leiste oben aufgeräumt – Bilder/s nur im Testmodus, Vollbild und Version im Menü
   const top = await game(page, () => [...document.querySelectorAll('#hud > *:not(.menu)')].filter((el) => !el.hidden).map((el) => el.id || el.className));
@@ -1226,8 +1255,12 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   check(news.text.includes('Musik und Geräusche') && news.text.includes('☰ → „🔊 Audio“'), 'Neuigkeiten: Musik und Geräusche, leiser oder aus im Menü ☰ → „🔊 Audio“');
   // v0.71.0: in derselben Rolle einmal die neue Geschichte, Hildes Chronik und die Apotheke bei „Erde“
   check(
-    news.text.includes('Die Geschichte ist neu erzählt') && news.text.includes('Hildes Chronik') && news.text.includes('Die Apotheke steht jetzt im Bereich „Erde“'),
-    `Neuigkeiten: neue Geschichte, Chronik, Apotheke (${news.text.slice(0, 120)})`,
+    news.text.includes('Die Geschichte ist neu erzählt') &&
+      news.text.includes('Hildes Chronik') &&
+      news.text.includes('Die Apotheke steht jetzt im Bereich „Erde“') &&
+      news.text.includes('sprechen jetzt selbst') &&
+      news.text.includes('Ein neuer Anfang mit Vorspann'),
+    `Neuigkeiten: neue Geschichte, Chronik, Apotheke, Sprechblase, neuer Anfang (${news.text.slice(0, 120)})`,
   );
   await page3.screenshot({ path: path.join(OUT, `${device.name}-3d-15-mehr-flaeche-neuigkeiten.png`) });
   await readLetter(page3);

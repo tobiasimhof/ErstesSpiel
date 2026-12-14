@@ -541,3 +541,11 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 14.12.2026 | Spielstand-Format 23 ohne Umwandlung, nur damit alte Spielstände einmal die Neuigkeiten zur Geschichte sehen; laufende Aufträge bleiben gültig, weil Waren und Reihenfolge gleich bleiben | Claude (v0.71.0) |
 | 14.12.2026 | Die Figuren zeigen Gesichter (👵 🧔 👷‍♀️ 👨‍🏭 👩‍⚕️ 🧐 🧙), keine Werkzeug- oder Pflanzenbilder, damit sie nicht wie Gebäude aussehen | Claude (v0.71.0; 🌿 war schon die Kräuterstube) |
 | 14.12.2026 | Die Apotheke steht im Bereich „Erde“ bei Heilerin Agnes; „Werkstatt“ gehört Uhrmacher Kaspar | Tobias (Chat 42, Runde 2: Apotheke zu Agnes), umgesetzt in v0.71.0 |
+| 14.12.2026 | „Die Auftritte“ in zwei Versionen: v0.72.0 der neue Anfang, v0.73.0 die Lehrstunden, danach Level 23 | Tobias (Chat 42): „1. Ja passt“ |
+| 14.12.2026 | Sprechblase nach Entwurf A: breit unten mit großem Gesicht und Namensschild | Tobias (Chat 42): „2. Version A“ |
+| 14.12.2026 | Vorspann nur als Erzähltext über der Fläche, die Kamera gleitet zum alten Sägewerk; Hütten und Häuser kommen mit „Fläche gestalten“ | Tobias (Chat 42): „3. A“ |
+| 14.12.2026 | Beim Aufstieg schreibt nur Hilde den Brief; danach spricht der Meister selbst in der Sprechblase | Tobias (Chat 42): „4. A“ |
+| 14.12.2026 | Ablauf und Texte des Anfangs wie im Entwurf (Sägewerk nach dem Händler, Jakob beim ersten Brett, Lektion „Stäbe“ bei seinem zweiten Auftrag, „Du bleibst doch?“ vor dem Zaun) | Tobias (Chat 42): „5. Ja passt bei mir alles so … DU kannst gerne anfangen“ |
+| 14.12.2026 | Das alte Sägewerk steht nur in neuen Spielen, auf Feld (13, 11) unterhalb von Holzfällerlager und Portal; ein normales Sägewerk des Spielers | Claude (v0.72.0: verdeckt das Portal nicht, der Weg zum Portal bleibt frei) |
+| 14.12.2026 | Gespräche zu Aufträgen warten, bis kein Brief, kein großes Fenster und keine Führung offen ist, und fallen weg, wenn man inzwischen weiter ist | Claude (v0.72.0) |
+| 14.12.2026 | Spielstand-Format 24: Einführung mit Vorspann und zwei Schritten mehr, Führungen (`guide`); wer mitten in der Einführung ist, bleibt an seiner Stelle | Claude (v0.72.0) |

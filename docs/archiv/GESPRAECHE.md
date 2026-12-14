@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel, Entwurf „Die Auftritte“ (v0.70.1–v0.71.1)
+### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel, Entwurf „Die Auftritte“, der neue Anfang (v0.70.1–v0.72.0)
 
 **Tobias:** „Hey, bringe dich auf den aktuellen Stand der Dinge. Ich teste gerade level 22, weil wir das schon implementiert haben. Sag mir was die nächsten Schritte wären“
 
@@ -29,6 +29,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Ja, plane v0.72.0 und zeig mir den Entwurf“
 
 **Claude:** Entwurf als Seite „Entwurf v0.72.0 Die Auftritte“ mit nachgebauten Spielbildschirmen: Sprechblase in zwei Entwürfen (A breit unten mit großem Gesicht, empfohlen; B kleines Fenster in der Ecke), Vorspann mit zwei Erzähltafeln und Hildes Namensfrage statt Ladebildschirm-Feld und Begrüßungsbrief, das alte Sägewerk als neuer Schritt 7 nach dem Händler, Jakobs Rückkehr beim ersten Brett, Stäbe-Lektion bei seinem zweiten Auftrag, Hildes „Du bleibst doch?“ vor dem Zaun, beim Aufstieg erst Hildes Brief und dann der Meister in der Sprechblase. Vorschlag: zwei Versionen, v0.72.0 „Der neue Anfang“ und v0.73.0 „Die Lehrstunden“, danach Level 23. 5 Fragen. Festgehalten als v0.71.1 (nur Doku).
+
+**Tobias:** „1. Ja passt 2. Version A 3. A 4. A 5. Ja passt bei mir alles so. Ich wollte mir eh das "Tutorial" nochmal anschauen. DU kannst gerne anfangen“
+
+**Claude:** v0.72.0 „Der neue Anfang“ umgesetzt: Sprechblase nach Entwurf A, Vorspann (zwei Erzähltexte, die Kamera gleitet zum alten Sägewerk) mit Hildes Namensfrage, das alte Sägewerk steht in neuen Spielen auf Feld (13, 11), Hildes neuer Schritt 8 zeigt, wie man es mit zwei Bändern anschließt, beim ersten Brett kommt Jakob zurück, zum Schluss Hildes Satz statt Brief; nach Jakobs erstem Auftrag seine Lektion „Stäbe“ (kleines Fenster mit seinem Gesicht), nach seinen Stäben Hildes „Du bleibst doch?“ (dafür „ein neues Dach“ statt „ein neuer Zaun“); nach dem Aufstiegsbrief spricht der Meister in der Sprechblase. Tobias' Fabrik bleibt, wie sie ist; den neuen Anfang zeigt „🎓 Einführung ansehen“. Die Lehrstunden der anderen Meister kommen mit v0.73.0.
 
 ### 13.12.2026 – Chat 41: Entwurf Level 22 „Die Schleiferei“ mit Übersicht (v0.69.1)
 

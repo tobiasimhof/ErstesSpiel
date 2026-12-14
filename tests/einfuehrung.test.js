@@ -3,10 +3,13 @@
 // das erledigen, springt der Schritt zum nächsten Schritt, quasi als
 // interaktive Anleitung“). Hier: die Schritte als Daten, wann ein Schritt
 // erledigt ist, Überspringen, Beenden, Ansehen und das Spielstand-Format 20.
+// v0.72.0 „Der neue Anfang“: Vorspann als Gespräch, altes Sägewerk, Jakob,
+// Jakobs Lektion „Stäbe“ (Führungen) und Format 24.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TUTORIAL, TUTORIAL_FIRST_CUSTOMER_SECONDS } from '../src/core/data/tutorial.js';
+import { GUIDES, TUTORIAL, TUTORIAL_FIRST_CUSTOMER_SECONDS } from '../src/core/data/tutorial.js';
+import { PEOPLE } from '../src/core/data/story.js';
 import { BUILDINGS } from '../src/core/data/buildings.js';
 import { ITEMS } from '../src/core/data/items.js';
 import {
@@ -17,10 +20,11 @@ import {
   nextStockedCustomerIn,
   noteTutorial,
   skipTutorialStep,
+  startGuide,
   startTutorial,
   tutorialStep,
 } from '../src/core/tutorial.js';
-import { createNewGame, findBuilding } from '../src/core/state.js';
+import { OLD_SAWMILL, createNewGame, findBuilding } from '../src/core/state.js';
 import { SAVE_VERSION, deserializeGame, isValidState, serializeGame } from '../src/core/save.js';
 import { createStressFactory } from '../src/core/belastungstest.js';
 import { fillCounter, setCounterAmount, setCounterItem } from '../src/core/market.js';
@@ -28,28 +32,35 @@ import { loadInput } from '../src/core/production.js';
 import { buildBeltPath, applyBeltPath, extendTrace } from '../src/core/belts.js';
 import { moveBuilding } from '../src/core/buildings.js';
 import { simulate } from '../src/core/sim.js';
-import { tutorialWelcomeLetter, tutorialEndLetter } from '../src/ui/letters.js';
-import { setPlayerName } from '../src/core/player.js';
+import { setRecipe } from '../src/core/production.js';
 
 const ids = () => TUTORIAL.map((s) => s.id);
 
-test('Die Einführung hat die 8 besprochenen Schritte, jeder mit Ereignis und Hinweisen', () => {
-  assert.equal(TUTORIAL_STEPS, 8);
-  assert.deepEqual(ids(), ['willkommen', 'einlegen', 'verschieben', 'band', 'lager', 'theke', 'haendler', 'auftrag']);
-  assert.ok(TUTORIAL[0].letter, 'Schritt 1 ist Hildes Begrüßungsbrief');
-  const whens = /^(info:[a-z]+|place:[a-z]+|mode:[a-z]+|tool|shop(:[a-z]+)?|picker|amount|modal|stocked|belts)$/;
-  const targets = /^(building:[a-z]+|port:[a-z]+:(in|out)|#[a-z-]+|info:[a-z:]+|tool:[a-z]+|tab:[a-z]+|counter:(ware|stocked)|pick:[a-z]+|amount:ok|buy:[a-z]+)$/;
-  for (const step of TUTORIAL.slice(1)) {
-    assert.ok(typeof step.done === 'string' && step.done.length > 0, step.id);
-    assert.ok(step.hints.length > 0, step.id);
-    assert.equal(step.hints.at(-1).when, undefined, `${step.id}: die letzte Zeile gilt immer`);
-    for (const hint of step.hints) {
-      assert.ok(hint.text.length > 10 && hint.text.length < 200, `${step.id}: kurzer Text (${hint.text})`);
-      if (hint.when) assert.match(hint.when, whens, step.id);
-      if (hint.target) assert.match(hint.target, targets, step.id);
-      const [kind, type] = (hint.target ?? '').split(':');
-      if (kind === 'building' || kind === 'port') assert.ok(BUILDINGS[type], `${step.id}: Gebäude ${type}`);
-      if (kind === 'pick' || kind === 'buy') assert.ok(ITEMS[type], `${step.id}: Ware ${type}`);
+test('Die Einführung hat die 10 besprochenen Schritte, jeder mit Ereignis und Hinweisen oder Gespräch', () => {
+  assert.equal(TUTORIAL_STEPS, 10);
+  assert.deepEqual(ids(), ['vorspann', 'einlegen', 'verschieben', 'band', 'lager', 'theke', 'haendler', 'saegewerk', 'jakob', 'auftrag']);
+  assert.equal(GUIDES.einfuehrung.steps, TUTORIAL);
+  const when = /^!?(info:[a-z]+|place:[a-z]+|mode:[a-z]+|tool|shop(:[a-z]+)?|picker|amount|modal|stocked|belts|nosaw|sawin|sawout)$/;
+  const targets = /^(building:[a-z]+|port:[a-z]+:(in|out)|#[a-z-]+|info:[a-z:]+|recipe:[a-z]+|tool:[a-z]+|tab:[a-z]+|counter:(ware|stocked)|pick:[a-z]+|amount:ok|buy:[a-z]+)$/;
+  for (const [name, guide] of Object.entries(GUIDES)) {
+    assert.ok(PEOPLE[guide.who], `${name}: führt eine Person aus story.js`);
+    assert.ok(guide.end.length > 0 && guide.end.every((l) => PEOPLE[l.who]), `${name}: Schlusssatz`);
+    for (const step of guide.steps) {
+      assert.ok(typeof step.done === 'string' && step.done.length > 0, step.id);
+      if (step.talk) {
+        assert.ok(step.talk.every((l) => (l.who === null || PEOPLE[l.who]) && l.text.length > 5 && l.text.length < 200), `${step.id}: Gespräch`);
+        continue;
+      }
+      assert.ok(step.hints.length > 0, step.id);
+      assert.equal(step.hints.at(-1).when, undefined, `${step.id}: die letzte Zeile gilt immer`);
+      for (const hint of step.hints) {
+        assert.ok(hint.text.length > 10 && hint.text.length < 200, `${step.id}: kurzer Text (${hint.text})`);
+        if (hint.when) for (const part of hint.when.split('&')) assert.match(part, when, step.id);
+        if (hint.target) assert.match(hint.target, targets, step.id);
+        const [kind, type] = (hint.target ?? '').split(':');
+        if (kind === 'building' || kind === 'port') assert.ok(BUILDINGS[type], `${step.id}: Gebäude ${type}`);
+        if (kind === 'pick' || kind === 'buy') assert.ok(ITEMS[type], `${step.id}: Ware ${type}`);
+      }
     }
   }
   // Zahlen kommen aus den Tabellen
@@ -57,11 +68,18 @@ test('Die Einführung hat die 8 besprochenen Schritte, jeder mit Ereignis und Hi
   assert.ok(einlegen.includes(String(BUILDINGS.holzfaeller.production.amount)), einlegen);
 });
 
-test('Neues Spiel: die Einführung beginnt mit dem Brief, alte Spielstände bekommen keine (Format 20)', () => {
+test('Neues Spiel: die Einführung beginnt mit dem Vorspann, alte Spielstände bekommen keine (Format 20)', () => {
   assert.ok(SAVE_VERSION >= 20); // v0.55.0: Format 21 (Feuerfach)
   const state = createNewGame(1);
   assert.deepEqual(state.tutorial, { step: 0, seen: [], review: false });
-  assert.equal(tutorialStep(state).id, 'willkommen');
+  assert.equal(tutorialStep(state).id, 'vorspann');
+  // v0.72.0: Im echten Spiel steht das alte Sägewerk schon da (die Regeltests starten ohne es)
+  assert.ok(!state.buildings.some((b) => b.type === 'saegewerk'));
+  const story = createNewGame(1, { oldSawmill: true });
+  const saw = story.buildings.find((b) => b.type === 'saegewerk');
+  assert.ok(saw && saw.x === OLD_SAWMILL.x && saw.y === OLD_SAWMILL.y && saw.rot === 0 && saw.prod.recipe === 'holzplatte', JSON.stringify(saw));
+  assert.equal(story.buildings.length, 3);
+  assert.ok(isValidState(story));
   const loaded = deserializeGame(serializeGame(state));
   assert.deepEqual(loaded.state.tutorial, state.tutorial);
   // Tobias' Fabrik (Format 19) startet sie nicht von selbst
@@ -79,11 +97,17 @@ test('Neues Spiel: die Einführung beginnt mit dem Brief, alte Spielstände beko
 
 test('Spielstand prüft die Einführung', () => {
   assert.ok(isValidTutorial(null));
-  assert.ok(isValidTutorial({ step: 3, seen: ['brief', 'kaufen:holzstamm'], review: true }));
-  assert.ok(!isValidTutorial({ step: 8, seen: [], review: false }), 'Schritt zu groß');
+  assert.ok(isValidTutorial({ step: 3, seen: ['vorspann', 'kaufen:holzstamm'], review: true }));
+  assert.ok(isValidTutorial({ step: 9, seen: [], review: false }));
+  assert.ok(!isValidTutorial({ step: 10, seen: [], review: false }), 'Schritt zu groß');
+  assert.ok(isValidTutorial({ step: 0, seen: [], review: false, guide: 'staebe' }), 'Jakobs Lektion');
+  assert.ok(!isValidTutorial({ step: 1, seen: [], review: false, guide: 'staebe' }), 'Lektion hat nur einen Schritt');
+  assert.ok(!isValidTutorial({ step: 0, seen: [], review: false, guide: 'quatsch' }), 'unbekannte Führung');
+  assert.ok(!isValidTutorial({ step: 0, seen: [], review: false, guide: 'einfuehrung' }), 'die Einführung steht ohne guide');
+  assert.ok(!isValidTutorial({ step: 1, seen: ['brief'], review: false }), 'den Brief gibt es nicht mehr');
   assert.ok(!isValidTutorial({ step: -1, seen: [], review: false }));
   assert.ok(!isValidTutorial({ step: 1, seen: ['quatsch'], review: false }), 'unbekanntes Ereignis');
-  assert.ok(!isValidTutorial({ step: 1, seen: ['brief', 'brief'], review: false }), 'doppelt');
+  assert.ok(!isValidTutorial({ step: 1, seen: ['vorspann', 'vorspann'], review: false }), 'doppelt');
   assert.ok(!isValidTutorial({ step: 1, seen: [] }), 'ohne review');
   assert.ok(!isValidTutorial(undefined));
   const state = createNewGame(1);
@@ -92,10 +116,11 @@ test('Spielstand prüft die Einführung', () => {
 });
 
 test('Schritte erledigen: durchs Tun geht es weiter, am Ende ist die Einführung fertig', () => {
-  const state = createNewGame(4);
+  const state = createNewGame(4, { oldSawmill: true });
   const wood = state.buildings.find((b) => b.type === 'holzfaeller');
   const portal = state.buildings.find((b) => b.type === 'versandportal');
-  assert.equal(noteTutorial(state, 'brief'), 'next');
+  const saw = state.buildings.find((b) => b.type === 'saegewerk');
+  assert.equal(noteTutorial(state, 'vorspann'), 'next');
   assert.equal(tutorialStep(state).id, 'einlegen');
   // falsches Gebäude zählt nicht
   assert.equal(noteTutorial(state, 'einlegen:steinbruch'), null);
@@ -125,6 +150,25 @@ test('Schritte erledigen: durchs Tun geht es weiter, am Ende ist die Einführung
   assert.equal(advanceTutorial(state), 'next');
   assert.equal(tutorialStep(state).id, 'haendler');
   assert.equal(noteTutorial(state, 'kaufen:holzstamm'), 'next');
+  // v0.72.0: das alte Sägewerk – ein Abzweig vom Band am Holzfällerlager in
+  // seinen Eingang, von seinem Ausgang zurück aufs Band vor dem Portal
+  assert.equal(tutorialStep(state).id, 'saegewerk');
+  assert.equal(advanceTutorial(state), null, 'noch kein Brett');
+  const lay = (points) => {
+    let t = [];
+    for (const [x, y] of points) t = extendTrace(t, { x, y });
+    applyBeltPath(state, buildBeltPath(state, t));
+  };
+  lay([[12, 6], [12, 7], [12, 8], [12, 9], [12, 10], [12, 11], [13, 11]]);
+  lay([[15, 11], [15, 10], [15, 9], [15, 8], [15, 7], [14, 7], [13, 7], [13, 6]]);
+  assert.deepEqual(state.belts['12,6'].outs.sort(), ['E', 'S'], 'das Band teilt sich');
+  assert.deepEqual(state.belts['12,11'].outs, ['E'], 'in den Eingang des Sägewerks');
+  wood.prod.loaded = true; // Nachschub, falls der Holzstamm aufgebraucht ist
+  simulate(state, 90);
+  assert.ok((state.produced.holzplatte ?? 0) > 0, `das alte Sägewerk hat Bretter gemacht (${JSON.stringify(saw.prod)})`);
+  assert.equal(advanceTutorial(state), 'next');
+  assert.equal(tutorialStep(state).id, 'jakob');
+  assert.equal(noteTutorial(state, 'jakob'), 'next', 'Jakobs Gespräch ist zu Ende');
   assert.equal(tutorialStep(state).id, 'auftrag');
   assert.equal(noteTutorial(state, 'level'), 'finished');
   assert.equal(state.tutorial, null);
@@ -133,7 +177,7 @@ test('Schritte erledigen: durchs Tun geht es weiter, am Ende ist die Einführung
 
 test('Wer vorauseilt, wird nicht aufgehalten: Erledigtes wird übersprungen', () => {
   const state = createNewGame(5);
-  noteTutorial(state, 'brief');
+  noteTutorial(state, 'vorspann');
   // schon beim Händler gekauft und den Laden geöffnet, bevor der Schritt dran ist
   noteTutorial(state, 'kaufen:holzstamm');
   noteTutorial(state, 'laden:lager');
@@ -176,7 +220,7 @@ test('„🎓 Einführung ansehen“: in einer laufenden Fabrik zählen Lieferun
   endTutorial(fresh);
   startTutorial(fresh);
   assert.equal(fresh.tutorial.review, false);
-  noteTutorial(state, 'brief');
+  noteTutorial(state, 'vorspann');
   noteTutorial(state, 'einlegen:holzfaeller');
   noteTutorial(state, 'verschieben:versandportal');
   assert.equal(tutorialStep(state).id, 'band');
@@ -191,19 +235,58 @@ test('„🎓 Einführung ansehen“: in einer laufenden Fabrik zählen Lieferun
   assert.equal(advanceTutorial(state), 'next');
 });
 
-test('Hildes Briefe: Begrüßung mit Namen und „▶ Los geht’s“, Abschluss mit dem ersten Auftrag und Tipp', () => {
-  const state = createNewGame(9);
-  setPlayerName(state, 'Tobias');
-  const hello = tutorialWelcomeLetter(state);
-  assert.equal(hello.from, 'Bürgermeisterin Hilde');
-  assert.ok(hello.banner.includes('Tobias'), hello.banner);
-  assert.ok(hello.okLabel.includes('Los geht'), hello.okLabel);
-  assert.ok(hello.rows.some((r) => r.text.includes('Weiter ›')), 'erklärt Überspringen');
-  const end = tutorialEndLetter(state);
-  const text = JSON.stringify(end);
-  assert.ok(text.includes('Zimmermann Jakob') && text.includes('5 Holzplatten'), text);
-  assert.ok(text.includes('Sägewerk') && text.includes(`${BUILDINGS.saegewerk.cost.holzblock} Holzblöcke`), text);
-  assert.ok(text.includes('Ort & Level'), 'wo man sie wieder ansieht');
+test('Vorspann, Jakob und Abschluss sind Gespräche (v0.72.0): Erzähler, Namensfrage, Kamera zum Sägewerk', () => {
+  const prologue = TUTORIAL[0].talk;
+  assert.deepEqual(
+    prologue.map((l) => l.who),
+    [null, null, 'hilde', 'hilde', 'hilde'],
+  );
+  assert.ok(prologue[0].text.startsWith('Du träumst von einer großen Stadt am Fluss'));
+  assert.equal(prologue[1].focus, 'saegewerk', 'die Kamera gleitet zum alten Sägewerk');
+  assert.equal(prologue.filter((l) => l.ask === 'name').length, 1, 'Hilde fragt einmal nach dem Namen');
+  assert.ok(prologue.at(-1).text.startsWith('{name}.'), 'danach spricht sie dich mit Namen an');
+  const jakob = TUTORIAL.find((s) => s.id === 'jakob').talk;
+  assert.ok(jakob[0].text.includes('ihr benutzt ja mein Sägewerk'));
+  assert.ok(GUIDES.einfuehrung.end[0].text.includes('Ort & Level'), 'wo man sie wieder ansieht');
+  // Hildes Hinweis zum Sägewerk zählt die Blöcke aus der Tabelle
+  assert.ok(TUTORIAL.find((s) => s.id === 'saegewerk').hints.some((h) => h.text.includes(ITEMS.holzblock.name)));
+});
+
+test('Jakobs Lektion „Stäbe“: beginnt nur ohne andere Führung, erledigt, sobald ein Sägewerk auf Stäbe steht', () => {
+  const state = createNewGame(30, { oldSawmill: true });
+  assert.equal(startGuide(state, 'staebe'), false, 'während der Einführung nicht');
+  endTutorial(state);
+  assert.equal(startGuide(state, 'quatsch'), false);
+  assert.equal(startGuide(state, 'staebe'), true);
+  assert.deepEqual(state.tutorial, { step: 0, seen: [], review: false, guide: 'staebe' });
+  assert.equal(tutorialStep(state).id, 'staebe');
+  assert.ok(isValidState(state));
+  assert.deepEqual(deserializeGame(serializeGame(state)).state.tutorial, state.tutorial);
+  assert.equal(advanceTutorial(state), null);
+  const saw = state.buildings.find((b) => b.type === 'saegewerk');
+  assert.ok(setRecipe(saw, 'holzstab'));
+  assert.equal(advanceTutorial(state), 'finished');
+  assert.equal(state.tutorial, null);
+  // steht schon eins auf Stäbe, beginnt sie gar nicht erst
+  assert.equal(startGuide(state, 'staebe'), false);
+  assert.equal(state.tutorial, null);
+});
+
+test('Spielstand-Format 24: wer mitten in der Einführung ist, bleibt an seiner Stelle', () => {
+  assert.equal(SAVE_VERSION, 24);
+  for (const [before, after] of [
+    [{ step: 7, seen: ['brief', 'einlegen:holzfaeller'], review: false }, { step: 9, seen: ['vorspann', 'einlegen:holzfaeller'], review: false }],
+    [{ step: 0, seen: [], review: false }, { step: 0, seen: [], review: false }],
+    [{ step: 4, seen: ['brief'], review: true }, { step: 4, seen: ['vorspann'], review: true }],
+  ]) {
+    const old = createNewGame(31);
+    old.tutorial = before;
+    const migrated = deserializeGame(JSON.stringify({ saveVersion: 23, savedAt: 1, state: old }));
+    assert.ok(migrated, JSON.stringify(before));
+    assert.equal(migrated.migratedFrom, 23);
+    assert.deepEqual(migrated.state.tutorial, after);
+    assert.equal(tutorialStep(migrated.state).id, TUTORIAL[after.step].id);
+  }
 });
 
 // v0.53.0 (Tobias, Chat 31: „dass man sobald man einen Block in die Theke legt,

@@ -15,6 +15,8 @@
 // Die Aufträge (data/levels.js) nennen ihre Auftraggeber mit vollem Namen
 // („Schmied Konrad“); personOf findet die Figur dazu.
 
+import { LEVELS } from './levels.js';
+
 // name, title: „Schmied Konrad“; icon: steht vor dem Namen; area: Bereich im
 // Katalog (data/buildings.js, BUILD_TABS), Hilde gehört zum ganzen Ort;
 // arrives: auf diesem Level zieht die Figur in den Ort.
@@ -84,4 +86,46 @@ export function chapterOf(level) {
 export function chapterEndedBefore(level) {
   const index = CHAPTERS.findIndex((c) => c.to === level - 1 && c.text);
   return index < 0 ? null : { ...CHAPTERS[index], number: index + 1 };
+}
+
+// v0.72.0: Schlüssel einer Person ('jakob' …) zu „Zimmermann Jakob“, oder null
+export function personKeyOf(from) {
+  return Object.keys(PEOPLE).find((key) => fullName(PEOPLE[key]) === from) ?? null;
+}
+
+// v0.72.0: Nach Hildes Aufstiegsbrief spricht der Meister des Levels selbst
+// (Tobias, Chat 42: „Brief nur von Hilde, der Meister spricht danach“) – sein
+// Satz aus levels.js (teacher). Ergebnis: Gesprächszeilen (src/ui/talk.js).
+export function teacherTalk(level) {
+  const teacher = LEVELS[level]?.teacher;
+  const who = personKeyOf(teacher?.from);
+  return who ? [{ who, text: teacher.text }] : [];
+}
+
+// v0.72.0: Gespräche, wenn ein Auftrag dran ist (Tobias, Chat 42: Jakob zeigt
+// das Umstellen auf Stäbe; Hilde fragt „Du bleibst doch?“ vor ihrem Zaun).
+// Sie kommen, sobald kein Fenster mehr offen ist, und fallen weg, wenn man
+// inzwischen weiter ist. guide: danach beginnt diese Lektion (data/tutorial.js).
+export const QUEST_TALKS = [
+  {
+    level: 1,
+    quest: 1,
+    guide: 'staebe',
+    talk: [{ who: 'jakob', text: 'Jetzt brauche ich Stäbe für das Dach. Ich zeig dir, wie man das Sägewerk umstellt.' }],
+  },
+  {
+    level: 1,
+    quest: 2,
+    talk: [
+      { who: 'hilde', text: 'Zwei neue Einwohner und ein neues Dach. So viel war hier seit Jahren nicht los.' },
+      {
+        who: 'hilde',
+        text: 'Du bleibst doch, {name}? Ich habe dir einen Platz für ein Haus aufgeschrieben. Wenn sich herumspricht, dass hier wieder gearbeitet wird, kommen bestimmt noch mehr.',
+      },
+    ],
+  },
+];
+
+export function questTalk(level, quest) {
+  return QUEST_TALKS.find((t) => t.level === level && t.quest === quest) ?? null;
 }
