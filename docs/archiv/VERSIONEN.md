@@ -4,6 +4,24 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (14.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten auf Runde 2 festhalten und die Geschichte überarbeiten: Jakob nicht aus dem Nichts, weniger Witz, alle Texte ausschreiben (Tobias, Chat 42). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie kommt Jakob, ohne dass plötzlich eine dritte Person dasteht? → Tobias' Idee: ein verlassenes Sägewerk, gratis auf der Fläche; Jakob kommt zurück, sobald es läuft („He, ihr benutzt ja mein Sägewerk!“). Ersetzt den Schub mit 39 oder 40 Holzblöcken.
+- Warum steht das Sägewerk leer und wohnt Hilde allein? → Claudes Vorschlag: Der Ort war ein Dorf, alle sind fortgezogen, Hilde ist geblieben (Frage 1 in Runde 3).
+- Wer bringt die Geschenke bis Level 10? → Der Meister des Rohstoffs (Berta Felsbrocken, Konrad Eisenerz, Agnes Samen, Jakob Holzstamm), bei der Ankunft oder als Dank.
+- Wie viel Witz? → Eigenart bei der Ankunft, danach höchstens ein- oder zweimal; 16 von 121 Texten mit Augenzwinkern.
+
+**Gemacht:**
+- Seite „Geschichte Runde 2“ ersetzt (überarbeitete Fassung mit allen 87 Auftragstexten, Vorher-nachher der Eigenarten, Fragen Runde 3); `PLAENE.md` (Antworten wörtlich, alle Texte aus der Seite übernommen, Umsetzung, 5 Fragen); `STAND.md` (v0.70.0 fällt weg), `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`, `AUSBLICK.md`; Version 0.70.3.
+
+**Geprüft:**
+- Waren und Mengen der 87 Aufträge auf der Seite per Skript mit `levels.js` verglichen: alle gleich, Reihenfolge gleich. Seite im Browser (breit und Handy): keine Fehler, 23 Level, 87 Aufträge, kein seitliches Überlaufen.
+- `npm test`.
+
 ### v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (14.12.2026, nur Doku)
 
 **Vorgenommen:**
