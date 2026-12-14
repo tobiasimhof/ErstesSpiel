@@ -4,6 +4,34 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.72.0 – Der neue Anfang (14.12.2026)
+
+**Vorgenommen:**
+- Den Entwurf „Die Auftritte“ (v0.71.1), Teil 1, umsetzen: Sprechblase, Vorspann mit Namensfrage, altes Sägewerk mit Jakobs Rückkehr, Jakobs Lektion „Stäbe“, Hildes „Du bleibst doch?“, der Meister spricht nach dem Aufstiegsbrief (Tobias, Chat 42: „1. Ja passt 2. Version A 3. A 4. A 5. Ja passt bei mir alles so … DU kannst gerne anfangen“). Die Lehrstunden der anderen Meister folgen in v0.73.0.
+
+**Fragen, die wir uns gestellt haben:**
+- Wo steht das alte Sägewerk? → Feld (13, 11), unterhalb von Holzfällerlager und Portal: Es verdeckt das Portal nicht und lässt den Weg vom Holzfällerlager zum Portal frei, auch wenn man das Portal nicht verschiebt (eine Reihe höher stand es zuerst direkt vor dem Portal).
+- Wie kommt das Band ins Sägewerk? → Vom Band am Holzfällerlager ein Abzweig in seinen Eingang (das Band teilt sich), vom Ausgang zurück aufs Band vor dem Portal. Hilde zeigt nacheinander auf das Feld vor dem Eingang und vor dem Ausgang; erledigt beim ersten Brett (wie „angekommen“ zählt es beim Ansehen nicht von selbst).
+- Wann spricht Jakob über die Stäbe, wann Hilde „Du bleibst doch?“ → Wenn der jeweilige Auftrag dran ist und kein Brief, kein großes Fenster und keine Führung offen ist; ist man inzwischen weiter (z. B. alles im Level-Fenster abgegeben und aufgestiegen), fallen die Gespräche weg.
+- Brauchen die alten Tests das Sägewerk? → Nein: Die Regeltests starten ohne es (`createNewGame` nur mit `oldSawmill: true` im echten Spiel), die Browser-Tests nehmen es nach dem Vorspann weg (`removeOldSawmill`), nur Einführung und erster Start prüfen es.
+- Warum wartet der Browser-Test nicht mit `waitForSelector` auf die Sprechblase? → Bei laufender 3D-Grafik prüft Playwright zu selten; die Hilfen sehen selbst nach.
+
+**Gemacht:**
+- `src/ui/talk.js` (neu): Sprechblase nach Entwurf A – großes Gesicht (Zeichen auf einem Kreis in der Farbe des Bereichs, Hilde rot) mit Namensschild, 1–2 Sätze, Punkte, „Weiter ›“, Antippen geht weiter; Erzähler als Pergamentstreifen mit „Überspringen“; Namensfeld; abgedunkelter Hintergrund im Vorspann; Gespräche in einer Reihe.
+- `src/core/data/tutorial.js`: Vorspann als Gespräch statt Begrüßungsbrief, neuer Schritt „Das alte Sägewerk“ (Bedingungen `nosaw`, `sawin`, `sawout`, mehrere mit „&“, „!“), Jakob als Gespräch, Abschluss als Hildes Satz; `GUIDES` mit Jakobs Lektion „Stäbe“ (Ziel `recipe:holzstab`).
+- `src/core/tutorial.js`: Führungen (`state.tutorial.guide`, `tutorialGuide`, `startGuide`), Fabrik-Ereignisse `brett` und `staebe`.
+- `src/core/data/story.js`: `teacherTalk` (Meister nach dem Aufstieg), `QUEST_TALKS` und `questTalk` (Jakobs Stäbe, Hildes „Du bleibst doch?“ – „ein neues Dach“ statt „ein neuer Zaun“), `personKeyOf`.
+- `src/core/state.js`: `OLD_SAWMILL` (13, 11), `createNewGame(seed, { oldSawmill })`; `src/core/save.js`: Format 24 (Schritt 7 → 9, „brief“ → „vorspann“).
+- `src/ui/tutorial.js`: Gesprächsschritte, Schlusssatz statt Brief, Lektion mit Gesicht und Namen des Meisters, „Lektion beenden?“; `src/ui/letters.js`: Begrüßungs- und Abschlussbrief entfernt, kein Meister-Satz mehr im Aufstiegsbrief.
+- `src/main.js`: neues Spiel mit altem Sägewerk; Ladebildschirm fragt nur alte Spielstände ohne Namen; nach dem Aufstiegsbrief der Meister in der Sprechblase; Gespräche zu Aufträgen; Kamera gleitet im Vorspann zum Sägewerk und kommt näher (höchstens Abstand 18, ohne Bewegung bei „weniger Bewegung“); zwei Neuigkeiten für Spielstände vor Format 24; `src/style.css` Sprechblase.
+- Tests: `einfuehrung.test.js` (10 Schritte, Führungen, echtes Brett aus dem alten Sägewerk in der Simulation, Lektion, Format 24), `geschichte.test.js` (Meister-Satz als Gespräch, Gespräche zu Aufträgen), `schriftrolle.test.js`; Browser: `helpers.cjs` (`passPrologue`, `finishTalk`, `removeOldSawmill`, `readLetter` hört den Meister mit), `einfuehrung.cjs` (Vorspann mit Kamera, altes Sägewerk mit zwei gezogenen Bändern, Jakob, Abschluss, Lektion, „Du bleibst doch?“), `spiel3d.cjs` (erster Start mit Hildes Namensfrage, drei Gebäude), `fabrik.cjs` (Berta nach dem Brief zu Level 2).
+- Doku: `STAND.md`, `SPIEL.md`, `BEDIENUNG.md` (Sprechblase, der Anfang), `LEVEL.md`, `AUSBLICK.md`, `TECHNIK.md`, Archiv; Version 0.72.0.
+
+**Geprüft:**
+- `npm test`: 620 von 620.
+- Eigener Durchlauf im Browser (Tablet und Handy): Vorspann, Namensfrage, Hildes Schritt, altes Sägewerk, Jakob, Abschluss, Jakobs Lektion bis zum Schlusssatz, Berta nach dem Brief – keine Fehler.
+- Browser-Test (`npm run test:browser`): erster Lauf: 3D (Tablet, Handy, je 144) und Einführung (142) bestanden, im Fabrik-Teil zwei Prüfungen, die noch Format 23 erwarteten; auf 24 gesetzt und den Fabrik-Teil wiederholt: Handy 658, Tablet 645 bestanden. Screenshots angesehen: Vorspann, Namensfrage, Hildes Schritt zum alten Sägewerk, Jakob, Lektion, Berta nach dem Brief auf Tablet und Handy in Ordnung.
+
 ### v0.71.1 – Entwurf v0.72.0 „Die Auftritte“ (14.12.2026, nur Doku)
 
 **Vorgenommen:**

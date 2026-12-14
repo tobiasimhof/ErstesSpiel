@@ -38,9 +38,9 @@ test('Aufstieg auf Level 2: Brief von Hilde mit Bauabschnitt, Neuem, Geschenk un
   assert.ok(letter.text.includes('wieder gebaut'), letter.text);
   const rows = rowText(letter);
   assert.ok(rows.includes('Neu: ') && rows.includes('Steinbruch') && rows.includes('Steinmetz'), rows);
-  // v0.71.0: Berta zeigt Steinbruch und Steinmetz und bringt den Felsbrocken mit
-  assert.ok(rows.includes('Berta: „Ich bin Berta, Steinmetzin.'), rows);
-  assert.ok(letter.rows.some((r) => r.label === 'Berta' && r.icon.emoji === '👷‍♀️'), 'Berta mit ihrem Zeichen');
+  // v0.71.0: Berta bringt den Felsbrocken mit. v0.72.0: Ihren Satz sagt sie
+  // nach „✓ Gelesen“ selbst in der Sprechblase (main.js, teacherTalk)
+  assert.ok(!rows.includes('Berta: „'), rows);
   assert.ok(rows.includes('Geschenk: 1 Felsbrocken liegt im Laden-Lager – mitgebracht von Berta'), rows);
   assert.ok(rows.includes('Erster Auftrag: Steinmetzin Berta: 10 Steinplatten'), rows);
   assert.ok(letter.rows.some((r) => r.icon.item === 'felsbrocken'), 'das Geschenk mit Warenbild');
@@ -85,7 +85,8 @@ test('Keine Erinnerungen mehr unten: „Auftrag bereit“, „Genug Erfahrung un
   for (const text of ['Auftrag bereit', 'Genug Erfahrung und Gold', 'Beet ist reif', 'Beete sind reif', 'Laden-Level ${level}! Neu']) {
     assert.ok(!main.includes(text), `main.js meldet noch „${text}“`);
   }
-  assert.ok(main.includes('letters.show(levelUpLetter('), 'der Aufstieg kommt als Schriftrolle');
+  assert.ok(main.includes('letters.show({ ...levelUpLetter('), 'der Aufstieg kommt als Schriftrolle');
+  assert.ok(main.includes('talk.show(teacherTalk(level))'), 'danach spricht der Meister (v0.72.0)');
   assert.ok(main.includes('letters.show(bailoutLetter())'), 'das Geschenk des Händlers kommt als Schriftrolle');
 });
 

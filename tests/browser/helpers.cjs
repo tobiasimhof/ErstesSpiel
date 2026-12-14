@@ -262,8 +262,67 @@ const infoFits = (page) =>
 const beltOuts = (page, x, y) => game(page, ([bx, by]) => window.__game.state.belts[`${bx},${by}`]?.outs ?? null, [x, y]);
 const mode = (page) => game(page, () => window.__game.ui.mode);
 
+// v0.72.0: Eine offene Sprechblase bis zum Ende durchtippen. Bei einer
+// Namensfrage bleibt sie stehen (der Aufrufer trägt ein). Wartet höchstens
+// timeout ms darauf, dass eine aufgeht. Ergebnis: die gelesenen Sätze.
+async function finishTalk(page, { timeout = 600 } = {}) {
+  const texts = [];
+  // selbst nachsehen: waitForSelector prüft bei laufender 3D-Grafik zu selten
+  const open = () => page.evaluate(() => !document.getElementById('talk').hidden);
+  const until = Date.now() + timeout;
+  while (!(await open())) {
+    if (Date.now() > until) return texts;
+    await sleep(50);
+  }
+  for (let i = 0; i < 12; i++) {
+    const now = await page.evaluate(() => {
+      if (document.getElementById('talk').hidden) return null;
+      return { text: document.getElementById('talk-text').textContent, ask: Boolean(document.querySelector('#talk #name-input')) };
+    });
+    if (!now) break;
+    texts.push(now.text);
+    if (now.ask) break;
+    await page.tap('#talk-next');
+    await sleep(150);
+  }
+  return texts;
+}
+
+// v0.72.0: Vorspann eines neuen Spiels – Erzähler überspringen, bei Hilde den
+// Namen eintragen und sie zu Ende hören. Danach beginnt Hildes Schritt 2.
+async function passPrologue(page, name = 'Tester') {
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 8000 });
+  if (await page.isVisible('#talk-skip')) {
+    await page.tap('#talk-skip');
+    await sleep(150);
+  }
+  await finishTalk(page);
+  await page.fill('#name-input', name);
+  await page.tap('#name-ok');
+  await sleep(150);
+  await finishTalk(page);
+}
+
+// v0.72.0: In einem neuen Spiel steht das alte Sägewerk (13, 11). Die älteren
+// Tests rechnen ohne es – sie nehmen es weg (Nummern der Gebäude wie vorher).
+async function removeOldSawmill(page) {
+  await game(page, () => {
+    const s = window.__game.state;
+    // nur in einem frischen Spiel (Holzfällerlager, Portal, altes Sägewerk)
+    if (s.buildings.length !== 3 || s.nextBuildingId !== 4) return;
+    const i = s.buildings.findIndex((b) => b.type === 'saegewerk' && b.x === 13 && b.y === 11);
+    if (i < 0) return;
+    const [saw] = s.buildings.splice(i, 1);
+    if (saw.id === s.nextBuildingId - 1) s.nextBuildingId--;
+    window.__game.simulate(0);
+    window.__game.saveNow();
+  });
+}
+
 // v0.51.0: Schriftrolle lesen (wartet, bis sie aufgerollt ist), mit „✓ Gelesen“
 // schließen und ihren Text zurückgeben. Kommt danach noch ein Brief, bleibt sie offen.
+// v0.72.0: Spricht danach jemand (der Meister nach dem Aufstieg), wird auch
+// das zu Ende getippt; seine Sätze hängen am Ergebnis.
 async function readLetter(page) {
   await page.waitForFunction(() => document.getElementById('letter')?.classList.contains('open'), null, { timeout: 5000 });
   await sleep(600); // aufrollen
@@ -278,15 +337,18 @@ async function readLetter(page) {
     n,
     { timeout: 5000 },
   );
-  return text;
+  if (!(await page.evaluate(() => document.getElementById('letter').hidden))) return text;
+  const said = await finishTalk(page, { timeout: 400 });
+  return said.length ? `${text} ${said.join(' ')}` : text;
 }
 
 // v0.52.0: Hildes Einführung (neues Spiel) gleich beenden – Begrüßungsbrief
 // „▶ Los geht’s“, dann „Beenden“ und die Rückfrage bestätigen. Ohne
 // Einführung passiert nichts.
-async function skipTutorial(page) {
+// v0.72.0: statt des Briefs der Vorspann (passPrologue)
+async function skipTutorial(page, { name = 'Tester' } = {}) {
   if (!(await game(page, () => window.__game.tutorial()))) return;
-  if ((await game(page, () => window.__game.tutorial().step)) === 0) await readLetter(page);
+  if ((await game(page, () => window.__game.tutorial().id)) === 'vorspann') await passPrologue(page, name);
   await page.waitForSelector('#hilde:not([hidden])', { timeout: 5000 });
   await page.tap('#hilde-end');
   await page.waitForSelector('#dialog:not([hidden])', { timeout: 5000 });
@@ -299,7 +361,11 @@ async function skipTutorial(page) {
 // er nach dem Namen (erster Start, neues Spiel), trägt es name ein.
 // v0.52.0: Beginnt Hildes Einführung (neues Spiel), wird sie beendet – außer
 // mit tutorial: 'keep'.
-async function waitForGame(page, { timeout = 30000, name = 'Tester', tutorial = 'end' } = {}) {
+// v0.72.0: Den Namen fragt in einem neuen Spiel Hilde im Vorspann (nur ein
+// alter Spielstand ohne Namen fragt noch auf dem Ladebildschirm). Mit
+// tutorial: 'end' wird auch das alte Sägewerk weggenommen (oldSawmill: 'keep'
+// lässt es stehen).
+async function waitForGame(page, { timeout = 30000, name = 'Tester', tutorial = 'end', oldSawmill = 'remove' } = {}) {
   await page.waitForFunction(() => window.__game && window.__game.camera.viewWidth > 0, null, { timeout });
   await page.waitForFunction(() => document.getElementById('loading').hidden || !document.getElementById('loading-name').hidden, null, { timeout });
   if (await page.isVisible('#loading-name')) {
@@ -308,7 +374,10 @@ async function waitForGame(page, { timeout = 30000, name = 'Tester', tutorial = 
   }
   await page.waitForFunction(() => document.getElementById('loading').hidden, null, { timeout });
   await sleep(150);
-  if (tutorial === 'end') await skipTutorial(page);
+  if (tutorial === 'end') {
+    await skipTutorial(page, { name });
+    if (oldSawmill !== 'keep') await removeOldSawmill(page);
+  }
 }
 
 module.exports = {
@@ -345,6 +414,9 @@ module.exports = {
   waitForGame,
   skipTutorial,
   readLetter,
+  finishTalk,
+  passPrologue,
+  removeOldSawmill,
   setDevice,
   summary,
 };

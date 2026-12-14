@@ -13,23 +13,28 @@
 // - Das Fenster steht in einer Ecke, die das Ziel nicht verdeckt.
 // - ✕ klappt es weg: Hilde wartet klein am linken Rand, der Pfeil bleibt.
 // - „Weiter ›“ überspringt den Schritt, „Beenden“ beendet die Einführung.
-// - Schritt 1 und der Abschluss sind Briefe (Schriftrolle, letters.js).
+// - v0.72.0: Schritte mit Gespräch (Vorspann, Jakob) und der Abschluss zeigt
+//   die Sprechblase (talk.js) statt einer Schriftrolle. Eine Führung kann
+//   auch eine Lektion eines Meisters sein (Jakobs „Stäbe“): dann zeigt das
+//   Fenster sein Gesicht und seinen Namen.
 
 import { BUILDINGS } from '../core/data/buildings.js';
+import { PEOPLE, fullName } from '../core/data/story.js';
 import { buildingPorts, footprintSize } from '../core/geometry.js';
 import {
-  TUTORIAL_STEPS,
   advanceTutorial,
   endTutorial,
   nextStockedCustomerIn,
   noteTutorial,
   skipTutorialStep,
+  startGuide,
   startTutorial,
+  tutorialGuide,
   tutorialStep,
 } from '../core/tutorial.js';
 import { fillName } from './format.js';
-import { tutorialEndLetter, tutorialWelcomeLetter } from './letters.js';
 import { onPress } from './press.js';
+import { personColor } from './talk.js';
 
 const TOOL_MODES = ['place', 'belt', 'erase', 'area', 'areaMove', 'areaCopy'];
 const MARGIN = 8;
@@ -57,7 +62,7 @@ const overlap = (a, b) =>
 const union = (a, b) => ({ left: Math.min(a.left, b.left), top: Math.min(a.top, b.top), right: Math.max(a.right, b.right), bottom: Math.max(a.bottom, b.bottom) });
 
 // buildingRect(building): Rechteck des Gebäudes auf dem Bildschirm (Seite) oder null
-export function createTutorialView({ state, ui, panels, letters, buildingRect, onChange }) {
+export function createTutorialView({ state, ui, panels, letters, talk, buildingRect, onChange }) {
   // ---------- Aufbau ----------
   const box = el('div', 'hilde');
   box.id = 'hilde';
@@ -70,7 +75,9 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
   const who = el('div', 'hilde-who');
   const stepText = el('span', 'hilde-step');
   stepText.id = 'hilde-step';
-  who.append(el('b', null, 'Bürgermeisterin Hilde'), stepText);
+  const whoName = el('b', null, 'Bürgermeisterin Hilde');
+  whoName.id = 'hilde-name';
+  who.append(whoName, stepText);
   const close = el('button', 'hilde-close', '✕');
   close.type = 'button';
   close.id = 'hilde-close';
@@ -98,7 +105,8 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
   mini.hidden = true;
   mini.title = 'Hilde: Hinweis zeigen';
   mini.setAttribute('aria-label', mini.title);
-  mini.append(el('span', 'hilde-seal', 'H'), el('span', 'hilde-mini-bubble', '💬'));
+  const miniSeal = el('span', 'hilde-seal', 'H');
+  mini.append(miniSeal, el('span', 'hilde-mini-bubble', '💬'));
 
   const ring = el('div', 'hilde-ring');
   ring.id = 'hilde-ring';
@@ -111,7 +119,7 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
   document.body.append(ring, arrow, box, mini);
 
   let collapsed = false;
-  let welcomeOpen = false; // Begrüßungsbrief liegt gerade in der Schriftrolle
+  let talkOpen = false; // das Gespräch eines Schritts läuft gerade
   let shownKey = null; // Schritt|Hinweis, der gerade im Fenster steht
   let corner = null; // Ecke des Fensters
   let lastTargetNode = null;
@@ -127,8 +135,20 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
     return document.querySelector('#modal-content .tab.active')?.dataset.tab ?? null;
   }
 
+  // v0.72.0: das (erste) Sägewerk und ob an seinem Ein- bzw. Ausgang ein Band liegt
+  function sawPort(kind) {
+    const saw = state.buildings.find((b) => b.type === 'saegewerk');
+    const port = saw ? buildingPorts(saw).find((p) => p.kind === kind) : null;
+    return Boolean(port && state.belts[`${port.outside.x},${port.outside.y}`]);
+  }
+
+  // Mehrere Bedingungen mit „&“; „!“ kehrt eine um (v0.72.0)
   function matches(when) {
     if (!when) return true;
+    return when.split('&').every((part) => (part.startsWith('!') ? !matchesOne(part.slice(1)) : matchesOne(part)));
+  }
+
+  function matchesOne(when) {
     const [kind, arg] = when.split(':');
     switch (kind) {
       case 'info': {
@@ -154,6 +174,12 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
         return state.counters.some((c) => c.count > 0);
       case 'belts':
         return Object.keys(state.belts).length > 0;
+      case 'nosaw':
+        return !state.buildings.some((b) => b.type === 'saegewerk');
+      case 'sawin':
+        return sawPort('in');
+      case 'sawout':
+        return sawPort('out');
       default:
         return false;
     }
@@ -187,6 +213,7 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
     }
     if (target.startsWith('#')) node = document.getElementById(target.slice(1));
     else if (kind === 'info') node = document.querySelector(`#info-panel [data-key="${arg}"]`);
+    else if (kind === 'recipe') node = document.querySelector(`#info-panel [data-recipe="${arg}"]`);
     else if (kind === 'tool') node = document.querySelector(`#build-bar [data-tool="${arg}"]`);
     else if (kind === 'tab') node = document.querySelector(`#modal-content .tab[data-tab="${arg}"]`);
     else if (kind === 'counter' && arg === 'ware') node = document.querySelector('#modal-content [data-counter-action="ware"]');
@@ -347,15 +374,31 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
   // Wird in jedem Bild aufgerufen: Pfeil und Ring folgen dem Ziel (die Karte
   // lässt sich verschieben), das Fenster bleibt in seiner Ecke, solange es
   // das Ziel nicht verdeckt.
+  // v0.72.0: Wer führt? Hilde mit Siegel „H“, ein Meister mit seinem Gesicht
+  function showGuide(guide) {
+    const person = PEOPLE[guide.who];
+    const hilde = guide.who === 'hilde';
+    whoName.textContent = person ? fullName(person) : '';
+    for (const sealNode of [seal, miniSeal]) {
+      sealNode.textContent = hilde ? 'H' : (person?.icon ?? '🧑');
+      sealNode.classList.toggle('face', !hilde);
+      sealNode.style.background = hilde ? '' : personColor(guide.who);
+    }
+    box.setAttribute('aria-label', hilde ? 'Einführung mit Bürgermeisterin Hilde' : `${guide.title} mit ${whoName.textContent}`);
+    box.dataset.guide = state.tutorial.guide ?? 'einfuehrung';
+  }
+
   function frame() {
     const step = tutorialStep(state);
-    if (!step || step.letter || letters.isOpen() || !document.getElementById('loading').hidden) return hideAll();
+    if (!step || step.talk || talkOpen || talk.isOpen() || letters.isOpen() || !document.getElementById('loading').hidden) return hideAll();
     const { hint, index } = currentHint(step);
-    const key = `${state.tutorial.step}|${index}`;
+    const guide = tutorialGuide(state);
+    const key = `${state.tutorial.guide ?? ''}|${state.tutorial.step}|${index}`;
     const changed = key !== shownKey;
     if (changed) {
       shownKey = key;
-      stepText.textContent = `Schritt ${state.tutorial.step + 1} von ${TUTORIAL_STEPS}`;
+      showGuide(guide);
+      stepText.textContent = guide.steps.length > 1 ? `Schritt ${state.tutorial.step + 1} von ${guide.steps.length}` : guide.title;
       box.dataset.step = step.id;
       box.dataset.target = hint.target ?? '';
       lastTargetNode = null;
@@ -373,36 +416,41 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
 
   // ---------- Ablauf ----------
 
-  function showWelcome() {
-    if (welcomeOpen) return;
-    welcomeOpen = true;
-    letters.show({
-      ...tutorialWelcomeLetter(state),
-      onRead() {
-        welcomeOpen = false;
-        note('brief');
+  // v0.72.0: Ein Schritt mit Gespräch (Vorspann, Jakob) – erledigt, wenn
+  // es zu Ende ist. Der Vorspann dunkelt den Hintergrund ab.
+  function showTalkStep() {
+    const step = tutorialStep(state);
+    if (!step?.talk || talkOpen) return;
+    talkOpen = true;
+    talk.show(step.talk, {
+      dim: step.id === 'vorspann',
+      onDone() {
+        talkOpen = false;
+        note(step.done);
       },
     });
   }
 
-  function finish() {
+  function finish(guide) {
     hideAll();
     shownKey = null;
-    letters.show(tutorialEndLetter(state));
+    if (guide?.end) talk.show(guide.end);
   }
 
-  function handle(result) {
+  // guide: die Führung, die lief (danach ist state.tutorial bei 'finished' null)
+  function handle(result, guide) {
     if (!result) return;
     onChange();
-    if (result === 'finished') return finish();
+    if (result === 'finished') return finish(guide);
     collapsed = false; // neuer Schritt: Hilde meldet sich wieder
     shownKey = null;
     corner = null;
-    if (tutorialStep(state)?.letter) showWelcome();
+    showTalkStep();
   }
 
   function note(event) {
-    handle(noteTutorial(state, event));
+    const guide = tutorialGuide(state);
+    handle(noteTutorial(state, event), guide);
   }
 
   onPress(close, () => {
@@ -414,29 +462,42 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
     corner = null;
     frame();
   });
-  onPress(next, () => handle(skipTutorialStep(state)));
+  onPress(next, () => {
+    const guide = tutorialGuide(state);
+    handle(skipTutorialStep(state), guide);
+  });
   onPress(end, async () => {
-    const ok = await panels.confirm({
-      title: 'Einführung beenden?',
-      text: 'Du kannst sie jederzeit wieder ansehen: oben „Laden-Level“ → Reiter „🏘️ Ort & Level“ → „🎓 Einführung ansehen“.',
-      okLabel: 'Beenden',
-    });
+    const lesson = Boolean(state.tutorial?.guide);
+    const ok = await panels.confirm(
+      lesson
+        ? {
+            title: 'Lektion beenden?',
+            text: 'Umstellen kannst du jederzeit im Infofenster des Gebäudes.',
+            okLabel: 'Beenden',
+          }
+        : {
+            title: 'Einführung beenden?',
+            text: 'Du kannst sie jederzeit wieder ansehen: oben „Laden-Level“ → Reiter „🏘️ Ort & Level“ → „🎓 Einführung ansehen“.',
+            okLabel: 'Beenden',
+          },
+    );
     if (!ok || !state.tutorial) return;
     endTutorial(state);
     hideAll();
     shownKey = null;
     onChange();
-    panels.toast('Einführung beendet. Viel Erfolg mit deinem Laden!', 3000);
+    panels.toast(lesson ? 'Lektion beendet.' : 'Einführung beendet. Viel Erfolg mit deinem Laden!', 3000);
   });
 
   return {
-    // Beim Start (nach dem Ladebildschirm): Begrüßungsbrief oder der Schritt, bei dem man war
+    // Beim Start (nach dem Ladebildschirm): Vorspann oder der Schritt, bei dem man war
     start() {
-      if (tutorialStep(state)?.letter) showWelcome();
+      showTalkStep();
     },
     // Regelmäßig: Ist in der Fabrik etwas angekommen, hat ein Kunde gekauft?
     check() {
-      handle(advanceTutorial(state));
+      const guide = tutorialGuide(state);
+      handle(advanceTutorial(state), guide);
     },
     note,
     frame,
@@ -448,7 +509,17 @@ export function createTutorialView({ state, ui, panels, letters, buildingRect, o
       shownKey = null;
       corner = null;
       onChange();
-      showWelcome();
+      showTalkStep();
+    },
+    // v0.72.0: eine Lektion beginnen (Jakobs „Stäbe“); läuft schon eine
+    // Führung, passiert nichts
+    startGuide(guide) {
+      if (!startGuide(state, guide)) return false;
+      collapsed = false;
+      shownKey = null;
+      corner = null;
+      onChange();
+      return true;
     },
     isActive: () => Boolean(state.tutorial),
   };

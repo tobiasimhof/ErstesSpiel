@@ -5,7 +5,7 @@ import { VERSION } from './version.js';
 import { beltAt, buildingAt, createNewGame, isOwned } from './core/state.js';
 import { placeBuilding } from './core/buildings.js';
 import { applyBeltPath, buildBeltPath, extendTrace } from './core/belts.js';
-import { buildingPorts } from './core/geometry.js';
+import { buildingPorts, footprintSize } from './core/geometry.js';
 import { createStressFactory } from './core/belastungstest.js';
 import { TICK, simulate, tick } from './core/sim.js';
 import { attachInput } from './ui/input.js';
@@ -53,6 +53,8 @@ import { bailoutLetter, brokenSaveLetter, levelUpLetter, moreLandNote, newsLette
 import { openNameWindow } from './ui/name.js';
 import { hasPlayerName, setPlayerName } from './core/player.js';
 import { createTutorialView } from './ui/tutorial.js';
+import { createTalkView } from './ui/talk.js';
+import { questTalk, teacherTalk } from './core/data/story.js';
 import { tutorialStep } from './core/tutorial.js';
 
 // v0.54.0: ein Spiel in 3D – die 2D-Welt ist weg (Tobias, Chat 31: „die 2D
@@ -69,7 +71,8 @@ const STRESS_TEST = new URLSearchParams(location.search).has('belastungstest');
 if (STRESS_TEST) useSaveSlot(STRESS_SLOT);
 
 const loaded = STRESS_TEST ? { status: 'none' } : loadGame();
-const state = STRESS_TEST ? createStressFactory() : loaded.status === 'ok' ? loaded.state : createNewGame();
+// v0.72.0: Ein neues Spiel beginnt mit dem alten Sägewerk (Story, Tobias, Chat 42)
+const state = STRESS_TEST ? createStressFactory() : loaded.status === 'ok' ? loaded.state : createNewGame(undefined, { oldSawmill: true });
 
 const canvas = document.getElementById('game');
 const ui = { mode: 'normal', selected: null, ghost: null, beltPreview: null, simAlpha: 0 };
@@ -231,13 +234,18 @@ function onLevelUp({ level, gift, moreLand }) {
   playSound('aufstieg'); // v0.66.0
   // v0.51.0: als Schriftrolle von Hilde (Bauabschnitt, Neues, Geschenk – ab
   // Level 11 keins mehr –, mehr Fläche, erster Auftrag) statt als Meldung unten
-  letters.show(levelUpLetter(state, { level, gift, moreLand }));
+  // v0.72.0: Danach spricht der Meister des Levels selbst (Tobias, Chat 42)
+  letters.show({ ...levelUpLetter(state, { level, gift, moreLand }), onRead: () => talk.show(teacherTalk(level)) });
 }
 // v0.13.0: Auftrag abgegeben
 // v0.15.0: oder mit dem Test-Knopf als erledigt gewertet (skipped)
 // v0.56.0: ohne Erfahrung (zählt nur noch im Hintergrund)
 function onQuestDone({ gold, skipped }) {
   onChange();
+  // v0.72.0: Gespräch zum nächsten Auftrag (Jakobs Stäbe, Hildes „Du bleibst
+  // doch?“) – es kommt, sobald kein Fenster mehr offen ist (showQuestTalk)
+  const next = questTalk(state.shopLevel, state.quest.index);
+  if (next) pendingQuestTalk = next;
   if (!skipped) playSound('muenzen'); // v0.66.0
   panels.toast(
     skipped
@@ -384,8 +392,56 @@ controller = createController({
 });
 buildBar.setMode('normal');
 
+// v0.72.0: Sprechblase (Vorspann, Jakob, Meister nach dem Aufstieg)
+const talk = createTalkView({ state, getInitialName: () => settings.lastName ?? '', onName: applyName, onFocus: glideToBuilding });
+
 // v0.52.0: Einführung mit Bürgermeisterin Hilde – Fenster, Pfeil und Ring
-const tutorial = createTutorialView({ state, ui, panels, letters, buildingRect, onChange });
+const tutorial = createTutorialView({ state, ui, panels, letters, talk, buildingRect, onChange });
+
+// v0.72.0: Das Gespräch zum nächsten Auftrag wartet, bis kein Brief, kein
+// Fenster und keine Führung mehr offen ist; ist man inzwischen weiter, fällt
+// es weg. Danach beginnt ggf. eine Lektion (Jakobs „Stäbe“).
+let pendingQuestTalk = null;
+function showQuestTalk() {
+  const next = pendingQuestTalk;
+  if (!next) return;
+  if (state.shopLevel !== next.level || state.quest.index !== next.quest) {
+    pendingQuestTalk = null;
+    return;
+  }
+  if (state.tutorial || talk.isOpen() || letters.isOpen() || !document.getElementById('modal').hidden) return;
+  pendingQuestTalk = null;
+  talk.show(next.talk, { onDone: () => next.guide && tutorial.startGuide(next.guide) });
+}
+
+// v0.72.0: Im Vorspann gleitet die Kamera langsam zum alten Sägewerk und
+// kommt dabei etwas näher (höchstens bis GLIDE_DISTANCE)
+const GLIDE_DISTANCE = 18;
+let glide = null;
+function glideToBuilding(type) {
+  const b = state.buildings.find((item) => item.type === type) ?? state.buildings[0];
+  if (!b) return;
+  const size = footprintSize(b.type, b.rot);
+  const to = { x: b.x + size.width / 2, z: b.y + size.height / 2 };
+  const cam = view3d.cam;
+  to.distance = Math.min(cam.distance, GLIDE_DISTANCE);
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    cam.target.set(to.x, 0, to.z);
+    cam.distance = to.distance;
+    cam.clamp();
+    return;
+  }
+  glide = { from: { x: cam.target.x, z: cam.target.z, distance: cam.distance }, to, start: performance.now(), ms: 2600 };
+}
+function glideStep(now) {
+  if (!glide) return;
+  const t = Math.min(1, Math.max(0, (now - glide.start) / glide.ms));
+  const e = t * t * (3 - 2 * t);
+  view3d.cam.target.set(glide.from.x + (glide.to.x - glide.from.x) * e, 0, glide.from.z + (glide.to.z - glide.from.z) * e);
+  view3d.cam.distance = glide.from.distance + (glide.to.distance - glide.from.distance) * e;
+  view3d.cam.clamp();
+  if (t >= 1) glide = null;
+}
 
 // Wo ein Gebäude (oder ein Feld) auf dem Bildschirm liegt (Seite) – für Hildes
 // Pfeil und Ring: die Ecken am Boden und in Haushöhe; null, wenn es nicht im
@@ -544,6 +600,11 @@ function showStartToasts() {
         : '',
       from < 23 ? 'Neu: Hildes Chronik im Level-Fenster (Reiter „📖 Chronik“) erzählt alles von Anfang an, in vier Kapiteln.' : '',
       from < 23 ? 'Neu: Die Apotheke steht jetzt im Bereich „Erde“, bei Heilerin Agnes.' : '',
+      // v0.72.0: „Der neue Anfang“ (Tobias, Chat 42)
+      from < 24 ? 'Neu: Hilde und die Meister sprechen jetzt selbst, in einer Sprechblase mit Gesicht. Nach Hildes Aufstiegsbrief stellt sich der Meister des Levels vor.' : '',
+      from < 24
+        ? 'Neu: Ein neuer Anfang mit Vorspann und dem alten Sägewerk, an dem Jakob zurückkommt. Ansehen: „Laden-Level“ → „🏘️ Ort & Level“ → „🎓 Einführung ansehen“.'
+        : '',
       ...(loaded.notes ?? []),
       loaded.worldGrew ? moreLandNote(state.shopLevel) : '',
       loaded.counterNote ?? '',
@@ -646,6 +707,7 @@ function frame(now) {
   }
   ui.simAlpha = accumulator / TICK;
 
+  glideStep(now);
   view3d.draw(state, view3d.cam, ui);
   needsDraw = false;
   tutorial.frame(); // v0.52.0: Hildes Pfeil folgt dem Ziel
@@ -664,6 +726,7 @@ function frame(now) {
     magicView.refresh();
     hud.update(state); // Gold ändert sich, wenn Kunden kaufen
     if (!catchUpJob) tutorial.check(); // v0.52.0: angekommen? verkauft?
+    showQuestTalk(); // v0.72.0
     // v0.51.0 (Tobias, Chat 29): keine Erinnerungen mehr („Auftrag bereit“,
     // „Genug Erfahrung und Gold“, „Beet reif“) – „weil man in der Regel weiß,
     // ob und wann diese Sachen fertig sind“; oben bleiben ❗ und ⬆.
@@ -699,7 +762,9 @@ startAudio({ tick: () => factorySound.tick() });
 // dann ausblenden. „Willkommen zurück“ liegt schon darunter bereit.
 async function boot() {
   if (catchUpJob) await new Promise((resolve) => (onCatchUpDone = resolve));
-  if (!STRESS_TEST && !hasPlayerName(state)) {
+  // v0.72.0: In einem neuen Spiel fragt Hilde im Vorspann nach dem Namen
+  const prologue = tutorialStep(state)?.id === 'vorspann';
+  if (!STRESS_TEST && !hasPlayerName(state) && !prologue) {
     applyName(await loading.askName({ initial: settings.lastName ?? '' }));
   }
   await loading.finish();
@@ -810,4 +875,6 @@ window.__game = {
   audioTest: (options) => ({ ...audioTest(options), factory: factorySound.heard() }),
   // v0.52.0: für den Browser-Test – wie weit die Einführung ist (null = keine)
   tutorial: () => (state.tutorial ? { ...state.tutorial, seen: [...state.tutorial.seen], id: tutorialStep(state)?.id ?? null } : null),
+  // v0.72.0: für den Browser-Test – ist eine Sprechblase offen?
+  talk: () => talk.isOpen(),
 };

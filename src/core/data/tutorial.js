@@ -5,19 +5,31 @@
 // Jeder Schritt lässt sich überspringen, die Einführung ganz beenden; wer den
 // Schritt erledigt, springt ebenfalls weiter – „quasi als interaktive Anleitung“.
 //
+// v0.72.0 „Der neue Anfang“ (Tobias, Chat 42): Statt Hildes Begrüßungsbrief
+// kommt ein Vorspann als Gespräch (Sprechblase, src/ui/talk.js) mit der
+// Namensfrage; nach dem Händler zeigt Hilde das alte Sägewerk, beim ersten
+// Brett kommt Jakob zurück; zum Schluss spricht Hilde statt eines Briefs.
+// Dazu Jakobs Lektion „Stäbe“ (GUIDES.staebe), die nach seinem ersten Auftrag
+// beginnt (src/core/data/story.js). Eine „Führung“ (guide) ist eine Reihe von
+// Schritten mit einer Person: die Einführung mit Hilde oder eine Lektion.
+//
 // Neue Schritte sind neue Zeilen. Je Schritt:
 //   id:     Name des Schritts
-//   letter: true = Hildes Begrüßungsbrief (Schriftrolle) statt des kleinen Fensters
+//   talk:   statt des kleinen Fensters ein Gespräch – Zeilen { who, text }
+//           (who: Person aus story.js, null = Erzähler; ask: 'name' = Hilde
+//           fragt nach dem Namen; focus: Gebäude, zu dem die Kamera gleitet)
 //   done:   Ereignis, das ihn erledigt (siehe src/core/tutorial.js):
-//           'brief'                Begrüßungsbrief gelesen
+//           'vorspann', 'jakob'    das Gespräch des Schritts ist zu Ende
 //           'einlegen:<Gebäude>'   Rohstoff in ein solches Gebäude gelegt
 //           'verschieben:<Gebäude>' ein solches Gebäude verschoben
 //           'laden:<Reiter>'       Laden mit diesem Reiter offen
 //           'kaufen:<Ware>'        beim Händler gekauft
 //           'level'                Level-Fenster geöffnet
-//           'angekommen', 'verkauft' (aus der Fabrik): Ware im Laden-Lager
-//           angekommen, erster Kunde hat gekauft – zählen nur bei einem neuen
-//           Spiel, nicht beim Ansehen (dort läuft die Fabrik ja schon)
+//           'angekommen', 'verkauft', 'brett', 'staebe' (aus der Fabrik):
+//           Ware im Laden-Lager angekommen, erster Kunde hat gekauft, erste
+//           Holzplatte hergestellt, ein Sägewerk steht auf „Stäbe“ – zählen
+//           nur bei einem neuen Spiel, nicht beim Ansehen (dort läuft die
+//           Fabrik ja schon)
 //   hints:  was Hilde sagt und worauf Pfeil und Ring zeigen, je nachdem, was
 //           gerade offen ist – die erste passende Zeile gilt, die letzte ohne
 //           „when“ immer. Die Oberfläche (src/ui/tutorial.js) prüft „when“:
@@ -30,8 +42,13 @@
 //             'modal'            irgendein großes Fenster offen
 //             'stocked'          auf einer Theke liegt etwas
 //             'belts'            es liegt mindestens ein Förderband
+//             'nosaw'            es steht kein Sägewerk
+//             'sawin', 'sawout'  am Eingang bzw. Ausgang des (ersten)
+//                                Sägewerks liegt ein Band
+//           Mehrere Bedingungen mit „&“, „!“ davor kehrt eine um.
 //           und findet „target“:
 //             'building:<Gebäude>' das Gebäude auf der Karte
+//             'recipe:<Rezept>'  Rezept-Knopf im Infofenster
 //             'port:<Gebäude>:<in|out>' das Feld vor seinem Ein- bzw. Ausgang
 //             '#<id>'            ein Knopf mit dieser id
 //             'info:<key>'       Knopf im Infofenster ('move', 'load:holzstamm' …)
@@ -59,8 +76,25 @@ const BELT_BLOCKS = BELT_COST.holzblock;
 // auch sieht“). Vorher kam er nach 0–15 Sekunden, bei Tobias nach 1.
 export const TUTORIAL_FIRST_CUSTOMER_SECONDS = 5;
 
+// v0.72.0: Der Vorspann (Tobias, Chat 42: Text über der Fläche, die Kamera
+// gleitet zum alten Sägewerk; Hilde fragt nach dem Namen)
+const PROLOGUE = [
+  {
+    who: null,
+    text: 'Du träumst von einer großen Stadt am Fluss, mit Türmen und einem Markt, auf dem nachts noch Laternen brennen. Bis jetzt hast du einen Karren, eine Axt und einen Holzstamm.',
+  },
+  {
+    who: null,
+    focus: 'saegewerk',
+    text: 'Am Fluss findest du einen verlassenen Ort mit ein paar leeren Hütten und einem alten Sägewerk. Nur in einem Haus brennt Licht.',
+  },
+  { who: 'hilde', text: 'Besuch! Ich bin Hilde, die Bürgermeisterin. Seit alle fortgezogen sind, bin ich auch die einzige Einwohnerin.' },
+  { who: 'hilde', ask: 'name', text: 'Und wer bist du?' },
+  { who: 'hilde', text: '{name}. Schön, dass du da bist. Eine Stadt willst du bauen? Dann fangen wir mit Holz an. Den ersten Schritt zeig ich dir.' },
+];
+
 export const TUTORIAL = [
-  { id: 'willkommen', letter: true, done: 'brief' },
+  { id: 'vorspann', talk: PROLOGUE, done: 'vorspann' },
   {
     id: 'einlegen',
     done: 'einlegen:holzfaeller',
@@ -143,16 +177,80 @@ export const TUTORIAL = [
       { target: '#btn-shop', text: 'Dein erstes Gold! Neue Rohstoffe kaufst du beim Händler im Laden. Öffne den Laden.' },
     ],
   },
+  // v0.72.0: das alte Sägewerk (steht in einem neuen Spiel schon da, state.js)
+  {
+    id: 'saegewerk',
+    done: 'brett',
+    hints: [
+      { when: 'nosaw', text: 'Hier steht kein Sägewerk. Bau dir eins: „🔨 Bauen“ → „Holz“ → Sägewerk, und verbinde es dann mit dem Holzfällerlager.' },
+      {
+        when: 'mode:belt&!sawin',
+        target: 'port:saegewerk:in',
+        text: `Zieh ein Band vom Band am Holzfällerlager bis hierher, zum blauen Pfeil des Sägewerks. Das Band teilt sich: Jeder zweite ${ITEMS.holzblock.name} geht ins Sägewerk.`,
+      },
+      { when: 'mode:belt&!sawout', target: 'port:saegewerk:out', text: 'Jetzt vom orangen Pfeil des Sägewerks ein Band zurück auf das Band vor dem Portal.' },
+      { when: 'mode:belt', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“. Gleich macht das Sägewerk sein erstes Brett.' },
+      { when: 'tool', target: '#tool-cancel', text: 'Brich das hier mit „✕ Abbrechen“ ab.' },
+      { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
+      {
+        when: 'sawin&sawout',
+        target: 'building:saegewerk',
+        text: `Gleich macht das Sägewerk sein erstes Brett. Kommt nichts an? Die ${BLOCKS} müssen am blauen Pfeil hinein, die Bretter am orangen hinaus.`,
+      },
+      {
+        target: 'tool:belt',
+        text: 'Siehst du das alte Sägewerk? Es gehört niemandem mehr. Zieh ein Band vom Holzfällerlager dorthin, dann macht es aus Blöcken Bretter: Tippe unten rechts auf ➡️ „Förderband“.',
+      },
+    ],
+  },
+  // v0.72.0: Jakob kommt zurück (Tobias, Chat 42: „Hey, ihr benutzt mein Sägewerk“)
+  {
+    id: 'jakob',
+    done: 'jakob',
+    talk: [
+      { who: 'jakob', text: 'He, ihr benutzt ja mein Sägewerk! Ich war nur ein paar Jahre weg.' },
+      { who: 'jakob', text: 'Wenn hier wieder gearbeitet wird, bleibe ich. Für den Anfang brauche ich Bretter für meine Hütte.' },
+    ],
+  },
   {
     id: 'auftrag',
     done: 'level',
     hints: [
-      { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕. Oben bei „Laden-Level“ warten die Aufträge der Bewohner.' },
+      { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕. Oben bei „Laden-Level“ warten die Aufträge von Hilde und den Meistern.' },
       { when: 'tool', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“.' },
-      { target: '#btn-level', text: 'Zum Schluss: Tippe oben auf „Laden-Level“. Dort warten die Aufträge der Bewohner.' },
+      { target: '#btn-level', text: 'Zum Schluss: Tippe oben auf „Laden-Level“. Dort warten die Aufträge von Hilde und den Meistern.' },
     ],
   },
 ];
 
+// v0.72.0: Führungen – die Einführung mit Hilde und Jakobs Lektion „Stäbe“
+// (beginnt, wenn sein zweiter Auftrag dran ist: story.js, QUEST_TALKS).
+// end: was die Person zum Schluss sagt (statt Hildes Abschlussbrief).
+export const GUIDES = {
+  einfuehrung: {
+    who: 'hilde',
+    title: 'Einführung',
+    steps: TUTORIAL,
+    end: [{ who: 'hilde', text: 'Gut gemacht, {name}! Jetzt kennst du die Grundlagen. Die Einführung findest du jederzeit wieder: „Laden-Level“ → „🏘️ Ort & Level“.' }],
+  },
+  staebe: {
+    who: 'jakob',
+    title: 'Lektion',
+    steps: [
+      {
+        id: 'staebe',
+        done: 'staebe',
+        hints: [
+          { when: 'info:saegewerk', target: 'recipe:holzstab', text: `Tippe unter „Umstellen auf“ auf „${ITEMS.holzstab.name}“. Dann macht das Sägewerk ${ITEMS.holzstab.plural} statt Bretter.` },
+          { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
+          { when: 'tool', target: '#tool-cancel', text: 'Brich das hier mit „✕ Abbrechen“ ab.' },
+          { target: 'building:saegewerk', text: 'Tippe auf das Sägewerk. Dort stellst du um, was es macht.' },
+        ],
+      },
+    ],
+    end: [{ who: 'jakob', text: 'Genau so. Brauchst du wieder Bretter, stellst du es einfach zurück.' }],
+  },
+};
+
 // Ereignisse aus der Fabrik (zählen nur bei einem neuen Spiel, siehe oben)
-export const TUTORIAL_FACTORY_EVENTS = ['angekommen', 'verkauft'];
+export const TUTORIAL_FACTORY_EVENTS = ['angekommen', 'verkauft', 'brett', 'staebe'];

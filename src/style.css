@@ -3251,3 +3251,228 @@ button.quest-skip:active {
   background: rgba(255, 212, 59, 0.25);
   font-size: 14px;
 }
+
+/* ---------- v0.72.0: Sprechblase (Tobias, Chat 42: Entwurf A – breit unten,
+   großes Gesicht). Über Fenstern und Hildes Fenster, unter der Schriftrolle. ---------- */
+.talk {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+}
+
+.talk-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 10, 4, 0.55);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.talk.dimmed .talk-dim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.talk-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 20px));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  padding: 4px 6px 4px 2px;
+  background: #fff1d2;
+  background-clip: padding-box;
+  border: 16px solid transparent;
+  border-image: url('../assets/kenney-ui/ui-pack-adventure/panel_brown_corners_a.png') 40 / 16px stretch;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: talk-in 0.25s ease-out;
+}
+
+@keyframes talk-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talk-bubble {
+    animation: none;
+  }
+}
+
+.talk-face {
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 104px;
+}
+
+.talk-disc {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 4px solid #f3e6c4;
+  box-shadow:
+    0 0 0 3px #6b4526,
+    0 3px 6px rgba(0, 0, 0, 0.35);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.talk-name {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #6b4526;
+  color: #f3e6c4;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.talk-body {
+  align-self: center;
+  min-width: 0;
+}
+
+.talk-text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.talk-slot .name-form {
+  margin: 8px 0 0;
+}
+
+.talk-slot .name-form button {
+  border: 5px solid transparent;
+  border-image: url('../assets/kenney-ui/ui-pack-adventure/button_green.png') 10 fill / 5px stretch;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.talk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.talk-dots {
+  display: flex;
+  gap: 6px;
+  margin-right: auto;
+}
+
+.talk-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c9b58e;
+}
+
+.talk-dots i.on {
+  background: #6b4526;
+}
+
+.talk-foot button {
+  min-height: 40px;
+  border: 5px solid transparent;
+  border-image: url('../assets/kenney-ui/ui-pack-adventure/button_brown.png') 10 fill / 5px stretch;
+  border-radius: 0;
+  background: none;
+  font-weight: 700;
+}
+
+.talk-foot button:active {
+  background: none;
+  filter: brightness(0.9);
+}
+
+.talk-foot .talk-next {
+  padding: 0 18px;
+  border-image-source: url('../assets/kenney-ui/ui-pack-adventure/button_green.png');
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.talk-foot .talk-skip {
+  padding: 0 12px;
+}
+
+/* Erzähler im Vorspann: Pergamentstreifen ohne Gesicht */
+.talk-bubble.narrator {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(680px, calc(100vw - 20px));
+  bottom: max(24px, 8vh);
+}
+
+.talk-bubble.narrator .talk-face {
+  display: none;
+}
+
+.talk-bubble.narrator .talk-text {
+  font-style: italic;
+  text-align: center;
+}
+
+/* Lektion eines Meisters: sein Gesicht statt Hildes Siegel „H“ */
+.hilde-seal.face {
+  font: 22px/1 system-ui, sans-serif;
+  color: inherit;
+}
+
+@media (max-height: 420px) {
+  .talk-bubble {
+    width: min(720px, calc(100vw - 16px));
+    bottom: 6px;
+    gap: 2px 10px;
+    border-width: 12px;
+  }
+
+  .talk-face {
+    width: 84px;
+  }
+
+  .talk-disc {
+    width: 56px;
+    height: 56px;
+    font-size: 32px;
+  }
+
+  .talk-name {
+    font-size: 11px;
+  }
+
+  .talk-text {
+    font-size: 16px;
+  }
+
+  .talk-foot button {
+    min-height: 36px;
+  }
+
+  .talk-slot .name-form input,
+  .talk-slot .name-form button {
+    min-height: 40px;
+  }
+}

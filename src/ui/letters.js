@@ -8,23 +8,21 @@
 
 import { BAILOUT_ITEM } from '../core/data/shop.js';
 import { LAND_MORE } from '../core/data/land.js';
-import { BUILDINGS, BUILD_TABS } from '../core/data/buildings.js';
 import { ITEMS } from '../core/data/items.js';
-import { RECIPES } from '../core/data/recipes.js';
-import { TUTORIAL_STEPS } from '../core/tutorial.js';
 import { LEVELS } from '../core/levels.js';
 import { currentQuest } from '../core/quests.js';
 import { chapterEndedBefore, chapterOf } from '../core/data/story.js';
 import { costText, fillName, itemCount, numberFormat } from './format.js';
-import { giftFromText, teacherOf, unlockText } from './levels.js';
+import { giftFromText, unlockText } from './levels.js';
 
 const HILDE = { from: 'Bürgermeisterin Hilde', seal: 'H' };
 const GAME = { from: 'Neues im Spiel', seal: '★' };
 
 // Aufstieg: Bauabschnitt mit Geschichte, was neu ist, Geschenk, Fläche, erster Auftrag.
-// v0.71.0 (Story „Bewohner je Bereich“, Tobias, Chat 42): dazu der
-// Lehrmeister mit seinem Satz, am Anfang eines Kapitels Hildes Meilenstein,
-// und wer das Geschenk bringt.
+// v0.71.0 (Story „Bewohner je Bereich“, Tobias, Chat 42): dazu am Anfang
+// eines Kapitels Hildes Meilenstein und wer das Geschenk bringt.
+// v0.72.0: Der Satz des Meisters steht nicht mehr im Brief – er spricht nach
+// „✓ Gelesen“ selbst in der Sprechblase (story.js, teacherTalk; main.js).
 export function levelUpLetter(state, { level, gift, moreLand }) {
   const def = LEVELS[level] ?? {};
   const rows = [];
@@ -34,8 +32,6 @@ export function levelUpLetter(state, { level, gift, moreLand }) {
     const begins = next ? ` Jetzt beginnt Kapitel ${next.number}: „${next.name}“.` : '';
     rows.push({ icon: { emoji: '🏁' }, label: ended.milestone, text: `„${ended.text}“${begins}` });
   }
-  const teacher = teacherOf(level, state.playerName);
-  if (teacher) rows.push({ icon: { emoji: teacher.icon }, label: teacher.name, text: `„${teacher.text}“` });
   for (const text of unlockText(level).split(' · ').filter(Boolean)) rows.push({ icon: { emoji: '🔓' }, label: 'Neu', text });
   const giftFrom = giftFromText(level);
   for (const [type, n] of Object.entries(gift ?? {})) {
@@ -107,59 +103,5 @@ export function bailoutLetter() {
     banner: 'Ein Geschenk!',
     text: `Ich sehe, dir ist alles ausgegangen. Hier, nimm einen ${name} – so kommt deine Fabrik wieder in Gang.`,
     rows: [{ icon: { item: BAILOUT_ITEM }, label: 'Geschenk', text: `${itemCount(BAILOUT_ITEM, 1)} liegt im Laden-Lager` }],
-  };
-}
-
-// ---------- Einführung mit Hilde (v0.52.0) ----------
-
-// Hildes Begrüßungsbrief – Schritt 1 der Einführung
-export function tutorialWelcomeLetter(state) {
-  return {
-    ...HILDE,
-    banner: fillName('Willkommen, {name}!', state.playerName) || 'Willkommen!',
-    // v0.71.0: Der Ort war verlassen, nur Hilde ist geblieben (Tobias, Chat 42)
-    text: 'Schön, dass du da bist! Seit alle fortgezogen sind, wohne ich allein im Ort. Mit deinem Laden kommt wieder Leben her: Aus Rohstoffen machst du Waren, verkaufst sie und baust mit dem Gold deine Fabrik aus.',
-    rows: [
-      { icon: { emoji: '🎓' }, label: 'Einführung', text: `In ${TUTORIAL_STEPS - 1} kleinen Schritten zeige ich dir, wie alles läuft. Ein gelber Pfeil zeigt dir, wo du tippst.` },
-      { icon: { emoji: '⏭️' }, label: 'Dein Tempo', text: 'Mach es selbst, oder lies mit „Weiter ›“ einfach weiter. Mit ✕ klappst du mich weg, „Beenden“ beendet die Einführung.' },
-    ],
-    okLabel: '▶ Los geht’s',
-  };
-}
-
-// Das Rezept, das eine Ware macht (oder undefined)
-const recipeFor = (type) => Object.values(RECIPES).find((r) => r.output === type);
-
-// Hildes Abschlussbrief: der Auftrag, ein Tipp für die Maschine dazu, wo man
-// die Einführung wiederfindet
-export function tutorialEndLetter(state) {
-  const rows = [];
-  const quest = currentQuest(state);
-  if (quest) {
-    rows.push({ icon: { emoji: '📜' }, label: 'Dein Auftrag', text: `${quest.from}: ${costText(quest.items)}` });
-    const item = Object.keys(quest.items)[0];
-    const recipe = recipeFor(item);
-    const maker = recipe?.building;
-    if (maker) {
-      const def = BUILDINGS[maker];
-      const has = state.buildings.some((b) => b.type === maker);
-      const tab = BUILD_TABS.find((t) => t.buildings.includes(maker));
-      const where = tab ? `🔨 Bauen → ${tab.name}` : '🔨 Bauen';
-      rows.push({
-        icon: { emoji: def.icon },
-        label: def.name,
-        text: has
-          ? `macht ${ITEMS[item].plural} (Einstellung „${recipe.label}“).`
-          : `macht ${ITEMS[item].plural} und kostet ${costText(def.cost)}. Sobald genug im Laden-Lager ist: ${where}.`,
-      });
-    }
-  }
-  rows.push({ icon: { emoji: '🎓' }, label: 'Einführung', text: 'Du findest sie jederzeit wieder im Level-Fenster unter „🏘️ Ort & Level“.' });
-  return {
-    ...HILDE,
-    banner: 'Jetzt bist du dran!',
-    text: `${fillName('Gut gemacht, {name}!', state.playerName)} Du kennst die Grundlagen: Rohstoffe einlegen, mit Förderbändern verbinden, im Laden verkaufen und beim Händler einkaufen.`,
-    rows,
-    okLabel: '✓ Danke, Hilde!',
   };
 }

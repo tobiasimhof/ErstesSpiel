@@ -61,7 +61,15 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf v0.72.0 „Die Auftritte“ (Chat 42, v0.71.1; Fragen offen)
+### v0.72.0 Der neue Anfang – umgesetzt (Chat 42)
+
+**Tobias' Antworten (Chat 42):** „1. Ja passt 2. Version A 3. A 4. A 5. Ja passt bei mir alles so. Ich wollte mir eh das "Tutorial" nochmal anschauen. DU kannst gerne anfangen“
+
+**Umgesetzt wie im Entwurf unten**, mit diesen Lesarten: Das alte Sägewerk steht auf Feld (13, 11) (eine Reihe höher verdeckte es das Portal); Hildes Schritt „Das alte Sägewerk“ zeigt erst auf ➡️, dann auf das Feld vor dem Eingang, dann vor dem Ausgang; der Satz zur Namensfrage ist in zwei Zeilen geteilt („Besuch! Ich bin Hilde …“, „Und wer bist du?“); Jakobs Lektion zeigt auf den Knopf „Holzstab“ unter „Umstellen auf“ und endet mit „Genau so. Brauchst du wieder Bretter, stellst du es einfach zurück.“; Gespräche zu Aufträgen warten, bis kein Fenster mehr offen ist, und fallen weg, wenn man weiter ist. Einzelheiten in `VERSIONEN.md`.
+
+**Als Nächstes (erst planen, dann Tobias' OK):** v0.73.0 „Die Lehrstunden“ – Berta (L2), Konrad (L3), Agnes (L7), Kaspar (L9), Ambrosius (L15) führen beim ersten Gebäude ihres Bereichs mit Pfeil durch den Bau, angeboten mit „🎓 Zeig’s mir“ / „Kann ich schon“, in der Chronik wiederholbar (Ausblick unten). Danach Level 23 „Das Badehaus“.
+
+### Entwurf v0.72.0 „Die Auftritte“ (Chat 42, v0.71.1; beantwortet, Teil 1 umgesetzt in v0.72.0, siehe oben)
 
 **Tobias (Chat 42):** „Ja, plane v0.72.0 und zeig mir den Entwurf“
 

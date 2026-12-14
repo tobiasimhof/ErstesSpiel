@@ -2,30 +2,41 @@
 // ein Schritt erledigt ist. Die Schritte stehen in data/tutorial.js; zeigen
 // tut sie src/ui/tutorial.js.
 //
-// state.tutorial (Spielstand, Format 20):
-//   null                         keine Einführung (beendet, fertig, alter Spielstand)
-//   { step, seen, review }       step = Nummer des aktuellen Schritts (ab 0),
+// state.tutorial (Spielstand, Format 20; guide seit Format 24):
+//   null                         keine Führung (beendet, fertig, alter Spielstand)
+//   { step, seen, review, guide? }
+//                                step = Nummer des aktuellen Schritts (ab 0),
 //                                seen = Ereignisse, die schon passiert sind
 //                                (wer vorauseilt, wird nicht aufgehalten),
 //                                review = „🎓 Einführung ansehen“ in einer
 //                                laufenden Fabrik: Ereignisse aus der Fabrik
-//                                zählen dann nicht (sie liefert ja schon)
+//                                zählen dann nicht (sie liefert ja schon),
+//                                guide = v0.72.0: welche Führung (fehlt bei
+//                                der Einführung mit Hilde; 'staebe' = Jakobs
+//                                Lektion, data/tutorial.js)
 
-import { TUTORIAL, TUTORIAL_FACTORY_EVENTS, TUTORIAL_FIRST_CUSTOMER_SECONDS } from './data/tutorial.js';
+import { GUIDES, TUTORIAL, TUTORIAL_FACTORY_EVENTS, TUTORIAL_FIRST_CUSTOMER_SECONDS } from './data/tutorial.js';
 import { productionOf } from './production.js';
 
 export const TUTORIAL_STEPS = TUTORIAL.length;
-const EVENTS = new Set(TUTORIAL.map((step) => step.done));
+const EVENTS = new Set(Object.values(GUIDES).flatMap((g) => g.steps.map((step) => step.done)));
 
-export function createTutorial({ review = false } = {}) {
-  return { step: 0, seen: [], review: Boolean(review) };
+export function createTutorial({ review = false, guide = 'einfuehrung' } = {}) {
+  const t = { step: 0, seen: [], review: Boolean(review) };
+  if (guide !== 'einfuehrung') t.guide = guide;
+  return t;
 }
 
 export const isTutorialActive = (state) => Boolean(state.tutorial);
 
+// v0.72.0: Die laufende Führung (aus GUIDES) oder null
+export function tutorialGuide(state) {
+  return state.tutorial ? (GUIDES[state.tutorial.guide ?? 'einfuehrung'] ?? null) : null;
+}
+
 // Der aktuelle Schritt (aus der Tabelle) oder null
 export function tutorialStep(state) {
-  return state.tutorial ? (TUTORIAL[state.tutorial.step] ?? null) : null;
+  return tutorialGuide(state)?.steps[state.tutorial.step] ?? null;
 }
 
 // Ereignisse aus der Fabrik: Ist etwas im Laden-Lager angekommen, hat ein
@@ -35,6 +46,9 @@ function factoryEvent(state, event) {
     return state.buildings.some((b) => productionOf(b.type)?.kind === 'shipping' && b.prod?.shipped > 0);
   }
   if (event === 'verkauft') return state.market.nextSaleId > 1;
+  // v0.72.0: das erste Brett aus dem (alten) Sägewerk; ein Sägewerk auf „Stäbe“
+  if (event === 'brett') return (state.produced?.holzplatte ?? 0) > 0;
+  if (event === 'staebe') return state.buildings.some((b) => b.type === 'saegewerk' && b.prod?.recipe === 'holzstab');
   return false;
 }
 
@@ -50,9 +64,10 @@ function isDone(state, step) {
 export function advanceTutorial(state) {
   const t = state.tutorial;
   if (!t) return null;
+  const steps = tutorialGuide(state).steps;
   const before = t.step;
-  while (t.step < TUTORIAL_STEPS && isDone(state, TUTORIAL[t.step])) t.step++;
-  if (t.step >= TUTORIAL_STEPS) {
+  while (t.step < steps.length && isDone(state, steps[t.step])) t.step++;
+  if (t.step >= steps.length) {
     state.tutorial = null;
     return 'finished';
   }
@@ -74,7 +89,7 @@ export function skipTutorialStep(state) {
   const t = state.tutorial;
   if (!t) return null;
   t.step++;
-  if (t.step >= TUTORIAL_STEPS) {
+  if (t.step >= tutorialGuide(state).steps.length) {
     state.tutorial = null;
     return 'finished';
   }
@@ -117,12 +132,24 @@ export function startTutorial(state) {
   state.tutorial = createTutorial({ review });
 }
 
+// v0.72.0: Eine Lektion beginnen (z. B. Jakobs „Stäbe“). Ist sie schon
+// erledigt (das Sägewerk steht schon auf „Stäbe“), bleibt alles, wie es ist.
+// Ergebnis: true, wenn sie läuft.
+export function startGuide(state, guide) {
+  if (state.tutorial || !GUIDES[guide]) return false;
+  state.tutorial = createTutorial({ guide });
+  if (advanceTutorial(state) === 'finished') return false;
+  return true;
+}
+
 // Für die Prüfung des Spielstands
 export function isValidTutorial(t) {
   if (t === null) return true;
   if (!t || typeof t !== 'object' || Array.isArray(t)) return false;
-  if (!Number.isInteger(t.step) || t.step < 0 || t.step >= TUTORIAL_STEPS) return false;
+  if ('guide' in t && (t.guide === 'einfuehrung' || !Object.hasOwn(GUIDES, t.guide))) return false;
+  const steps = GUIDES[t.guide ?? 'einfuehrung'].steps.length;
+  if (!Number.isInteger(t.step) || t.step < 0 || t.step >= steps) return false;
   if (typeof t.review !== 'boolean') return false;
   if (!Array.isArray(t.seen) || !t.seen.every((e) => EVENTS.has(e)) || new Set(t.seen).size !== t.seen.length) return false;
-  return Object.keys(t).every((key) => key === 'step' || key === 'seen' || key === 'review');
+  return Object.keys(t).every((key) => key === 'step' || key === 'seen' || key === 'review' || key === 'guide');
 }
