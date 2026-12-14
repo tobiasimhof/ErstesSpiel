@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (nur Doku) |
+| **Aktuelle Version** | v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–22 im Spiel (21 Ton, 22 Stahl, je mit mehr Fläche); als Nächstes Level 23 „Das Badehaus“ |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias beantwortet Runde 2** der Story (7 Fragen in `PLAENE.md`, Seite „Geschichte Runde 2“) und spielt Level 22 zu Ende. Danach v0.71.0 und v0.72.0 „Die neue Geschichte“, dann Level 23 „Das Badehaus“ (Chat 42). |
+| **Nächster Schritt** | **Tobias beantwortet Runde 3** der Story (5 Fragen in `PLAENE.md`, Seite „Geschichte Runde 2“, überarbeitet) und gibt das OK für v0.71.0 (die Texte), dann v0.72.0 (die Auftritte); Level 23 „Das Badehaus“, wenn Tobias so weit ist (Chat 42). |
 
 **Tobias' Fabrik (3D) – Level 21 abgeschlossen, spielt Level 22** (Chat 42: Level 21 „hat sich gut angefühlt“, Level 22 „dauert schon etwas länger durch die Aufträge, was ich gut finde“). Zuletzt mit Bild: Level 19, 60.463 Gold.
 
@@ -25,7 +25,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.2 Story.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story.
 1. **Nach Level 22** (`PLAENE.md`): Bewohner je Bereich (Chat 41, jetzt dran), Level 23 „Das Badehaus“ (Chat 38; ab 23 längere Straßen aus vorhandenen Waren, mehr in die Breite, Chat 42), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -58,17 +58,17 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.70.3 – Story „Bewohner je Bereich“, Runde 2 überarbeitet (14.12.2026, nur Doku)
+
+- **Tobias (Chat 42):** Jakob soll nicht plötzlich dastehen – ein verlassenes Sägewerk, „Hey, ihr benutzt mein Sägewerk“; Geschenke bis Level 10 bleiben, „die meister als dank“; Eigenarten zu oft, Witz „Meistens zu viel“; Level 23 später.
+- **Claude:** Seite ersetzt, alle 87 Texte schlichter (16 von 121 mit Augenzwinkern), verlassener Ort, Geschenke vom Meister. **Offen:** 5 Fragen (Runde 3), OK für v0.71.0.
+
 ### v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (14.12.2026, nur Doku)
 
 - **Tobias (Chat 42):** Traum von einer Stadt, Hilde wohnt allein dort und zeigt den ersten Schritt; Kapitel; Kaspar, Apotheke zu Agnes, sieben fallen weg; Schub fürs Sägewerk; „leicht sarkastisch“; Idee Armee.
-- **Claude:** Seite „Geschichte Runde 2“ und `PLAENE.md`: Figuren mit Eigenarten, Vorspann, 4 Kapitel, alle 87 Aufträge neu verteilt, Probetexte Level 1–6, zwei Versionen. **Offen:** 7 Fragen.
+- **Claude:** Seite „Geschichte Runde 2“ und `PLAENE.md`: Figuren mit Eigenarten, Vorspann, 4 Kapitel, alle 87 Aufträge neu verteilt, Probetexte Level 1–6, zwei Versionen. Beantwortet in v0.70.3.
 
 ### v0.70.1 – Story „Bewohner je Bereich“, Fragen Runde 1 (14.12.2026, nur Doku)
 
 - **Tobias (Chat 42):** Level 22 dauert länger, „was ich gut finde“; Story als Nächstes, mit Rückfragen „in der Rolle eines Spieleentwicklers“; ab Level 23 längere Straßen aus vorhandenen Waren; Optik später.
 - **Claude:** Hilde und 6 Meister (Ankunft, Lehrstunde, Gegenleistung, Ansiedeln), 11 Fragen. Beantwortet in v0.70.2.
-
-### v0.70.0 – Level 22 „Die Schleiferei“ (13.12.2026)
-
-- **Tobias (Chat 41):** „Schleiferei passt“; weniger Bewohner, „bestimmte Personen für bestimmte Bereiche“; „75K passen auch … bis level 25 … mit 25k+ steigen“; Zeit in neue Straßen, „der x,y faktor erstmal egal“; „kannst du gerne anfangen“.
-- **Umgesetzt:** Stahlerz, Stahlbarren, Stahldraht, Schleiferei (Klinge, Messer, Nähnadeln, Schere), Hobel; Konrad statt neuem Schleifer; 7. Streifen 75.000 (bis 78 × 70). **Offen:** Tobias spielt Level 22.
