@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.72.1 – Entwurf Level 23 „Das Badehaus“ (14.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Den Plan für Level 23 zeigen (Tobias, Chat 43: „Bringe dich auf den aktuellen Stand und zeige mir den Plan für lvl 23“). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie werden die Straßen länger, wie Tobias es sich in Chat 42 für Level 23 gewünscht hat? → Jede neue Ware verbindet zwei Waren, die es schon gibt (Ton mit Kräutern, Stahl mit Holz und Kräutern, Stahl mit Eisen und Flachs); dazu zwei Rezepte einen Schritt länger als im Ausblick aus Chat 38: Salbe aus Heilpuder (Kräutermühle) statt Ringelblüten, Nähzeug mit Zwirn (Webstube) statt Flachsfasern.
+- Wer gibt die Aufträge? → Agnes ist die Meisterin der Erde und führt das Badehaus (kein neuer Bader, eine Person je Bereich); dazu Hilde und Jakob.
+- Warum nur Zeit ×1,2? → Die neuen Waren auf Stufe 4–5 bringen viel Gold je Sekunde; mehr Zeit ginge nur über mehr Masse (100 Werkzeugkisten: ×1,3). Gebremst wird zusätzlich über Pflanzen (rund 21), die in der Maschinenzeit nicht mitzählen.
+- Erst Level 23 oder erst die Lehrstunden? → Vorschlag: Level 23 zuerst (v0.73.0), weil Tobias' Fabrik es nach Level 22 braucht; Frage an Tobias.
+
+**Gemacht:**
+- Seite „Level 23 Badehaus“ (Aufbau wie „Level 22 Schleiferei“): Kette nach Stufen, Waren, Straßen mit der Zahl der Gebäude je Schritt, Gebäude, Aufträge mit Vergleichsbalken, Chronik und Agnes' Satz, Raute, Fläche, Schwachstellen, 4 Fragen; Zahlen mit `tools/zahlen.mjs` in einer Kopie nachgerechnet. `PLAENE.md` (ganzer Inhalt), `STAND.md` (v0.71.0 fällt weg), `AUSBLICK.md` (Zeile Level 23), `GESPRAECHE.md` (Chat 43); Version 0.72.1.
+
+**Geprüft:**
+- Seite im Browser (breit und Handy): keine Fehler, kein seitliches Überlaufen. `npm test`: 620 von 620.
+
 ### v0.72.0 – Der neue Anfang (14.12.2026)
 
 **Vorgenommen:**

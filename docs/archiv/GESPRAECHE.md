@@ -4,6 +4,12 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 14.12.2026 – Chat 43: Stand, Entwurf Level 23 „Das Badehaus“ (v0.72.1)
+
+**Tobias:** „Bringe dich auf den aktuellen Stand und zeige mir den Plan für lvl 23“
+
+**Claude:** Stand v0.72.0 gelesen (Level 1–22 im Spiel, der neue Anfang live, Tobias spielt Level 22). Entwurf Level 23 „Das Badehaus“ als Übersichtsseite (Artifact „Level 23 Badehaus“) und in `PLAENE.md`: Agnes baut am Fluss ein Badehaus, neue Badestube (Bereich Erde, aus 30 Ziegeln + 4 Kacheln) mit Salbe (Tontopf + Heilpuder), Rasierzeug (Messer + Salbe), Nähzeug (Nähnadeln + Zwirn), Badertasche (Schere + Nähzeug); Zwirn neu in der Webstube, Werkzeugkiste (Hobel + Messer) in der Kunstschreinerei. Nach Tobias' Wunsch aus Chat 42 sind die Straßen länger als im Ausblick aus Chat 38 (Kräutermühle und Webstube wieder dabei); je neue Ware eine Straßenliste mit der Zahl der Gebäude (Rasierzeug 16 Gebäude aus vier Bereichen, Badertasche 25). Vier Aufträge (Agnes, Hilde, Jakob, Agnes) mit 62.170 Gold und 20 h Maschinenzeit (je ×1,2) plus rund 21 Pflanzen, Aufstieg 35.000, 8. Flächenstreifen für 100.000 (bis 86 × 78). 4 Fragen: längere oder kurze Rezepte, Mengen, Reihenfolge (Empfehlung: Level 23 vor den Lehrstunden), Belastungstest. Festgehalten als v0.72.1 (nur Doku).
+
 ### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel, Entwurf „Die Auftritte“, der neue Anfang (v0.70.1–v0.72.0)
 
 **Tobias:** „Hey, bringe dich auf den aktuellen Stand der Dinge. Ich teste gerade level 22, weil wir das schon implementiert haben. Sag mir was die nächsten Schritte wären“
