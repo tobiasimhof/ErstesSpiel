@@ -61,7 +61,53 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Nächster Entwurf: Bewohner je Bereich (Tobias, Chat 41 – Idee, Entwurf folgt)
+### Entwurf Story „Bewohner je Bereich“ – Runde 1: Grundgerüst und Fragen (Chat 42, v0.70.1; Antworten offen)
+
+**Tobias (Chat 42):** „2. Finde ich eine gute Idee, können wir gerne als nächstes machen. … Fang gerne mit der Story an, aber versetze dich in die Rolle eine Spieleentwicklers und stelle mir RÜckfragen zu Story, sodass wir diese Story in ein Mobile Game anbinden können.“ Grundlage: Chat 41 (eine Person je Bereich, „ich zeig dir wie man das macht und dafür produzierst du die Sachen die ich brauche, damit ich mich hier ansiedle“) und Chat 36 (Bewohner als Lehrmeister, „man gründet ein neues Dorf“).
+
+**Heute:** 14 Personen geben Aufträge (Agnes 14, Hilde 12, Anton 10, Ambrosius 8, Ulrich 7, Klara 7, Konrad 6, Grete 5, Marta 5, Jakob 3, Hannes 3, Kaspar 3, Berta 3, Frieda 1). Wer ein Gebäude bringt, ist oft nicht, wer bestellt (Level 4: Zimmerei, aber Müllerin Grete bestellt). Hilde erzählt jede Schriftrolle.
+
+**Was eine Geschichte in einem Mobile Game braucht (Spieleentwickler-Sicht):** wenige Figuren, die man an Gesicht und Farbe erkennt; kurze Texte (1–2 Sätze, Tippen = weiter, immer überspringbar); ein großes Ziel, das man vor Augen hat; Fortschritt, den man in der Welt sieht; Figuren, die man wiedersehen will; später Anlässe für Feste und Ereignisse.
+
+**Claudes Vorschlag (zum Reagieren) – Hilde und 6 Meister, je einer für einen Bereich des Katalogs:**
+
+| Person | Bereich | kommt auf Level | Gebäude des Bereichs |
+|---|---|---|---|
+| Bürgermeisterin Hilde | Ort | 1 | Einführung, Laden, Theken, Händler; bestellt für den Ort (Bauabschnitte, Feste) |
+| Zimmermann Jakob | Holz | 1 | Holzfällerlager, Sägewerk; Zimmerei (4), Ofen (9), Kunstschreinerei (20) |
+| Steinmetzin Berta | Stein, mit Ton | 2 | Steinbruch, Steinmetz; Kräutermühle (16), Lehmgrube und Töpferei (21) |
+| Schmied Konrad | Eisen, mit Stahl | 3 | Schmelzhütte, Schmiede; Feinschmiede (5), Schlosserei (6), Schleiferei (22) |
+| Heilerin Agnes | Erde | 7 | Beet, Erntebank, Webstube; Kräuterstube (8), Badestube (23, Entwurf) |
+| Uhrmacher Kaspar | Werkstatt | 9 | Schreibstube; Uhrmacherei (11), Apotheke (12), Instrumentenbau (19) |
+| Magier Ambrosius | Zauberei | 15 | Zauberkessel; Elixierküche und Zauberturm (20) |
+
+**Ein Level im neuen Muster – der Bogen eines Meisters:**
+1. **Ankunft** (nur beim ersten Mal, 6-mal im Spiel): „Ich bin Konrad, Schmied. Ich zeig dir, wie man aus Erz Eisen macht.“
+2. **Lehrstunde:** Er zeigt sein Gebäude (wie, ist Frage 5).
+3. **Gegenleistung:** seine Aufträge („dafür brauche ich …“); Hilde bestellt dazu für den Ort.
+4. **Ansiedeln:** Mit dem letzten Auftrag bleibt er. Später kommt er mit neuem Wissen wieder (Konrad mit dem Stahl auf Level 22).
+
+Beispiel Level 4 „Die Mühle am Fluss“: Jakob zeigt die Zimmerei, Hilde bestellt Wellen und Räderwerke für die Mühle; Grete fällt weg. Ergebnis: 7 statt 14 Personen, je Level höchstens zwei Sprecher (ein Meister und Hilde). Waren, Mengen und Gold der Aufträge bleiben gleich, es ändern sich nur Namen und Texte; Spielstände bleiben.
+
+**Fragen an Tobias (Runde 1 – Grundgerüst; Antwort z. B. „1a, 2a, …“):**
+
+1. **Wer bist du, und warum bist du hier?** (heute: „Am Fluss entsteht ein kleiner Ort“, Hilde begrüßt dich „im Ort“) – a) Du gründest den Ort: mit Karren und Holzstamm an ein leeres Ufer, Hilde kommt als Erste mit und wird Bürgermeisterin, sobald es einen Ort gibt. b) Du eröffnest deinen Laden in einem kleinen Dorf, in dem Hilde schon Bürgermeisterin ist. c) Du erbst einen verlassenen Laden am Fluss (häufiger Einstieg in Mobile Games). *Empfehlung a* (Chat 36, und „ansiedeln“ ergibt in einem neuen Ort am meisten Sinn).
+2. **Das große Ziel – wofür wächst der Ort?** a) Aus der Siedlung wird eine Stadt, in Kapiteln (z. B. Siedlung → Dorf → Marktflecken → Stadt); jedes Kapitel endet mit einem sichtbaren Meilenstein (Marktrecht, Stadtmauer, Stadtrecht). b) Kein großes Ziel, der Ort wächst einfach. c) Ein anderes Ziel (z. B. der König kommt, ein großes Fest). *Empfehlung a* (ein Ziel vor Augen hält Spieler, und v1.0 bekommt einen Abschluss).
+3. **Besetzung:** Passt die Tabelle? Dazu: (a) Werkstatt: Uhrmacher Kaspar (*Empfehlung*: Feinmechanik – Zeichengerät, Uhren, Instrumente) oder Baumeister Anton? (b) Die Apotheke lieber zu Agnes (dann Bereich „Erde“ statt „Werkstatt“)? (c) Hilde bleibt die Stimme des Ortes?
+4. **Die anderen sieben** (Grete, Marta, Ulrich, Klara, Hannes, Frieda, Anton): a) fallen ganz weg (*Empfehlung*, die einfachste Geschichte). b) bleiben im Ort ohne Aufträge (Kunden an der Theke, in Hildes Briefen).
+5. **Lehrstunde – wie zeigt ein Meister, „wie man das macht“?** a) Beim ersten Gebäude eines neuen Bereichs (6-mal) führt er mit Pfeil durch den Bau wie Hilde in der Einführung, sonst ein kurzer Auftritt (*Empfehlung*). b) Immer nur ein kurzer Auftritt. c) Bei jedem neuen Gebäude geführt.
+6. **Ansiedeln – was passiert, wenn ein Meister bleibt?** a) Jetzt nur in der Geschichte; sein Haus steht später im Ort um die Fabrik, wenn wir das Dorf bauen (*Empfehlung*). b) Gleich ein eigenes Haus am Zaun. c) Dazu ein kleiner Vorteil für seinen Bereich (z. B. Jakob: Holzfällerlager etwas schneller).
+7. **Bindung:** Jede Person bekommt eine Meisterstufe (z. B. 1–5 Sterne), die mit ihren Aufträgen wächst und später Verbesserungen freischaltet (die Erfahrung zählt schon heimlich mit, offene Frage 6). a) Als Richtung merken, später umsetzen (*Empfehlung*). b) Nein.
+8. **Wie sprechen die Figuren?** a) Kurze Sprechblase mit Bild unten (1–2 Sätze, Tippen = weiter, überspringbar), die Schriftrolle bleibt für den Aufstieg; Bilder erst als Platzhalter in der Farbe des Bereichs, echte Bildnisse mit Paket 6 (*Empfehlung*). b) Alles bleibt Schriftrolle, nur von der Person selbst geschrieben.
+9. **Ton:** a) Gemütlich mit leisem Humor, jede Figur mit einer Eigenart (z. B. Konrad brummig, aber herzlich; Ambrosius vergesslich) (*Empfehlung*). b) Eher ernst. Dazu: Gibst du Eigenarten vor, oder schlägt Claude sie in Runde 2 vor?
+10. **Dein Spielstand (Level 22):** a) Ab dem Update gelten die neuen Texte; im Level-Fenster eine „Dorfchronik“ zum Nachlesen aller Kapitel (*Empfehlung*). b) Nur die neuen Texte.
+11. **Für später merken (jetzt nichts bauen):** Der Fluss verbindet Orte – andere Spieler leben flussauf und flussab (Online, Clans, Handel); die Meister richten Feste aus (Ereignisse, Season Pass, z. B. „Ambrosius' Sternennacht“). a) Ja, als Richtung. b) Nein oder anders.
+
+**Danach:** Runde 2 – jedes Level 1–23 mit Meister, Aufträgen und Texten als übersichtliche Seite; dann umsetzen (Namen und Texte, je nach Antworten Sprechblase, Lehrstunde, Chronik), danach Level 23.
+
+**Leitlinie ab Level 23 (Tobias, Chat 42):** „Bei level 23 und den folgenden möchte ich dann, dass die Straßen länger werden von den produkten die wir bereits hergestellt haben und neu kombinieren können, damit die neuen Straßen auch wieder länger werden und man mehr in die breite produzieren muss, weil bestimmte produktionsstraßen nur mit diesem gut gehen“ – im Entwurf Level 23 jede neue Ware auf Länge der Straße und alte Zutaten prüfen (Badestube: Salbe aus Tontopf und Ringelblüten, Badertasche aus Schere und Nähzeug, Werkzeugkiste aus Hobel und Messer).
+
+### Nächster Entwurf: Bewohner je Bereich (Tobias, Chat 41 – Idee; Entwurf Runde 1 oben)
 
 **Tobias (Chat 41):** „Bei den ganzen Menschen hatte ich gedacht, dass wir die Story etwas abändern und es z.b. bestimmte Personen für bestimmte Bereiche gibt wie z.b. einen Menschen für Holz, einen Menschen für Stein und dann kommen die Menschen ins Dorf und sagen ich zeig dir wie man das macht und dafür produzierst du die Sachen die ich brauche, damit ich mich hier ansiedle. dann sind es weniger personen, die Story ist nicht so komplex.“
 

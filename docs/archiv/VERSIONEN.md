@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.70.1 – Story „Bewohner je Bereich“, Fragen Runde 1 (14.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Rückmeldung zu Level 21–22 festhalten und die Geschichte „eine Person je Bereich“ als Spieleentwickler mit Rückfragen beginnen (Tobias, Chat 42). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Gleich alle Texte umschreiben? → Nein, erst das Grundgerüst klären (wer der Spieler ist, Ziel, Besetzung, Lehrstunde, Darstellung); Level für Level erst in Runde 2.
+- Wie viele Personen? → Vorschlag Hilde und 6 Meister nach den Bereichen des Katalogs; Werkstatt (Kaspar oder Anton) und Apotheke (Werkstatt oder Erde) als Fragen.
+
+**Gemacht:**
+- `PLAENE.md` (Vorschlag, Bogen eines Meisters, 11 Fragen, Leitlinie ab Level 23), `STAND.md` (Status, Fabrik, Arbeitsschritt; v0.69.0 fällt weg), `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.70.1.
+
+**Geprüft:**
+- `npm test` (nur Doku und Versionsnummer geändert).
+
 ### v0.70.0 – Level 22 „Die Schleiferei“ (13.12.2026)
 
 **Vorgenommen:**
