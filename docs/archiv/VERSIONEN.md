@@ -30,7 +30,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 **Geprüft:**
 - `npm test`: 620 von 620.
 - Eigener Durchlauf im Browser (Tablet und Handy): Vorspann, Namensfrage, Hildes Schritt, altes Sägewerk, Jakob, Abschluss, Jakobs Lektion bis zum Schlusssatz, Berta nach dem Brief – keine Fehler.
-- Browser-Test (`npm run test:browser`): BROWSER_ERGEBNIS
+- Browser-Test (`npm run test:browser`): erster Lauf: 3D (Tablet, Handy, je 144) und Einführung (142) bestanden, im Fabrik-Teil zwei Prüfungen, die noch Format 23 erwarteten; auf 24 gesetzt und den Fabrik-Teil wiederholt: Handy 658, Tablet 645 bestanden. Screenshots angesehen: Vorspann, Namensfrage, Hildes Schritt zum alten Sägewerk, Jakob, Lektion, Berta nach dem Brief auf Tablet und Handy in Ordnung.
 
 ### v0.71.1 – Entwurf v0.72.0 „Die Auftritte“ (14.12.2026, nur Doku)
 
