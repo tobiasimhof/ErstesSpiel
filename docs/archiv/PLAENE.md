@@ -61,6 +61,23 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### v0.75.0 Die Lehrstunden – umgesetzt (Chat 44)
+
+**Tobias (Chat 44):** „5. Was beinhaltet Lehrstunden der Meister ? Ich hatte das vergessen“ – Claude hat es erklärt (siehe „Richtung und Fahrplan“ unten); „1. Ja … Du kannst gerne anfangen mit v74 und v75“.
+
+**Umgesetzt** wie in Chat 42 entschieden (5a: geführt beim ersten Gebäude eines neuen Bereichs) und im Ausblick zu v0.72.0 beschrieben:
+- **Angebot:** Nach Hildes Aufstiegsbrief und dem Satz des neuen Meisters fragt er in der Sprechblase „Soll ich dir zeigen …?“ mit zwei Knöpfen „🎓 Zeig’s mir“ / „Kann ich schon“ (`talk.js`: `choices`). „Kann ich schon“: „Falls doch: In Hildes Chronik …“. Läuft eine andere Führung, fragt niemand.
+- **Berta (L2, 4 Schritte):** Steinbruch bauen (Katalog: „🔨 Bauen“ → Bereich „Stein“ → Kachel mit Kosten → „✓ Bauen“), Felsbrocken einlegen, Band zum Portal bis 30 Steinblöcke im Laden-Lager, Steinmetz bauen und verbinden → erste Steinplatte. Schluss: „… Sag das aber nicht Jakob.“
+- **Konrad (L3, 4):** Schmelzhütte, Eisenerz, 30 Eisenbarren, Schmiede → erstes Blech oder erste Stange (die Schmiede macht erst Bleche; Konrad erinnert ans Umstellen).
+- **Agnes (L7, 5):** Beet, Leinsamen säen, Erntebank bauen, solange der Flachs wächst, ernten und in die Erntebank legen, Webstube → erster Verband.
+- **Kaspar (L9, 2):** Schreibstube, Verstärkte Holzplatten und Flachsfasern an die zwei Eingänge (Tipp: Lagerhaus von Hand füllen) → erstes Zeichenbrett.
+- **Ambrosius (L15, 3):** Zauberkessel, Holzkohle ins Feuer, Tinktur und Kamillenblüten → erster Traumtrank.
+- **Chronik:** bei Level 1 „🎓 Lektion mit Jakob“, bei 2, 3, 7, 9, 15 „🎓 Lehrstunde mit …“. Sie beginnt bei dem, was noch fehlt; hat die Fabrik die Ware schon gemacht, ist es ein Ansehen (Fabrik zählt nicht, weiter durchs Tun oder „Weiter ›“).
+
+**Lesarten:** Kein Baumaterial geschenkt (Chat 42: statt Schub das alte Sägewerk) – die Meister nennen die Kosten. Konrads Lehrstunde endet beim ersten Eisen aus der Schmiede, egal ob Blech oder Stange. Spielstand-Format bleibt 24 (neue Führungen und Ereignisse passen in das vorhandene Feld `tutorial`).
+
+**Als Nächstes:** Tobias spielt Level 23 und schaut sich eine Lehrstunde an; danach Level 24 „Die Drahtzieherei“.
+
 ### v0.74.0 Schneller zeichnen – umgesetzt (Chat 44)
 
 **Tobias' Antworten (Chat 44):** „1. Ja 2. Die Online-Version schieben wir ganz nach hinten. Das war nur mein Gedanke und wir könnten uns an diesem Faden quasi das restliche Spiel heranziehen, sodass man dann auf einem bestimmten level die clan funktion freischaltet, das "neue Dorf", etc da hab ich schon ein paar Ideen, aber so könnten wir das Spielgenre eben thematischer ausrichten. 3. Nach hinten schieben. 4. Namen lassen wir noch offen, damit wir später das komplette Spiel nach den Namen ausrichten können. Du kannst gerne anfangen mit v74 und v75“
