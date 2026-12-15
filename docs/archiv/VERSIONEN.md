@@ -24,7 +24,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 - Doku: `SPIEL.md`, `BEDIENUNG.md`, `LEVEL.md`, `AUSBLICK.md`, `TECHNIK.md`, `STAND.md` (v0.73.1 fällt weg), Archiv; Version 0.75.0.
 
 **Geprüft:**
-- `npm test`: 644 von 644. Browser-Test: siehe unten.
+- `npm test`: 644 von 644. Browser-Test parallel (29,4 min): 1.811 Prüfungen bestanden (Durchspielen Tablet 663, Handy 676 – je mit Bertas Angebot und „Kann ich schon“; 3D Tablet und Handy je 149; Einführung 174 – mit „🎓 Zeig’s mir“: Bereich „Stein“ im Katalog, Kachel mit Kosten, „✓ Bauen“, Felsbrocken einlegen, Band-Schritt, „Lehrstunde beenden?“, Chronik mit „🎓 Lektion mit Jakob“ und „🎓 Lehrstunde mit Berta“, die bei Schritt 3 weitermacht). Screenshots angesehen: Angebot mit zwei Knöpfen, Katalog mit Pfeil auf dem Steinbruch, Band-Schritt auf dem Handy, Chronik.
 
 ### v0.74.0 – Schneller zeichnen (15.12.2026)
 
