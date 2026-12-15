@@ -61,7 +61,43 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf Level 24–26: breiter, höher, ans Wasser (Chat 43, v0.73.1; offen)
+### Richtung und Fahrplan bis zum Online-Teil (Chat 44, v0.73.2; offen)
+
+**Tobias (Chat 44), Antworten zum Plan Level 24–26 und zum Belastungstest:** „Ich hab den Belastungstest gemacht, wenn ich rauszoome 40 Bilder/s, wenn ich nah reinzoome 60 Bilder/s. 1. Ja, die Kapitel passen so. Ich möchte das Game quasi so skalieren, dass man ab einem bestimmten level ( falls wir das Game publishen, man den Online-Modus bzw. Clan modus freischalten kann und dann mit seinen erzeugnissen aus dem Lager am Clan-Verhalten teilnehmen kann. Ich hatte die Idee, dass man Später, ganz am Ende quasi Militär bauen kann, ähnlich wie das Nachtdorf in dann kann man in Clankriegen ähnlich wie bei dem Spiel "Risiko" kämpfen. Nahrungsmittel können wir als neues nächstes Kapitel machen, sodass wir neben Kräuter noch weitere Felder haben wie Weizen etc, um die Nahrungsmittelschiene zu bedinen - aber das ist nur eine Idee. Ich möchte mit dir erstmal besprechen, wo wir gerade stehen und wie sich das Spiel am besten weiterentwickeln kann, aber die Grundstruktur der nächsten 3 Kapitel ist gut. 2. Ja, einverstanden. 3. Stufe 9 passt. 4. Ja, wir schauen uns erstmal an, wie groß die Produktion wird auf Level 25 und dann können wir die Flächenstreifen anpassen. 5. Was beinhaltet Lehrstunden der Meister ? Ich hatte das vergessen“
+
+**Damit gilt:** Der Plan Level 24–26 (unten) ist angenommen – Themen und Kapitel, fünf neue Gebäude mit Hanf, zwei Waren auf Stufe 9. Die Flächenstreifen für Level 24 und 25 (125.000 / 150.000) bleiben vorerst so und werden nachjustiert, wenn feststeht, wie groß die Produktion auf Level 25 wird. Frage 5 (Reihenfolge) ist noch offen, weil Tobias nachgefragt hat.
+
+**Der Belastungstest (86 × 78, 546 Gebäude):** weit 40, nah 60 Bilder/s; auf 62 × 54 waren es überall 60. Noch flüssig, aber Level 24 und 25 bringen je einen Streifen mehr (rund 840 Gebäude); von weitem würde es dann spürbar ruckeln (grob geschätzt 25–30 Bilder/s). Grund: Ganz herausgezoomt zeichnet das Tablet jedes Haus einzeln (rund 2.800 Zeichenaufrufe je Bild, `TECHNIK.md`). **Vorschlag v0.74.0 „Schneller zeichnen“:** die festen Teile aller Häuser gleicher Farbtafel zu einem Teil zusammenfügen (wie heute schon die Bänder), bewegte Teile bleiben einzeln; von weitem ohne Schatten. Im Spiel ändert sich nichts, es läuft nur flüssiger, auch auf dem Handy; Tobias wiederholt danach den Belastungstest.
+
+**Was die Lehrstunden sind (Antwort auf Frage 5):** Bisher führt nur Hilde in Level 1 Schritt für Schritt durchs Spiel, Jakob zeigt danach das Umstellen auf Stäbe; die anderen fünf Meister sagen bei ihrer Ankunft nur einen Satz in der Sprechblase. Mit den Lehrstunden bietet jeder Meister beim ersten Gebäude seines Bereichs an: „🎓 Zeig’s mir“ oder „Kann ich schon“. Wer „Zeig’s mir“ tippt, wird wie bei Hilde mit Pfeil und Ring durch den Bau geführt, bis die erste Ware fertig ist: Berta L2 (Steinbruch, Felsbrocken, Steinmetz → erste Steinplatte), Konrad L3 (Schmelzhütte, Eisenerz, Schmiede → erste Eisenstange), Agnes L7 (Beet, Leinsamen säen, nach 30 Minuten ernten, Erntebank, Webstube → erster Verband), Kaspar L9 (Schreibstube mit Verstärkten Holzplatten und Flachsfasern → erstes Zeichenbrett), Ambrosius L15 (Zauberkessel, Feuerfach mit Holzkohle füllen, Tinktur und Kamillenblüten → erster Traumtrank). In der Chronik wiederholbar. Tobias' eigene Fabrik ist schon weiter – er sieht sie nur über die Chronik oder in einem neuen Spiel; sie sind für neue Spieler, also für den Tag, an dem andere spielen.
+
+**Claudes Gedanken zur großen Richtung:**
+1. **Online ab dem Hafen:** Level 25 macht den Ort zur Stadt, mit Level 26 legt das erste Schiff an – der natürliche Moment, andere Städte (andere Spieler) kennenzulernen; Kapitel 5 heißt schon „Die Handelsstadt“.
+2. **Clan als „Städtebund“:** Im Mittelalter schlossen sich Städte zu Bünden zusammen, um gemeinsam zu handeln und sich zu schützen (die Hanse) – ein eigener Name, der zum Thema passt. Beiträge aus dem Lager passen genau, weil Waren schon heute Baumaterial und Zahlungsmittel sind (Zauberturm). Ideen: der Bund baut gemeinsam etwas Großes (Brücke, Dom), jeder liefert Waren; Bund-Aufträge je Woche; Handel über den Hafen.
+3. **Nahrung vor dem Militär:** Ein Kapitel „Nahrung“ (Weizen auf Feldern neben den Kräuterbeeten, Mühle, Mehl, Bäckerei, Brot …) hätte später einen zweiten Zweck: Truppen brauchen Proviant. Waffen kommen aus dem Stahl (Klingen gibt es seit Level 22), Proviant aus der Nahrung – so wächst das Militär aus der Fabrik.
+4. **Militär wie das Nachtdorf, Kriege wie „Risiko“:** eine zweite, eigene Fläche (z. B. „die Burg“), auf der man aus seinen Waren Truppen aufstellt; die Bünde ziehen auf einer Landkarte des Flusstals um Gebiete, Zug um Zug (etwa einmal am Tag), passend zum ruhigen Tempo. Empfehlung: Die Fabrik wird nie angegriffen, sie ist der sichere Ort; gekämpft wird nur mit der Armee.
+5. **Ehrlich zum Aufwand:** Der Online-Teil ist ein viel größerer Schritt als jedes Level: Server mit laufenden Kosten, Spielerkonten, Datenschutz und Impressum, Moderation bei einem Chat, Schutz vor Schummeln (das Spiel rechnet heute auf dem Gerät; wer schummelt, könnte sich Waren ins Lager schreiben – bei Spenden ärgerlich, bei Kriegen entscheidend). Deshalb erst, wenn das Spiel allein rund ist, dann in kleinen Schritten.
+
+**Fahrplan (Vorschlag):**
+
+| Phase | Inhalt |
+|---|---|
+| 1 · jetzt | Schneller zeichnen, Lehrstunden, Level 24–26 (Kapitel 4 endet mit dem Stadtrecht, Kapitel 5 „Die Handelsstadt“ beginnt mit dem Hafen) |
+| 2 · Inhalt | Kapitel 5 zu Ende, dann ein Kapitel „Nahrung“ |
+| 3 · v1.0 | Durchsicht von Oberfläche und Grafik, Titel, Test-Knopf raus, Freunde testen lassen, evtl. als Android-App |
+| 4 · Online | Spielerkonto, Spielstand auf dem Server |
+| 5 · Städtebund | Bund beitreten, gemeinsame Bauten aus dem Lager, Handel über den Hafen |
+| 6 · Burg und Krieg | Truppen auf eigener Fläche, Bundkriege auf der Landkarte |
+
+**Nächste Versionen (Vorschlag):** Bis Tobias mit Level 23 durch ist, vergehen noch ein paar Tage. v0.74.0 „Schneller zeichnen“ (Tobias merkt es sofort, Level 24 braucht es wegen der größeren Fläche), v0.75.0 „Die Lehrstunden“, v0.76.0 Level 24 „Die Drahtzieherei“, sobald Level 23 geschafft ist.
+
+**Fragen an Tobias:**
+1. Reihenfolge: erst „Schneller zeichnen“, dann die Lehrstunden, dann Level 24?
+2. Passt der Fahrplan? Vor allem: Soll v1.0 (rund genug für andere) schon nach Kapitel 5 kommen oder erst nach der Nahrung?
+3. Online-Teil ab dem Hafen (Level 26) – oder später?
+4. „Städtebund“ als eigener Name für Clans, und die Fabrik bleibt bei Kriegen immer sicher?
+
+### Entwurf Level 24–26: breiter, höher, ans Wasser (Chat 43, v0.73.1; angenommen in Chat 44, siehe oben)
 
 **Tobias (Chat 43):** „… erstelle schon mal einen Plan für level 24-26, der genauso aufgebaut ist wie dein letzter Plan. Die Teile müssen wieder logisch zum genre und zum Spiel passen. Versuche dabei wieder auf die längeren Straßen zu gehen, sodass man nachdem man jetzt in der mitte breiter geworden ist eventuell nochmal ein höheres "tier" erweitert. Wir können auch über neue Gebäude nachdenken, damit wir weiter in die breite gehen können, um längere Straßen zu bauen.“ Die Übersicht liegt als Seite vor (Artifact „Level 24–26 Plan“, privat bei Tobias, Aufbau wie „Level 23 Badehaus“); hier der Inhalt. Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
 

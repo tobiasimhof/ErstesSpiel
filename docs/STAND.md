@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.73.1 – Plan Level 24–26 (nur Doku) |
-| **Phase** | M2 – Produktionsketten: Level 1–23 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, je mit mehr Fläche); Plan für Level 24–26 liegt vor (v0.73.1) |
+| **Aktuelle Version** | v0.73.2 – Antworten zum Plan, Richtung bis Online (nur Doku) |
+| **Phase** | M2 – Produktionsketten: Level 1–23 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, je mit mehr Fläche); Plan für Level 24–26 angenommen (Chat 44) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias spielt Level 22 zu Ende und Level 23**, liest danach den Belastungstest auf 86 × 78 ab und beantwortet die 5 Fragen zum Plan Level 24–26 (Seite „Level 24–26 Plan“, `PLAENE.md`); vorgeschlagen: danach v0.74.0 „Die Lehrstunden“, dann Level 24. |
+| **Nächster Schritt** | **Tobias beantwortet 4 Fragen zur Richtung** (`PLAENE.md`, Chat 44): Reihenfolge, Fahrplan, Online ab Level 26, „Städtebund“. Vorgeschlagen: v0.74.0 „Schneller zeichnen“, v0.75.0 „Die Lehrstunden“, dann Level 24. |
 
 **Tobias' Fabrik (3D) – spielt Level 22** (Chat 42: „dauert schon etwas länger durch die Aufträge, was ich gut finde“; Chat 43: beim dritten oder vierten Auftrag). Der neue Anfang „sieht sehr gut aus. Viel mehr wie ein echtes Spiel.“
 
@@ -21,13 +21,13 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 | **M2** | **Produktionsketten** | **jetzt:** Werkzeuge (1–6), Kräuter (7–12) und Tränke (13–18) fertig; ab Level 19 alles mischen (19, 20); ab Level 21 Ton und Stahl für eine breitere Mitte (21, 22), ab 23 längere Straßen (23 im Spiel) |
 | M3 | Wirtschaft & Fortschritt | Nachfrage und Trends, Laden-Ausbau mit Waren, evtl. Freischaltpunkte |
 | **M4** | **Optik & Gefühl** | **wieder aufgenommen** (Chat 36): Durchsicht v0.65.3 mit 7 Paketen – Klang und Musik (fertig, v0.66.0), Welt (später, mit der Überarbeitung der Gebäude), Rückmeldung, Schrift und Symbole, Übersicht, Fenster, Titel; später Dorf, Rückseiten |
-| M5–M7 | Online, Clans & Handel, App | Spielerkonto, Schwarzmarkt, Clans, Android und iOS |
+| M5–M7 | Online, Clans & Handel, App | Spielerkonto, Schwarzmarkt, Clans, Android und iOS; Chat 44: Clan-Modus ab einem Level (Waren aus dem Lager), am Ende Militär und Clankriege wie „Risiko“ |
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Lager bis 3.000, Fläche ab Level 20, Zauberturm, Klang, Bauen und Menü); **v0.70.0 Level 22**, v0.70.1–v0.70.3 Story geplant, **v0.71.0 neue Geschichte (Texte)**, **v0.72.0 der neue Anfang**, v0.72.1 Entwurf Level 23, **v0.73.0 Level 23**, v0.73.1 Plan Level 24–26.
-1. **Nach Level 23** (`PLAENE.md`): Plan für Level 24–26 (v0.73.1: Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen mit Hanf; 5 neue Gebäude), Lehrstunden der Meister (v0.74.0), bis Level 25 je Level ein Flächenstreifen, je 25.000 teurer (Chat 41); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
-2. **3D-Grafik:** eigene Häuser für alle Gebäude und eigene 3D-Formen für die Waren (fertig, Möglichkeit B; Tobias, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Zauberturm, Klang); **v0.70.0 Level 22**, **v0.71.0 neue Geschichte**, **v0.72.0 der neue Anfang**, **v0.73.0 Level 23**, v0.73.1–v0.73.2 Plan Level 24–26.
+1. **Nach Level 23** (`PLAENE.md`): Plan Level 24–26 angenommen (Chat 44: Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen mit Hanf; 5 neue Gebäude), vorher „Schneller zeichnen“ und die Lehrstunden (Vorschlag); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+2. **3D-Grafik:** eigene Häuser und 3D-Formen für alle Gebäude und Waren (fertig, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
 
@@ -52,23 +52,23 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 13. **Techbaum:** Werkzeuge, Kräuter und Tränke wachsen parallel; höchstens 2 Eingänge und **höchstens 4 Einstellungen je Maschine** (Tobias, Chat 32: „damit wir wissen, ab wann wir neue maschinen einführen müssen“); jedes Produkt entsteht logisch aus seinen Zutaten. Ab Level 19 alles mit allem mischen: mehr neue Produkte je Level, Abwechslung vor Gold (Chat 33).
 14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klang: fertig (v0.66.0, leiser in v0.66.2; Tobias, Chat 37: „Alles hört sich sehr gut an“).
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
-16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 160) – die größte Welt (86 × 78, seit v0.73.0) passt aufs Tablet, knapp aufs Handy. **Belastungstest** (546 Gebäude): Tobias liest ihn ab, wenn Level 23 live ist (Chat 43: „Das kann ich gerne machen, nachdem lvl 23 live ist“); auf 62 × 54 hatte er 60 Bilder/s. Ruckelt es, Häuser gleicher Art zusammenfügen oder von weitem ohne Schatten zeichnen.
+16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 160) – die größte Welt (86 × 78, seit v0.73.0) passt aufs Tablet, knapp aufs Handy. **Belastungstest** (546 Gebäude, Chat 44): weit 40, nah 60 Bilder/s (auf 62 × 54 überall 60). Vorschlag v0.74.0: Häuser gleicher Art zusammenfügen, von weitem ohne Schatten.
 17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Fenster „übersichtlich“, Wirkung passt (Tobias, Chat 36); die Kosten prüft er noch. Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt.
 18. **App** (Chat 36): vorerst nichts umsetzen (Tobias wollte sich nur informieren; Ziel ist das echte „Spiel aus dem Playstore“-Gefühl, die Web-App „aktuell Quatsch“). Weg ohne Neuschreiben: Android-App (Capacitor), Stores (Google 25 $ und 12 Tester × 14 Tage; Apple 99 $ im Jahr).
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.73.2 – Antworten zum Plan, Richtung bis Online (15.12.2026, nur Doku)
+
+- **Tobias (Chat 44):** Plan 24–26 passt („Stufe 9 passt“), Fläche nach Level 25 anpassen; Belastungstest weit 40, nah 60 Bilder/s; Clan-Modus ab einem Level, Militär am Ende, Nahrung als Kapitel; „Was beinhaltet Lehrstunden der Meister?“
+- **Claude:** Lehrstunden erklärt, Fahrplan in 6 Phasen, 4 Fragen. **Offen:** Antworten.
+
 ### v0.73.1 – Plan Level 24–26 (14.12.2026, nur Doku)
 
 - **Tobias (Chat 43):** „erstelle schon mal einen Plan für level 24-26 … auf die längeren Straßen … eventuell nochmal ein höheres tier“.
-- **Claude:** Seite „Level 24–26 Plan“: 24 Drahtzieherei (Taschenuhr, Halsuhr), 25 Stadtrecht (Papier, Buch, Stadtchronik auf Stufe 9), 26 Hafen mit Hanf (Seilerei, Flusskarte); 5 Fragen. **Offen:** Antworten.
+- **Claude:** Seite „Level 24–26 Plan“: 24 Drahtzieherei (Taschenuhr, Halsuhr), 25 Stadtrecht (Papier, Buch, Stadtchronik auf Stufe 9), 26 Hafen mit Hanf (Seilerei, Flusskarte); 5 Fragen. Beantwortet in v0.73.2.
 
 ### v0.73.0 – Level 23 „Das Badehaus“ (14.12.2026)
 
 - **Tobias (Chat 43):** „1. gerne die längeren. 2. passt so 3. gerne so wie du planst“; der neue Anfang „sieht sehr gut aus“.
 - **Claude:** Badestube (Salbe, Rasierzeug, Nähzeug, Badertasche), Zwirn, Werkzeugkiste, 4 Aufträge (62.170 Gold), Aufstieg 35.000, 8. Streifen 100.000 (bis 86 × 78), Haus und Waren in 3D. **Offen:** Tobias' Eindruck, Belastungstest.
-
-### v0.72.1 – Entwurf Level 23 „Das Badehaus“ (14.12.2026, nur Doku)
-
-- **Tobias (Chat 43):** „zeige mir den Plan für lvl 23“.
-- **Claude:** Seite „Level 23 Badehaus“ mit längeren Straßen aus vorhandenen Waren, 4 Aufträgen, Aufstieg und Fläche. Beantwortet in v0.73.0.
