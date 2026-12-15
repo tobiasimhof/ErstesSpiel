@@ -555,3 +555,9 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 14.12.2026 | Belastungstest auf 86 × 78 liest Tobias ab, wenn Level 23 live ist | Tobias (Chat 43): „4. Das kann ich gerne machen, nachdem lvl 23 live ist“ |
 | 14.12.2026 | Plan für Level 24–26 wie die Level-23-Seite: längere Straßen, eventuell eine höhere Stufe, neue Gebäude für mehr Breite, alles logisch zum Genre | Tobias (Chat 43) |
 | 14.12.2026 | Badestube kostet 30 Ziegel + 4 Kacheln (452 Gold, unter 480 wie die Gebäude der Erde); Klang wie Kessel und Elixierküche; Kamera bis 160, Nebel 210–450 | Claude (v0.73.0) |
+| 15.12.2026 | Plan Level 24–26 angenommen: Drahtzieherei, Stadtrecht (Ende Kapitel 4), Hafen mit Hanf (Kapitel 5 „Die Handelsstadt“) | Tobias (Chat 44): „1. Ja, die Kapitel passen so … die Grundstruktur der nächsten 3 Kapitel ist gut“ |
+| 15.12.2026 | Fünf neue Gebäude und Hanf als 6. Pflanze | Tobias (Chat 44): „2. Ja, einverstanden“ |
+| 15.12.2026 | Zwei Waren auf Stufe 9 (Stadtchronik, Flusskarte) | Tobias (Chat 44): „3. Stufe 9 passt“ |
+| 15.12.2026 | Flächenstreifen Level 24 und 25 vorerst 125.000 / 150.000; nachjustieren, wenn die Produktion von Level 25 feststeht | Tobias (Chat 44): „4. Ja, wir schauen uns erstmal an, wie groß die Produktion wird auf Level 25“ |
+| 15.12.2026 | Belastungstest 86 × 78 (546 Gebäude): weit 40, nah 60 Bilder/s | Tobias (Chat 44) |
+| 15.12.2026 | Richtung (Idee): ab einem bestimmten Level Online- bzw. Clan-Modus mit Waren aus dem Lager; ganz am Ende Militär wie das Nachtdorf, Clankriege wie „Risiko“; Nahrung (Weizen) als späteres Kapitel | Tobias (Chat 44); Ausarbeitung offen (`PLAENE.md`) |

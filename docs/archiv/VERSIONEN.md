@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.73.2 – Antworten zum Plan, Richtung bis Online (15.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Tobias' Antworten zum Plan Level 24–26, den Belastungstest und seine Ideen zur großen Richtung festhalten (Chat 44: „Ich möchte mit dir erstmal besprechen, wo wir gerade stehen und wie sich das Spiel am besten weiterentwickeln kann“). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Reichen 40 Bilder/s von weitem? → Heute ja; mit den Streifen von Level 24 und 25 (rund 840 Gebäude) eher nicht – Vorschlag „Schneller zeichnen“ vor Level 24.
+- Wann lohnen die Lehrstunden? → Nur für neue Spieler; Tobias sieht sie in der Chronik. Vorschlag: nach „Schneller zeichnen“, während Tobias Level 23 spielt.
+- Wo passt der Online-Teil in die Geschichte? → Mit dem Hafen (Level 26, „Die Handelsstadt“); Clans als „Städtebund“; Nahrung vor dem Militär, weil Truppen Proviant brauchen.
+
+**Gemacht:**
+- `PLAENE.md` (Antworten, Lehrstunden erklärt, Gedanken zur Richtung, Fahrplan in 6 Phasen, 4 Fragen; Plan Level 24–26 als angenommen markiert), `STAND.md` (v0.72.1 fällt weg), `AUSBLICK.md`, `LEVEL.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.73.2.
+
+**Geprüft:**
+- `npm test`: 638 von 638.
+
 ### v0.73.1 – Plan Level 24–26 (14.12.2026, nur Doku)
 
 **Vorgenommen:**
@@ -153,7 +169,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
 **Geprüft:**
 - Waren und Mengen der 87 Aufträge auf der Seite per Skript mit `levels.js` verglichen: alle gleich, Reihenfolge gleich. Seite im Browser (breit und Handy): keine Fehler, 23 Level, 87 Aufträge, kein seitliches Überlaufen.
-- `npm test`.
+- `npm test`: 638 von 638.
 
 ### v0.70.2 – Story „Bewohner je Bereich“, Runde 2 (14.12.2026, nur Doku)
 
