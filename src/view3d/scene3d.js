@@ -29,6 +29,7 @@ import { BELT_TOP, animateShimmer, buildBeltTile, buildKenneyBuilding } from './
 import { beltPieces, FACE } from './kenneyParts.js';
 import { ITEM_MAT, formGeometry, itemGeometry } from './items3d.js';
 import { bedForm, plantStage } from './plantForms.js';
+import { createHouseSets } from './houseSets.js';
 import { disposeMerged, flatRects, mergeMeshes, mergeStatic } from './merge.js';
 
 const COLORS = 'spiel';
@@ -420,6 +421,8 @@ export function createScene3d({ lib }) {
   // ---------- Gebäude ----------
 
   const views = new Map(); // id → { key, group, house, ports, sign, building, … }
+  // v0.74.0: gleiche Häuser gemeinsam zeichnen (houseSets.js)
+  const houses = createHouseSets(buildingRoot);
   // v0.40.0: die Pfeile aller Gebäude als wenige Teile (portRoot), neu
   // zusammengefügt nur, wenn Gebäude dazukommen, wegfallen oder verschoben werden
   const portRoot = new THREE.Group();
@@ -471,10 +474,13 @@ export function createScene3d({ lib }) {
       lastShipped: b.prod?.shipped ?? 0,
     };
     if (view.parts.wheel && view.parts.wheelAxis === 'x') view.parts.wheel.rotation.order = 'YXZ';
+    // v0.74.0: die festen Teile zeichnet der Satz aller Häuser dieser Art und Drehung
+    houses.add(view, `${b.type}|${b.rot ?? 0}`);
     return view;
   }
 
   function dropView(view) {
+    houses.remove(view);
     buildingRoot.remove(view.group, view.ports, view.sign);
     disposeMerged(view.group);
     disposeMerged(view.ports);
@@ -518,18 +524,12 @@ export function createScene3d({ lib }) {
     const key = crop ? `${crop.plant}|${plantStage(growth(b), isRipe(b))}` : '';
     if (key === (view.cropKey ?? '')) return;
     view.cropKey = key;
-    if (view.crop) {
-      view.group.remove(view.crop);
-      view.crop = null;
-    }
-    if (!key) return;
-    if (!cropGeos.has(key)) {
+    if (key && !cropGeos.has(key)) {
       const [plant, stage] = key.split('|');
       cropGeos.set(key, formGeometry(bedForm(plant, Number(stage))));
     }
-    view.crop = new THREE.Mesh(cropGeos.get(key), ITEM_MAT);
-    view.crop.userData.cropKey = key;
-    view.group.add(view.crop);
+    // v0.74.0: alle Beete mit derselben Pflanze in derselben Stufe als ein Teil (houseSets.js)
+    houses.setCrop(view, key, cropGeos.get(key), ITEM_MAT);
   }
 
   function updateSign(state, view) {
@@ -1055,11 +1055,17 @@ export function createScene3d({ lib }) {
       if (shipped > v.lastShipped) v.pop = 1;
       v.lastShipped = shipped;
       if (v.pop > 0) v.pop = Math.max(0, v.pop - dt * 3);
-      if (v.parts.shimmer) animateShimmer(v.parts.shimmer, time, Math.sin(v.pop * Math.PI));
+      // v0.74.0: von weitem ohne Schimmer im Portal (wenige Punkte groß, kostete je Portal zwei Zeichenaufrufe)
+      const sh = v.parts.shimmer;
+      if (sh) {
+        sh.veil.visible = sh.sparks.visible = !signsFar;
+        if (!signsFar) animateShimmer(sh, time, Math.sin(v.pop * Math.PI));
+      }
       if (v.bounce > 0) v.bounce = Math.max(0, v.bounce - dt * 2.8);
       const squash = Math.sin(v.bounce * Math.PI * 2) * v.bounce * 0.18;
       v.group.scale.set(1 - squash * 0.5, 1 + squash, 1 - squash * 0.5);
       if (v.parts.glow) for (const m of v.parts.glow) m.emissiveIntensity = working ? 1.2 : 0.15;
+      houses.note(v, working);
       // Rauch aus dem Schornstein, v0.42.0 auch Staub an der Werkbank des Steinmetz
       if (working && smokeTimer <= 0) {
         for (const spot of [v.parts.chimneyTop, v.parts.dustSpot]) {
@@ -1071,6 +1077,7 @@ export function createScene3d({ lib }) {
         }
       }
     }
+    houses.flush();
     if (smokeTimer <= 0) smokeTimer = 0.18;
     for (const s of smoke) {
       if (s.life <= 0) continue;
@@ -1200,6 +1207,11 @@ export function createScene3d({ lib }) {
     scene,
     sun,
     sync,
+    // v0.74.0: von weitem werden die Schatten nur neu berechnet, wenn sich
+    // Häuser, Bänder oder die Fläche ändern (view3d.js)
+    isFar: () => signsFar,
+    shadowVersion: () => `${houses.version()}|${beltMeshKey}|${groundKey}`,
+    houseStats: () => houses.stats(),
     buildingTop,
     counts: () => ({ buildings: views.size, belts: belts.size, items: itemCount }),
     // v0.46.0: Formen der Waren, die gerade auf einem Band liegen (Größe, Dreiecke)

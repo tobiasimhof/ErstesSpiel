@@ -561,3 +561,8 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 15.12.2026 | Flächenstreifen Level 24 und 25 vorerst 125.000 / 150.000; nachjustieren, wenn die Produktion von Level 25 feststeht | Tobias (Chat 44): „4. Ja, wir schauen uns erstmal an, wie groß die Produktion wird auf Level 25“ |
 | 15.12.2026 | Belastungstest 86 × 78 (546 Gebäude): weit 40, nah 60 Bilder/s | Tobias (Chat 44) |
 | 15.12.2026 | Richtung (Idee): ab einem bestimmten Level Online- bzw. Clan-Modus mit Waren aus dem Lager; ganz am Ende Militär wie das Nachtdorf, Clankriege wie „Risiko“; Nahrung (Weizen) als späteres Kapitel | Tobias (Chat 44); Ausarbeitung offen (`PLAENE.md`) |
+| 15.12.2026 | Reihenfolge: v0.74.0 Schneller zeichnen, v0.75.0 Die Lehrstunden, dann Level 24 | Tobias (Chat 44): „1. Ja … Du kannst gerne anfangen mit v74 und v75“ |
+| 15.12.2026 | Online-Teil ganz nach hinten; er dient als roter Faden für das restliche Spiel (Clan-Funktion ab einem Level, „neues Dorf“), damit das Spiel thematischer wird | Tobias (Chat 44): „2. Die Online-Version schieben wir ganz nach hinten … so könnten wir das Spielgenre eben thematischer ausrichten“ |
+| 15.12.2026 | Ab welchem Level Online freigeschaltet wird: später | Tobias (Chat 44): „3. Nach hinten schieben“ |
+| 15.12.2026 | Namen (z. B. „Städtebund“ für Clans) bleiben offen, damit später das ganze Spiel nach ihnen ausgerichtet wird | Tobias (Chat 44): „4. Namen lassen wir noch offen“ |
+| 15.12.2026 | Gleiche Häuser (Art und Drehung) als `InstancedMesh` je Material; von weitem kein Portal-Schimmer, Schatten nur nach Änderungen; nah unverändert | Claude (v0.74.0: Belastungstest weit 2.260 → 41 Zeichenaufrufe, Aussehen gleich) |

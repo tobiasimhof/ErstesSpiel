@@ -4,6 +4,27 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.74.0 – Schneller zeichnen (15.12.2026)
+
+**Vorgenommen:**
+- Die große Fabrik flüssiger zeichnen, bevor Level 24 und 25 mehr Fläche bringen (Tobias, Chat 44: Belastungstest „wenn ich rauszoome 40 Bilder/s, wenn ich nah reinzoome 60 Bilder/s“; „Du kannst gerne anfangen mit v74 und v75“). Im Spiel ändert sich nichts.
+
+**Fragen, die wir uns gestellt haben:**
+- Woher kommen die Zeichenaufrufe? → Gemessen ganz heraus: 1.592 Teile in den Häusern (fast 600 verschiedene Materialien, weil jedes Haus eigene anlegt) und 1.002 im Schatten; dazu je Versandportal zwei für den Schimmer.
+- Häuser je Bereich der Karte zusammenfügen oder gleiche Häuser gemeinsam zeichnen? → Gemeinsam (`InstancedMesh` je Art, Drehung und Material): Hüpfen und Verstecken gehen über die Lage jedes Hauses, ohne etwas neu zusammenzufügen; die Zahl der Aufrufe hängt nur von der Zahl der Arten ab, nicht von der Zahl der Häuser.
+- Was ist mit Teilen, die sich bewegen oder leuchten? → Bewegte Teile je ein Satz, Lage jedes Bild aus dem eigenen Haus; Leuchtendes in zwei Sätzen („an“, „aus“); bewegte Teile, die selbst leuchten oder ineinander stecken, bleiben im Haus.
+- „Von weitem ohne Schatten“ (Vorschlag aus Chat 44)? → Schatten bleiben zu sehen, werden von weitem aber nur nach Änderungen neu berechnet (Bauen, Abreißen, Verschieben, Bänder, Fläche); die Schatten der Wasserräder stehen dann still, was von weitem nicht auffällt. Der Schimmer im Portal fällt von weitem weg (wenige Punkte groß).
+
+**Gemacht:**
+- `src/view3d/houseSets.js` (neu): `createHouseSets` mit `add`, `remove`, `note` (sichtbar, arbeitet, hüpft), `flush` (Lagen neu schreiben, bewegte Teile jedes Bild), `setCrop` (Pflanzen je Pflanze und Stufe), `version` (für die Schatten), `stats`.
+- `scene3d.js`: Häuser kommen beim Bauen in ihren Satz, beim Abreißen heraus; Pflanzen über `setCrop`; von weitem kein Portal-Schimmer; `isFar`, `shadowVersion`, `houseStats`. `view3d.js`: von weitem `shadowMap.autoUpdate` aus, neu nur bei geänderter `shadowVersion`; `shadows()`.
+- Browser-Test: Belastungstest weit und ganz heraus < 300, nah < 800 Zeichenaufrufe (vorher < 3.200), alle Häuser in höchstens 12 Sätzen, Schatten von weitem ohne Änderung nicht neu, nah wieder in jedem Bild; beim Verschieben eines Bereichs fehlt das Original im Satz.
+- Doku: `TECHNIK.md`, `STAND.md` (v0.73.0 fällt weg), `AUSBLICK.md`, `PLAENE.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.74.0.
+
+**Geprüft:**
+- Zeichenaufrufe im Belastungstest (Tablet-Größe): weit 2.260 → 41, ganz heraus 2.790 → 61, nah 1.320 → 280. Alle 28 Arten in 4 Drehungen (399 Häuser, 112 Sätze): weit 2.230 → 386, nah 1.300 → 710; Bilder nah pixelgleich mit v0.73.2, von weitem fehlt nur der Portal-Schimmer. Verschieben versteckt das Haus im Satz, Abreißen aller Öfen löst ihren Satz auf.
+- `npm test`: 638 von 638. Browser-Test parallel (28,3 min): 1.777 Prüfungen bestanden (Durchspielen Tablet 662, Handy 675; 3D Tablet und Handy je 149; Einführung 142). Belastungstest auf dem Handy: weit 45, ganz heraus 64, nah 336 Zeichenaufrufe; alle 546 Häuser in 8 Sätzen. Screenshots angesehen: Beete mit Pflanzen, Bereich verschieben (Original weg), Belastungstest weit.
+
 ### v0.73.2 – Antworten zum Plan, Richtung bis Online (15.12.2026, nur Doku)
 
 **Vorgenommen:**

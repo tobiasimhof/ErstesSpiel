@@ -29,6 +29,8 @@ export async function createView3d({ canvas, onProgress = () => {} }) {
   let worldKey = '';
   let turning = 0; // noch zu drehender Winkel (Knöpfe ⟲ ⟳, Tasten Q/E – weich in ein paar Bildern)
   let viewHeight = 800; // v0.40.0: für „Schilder von weitem“
+  let shadowVersion = ''; // v0.74.0
+  let shadowUpdates = 0;
 
   function resize() {
     const width = canvas.clientWidth;
@@ -58,6 +60,19 @@ export async function createView3d({ canvas, onProgress = () => {} }) {
       if (Math.abs(turning) < 1e-4) turning = 0;
     }
     world.sync(state, ui, dt, cam.distance, viewHeight);
+    // v0.74.0: von weitem Schatten nur neu berechnen, wenn sich etwas Festes
+    // geändert hat (gebaut, abgerissen, verschoben, Bänder, Fläche) – die
+    // Schatten der Wasserräder bleiben dann stehen, was von weitem keiner sieht
+    const far = world.isFar();
+    renderer.shadowMap.autoUpdate = !far;
+    if (far) {
+      const v = world.shadowVersion();
+      if (v !== shadowVersion) {
+        shadowVersion = v;
+        renderer.shadowMap.needsUpdate = true;
+        shadowUpdates++;
+      }
+    }
     renderer.render(world.scene, cam.camera);
   }
 
@@ -77,5 +92,8 @@ export async function createView3d({ canvas, onProgress = () => {} }) {
     models: () => lib.count(),
     // v0.40.0: Zeichenaufrufe des letzten Bildes (Schatten mitgezählt)
     drawCalls: () => renderer.info.render.calls,
+    // v0.74.0: Schatten von weitem (wie oft neu berechnet) und gemeinsam gezeichnete Häuser
+    shadows: () => ({ auto: renderer.shadowMap.autoUpdate, updates: shadowUpdates }),
+    houseStats: () => world.houseStats(),
   };
 }
