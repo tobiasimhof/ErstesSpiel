@@ -13,6 +13,7 @@
 // 90 Straßen; bis v0.63.x Level 13, 46 × 38 mit 52 Straßen).
 // v0.69.0: Level 21, 70 × 62 mit 126 Straßen (378 Gebäude).
 // v0.70.0: Level 22, 78 × 70 mit 161 Straßen (483 Gebäude).
+// v0.73.0: Level 23, 86 × 78 mit 182 Straßen (546 Gebäude).
 
 import { applyBeltPath, buildBeltPath, extendTrace } from './belts.js';
 import { placeBuilding } from './buildings.js';

@@ -155,4 +155,19 @@ export const RECIPES = {
   schere: { building: 'schleiferei', label: 'Scheren', inputs: { klinge: 2, scharnier: 1 }, output: 'schere', amount: 1, time: 60 },
   // Kunstschreinerei (alt, 3. Einstellung): Hobel – Holzklotz mit Klinge
   hobel: { building: 'kunstschreinerei', label: 'Hobel', inputs: { klinge: 1, holzplatte: 2 }, output: 'hobel', amount: 1, time: 45, level: 22 },
+
+  // v0.73.0: Level 23 „Das Badehaus“ (Entwurf v0.72.1, Tobias, Chat 43:
+  // „gerne die längeren“). Jede neue Ware verbindet Waren, die es schon gibt.
+  // Webstube (alt, 2. Einstellung): Flachsfasern zu Zwirn gedreht
+  zwirn: { building: 'webstube', label: 'Zwirn', inputs: { flachsfaser: 5 }, output: 'zwirn', amount: 1, time: 10, level: 23 },
+  // Badestube (neu): Ringelblumensalbe im Tontopf, Rasierzeug (Messer und
+  // Salbe), Nähzeug für Wunden (Nadeln und Zwirn), die Tasche des Baders
+  // (Schere und Nähzeug)
+  salbe: { building: 'badestube', label: 'Salben', inputs: { tontopf: 1, heilpuder: 1 }, output: 'salbe', amount: 1, time: 20 },
+  rasierzeug: { building: 'badestube', label: 'Rasierzeug', inputs: { messer: 1, salbe: 1 }, output: 'rasierzeug', amount: 1, time: 45 },
+  naehzeug: { building: 'badestube', label: 'Nähzeug', inputs: { naehnadeln: 5, zwirn: 2 }, output: 'naehzeug', amount: 1, time: 30 },
+  badertasche: { building: 'badestube', label: 'Badertaschen', inputs: { schere: 1, naehzeug: 1 }, output: 'badertasche', amount: 1, time: 60 },
+  // Kunstschreinerei (alt, 4. Einstellung – dann voll): eine Kiste für Hobel
+  // und Messer, die Kiste baut die Schreinerei selbst
+  werkzeugkiste: { building: 'kunstschreinerei', label: 'Werkzeugkisten', inputs: { hobel: 1, messer: 1 }, output: 'werkzeugkiste', amount: 1, time: 45, level: 23 },
 };

@@ -39,7 +39,8 @@ function level8() {
 test('Reiter „Erde“: Name geändert, Kennung bleibt (gemerkter Reiter passt weiter); v0.71.0 dazu die Apotheke', () => {
   const tab = BUILD_TABS.find((t) => t.id === 'kraeuter');
   assert.equal(tab.name, 'Erde');
-  assert.deepEqual(tab.buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke']);
+  // v0.73.0: dazu die Badestube (Level 23)
+  assert.deepEqual(tab.buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
 });
 
 test('Jedes Gebäude hat einen kurzen Tipp und keine lange Beschreibung mehr', () => {

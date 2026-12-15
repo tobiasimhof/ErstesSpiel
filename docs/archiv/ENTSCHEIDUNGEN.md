@@ -549,3 +549,9 @@ Neue Entscheidungen kommen unten in die Tabelle (älteste oben). Wird eine Entsc
 | 14.12.2026 | Das alte Sägewerk steht nur in neuen Spielen, auf Feld (13, 11) unterhalb von Holzfällerlager und Portal; ein normales Sägewerk des Spielers | Claude (v0.72.0: verdeckt das Portal nicht, der Weg zum Portal bleibt frei) |
 | 14.12.2026 | Gespräche zu Aufträgen warten, bis kein Brief, kein großes Fenster und keine Führung offen ist, und fallen weg, wenn man inzwischen weiter ist | Claude (v0.72.0) |
 | 14.12.2026 | Spielstand-Format 24: Einführung mit Vorspann und zwei Schritten mehr, Führungen (`guide`); wer mitten in der Einführung ist, bleibt an seiner Stelle | Claude (v0.72.0) |
+| 14.12.2026 | Level 23 mit den längeren Rezepten: Salbe aus Tontopf + Heilpuder, Nähzeug aus Nähnadeln + Zwirn (Webstube) | Tobias (Chat 43): „1. gerne die längeren“ |
+| 14.12.2026 | Aufträge Level 23 wie im Entwurf (100 Salben · 50 Rasierzeug + 100 Kacheln · 80 Werkzeugkisten · 8 Badertaschen + 20 Nähzeug, 62.170 Gold) | Tobias (Chat 43): „2. passt so“ |
+| 14.12.2026 | Level 23 als v0.73.0 vor den Lehrstunden (dann v0.74.0) | Tobias (Chat 43): „3. gerne so wie du planst“ |
+| 14.12.2026 | Belastungstest auf 86 × 78 liest Tobias ab, wenn Level 23 live ist | Tobias (Chat 43): „4. Das kann ich gerne machen, nachdem lvl 23 live ist“ |
+| 14.12.2026 | Plan für Level 24–26 wie die Level-23-Seite: längere Straßen, eventuell eine höhere Stufe, neue Gebäude für mehr Breite, alles logisch zum Genre | Tobias (Chat 43) |
+| 14.12.2026 | Badestube kostet 30 Ziegel + 4 Kacheln (452 Gold, unter 480 wie die Gebäude der Erde); Klang wie Kessel und Elixierküche; Kamera bis 160, Nebel 210–450 | Claude (v0.73.0) |

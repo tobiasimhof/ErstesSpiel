@@ -30,6 +30,7 @@
 | 20 Der Zauberturm | 2 Standuhren + 6 Spieluhren + 5 Gute-Nacht-Körbe + 3 Tränke der Jugend + 3 Reiseapotheken + 3 Landkarten + 20 Tinte | 33.281 | 9.985 | 9,7 Holzstämme, 3,7 Felsbrocken, 3,6 Eisenerz, 2,5 Leinsamen, 1,8 Ringelblumensamen, 1,7 Schafgarbensamen, 2,7 Kamillensamen, 2,9 Sand, 0,6 Farnsporen | 13.940 | 9,3 | 9,6 h | 1,7 h (Holzfällerlager: Holzstamm) | Gold ×1, Zeit ×1 |
 | 21 Die Töpferei | 1.200 Ziegel + 300 Tontöpfe + 150 Kacheln + 100 Öllampen + 30 Räucherwerk | 41.090 | 12.327 | 10 Leinsamen, 3 Schafgarbensamen, 3 Kamillensamen, 3 Sand, 26,5 Tonerde | 30.368 | 16 | 13 h | 5 h (Beet: Flachspflanze) | Gold ×1,2, Zeit ×1,4 |
 | 22 Die Schleiferei | 200 Stahlbarren + 50 Stahldraht + 200 Messer + 150 Hobel + 150 Nähnadeln + 10 Scheren | 50.810 | 15.243 | 17,5 Holzstämme, 3,8 Eisenerz, 12,3 Stahlerz | 32.898 | – | 17 h | 4,4 h (Holzfällerlager: Holzstamm) | Gold ×1,2, Zeit ×1,3 |
+| 23 Das Badehaus | 100 Salben + 50 Rasierzeug + 100 Kacheln + 80 Werkzeugkisten + 8 Badertaschen + 20 Nähzeug | 62.170 | 18.651 | 10,5 Holzstämme, 3 Eisenerz, 5,6 Leinsamen, 15 Ringelblumensamen, 2 Sand, 6,3 Tonerde, 6,4 Stahlerz | 34.155 | 20,6 | 20,2 h | 7,5 h (Beet: Ringelblume) | Gold ×1,2, Zeit ×1,2 |
 
 ## Aufstieg und Theken
 
@@ -58,7 +59,8 @@
 | 19 | 27.500 | 33.501 | 82 % | 69 | Schatztruhe (2.851) | 390.994 / 1.172.983 Gold/h (6 Theken) | 2,9 Stück/h = 8.294 Gold/h |
 | 20 | 30.000 | 33.281 | 90 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 | 21 | 32.500 | 41.090 | 79 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
-| 22 | – (letztes Level) | 50.810 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 22 | 35.000 | 50.810 | 69 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 23 | – (letztes Level) | 62.170 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 
 ## Wofür man Gold ausgibt
 
@@ -75,6 +77,7 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | mehr Fläche (je Seite 1 Streifen) | 20 | 25.000 je Streifen | 100.000 |
 | mehr Fläche (je Seite 1 Streifen) | 21 | 50.000 je Streifen | 200.000 |
 | mehr Fläche (je Seite 1 Streifen) | 22 | 75.000 je Streifen | 300.000 |
+| mehr Fläche (je Seite 1 Streifen) | 23 | 100.000 je Streifen | 400.000 |
 
 ## Neue Gebäude je Level
 
@@ -107,12 +110,13 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | 21 | Lehmgrube | 20 Holzplatten + 2 Zahnradwellen | 336 | 1 Holzstamm, 0,25 Felsbrocken (229 Gold) |
 | 21 | Töpferei | 50 Ziegel + 2 Räderwerke | 616 | 0,25 Holzstämme, 0,5 Felsbrocken, 0,5 Tonerde (503 Gold) |
 | 22 | Schleiferei | 50 Ziegel + 2 Zahnradwellen | 616 | 0,5 Holzstämme, 0,25 Felsbrocken, 0,5 Tonerde (503 Gold) |
+| 23 | Badestube | 30 Ziegel + 4 Kacheln | 452 | 0,08 Sand, 0,4 Tonerde (381 Gold) |
 
 ## Je Ware
 
 *Stufe:* Rohstoffe und Pflanzen sind Stufe 0, was ein Rohstoff-Gebäude macht Stufe 1, jede andere Ware eine Stufe höher als ihre höchste Zutat. *Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
 
-**Waren je Stufe:** Stufe 1: 13 · Stufe 2: 18 · Stufe 3: 18 · Stufe 4: 8 · Stufe 5: 9 · Stufe 6: 6 · Stufe 7: 2 · Stufe 8: 1 (zusammen 75)
+**Waren je Stufe:** Stufe 1: 13 · Stufe 2: 19 · Stufe 3: 19 · Stufe 4: 11 · Stufe 5: 10 · Stufe 6: 6 · Stufe 7: 2 · Stufe 8: 1 (zusammen 81)
 
 | Ware | ab Level | Stufe | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |
 |---|---|---|---|---|---|---|---|---|---|
@@ -191,3 +195,9 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | Messer | 22 | 3 | 101 | 0,05 Holzstämme, 0,03 Stahlerz | 64,2 | +57 % | 137,5 s | 45 s | 8.080 |
 | Hobel | 22 | 3 | 101 | 0,05 Holzstämme, 0,03 Stahlerz | 64,2 | +57 % | 152,5 s | 45 s | 8.080 |
 | Schere | 22 | 4 | 691 | 0,38 Eisenerz, 0,05 Stahlerz | 385 | +80 % | 597,5 s | 337,5 s | 7.371 |
+| Zwirn | 23 | 2 | 48 | 0,1 Leinsamen | 32 | +50 % | 70 s | 180 s | 960 |
+| Salbe | 23 | 3 | 115 | 0,1 Ringelblumensamen, 0,03 Tonerde | 68,3 | +68 % | 127,5 s | 180 s | 2.300 |
+| Nähzeug | 23 | 4 | 217 | 0,2 Leinsamen, 0,03 Stahlerz | 119 | +82 % | 227,5 s | 360 s | 2.170 |
+| Werkzeugkiste | 23 | 4 | 242 | 0,1 Holzstämme, 0,05 Stahlerz | 128 | +89 % | 335 s | 90 s | 9.680 |
+| Rasierzeug | 23 | 4 | 259 | 0,05 Holzstämme, 0,1 Ringelblumensamen, 0,03 Tonerde, 0,03 Stahlerz | 132 | +96 % | 310 s | 180 s | 5.180 |
+| Badertasche | 23 | 5 | 1.090 | 0,38 Eisenerz, 0,2 Leinsamen, 0,08 Stahlerz | 504 | +116 % | 885 s | 360 s | 10.900 |

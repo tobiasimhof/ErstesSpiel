@@ -235,4 +235,19 @@ export const ITEMS = {
   naehnadeln: { name: 'Nähnadeln', plural: 'Nähnadeln', price: 17, color: '#d3dce6', paper: '#e8dcc0', shape: 'needles' },
   schere: { name: 'Schere', plural: 'Scheren', price: 691, color: '#d3dce6', shape: 'scissors' },
   hobel: { name: 'Hobel', plural: 'Hobel', price: 101, color: '#b07a45', blade: '#d3dce6', shape: 'plane' },
+
+  // v0.73.0: Level 23 „Das Badehaus“ (Entwurf v0.72.1, Tobias, Chat 43:
+  // „gerne die längeren“, „passt so“; Stufe 2–5). Längere Straßen aus Waren,
+  // die es schon gibt (Tobias, Chat 42): die Salbe aus Heilpuder statt direkt
+  // aus Ringelblüten, das Nähzeug mit Zwirn aus der Webstube.
+  // Wert = Zutaten × 1,2: Zwirn 5 Flachsfasern = 40 → 48; Salbe 1 Tontopf +
+  // 1 Heilpuder = 96 → 115; Nähzeug 5 Nähnadeln + 2 Zwirn = 181 → 217;
+  // Rasierzeug 1 Messer + 1 Salbe = 216 → 259; Werkzeugkiste 1 Hobel +
+  // 1 Messer = 202 → 242; Badertasche 1 Schere + 1 Nähzeug = 908 → 1.090.
+  zwirn: { name: 'Zwirn', plural: 'Zwirn', price: 48, color: '#efe6d2', wood: '#a0703f', shape: 'spool' },
+  salbe: { name: 'Salbe', plural: 'Salben', price: 115, color: '#f2b13a', clay: '#c0703f', shape: 'salve' },
+  naehzeug: { name: 'Nähzeug', plural: 'Nähzeug', price: 217, color: '#d9cba6', thread: '#efe6d2', shape: 'sewingkit' },
+  rasierzeug: { name: 'Rasierzeug', plural: 'Rasierzeug', price: 259, color: '#d3dce6', wood: '#8a5a2b', clay: '#c0703f', shape: 'razor' },
+  werkzeugkiste: { name: 'Werkzeugkiste', plural: 'Werkzeugkisten', price: 242, color: '#b07a45', blade: '#d3dce6', shape: 'toolbox' },
+  badertasche: { name: 'Badertasche', plural: 'Badertaschen', price: 1090, color: '#7a4a2a', metal: '#c9a23c', shape: 'barberbag' },
 };

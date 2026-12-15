@@ -106,7 +106,8 @@ test('Wundverband, Kräuterkompresse, Zeichenbrett und Reißzeug werden jetzt we
 test('Bauleiste: Apotheke im Bereich „Erde“ bei Agnes (v0.71.0, vorher „Werkstatt“)', () => {
   const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
   assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau']);
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke']);
+  // v0.73.0: dazu die Badestube (Level 23)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
   // v0.61.0: Seit dem Katalog „🏭 Gebäude“ gibt es keine Grenze von 4 Gebäuden je Bereich mehr.
 });
 

@@ -2377,6 +2377,220 @@ export function drawItem(ctx, type, cx, cy, size) {
       ctx.stroke();
       break;
     }
+    // ---------- v0.73.0: Level 23 „Das Badehaus“ ----------
+    case 'spool': {
+      // Zwirn: eine Holzspule, dazwischen heller Faden mit Windungen, rechts
+      // hängt das lose Ende herab
+      const wood = def.wood ?? '#a0703f';
+      ctx.fillStyle = def.color;
+      ctx.fillRect(cx - s * 0.26, cy - s * 0.34, s * 0.52, s * 0.68);
+      ctx.strokeRect(cx - s * 0.26, cy - s * 0.34, s * 0.52, s * 0.68);
+      ctx.strokeStyle = 'rgba(120, 95, 60, 0.55)';
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      for (let y = -0.24; y <= 0.26; y += 0.1) {
+        ctx.beginPath();
+        ctx.moveTo(cx - s * 0.26, cy + (y + 0.03) * s);
+        ctx.lineTo(cx + s * 0.26, cy + y * s);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = wood;
+      for (const y of [-0.44, 0.34]) {
+        roundRect(ctx, cx - s * 0.42, cy + y * s, s * 0.84, s * 0.12, s * 0.04);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.strokeStyle = def.color;
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.26, cy + s * 0.1);
+      ctx.quadraticCurveTo(cx + s * 0.5, cy + s * 0.14, cx + s * 0.46, cy + s * 0.32);
+      ctx.stroke();
+      break;
+    }
+    case 'salve': {
+      // Salbe: flacher Tontiegel mit goldgelber Salbe, der Deckel lehnt dahinter
+      ctx.translate(cx, cy);
+      ctx.fillStyle = shade(def.clay ?? '#c0703f', -0.1);
+      ctx.beginPath();
+      ctx.ellipse(s * 0.18, -s * 0.24, s * 0.3, s * 0.18, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.clay ?? '#c0703f';
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.46, -s * 0.02);
+      ctx.lineTo(-s * 0.4, s * 0.4);
+      ctx.quadraticCurveTo(0, s * 0.5, s * 0.4, s * 0.4);
+      ctx.lineTo(s * 0.46, -s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.ellipse(0, -s * 0.02, s * 0.46, s * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 250, 220, 0.7)';
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.14, -s * 0.05, s * 0.12, s * 0.04, 0, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'sewingkit': {
+      // Nähzeug: aufgeschlagene Leinenrolle, darauf drei Nadeln und eine
+      // Zwirnspule
+      ctx.fillStyle = def.color;
+      roundRect(ctx, cx - s * 0.52, cy - s * 0.3, s * 1.04, s * 0.6, s * 0.06);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.15);
+      roundRect(ctx, cx - s * 0.56, cy - s * 0.32, s * 0.16, s * 0.64, s * 0.08);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = '#4b5563';
+      for (const dy of [-0.14, 0, 0.14]) {
+        ctx.lineWidth = Math.max(1.5, s * 0.06);
+        ctx.beginPath();
+        ctx.moveTo(cx - s * 0.32, cy + dy * s);
+        ctx.lineTo(cx + s * 0.1, cy + dy * s);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.fillStyle = def.thread ?? '#efe6d2';
+      ctx.fillRect(cx + s * 0.2, cy - s * 0.18, s * 0.2, s * 0.36);
+      ctx.strokeRect(cx + s * 0.2, cy - s * 0.18, s * 0.2, s * 0.36);
+      ctx.fillStyle = '#a0703f';
+      for (const y of [-0.26, 0.18]) {
+        roundRect(ctx, cx + s * 0.14, cy + y * s, s * 0.32, s * 0.08, s * 0.03);
+        ctx.fill();
+        ctx.stroke();
+      }
+      break;
+    }
+    case 'razor': {
+      // Rasierzeug: aufgeklapptes Rasiermesser mit Holzgriff, davor ein
+      // kleiner Tiegel mit Salbe
+      ctx.save();
+      ctx.translate(cx - s * 0.06, cy - s * 0.12);
+      ctx.rotate(-0.35);
+      ctx.fillStyle = def.wood ?? '#8a5a2b';
+      roundRect(ctx, -s * 0.58, -s * 0.08, s * 0.5, s * 0.16, s * 0.07);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.12, -s * 0.1);
+      ctx.lineTo(s * 0.5, -s * 0.12);
+      ctx.quadraticCurveTo(s * 0.6, s * 0.02, s * 0.46, s * 0.14);
+      ctx.lineTo(-s * 0.12, s * 0.06);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.lineWidth = Math.max(1, s * 0.035);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.06, s * 0.03);
+      ctx.lineTo(s * 0.44, s * 0.1);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = def.clay ?? '#c0703f';
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.02, cy + s * 0.2);
+      ctx.lineTo(cx + s * 0.06, cy + s * 0.48);
+      ctx.lineTo(cx + s * 0.46, cy + s * 0.48);
+      ctx.lineTo(cx + s * 0.5, cy + s * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#f2b13a';
+      ctx.beginPath();
+      ctx.ellipse(cx + s * 0.26, cy + s * 0.2, s * 0.24, s * 0.07, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      break;
+    }
+    case 'toolbox': {
+      // Werkzeugkiste: offene Holzkiste mit Tragegriff, darin der Hobel und
+      // ein Messer
+      ctx.fillStyle = '#d3dce6';
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.04, cy - s * 0.02);
+      ctx.lineTo(cx + s * 0.44, cy - s * 0.3);
+      ctx.lineTo(cx + s * 0.5, cy - s * 0.22);
+      ctx.lineTo(cx + s * 0.16, cy - s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, 0.2);
+      roundRect(ctx, cx - s * 0.36, cy - s * 0.22, s * 0.34, s * 0.2, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.blade ?? '#d3dce6';
+      ctx.fillRect(cx - s * 0.22, cy - s * 0.3, s * 0.06, s * 0.12);
+      ctx.strokeRect(cx - s * 0.22, cy - s * 0.3, s * 0.06, s * 0.12);
+      ctx.fillStyle = shade(def.color, -0.25);
+      ctx.fillRect(cx - s * 0.05, cy - s * 0.5, s * 0.1, s * 0.5);
+      ctx.strokeRect(cx - s * 0.05, cy - s * 0.5, s * 0.1, s * 0.5);
+      roundRect(ctx, cx - s * 0.3, cy - s * 0.56, s * 0.6, s * 0.1, s * 0.04);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.56, cy - s * 0.04);
+      ctx.lineTo(cx + s * 0.56, cy - s * 0.04);
+      ctx.lineTo(cx + s * 0.48, cy + s * 0.46);
+      ctx.lineTo(cx - s * 0.48, cy + s * 0.46);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(90, 55, 20, 0.5)';
+      ctx.lineWidth = Math.max(1, s * 0.05);
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.5, cy + s * 0.2);
+      ctx.lineTo(cx + s * 0.5, cy + s * 0.2);
+      ctx.stroke();
+      break;
+    }
+    case 'barberbag': {
+      // Badertasche: weicher Lederbeutel mit Riemen und Messingschnalle, oben
+      // schauen die runden Griffe einer Schere heraus
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = '#4b5563';
+      ctx.lineWidth = Math.max(1.5, s * 0.07);
+      for (const dx of [-0.12, 0.12]) {
+        ctx.beginPath();
+        ctx.ellipse(dx * s, -s * 0.42, s * 0.1, s * 0.12, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.36, -s * 0.28);
+      ctx.quadraticCurveTo(-s * 0.6, s * 0.46, 0, s * 0.48);
+      ctx.quadraticCurveTo(s * 0.6, s * 0.46, s * 0.36, -s * 0.28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, 0.18);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.4, -s * 0.3);
+      ctx.quadraticCurveTo(0, -s * 0.38, s * 0.4, -s * 0.3);
+      ctx.quadraticCurveTo(s * 0.3, s * 0.02, 0, s * 0.06);
+      ctx.quadraticCurveTo(-s * 0.3, s * 0.02, -s * 0.4, -s * 0.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#5a3b25';
+      ctx.fillRect(-s * 0.05, -s * 0.02, s * 0.1, s * 0.34);
+      ctx.fillStyle = def.metal ?? '#c9a23c';
+      roundRect(ctx, -s * 0.1, s * 0.08, s * 0.2, s * 0.14, s * 0.03);
+      ctx.fill();
+      ctx.stroke();
+      break;
+    }
     default: {
       ctx.beginPath();
       ctx.arc(cx, cy, s / 2, 0, Math.PI * 2);
