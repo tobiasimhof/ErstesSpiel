@@ -61,6 +61,68 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Leitlinie „Hauptstraße“: Stahl und Ton wie Holz, Stein und Eisen (Chat 45, v0.75.1; Fragen offen)
+
+**Tobias (Chat 45), mit 7 Bildern seiner Fabrik auf Level 22 (`docs/archiv/bilder/fabrik-level22-chat45/`):** „Hey, bring dich auf den aktuellen Stand der Dinge. Wir hatten zuletzt v74 und 75 veröffentlich. Als nächstes wollten wir die nächsten Level angehen und haben dafür schon einen groben Leitfaden. Ich hab dir mal einige Screenshots von meiner Fabrik gemacht. Was mir gut gefällt ist das wir in den ersten Schritten eine große Fabrik gebaut haben, die immer länger wurde wodurch wir Geld bekommen. Bei den letzten Aufträgen habe ich nur kleine Fabriken gebaut und die minimal erweitert. Wir hatten schon besprochen, dass wir längere Straßen bauen wollen mit den neuen Rohstoffen. Ich wollte dir das nur zeigen als visuelle Darstellung, damit du siehst, wie das ganze funktionieren kann. Die ersten Rohstoffe und der Techbaum lief sehr gut und wir konnten durch eine einige einzelne Punkte viele andere Sachen herstellen und somit eine größere Fabrik bauen. So stell ich mir das ganze vor. Damit die nächsten Kapitel mit Stahl und Ton ähnlich laufen, dienen die Screenshots wie gesagt als Orientierung für die Logik“
+
+**Was die Bilder zeigen:**
+- **Oben links die große Fabrik aus Level 1–20** (Bilder 1, 2, 7): links am Zaun eine lange Reihe Holzfällerlager und Steinbrüche, oben am Zaun die Schmelzhütten, fast alle mit grünem Licht. Daneben Sägewerke, Steinmetze und Schmieden mit den sechs Grundteilen; daraus Wellen, Räderwerke, Scharniere, Uhrwerke und Zirkel, weiter unten Räderuhr, Sternenuhr, Fernrohr, Messtisch und Landkarte – alles hängt an derselben Reihe.
+- **Oben rechts die neueren Straßen** (Bilder 3, 4): Schlösser und Schlüssel, Ton (Lehmgrube, Töpferei) und Stahl (Schleiferei mit Messern und Hobeln) als kleine Inseln mit wenigen Gebäuden.
+- **Unten rechts Kräuter und Tränke** (Bilder 5, 6): Beete, Erntebänke, Kessel.
+- **Die Mitte ist leer** (Bild 7).
+
+**Warum die erste Fabrik so groß wurde** (nachgerechnet mit den Funktionen aus `tools/zahlen.mjs`; eine Straße = so viele Gebäude je Schritt, dass die letzte Maschine nie wartet):
+1. **Wenige Grundteile, viele Abnehmer:** sechs Grundteile (Holzplatte, Holzstab, Steinplatte, Stein-Zahnrad, Eisenblech, Eisenstange); die Eisenstange steckt in 6 Rezepten, Holzstab und Eisenblech in je 4.
+2. **Viel Masse je Stück:** Kombi-Teile aus 10 + 5 Grundteilen, jedes aus 5 Blöcken – ein Uhrwerk braucht 150 Blöcke, ein Zirkel 100 Barren, eine Sternenuhr 250.
+3. **Schnelle Grundmaschinen:** 5 Sekunden je Teil – ein Sägewerk verarbeitet, was 4,5 Holzfällerlager liefern. Damit eine Zimmerei durchläuft, braucht sie 12 Holzfällerlager und 6 Steinbrüche.
+
+Jede neue Ware hängt an denselben Grundteilen, deshalb wird die Reihe am Zaun mit jedem Level länger.
+
+**Warum Ton und Stahl kleine Inseln ergeben:**
+- **Langsame Grundteile:** Klinge 30 s, Stahldraht 20 s, Tontopf 10 s – eine Schmelzhütte mit Stahl versorgt 1,3 Schleifereien, eine Töpferei braucht gut 2 Lehmgruben (ein Sägewerk 4,5 Holzfällerlager).
+- **Wenig Masse:** Die Rezepte darüber nehmen 1–2 Stück (Messer: 1 Klinge + 2 Holzstäbe; Salbe: 1 Tontopf + 1 Heilpuder; Schere: 2 Klingen + 1 Scharnier).
+- **Sackgassen:** Stahldraht nur in den Nähnadeln; Kachel, Öllampe und Räucherwerk in keinem Rezept.
+- Die Länge von Level 23 kommt vor allem aus Beeten (Handarbeit), nicht aus Ton und Stahl.
+
+| Ware (ab Level) | Rohstoff-Gebäude | Gebäude in einer Straße |
+|---|---|---|
+| Zahnradwelle (4) | 18 | 24 |
+| Uhrwerk (6) | 24 | 33 |
+| Sternenuhr (11) | 20 | 32 |
+| Schatztruhe (19) | 46 | 67 |
+| Tontopf (21) | 3 | 4 |
+| Kachel (21) | 3 | 4 |
+| Messer (22) | 3 | 6 |
+| Schere (22) | 7 | 12 |
+| Werkzeugkiste (23) | 3 | 10 |
+| Rasierzeug (23) | 5 und 4 Beete | 16 |
+
+**Was das für den Plan Level 24–26 heißt:** Der angenommene Plan (unten) folgt noch dem Muster von Level 21–23: Uhrfeder aus 2 Stahldraht, Kette aus 3, Kompassnadel 1 → 2, Kompass aus 1 Nadel + 1 Tontopf; für den Stahl der Halsuhr reichen 3 Schmelzhütten. Die langen Straßen (Stadtchronik 50, Flusskarte 46 Gebäude) entstehen, weil die alte Landkarten-Straße angehängt wird – Endprodukte verbinden, statt die Mitte zu verbreitern. Papier und Hanf wären wieder eigene Inseln mit vielen Beeten.
+
+**Vorschlag: Leitlinie „Hauptstraße“ ab Level 24** (Claude):
+1. **Schnelle Grundteile aus Stahl und Ton** wie Platten, Stäbe und Bleche: 5 → 1 in 5 Sekunden. Eine Maschine verarbeitet dann, was 4–5 Schmelzhütten bzw. Lehmgruben liefern.
+2. **Wenige Grundteile, viele Abnehmer:** je Rohstoff zwei bis drei Grundteile, jedes über die nächsten Level in mindestens 3 Rezepten.
+3. **Kombi-Teile aus 10 + 5** (20 s), gemischt mit den alten Grundteilen (Stahl mit Holz, Stein oder Eisen; Ton mit Stein oder Holz) – so wird auch die alte Reihe links wieder länger.
+4. **Neue Waren aus 1 + 1 Kombi-Teilen**, wie das Uhrwerk aus Welle und Räderwerk. Die Themen bleiben (Taschenuhr und Kompass, Stadtrecht, Hafen).
+5. **Pflanzen nur am Rand**, nicht als Hauptlänge (Beete sind Handarbeit).
+6. **Jedes Level hängt neue Abnehmer an dieselben Grundteile** – die Reihe aus Schmelzhütten (Stahl) und Lehmgruben wird mit jedem Level länger, die leere Mitte füllt sich.
+
+**Wirkung (gerechnet):** Ein Kombi-Teil aus 10 Stahldraht + 5 Eisenstangen, Draht in 5 s, hätte wie die Zahnradwelle 18 Rohstoff-Gebäude (12 Schmelzhütten mit Stahl, 6 mit Eisen) und 24 Gebäude in einer Straße; heute hat der Stahl-Teil einer Straße 1–3 Schmelzhütten. Eine Ware aus zwei solchen Kombi-Teilen hätte wie das Uhrwerk 30–35 Gebäude.
+
+**Zwei Wege für die Grundteile:**
+- **A – die vorhandenen werden schnell (Empfehlung):** Stahldraht (Schmiede), Klinge (Schleiferei) und Tontopf (Töpferei) brauchen 5 s statt 20, 30 und 10 s und bekommen neue Abnehmer; dazu höchstens ein neues Grundteil je Rohstoff, wo es für die Themen fehlt (z. B. Stahlblech, Tonrohr). Tobias' Inseln oben rechts werden so der Anfang der neuen Hauptstraße – er baut sie aus, statt neu anzufangen; wenige neue Waren. In seiner Fabrik arbeiten diese drei Einstellungen dann schneller, als eine Schmelzhütte bzw. Lehmgrube liefert – mehr Rohstoff-Gebäude lohnen sich sofort; Preise ändern sich nicht.
+- **B – neue Grundteile:** z. B. Stahlblech und Stabstahl in einem neuen Hammerwerk, Tonrohr und Fliese in der Töpferei; die alten bleiben, wie sie sind. Nichts Bekanntes ändert sich, aber mehr neue Waren und Gebäude, und die Inseln bleiben Inseln.
+
+**Gold:** Stahl kostet dreimal so viel wie Eisen. Die volle Stahl-Straße oben verbraucht rund 45 Stahlerz pro Stunde (fast 100.000 Gold) – ein Ventil für viel Gold (Tobias, Chat 40), aber die Aufträge müssen es tragen; im neuen Plan wird das nachgerechnet.
+
+**Was bleibt:** Level 21–23 bleiben, wie sie sind; die Leitlinie gilt ab Level 24. Themen und Kapitel von Level 24–26 (Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen) bleiben angenommen; Rezepte, Mengen und neue Gebäude werden nach Tobias' Antworten neu entworfen, als Seite wie „Level 24–26 Plan“.
+
+**Fragen an Tobias:**
+1. Habe ich die Logik richtig gelesen – passt die Leitlinie „Hauptstraße“ (schnelle Grundteile, 10 + 5, viele Abnehmer, jedes Level hängt sich an dieselbe Reihe)?
+2. Weg A (vorhandene Grundteile schnell machen, Empfehlung) oder Weg B (neue Grundteile)?
+3. Plan Level 24–26 neu entwerfen mit denselben Themen – Papier und Hanf dabei kleiner halten oder auf später schieben?
+4. Stahl teuer lassen (Ventil für Gold) oder günstiger machen, damit eine lange Stahl-Straße bezahlbar bleibt?
+
 ### v0.75.0 Die Lehrstunden – umgesetzt (Chat 44)
 
 **Tobias (Chat 44):** „5. Was beinhaltet Lehrstunden der Meister ? Ich hatte das vergessen“ – Claude hat es erklärt (siehe „Richtung und Fahrplan“ unten); „1. Ja … Du kannst gerne anfangen mit v74 und v75“.
@@ -126,7 +188,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 3. Online-Teil ab dem Hafen (Level 26) – oder später?
 4. „Städtebund“ als eigener Name für Clans, und die Fabrik bleibt bei Kriegen immer sicher?
 
-### Entwurf Level 24–26: breiter, höher, ans Wasser (Chat 43, v0.73.1; angenommen in Chat 44, siehe oben)
+### Entwurf Level 24–26: breiter, höher, ans Wasser (Chat 43, v0.73.1; angenommen in Chat 44, siehe oben; Rezepte nach der Leitlinie „Hauptstraße“ überarbeiten, Chat 45 – ganz oben)
 
 **Tobias (Chat 43):** „… erstelle schon mal einen Plan für level 24-26, der genauso aufgebaut ist wie dein letzter Plan. Die Teile müssen wieder logisch zum genre und zum Spiel passen. Versuche dabei wieder auf die längeren Straßen zu gehen, sodass man nachdem man jetzt in der mitte breiter geworden ist eventuell nochmal ein höheres "tier" erweitert. Wir können auch über neue Gebäude nachdenken, damit wir weiter in die breite gehen können, um längere Straßen zu bauen.“ Die Übersicht liegt als Seite vor (Artifact „Level 24–26 Plan“, privat bei Tobias, Aufbau wie „Level 23 Badehaus“); hier der Inhalt. Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
 
