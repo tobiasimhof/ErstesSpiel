@@ -23,7 +23,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
 **Geprüft:**
 - Zeichenaufrufe im Belastungstest (Tablet-Größe): weit 2.260 → 41, ganz heraus 2.790 → 61, nah 1.320 → 280. Alle 28 Arten in 4 Drehungen (399 Häuser, 112 Sätze): weit 2.230 → 386, nah 1.300 → 710; Bilder nah pixelgleich mit v0.73.2, von weitem fehlt nur der Portal-Schimmer. Verschieben versteckt das Haus im Satz, Abreißen aller Öfen löst ihren Satz auf.
-- `npm test`: 638 von 638. Browser-Test: siehe unten.
+- `npm test`: 638 von 638. Browser-Test parallel (28,3 min): 1.777 Prüfungen bestanden (Durchspielen Tablet 662, Handy 675; 3D Tablet und Handy je 149; Einführung 142). Belastungstest auf dem Handy: weit 45, ganz heraus 64, nah 336 Zeichenaufrufe; alle 546 Häuser in 8 Sätzen. Screenshots angesehen: Beete mit Pflanzen, Bereich verschieben (Original weg), Belastungstest weit.
 
 ### v0.73.2 – Antworten zum Plan, Richtung bis Online (15.12.2026, nur Doku)
 
