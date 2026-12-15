@@ -61,7 +61,19 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Richtung und Fahrplan bis zum Online-Teil (Chat 44, v0.73.2; offen)
+### v0.74.0 Schneller zeichnen – umgesetzt (Chat 44)
+
+**Tobias' Antworten (Chat 44):** „1. Ja 2. Die Online-Version schieben wir ganz nach hinten. Das war nur mein Gedanke und wir könnten uns an diesem Faden quasi das restliche Spiel heranziehen, sodass man dann auf einem bestimmten level die clan funktion freischaltet, das "neue Dorf", etc da hab ich schon ein paar Ideen, aber so könnten wir das Spielgenre eben thematischer ausrichten. 3. Nach hinten schieben. 4. Namen lassen wir noch offen, damit wir später das komplette Spiel nach den Namen ausrichten können. Du kannst gerne anfangen mit v74 und v75“
+
+**Damit gilt:** Reihenfolge Schneller zeichnen → Lehrstunden → Level 24 (1). Der Online-Teil kommt ganz nach hinten; er ist der rote Faden, an dem sich das restliche Spiel ausrichtet (Clan-Funktion ab einem Level, ein „neues Dorf“ – dazu hat Tobias schon Ideen), damit das Spiel thematischer wird (2). Ab welchem Level er freigeschaltet wird, bleibt offen (3). Namen wie „Städtebund“ bleiben offen, damit später das ganze Spiel nach ihnen ausgerichtet werden kann (4). Die Frage nach v1.0 (nach Kapitel 5 oder nach der Nahrung) ist mit „ganz nach hinten“ vorerst offen.
+
+**Umgesetzt** (`src/view3d/houseSets.js`, neu): Gleiche Häuser (gleiche Art und Drehung) zeichnet je Material ein `InstancedMesh` – das erste Haus ist die Vorlage, jedes weitere nur noch eine Lage. Was beim Arbeiten leuchtet, steckt in zwei Sätzen („an“, „aus“); bewegte Teile (Wasserrad, Zahnräder, Kran, Stoffbahnen) in je einem Satz, ihre Lage kommt jedes Bild aus dem bewegten Teil des eigenen Hauses; Pflanzen im Beet je Pflanze und Stufe. Hüpfen beim Antippen und Verstecken beim Verschieben kommen weiter aus der Gruppe des Hauses. Von weitem kein Schimmer im Versandportal (je Portal zwei Zeichenaufrufe) und Schatten nur nach Änderungen (Bauen, Abreißen, Verschieben, Bänder, Fläche); nah wie bisher in jedem Bild.
+
+**Gemessen** (Belastungstest, Tablet-Größe): weit 2.260 → 41, ganz heraus 2.790 → 61, nah 1.320 → 280 Zeichenaufrufe. Alle 28 Gebäudearten in allen 4 Drehungen (399 Häuser, 112 Sätze): weit 2.230 → 386, nah 1.300 → 710. Nah pixelgleich mit vorher, von weitem fehlt nur der Schimmer im Portal.
+
+**Als Nächstes:** v0.75.0 „Die Lehrstunden“ (Tobias, Chat 44: „Du kannst gerne anfangen mit v74 und v75“).
+
+### Richtung und Fahrplan bis zum Online-Teil (Chat 44, v0.73.2; beantwortet, siehe v0.74.0 oben)
 
 **Tobias (Chat 44), Antworten zum Plan Level 24–26 und zum Belastungstest:** „Ich hab den Belastungstest gemacht, wenn ich rauszoome 40 Bilder/s, wenn ich nah reinzoome 60 Bilder/s. 1. Ja, die Kapitel passen so. Ich möchte das Game quasi so skalieren, dass man ab einem bestimmten level ( falls wir das Game publishen, man den Online-Modus bzw. Clan modus freischalten kann und dann mit seinen erzeugnissen aus dem Lager am Clan-Verhalten teilnehmen kann. Ich hatte die Idee, dass man Später, ganz am Ende quasi Militär bauen kann, ähnlich wie das Nachtdorf in dann kann man in Clankriegen ähnlich wie bei dem Spiel "Risiko" kämpfen. Nahrungsmittel können wir als neues nächstes Kapitel machen, sodass wir neben Kräuter noch weitere Felder haben wie Weizen etc, um die Nahrungsmittelschiene zu bedinen - aber das ist nur eine Idee. Ich möchte mit dir erstmal besprechen, wo wir gerade stehen und wie sich das Spiel am besten weiterentwickeln kann, aber die Grundstruktur der nächsten 3 Kapitel ist gut. 2. Ja, einverstanden. 3. Stufe 9 passt. 4. Ja, wir schauen uns erstmal an, wie groß die Produktion wird auf Level 25 und dann können wir die Flächenstreifen anpassen. 5. Was beinhaltet Lehrstunden der Meister ? Ich hatte das vergessen“
 

@@ -442,6 +442,9 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(200);
   ai = await areaInfo();
   check(ai.mode === 'areaMove' && ai.ghost?.valid && ai.counts.ghost > 0 && ai.counts.tiles > 0, `Verschieben: Vorschau mit grünen Feldern (${JSON.stringify(ai.counts)})`);
+  // v0.74.0: das Original verschwindet auch aus dem gemeinsam gezeichneten Satz
+  const hsMove = await game(page, () => window.__game.view3d.houseStats());
+  check(hsMove.drawn === hsMove.houses - 1, `Beim Verschieben ist das Original weg (${hsMove.drawn} von ${hsMove.houses} Häusern gezeichnet)`);
   await page.keyboard.press('r');
   await sleep(150);
   ai = await areaInfo();
@@ -1122,9 +1125,19 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   // 1.950 ganz heraus, 980–1.040 nah; Grenze 1.600 → 2.200
   // v0.70.0: 483 Gebäude auf 78 × 70 – Grenze 2.200 → 2.800 (gemessen siehe VERSIONEN.md)
   // v0.73.0: 546 Gebäude auf 86 × 78 – Grenze 2.800 → 3.200 (gemessen siehe VERSIONEN.md)
-  const STRESS_CALLS = 3200;
+  // v0.74.0: Schneller zeichnen – gleiche Häuser gemeinsam (houseSets.js), von weitem
+  // ohne Portal-Schimmer und Schatten nur bei Änderungen: gemessen weit 41, ganz 61,
+  // nah 280 (vorher 2.260 / 2.790 / 1.320); Grenzen 300 von weitem, 800 nah
+  const STRESS_CALLS = 800;
+  const FAR_CALLS = 300;
   const far = await view(70);
-  check(far.far && far.dots >= 250 && far.signs === 0 && far.calls < STRESS_CALLS, `Herausgezoomt: nur Statuslichter, ${far.calls} Zeichenaufrufe je Bild (${JSON.stringify(far)})`);
+  check(far.far && far.dots >= 250 && far.signs === 0 && far.calls < FAR_CALLS, `Herausgezoomt: nur Statuslichter, ${far.calls} Zeichenaufrufe je Bild (${JSON.stringify(far)})`);
+  const houses = await game(page, () => window.__game.view3d.houseStats());
+  check(houses.houses === stress.counts.buildings && houses.drawn === houses.houses && houses.sets <= 12, `Gleiche Häuser gemeinsam gezeichnet: ${houses.houses} Häuser in ${houses.sets} Sätzen (${JSON.stringify(houses)})`);
+  const shadowsFar = await game(page, () => window.__game.view3d.shadows());
+  await sleep(1000);
+  const shadowsLater = await game(page, () => window.__game.view3d.shadows());
+  check(!shadowsFar.auto && shadowsLater.updates === shadowsFar.updates, `Von weitem: Schatten nur bei Änderungen neu (${JSON.stringify(shadowsFar)} → ${JSON.stringify(shadowsLater)})`);
   await shot('3d-13-belastungstest-weit');
   // v0.64.0: ganz heraus – die größte Welt passt ganz ins Bild, auch auf dem Handy (v0.69.0: 70 × 62)
   const whole = await game(page, () => {
@@ -1144,10 +1157,11 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   });
   await sleep(900);
   const wholeCalls = await game(page, () => window.__game.view3d.drawCalls());
-  check(whole.ok && whole.distance <= 160 && wholeCalls < STRESS_CALLS, `Ganz herausgezoomt: die ganze Welt 86 × 78 im Bild (Abstand ${whole.distance}, ${wholeCalls} Zeichenaufrufe)`);
+  check(whole.ok && whole.distance <= 160 && wholeCalls < FAR_CALLS, `Ganz herausgezoomt: die ganze Welt 86 × 78 im Bild (Abstand ${whole.distance}, ${wholeCalls} Zeichenaufrufe)`);
   await shot('3d-13b-belastungstest-ganz');
   const near = await view(20);
   check(!near.far && near.dots === 0 && near.signs > 0 && near.calls < STRESS_CALLS, `Herangezoomt: Schilder wieder da, ${near.calls} Zeichenaufrufe (${JSON.stringify(near)})`);
+  check((await game(page, () => window.__game.view3d.shadows())).auto, 'Herangezoomt: Schatten wieder in jedem Bild');
   const bannerBox = await page.locator('#stress-banner').boundingBox();
   check(bannerBox.x >= 0 && bannerBox.x + bannerBox.width <= vp.width, `Hinweis passt auf den Bildschirm (${Math.round(bannerBox.x)}–${Math.round(bannerBox.x + bannerBox.width)})`);
   await shot('3d-12-belastungstest');

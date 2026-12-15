@@ -817,6 +817,9 @@ window.__game = {
     counts: () => view3d.world.counts(),
     // v0.40.0: Zeichenaufrufe je Bild und Statuslichter von weitem
     drawCalls: () => view3d.drawCalls(),
+    // v0.74.0: gleiche Häuser gemeinsam gezeichnet; Schatten von weitem nur bei Änderungen
+    houseStats: () => view3d.houseStats(),
+    shadows: () => view3d.shadows(),
     farSigns: () => view3d.world.farSigns(),
     treesInWorld: () => view3d.world.treesInWorld(state),
     sign: (id) => view3d.world.signOf(id),
