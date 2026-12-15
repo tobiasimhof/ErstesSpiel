@@ -17,10 +17,14 @@
 //   die Sprechblase (talk.js) statt einer Schriftrolle. Eine Führung kann
 //   auch eine Lektion eines Meisters sein (Jakobs „Stäbe“): dann zeigt das
 //   Fenster sein Gesicht und seinen Namen.
+// - v0.75.0: die Lehrstunden der Meister (Bauen über den Katalog, Bänder an
+//   den Ein- und Ausgängen eines Gebäudes, Beet, Feuer) – neue Bedingungen
+//   und Ziele siehe src/core/data/tutorial.js.
 
 import { BUILDINGS } from '../core/data/buildings.js';
 import { PEOPLE, fullName } from '../core/data/story.js';
 import { buildingPorts, footprintSize } from '../core/geometry.js';
+import { isRipe } from '../core/production.js';
 import {
   advanceTutorial,
   endTutorial,
@@ -28,6 +32,7 @@ import {
   noteTutorial,
   skipTutorialStep,
   startGuide,
+  startLesson,
   startTutorial,
   tutorialGuide,
   tutorialStep,
@@ -137,10 +142,21 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
 
   // v0.72.0: das (erste) Sägewerk und ob an seinem Ein- bzw. Ausgang ein Band liegt
   function sawPort(kind) {
-    const saw = state.buildings.find((b) => b.type === 'saegewerk');
-    const port = saw ? buildingPorts(saw).find((p) => p.kind === kind) : null;
-    return Boolean(port && state.belts[`${port.outside.x},${port.outside.y}`]);
+    return portBelts('saegewerk', kind);
   }
+
+  // v0.75.0: Liegt am Eingang (an allen Eingängen) bzw. am Ausgang des ersten
+  // Gebäudes dieser Art ein Band?
+  const hasBelt = (port) => Boolean(state.belts[`${port.outside.x},${port.outside.y}`]);
+  function portBelts(type, kind) {
+    const b = state.buildings.find((item) => item.type === type);
+    const ports = b ? buildingPorts(b).filter((p) => p.kind === kind) : [];
+    return ports.length > 0 && ports.every(hasBelt);
+  }
+
+  // v0.75.0: Katalog „🏭 Gebäude“ offen? Dann der gewählte Bereich
+  const catalogOpen = () => modalOpen() && shown(document.getElementById('catalog'));
+  const catalogTab = () => (catalogOpen() ? (document.querySelector('#catalog .catalog-area.active')?.dataset.tab ?? null) : null);
 
   // Mehrere Bedingungen mit „&“; „!“ kehrt eine um (v0.72.0)
   function matches(when) {
@@ -180,6 +196,21 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
         return sawPort('in');
       case 'sawout':
         return sawPort('out');
+      // v0.75.0
+      case 'no':
+        return !state.buildings.some((b) => b.type === arg);
+      case 'in':
+        return portBelts(arg, 'in');
+      case 'out':
+        return portBelts(arg, 'out');
+      case 'ripe':
+        return state.buildings.some((b) => b.type === arg && isRipe(b));
+      case 'has':
+        return (state.storage[arg] ?? 0) > 0;
+      case 'catalog':
+        return catalogOpen();
+      case 'catalogtab':
+        return catalogTab() === arg;
       default:
         return false;
     }
@@ -204,10 +235,12 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
       return rect ? { rect, round: true, node: null } : null;
     }
     // Feld vor einem Anschluss (z. B. 'port:holzfaeller:out' – dort beginnt das Band)
+    // v0.75.0: bei zwei Eingängen der erste, an dem noch kein Band liegt
     if (kind === 'port') {
       const [type, portKind] = arg.split(':');
       const b = state.buildings.find((item) => item.type === type);
-      const port = b ? buildingPorts(b).find((p) => p.kind === portKind) : null;
+      const ports = b ? buildingPorts(b).filter((p) => p.kind === portKind) : [];
+      const port = ports.find((p) => !hasBelt(p)) ?? ports[0];
       const rect = port ? buildingRect(port.outside, { width: 1, height: 1 }, 0.2) : null;
       return rect ? { rect, round: true, node: null } : null;
     }
@@ -223,6 +256,9 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
     } else if (kind === 'pick') node = document.querySelector(`#modal-content .pick-row[data-item="${arg}"]`);
     else if (kind === 'amount') node = document.querySelector('#modal-content .amount-ok');
     else if (kind === 'buy') node = document.querySelector(`#modal-content [data-buy="${arg}"]`);
+    // v0.75.0: Kachel und Bereich im Katalog „🏭 Gebäude“
+    else if (kind === 'catalog') node = document.querySelector(`#catalog .catalog-item[data-tool="${arg}"]`);
+    else if (kind === 'area') node = document.querySelector(`#catalog .catalog-area[data-tab="${arg}"]`);
     if (!shown(node)) return null;
     // Ein neues Ziel in einem Fenster mit Bildlauf ins Bild holen (auf dem
     // Handy liegt z. B. „➕ 1 einlegen“ unten im Infofenster)
@@ -468,8 +504,16 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
   });
   onPress(end, async () => {
     const lesson = Boolean(state.tutorial?.guide);
+    // v0.75.0: Lehrstunden der Meister findet man in der Chronik wieder
+    const teaching = tutorialGuide(state)?.offer;
     const ok = await panels.confirm(
-      lesson
+      teaching
+        ? {
+            title: 'Lehrstunde beenden?',
+            text: 'Du findest sie jederzeit wieder: oben „Laden-Level“ → Reiter „📖 Chronik“.',
+            okLabel: 'Beenden',
+          }
+        : lesson
         ? {
             title: 'Lektion beenden?',
             text: 'Umstellen kannst du jederzeit im Infofenster des Gebäudes.',
@@ -486,7 +530,7 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
     hideAll();
     shownKey = null;
     onChange();
-    panels.toast(lesson ? 'Lektion beendet.' : 'Einführung beendet. Viel Erfolg mit deinem Laden!', 3000);
+    panels.toast(teaching ? 'Lehrstunde beendet.' : lesson ? 'Lektion beendet.' : 'Einführung beendet. Viel Erfolg mit deinem Laden!', 3000);
   });
 
   return {
@@ -519,6 +563,17 @@ export function createTutorialView({ state, ui, panels, letters, talk, buildingR
       shownKey = null;
       corner = null;
       onChange();
+      return true;
+    },
+    // v0.75.0: eine Lehrstunde aus „📖 Chronik“ (eine laufende Führung endet dafür)
+    startLesson(guide) {
+      panels.hideModal();
+      if (!startLesson(state, guide)) return false;
+      collapsed = false;
+      shownKey = null;
+      corner = null;
+      onChange();
+      showTalkStep();
       return true;
     },
     isActive: () => Boolean(state.tutorial),

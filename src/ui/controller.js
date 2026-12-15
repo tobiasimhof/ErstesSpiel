@@ -141,7 +141,9 @@ export function createController({
   tileAt,
   panScreen,
   // v0.52.0: meldet Hildes Einführung, was getan wurde („einlegen:holzfaeller“,
-  // „verschieben:versandportal“, „kaufen:holzstamm“)
+  // „verschieben:versandportal“, „kaufen:holzstamm“); v0.75.0 für die
+  // Lehrstunden auch „bauen:steinbruch“, „rezept:holzstab“, „saeen:leinsamen“,
+  // „ernten:flachspflanze“, „feuer:zauberkessel“
   onEvent = () => {},
 }) {
   let mode = 'normal';
@@ -403,6 +405,7 @@ export function createController({
               // v0.65.0: Wächst schon etwas, liegt der Samen im Vorrat des Zauberbeets
               if (growing) panels.toast(`${ITEMS[done.seed].name} liegt im Vorrat${bought} – das Zauberbeet sät ihn nach der Ernte selbst.`, 4000);
               else panels.toast(`${ITEMS[done.seed].name} gesät${bought}. In ${formatDuration(crop.time)} ist die ${ITEMS[crop.plant].name} reif.`, 4000);
+              onEvent(`saeen:${done.seed}`);
             } else if (done.result === 'gold') panels.toast(`Kein ${ITEMS[done.seed].name} im Laden-Lager, und das Gold reicht nicht zum Kaufen.`);
             else if (done.result === 'locked') panels.toast(`${ITEMS[done.seed].name} gibt es erst ab Level ${itemLevel(done.seed)}.`);
             else if (done.result === 'busy') panels.toast('Im Beet wächst schon etwas.');
@@ -424,6 +427,7 @@ export function createController({
               // v0.65.0: Das Zauberbeet sät den nächsten Samen aus seinem Vorrat selbst
               const next = gardenCrop(beet) ? ' Der nächste Samen ist schon gesät.' : ' Jetzt das Beet neu säen.';
               panels.toast(`${ITEMS[crop.plant].name} geerntet und ins Laden-Lager gelegt.${next}`, 4000);
+              onEvent(`ernten:${crop.plant}`);
             } else if (result === 'full') panels.toast('Dein Laden-Lager ist voll – erst Platz schaffen, dann ernten.');
             else if (result === 'unripe') panels.toast(`Noch nicht reif – in etwa ${formatDuration(growthLeft(beet))}.`);
             infoRefresh?.();
@@ -444,6 +448,7 @@ export function createController({
             if (n > 0) {
               changed();
               panels.toast(`${n} ${n === 1 ? item.name : item.plural} ins Feuer gelegt.`);
+              onEvent(`feuer:${machine.type}`);
             } else if (fuelRoom(machine) === 0) panels.toast('Das Feuerfach ist voll.');
             else panels.toast(`Keine ${item.plural} im Laden-Lager – der Ofen macht sie aus Holzstämmen.`);
             infoRefresh?.();
@@ -518,6 +523,7 @@ export function createController({
           setRecipe(machine, key);
           changed();
           infoRefresh?.();
+          onEvent(`rezept:${key}`); // v0.75.0
         },
       });
       // v0.65.0: Zauberbeet – eigener Name und Tipp (mit Ausgang)
@@ -790,6 +796,7 @@ export function createController({
       buildBar.updateCosts(state);
       playSound('bauen'); // v0.66.0: dumpfes Holz
       panels.toast(`${name} gebaut (−${costText(BUILDINGS[g.type].cost)}).`);
+      onEvent(`bauen:${g.type}`); // v0.75.0
     }
   }
 

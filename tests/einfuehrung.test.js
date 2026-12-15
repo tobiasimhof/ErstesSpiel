@@ -40,13 +40,16 @@ test('Die Einführung hat die 10 besprochenen Schritte, jeder mit Ereignis und H
   assert.equal(TUTORIAL_STEPS, 10);
   assert.deepEqual(ids(), ['vorspann', 'einlegen', 'verschieben', 'band', 'lager', 'theke', 'haendler', 'saegewerk', 'jakob', 'auftrag']);
   assert.equal(GUIDES.einfuehrung.steps, TUTORIAL);
-  const when = /^!?(info:[a-z]+|place:[a-z]+|mode:[a-z]+|tool|shop(:[a-z]+)?|picker|amount|modal|stocked|belts|nosaw|sawin|sawout)$/;
-  const targets = /^(building:[a-z]+|port:[a-z]+:(in|out)|#[a-z-]+|info:[a-z:]+|recipe:[a-z]+|tool:[a-z]+|tab:[a-z]+|counter:(ware|stocked)|pick:[a-z]+|amount:ok|buy:[a-z]+)$/;
+  // v0.75.0: dazu no, in, out, ripe, has, catalog, catalogtab (Lehrstunden) bzw. catalog:, area:
+  const when = /^!?(info:[a-z]+|place:[a-z]+|mode:[a-z]+|tool|shop(:[a-z]+)?|picker|amount|modal|stocked|belts|nosaw|sawin|sawout|(no|in|out|ripe|has):[a-z]+|catalog|catalogtab:[a-z]+)$/;
+  const targets = /^(building:[a-z]+|port:[a-z]+:(in|out)|#[a-z-]+|info:[a-z:]+|recipe:[a-z]+|tool:[a-z]+|tab:[a-z]+|counter:(ware|stocked)|pick:[a-z]+|amount:ok|buy:[a-z]+|catalog:[a-z]+|area:[a-z]+)$/;
   for (const [name, guide] of Object.entries(GUIDES)) {
     assert.ok(PEOPLE[guide.who], `${name}: führt eine Person aus story.js`);
     assert.ok(guide.end.length > 0 && guide.end.every((l) => PEOPLE[l.who]), `${name}: Schlusssatz`);
     for (const step of guide.steps) {
-      assert.ok(typeof step.done === 'string' && step.done.length > 0, step.id);
+      // v0.75.0: ein Ereignis oder eine Liste (eines genügt)
+      const done = Array.isArray(step.done) ? step.done : [step.done];
+      assert.ok(done.length > 0 && done.every((e) => typeof e === 'string' && e.length > 0), step.id);
       if (step.talk) {
         assert.ok(step.talk.every((l) => (l.who === null || PEOPLE[l.who]) && l.text.length > 5 && l.text.length < 200), `${step.id}: Gespräch`);
         continue;
@@ -58,7 +61,7 @@ test('Die Einführung hat die 10 besprochenen Schritte, jeder mit Ereignis und H
         if (hint.when) for (const part of hint.when.split('&')) assert.match(part, when, step.id);
         if (hint.target) assert.match(hint.target, targets, step.id);
         const [kind, type] = (hint.target ?? '').split(':');
-        if (kind === 'building' || kind === 'port') assert.ok(BUILDINGS[type], `${step.id}: Gebäude ${type}`);
+        if (kind === 'building' || kind === 'port' || kind === 'catalog') assert.ok(BUILDINGS[type], `${step.id}: Gebäude ${type}`);
         if (kind === 'pick' || kind === 'buy') assert.ok(ITEMS[type], `${step.id}: Ware ${type}`);
       }
     }

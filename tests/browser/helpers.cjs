@@ -265,7 +265,9 @@ const mode = (page) => game(page, () => window.__game.ui.mode);
 // v0.72.0: Eine offene Sprechblase bis zum Ende durchtippen. Bei einer
 // Namensfrage bleibt sie stehen (der Aufrufer trägt ein). Wartet höchstens
 // timeout ms darauf, dass eine aufgeht. Ergebnis: die gelesenen Sätze.
-async function finishTalk(page, { timeout = 600 } = {}) {
+// v0.75.0: Bietet ein Meister seine Lehrstunde an (Knöpfe statt „Weiter ›“),
+// wählt choose ('nein' = „Kann ich schon“); choose: null hält dort an.
+async function finishTalk(page, { timeout = 600, choose = 'nein' } = {}) {
   const texts = [];
   // selbst nachsehen: waitForSelector prüft bei laufender 3D-Grafik zu selten
   const open = () => page.evaluate(() => !document.getElementById('talk').hidden);
@@ -277,12 +279,16 @@ async function finishTalk(page, { timeout = 600 } = {}) {
   for (let i = 0; i < 12; i++) {
     const now = await page.evaluate(() => {
       if (document.getElementById('talk').hidden) return null;
-      return { text: document.getElementById('talk-text').textContent, ask: Boolean(document.querySelector('#talk #name-input')) };
+      return {
+        text: document.getElementById('talk-text').textContent,
+        ask: Boolean(document.querySelector('#talk #name-input')),
+        choice: Boolean(document.querySelector('#talk .talk-choice')),
+      };
     });
     if (!now) break;
     texts.push(now.text);
-    if (now.ask) break;
-    await page.tap('#talk-next');
+    if (now.ask || (now.choice && !choose)) break;
+    await page.tap(now.choice ? `#talk-choice-${choose}` : '#talk-next');
     await sleep(150);
   }
   return texts;

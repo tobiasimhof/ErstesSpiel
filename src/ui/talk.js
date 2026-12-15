@@ -10,6 +10,9 @@
 //   text:  „{name}“ wird zum Namen des Spielers
 //   ask:   'name' – Namensfeld in der Blase, weiter erst mit „✓ Das bin ich“
 //   focus: Gebäude, zu dem die Kamera gleitet (Vorspann: das alte Sägewerk)
+//   choices: v0.75.0 – Knöpfe statt „Weiter ›“, z. B. [{ id: 'ja', label:
+//          '🎓 Zeig’s mir' }, { id: 'nein', label: 'Kann ich schon' }]; die
+//          Wahl bekommt onDone (Lehrstunde anbieten, src/main.js)
 // Das Gesicht ist vorerst das Zeichen der Person auf einem Kreis in der Farbe
 // ihres Bereichs; echte Bildnisse kommen später mit der Grafik.
 
@@ -63,7 +66,8 @@ export function createTalkView({ state, getInitialName = () => '', onName = () =
   const next = el('button', 'talk-next primary', 'Weiter ›');
   next.type = 'button';
   next.id = 'talk-next';
-  foot.append(dots, skip, next);
+  const choiceBox = el('span', 'talk-choices'); // v0.75.0
+  foot.append(dots, skip, choiceBox, next);
   body.append(text, slot);
   bubble.append(face, body, foot);
   root.append(dim, bubble);
@@ -88,7 +92,22 @@ export function createTalkView({ state, getInitialName = () => '', onName = () =
     text.textContent = fillName(line.text, state.playerName);
     slot.replaceChildren();
     const asking = line.ask === 'name';
-    next.hidden = asking;
+    const choosing = Array.isArray(line.choices);
+    next.hidden = asking || choosing;
+    // v0.75.0: Knöpfe zur Wahl (der erste ist der Vorschlag)
+    choiceBox.replaceChildren(
+      ...(choosing ? line.choices : []).map((c, i) => {
+        const button = el('button', i === 0 ? 'talk-choice talk-next primary' : 'talk-choice', c.label);
+        button.type = 'button';
+        button.id = `talk-choice-${c.id}`;
+        onPress(button, () => {
+          if (!talk) return;
+          talk.choice = c.id;
+          advance();
+        });
+        return button;
+      }),
+    );
     // „Überspringen“ nur bei Erzähltext, wenn danach noch eine Person spricht
     skip.hidden = !(narrator && talk.lines.slice(index + 1).some((l) => l.who));
     dots.replaceChildren(...talk.lines.map((_, i) => el('i', i === index ? 'on' : '')));
@@ -117,10 +136,11 @@ export function createTalkView({ state, getInitialName = () => '', onName = () =
 
   function close() {
     const done = talk?.onDone;
+    const choice = talk?.choice ?? null;
     talk = null;
     root.hidden = true;
     if (queue.length) open(queue.shift());
-    done?.();
+    done?.(choice);
   }
 
   function advance() {
@@ -138,16 +158,17 @@ export function createTalkView({ state, getInitialName = () => '', onName = () =
     index = first;
     render();
   });
-  // Antippen der Blase geht weiter – nicht beim Namensfeld
+  // Antippen der Blase geht weiter – nicht beim Namensfeld und nicht, wenn man wählen soll
   onPress(bubble, (event) => {
-    if (!talk || talk.lines[index].ask) return;
+    if (!talk || talk.lines[index].ask || talk.lines[index].choices) return;
     if (event?.target?.closest?.('button, input')) return;
     advance();
   });
 
   return {
     // Ein Gespräch zeigen (oder hinten anstellen). dim: Hintergrund abdunkeln
-    // (Vorspann); onDone: wenn die letzte Zeile weg ist.
+    // (Vorspann); onDone(choice): wenn die letzte Zeile weg ist – choice ist
+    // die id des gewählten Knopfs (v0.75.0) oder null.
     show(lines, { dim = false, onDone } = {}) {
       if (!lines?.length) {
         onDone?.();

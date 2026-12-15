@@ -18,7 +18,8 @@
 //   talk:   statt des kleinen Fensters ein Gespräch – Zeilen { who, text }
 //           (who: Person aus story.js, null = Erzähler; ask: 'name' = Hilde
 //           fragt nach dem Namen; focus: Gebäude, zu dem die Kamera gleitet)
-//   done:   Ereignis, das ihn erledigt (siehe src/core/tutorial.js):
+//   done:   Ereignis, das ihn erledigt (siehe src/core/tutorial.js) – seit
+//           v0.75.0 auch eine Liste: eines davon genügt:
 //           'vorspann', 'jakob'    das Gespräch des Schritts ist zu Ende
 //           'einlegen:<Gebäude>'   Rohstoff in ein solches Gebäude gelegt
 //           'verschieben:<Gebäude>' ein solches Gebäude verschoben
@@ -30,6 +31,14 @@
 //           Holzplatte hergestellt, ein Sägewerk steht auf „Stäbe“ – zählen
 //           nur bei einem neuen Spiel, nicht beim Ansehen (dort läuft die
 //           Fabrik ja schon)
+//           v0.75.0 (Lehrstunden), aus der Oberfläche: 'bauen:<Gebäude>'
+//           gebaut, 'rezept:<Rezept>' umgestellt, 'saeen:<Samen>' gesät,
+//           'ernten:<Pflanze>' geerntet, 'feuer:<Gebäude>' Feuer nachgelegt;
+//           aus der Fabrik (wie oben nur ohne „Ansehen“): 'steht:<Gebäude>'
+//           eins steht, 'geladen:<Gebäude>' es hat einen Rohstoff in Arbeit
+//           oder im Vorrat, 'lager:<Ware>:<n>' mindestens n im Laden-Lager,
+//           'ware:<Ware>' schon einmal hergestellt, 'waechst:<Gebäude>' im
+//           Beet wächst etwas, 'brennt:<Gebäude>' im Feuerfach liegt Holzkohle
 //   hints:  was Hilde sagt und worauf Pfeil und Ring zeigen, je nachdem, was
 //           gerade offen ist – die erste passende Zeile gilt, die letzte ohne
 //           „when“ immer. Die Oberfläche (src/ui/tutorial.js) prüft „when“:
@@ -45,6 +54,11 @@
 //             'nosaw'            es steht kein Sägewerk
 //             'sawin', 'sawout'  am Eingang bzw. Ausgang des (ersten)
 //                                Sägewerks liegt ein Band
+//             v0.75.0: 'no:<Gebäude>' keins gebaut; 'in:<Gebäude>',
+//             'out:<Gebäude>' an allen Eingängen bzw. am Ausgang des ersten
+//             liegt ein Band; 'ripe:<Gebäude>' ein Beet ist reif;
+//             'has:<Ware>' im Laden-Lager; 'catalog' Katalog „🏭 Gebäude“
+//             offen, 'catalogtab:<Bereich>' mit diesem Bereich
 //           Mehrere Bedingungen mit „&“, „!“ davor kehrt eine um.
 //           und findet „target“:
 //             'building:<Gebäude>' das Gebäude auf der Karte
@@ -57,11 +71,14 @@
 //             'counter:ware'     „➕ Ware wählen“ der ersten leeren Theke
 //             'counter:stocked'  die erste Theke, auf der etwas liegt
 //             'pick:<Ware>', 'amount:ok', 'buy:<Ware>'  Knöpfe im Laden
+//             v0.75.0: 'catalog:<Gebäude>' Kachel im Katalog, 'area:<Bereich>'
+//             Bereich links im Katalog; 'port:<Gebäude>:in' zeigt auf den
+//             ersten Eingang, an dem noch kein Band liegt
 //           Ohne „target“ zeigt kein Pfeil. „{name}“ wird zum Namen des Spielers,
 //           „{sekunden}“ zu den Sekunden bis zum nächsten Kunden einer Theke,
 //           auf der etwas liegt (zählt im Fenster herunter, v0.53.0).
 
-import { BELT_COST, BUILDINGS } from './buildings.js';
+import { BELT_COST, BUILDINGS, BUILD_TABS } from './buildings.js';
 import { ITEMS } from './items.js';
 
 const LOG = ITEMS.holzstamm.name;
@@ -223,9 +240,284 @@ export const TUTORIAL = [
   },
 ];
 
+// ---------- v0.75.0: Die Lehrstunden der Meister ----------
+//
+// Tobias, Chat 42 (Story „Bewohner je Bereich“): „dann kommen die Menschen ins
+// Dorf und sagen ich zeig dir wie man das macht“ – Entscheidung 5a: geführt
+// mit Pfeil beim ersten Gebäude eines neuen Bereichs. Nach dem Aufstieg auf
+// das Level, auf dem ein Meister ankommt, fragt er nach seinem Satz:
+// „🎓 Zeig’s mir“ oder „Kann ich schon“. In „📖 Chronik“ lässt sich jede
+// Lehrstunde wiederholen. Je Lehrstunde: level (Ankunft), offer (Frage),
+// decline (Antwort auf „Kann ich schon“), dazu wie jede Führung steps und end.
+
+// „10 Holzplatten und 5 Holzstäbe“
+function amounts(cost) {
+  return Object.entries(cost)
+    .map(([item, n]) => `${n} ${n === 1 ? ITEMS[item].name : ITEMS[item].plural}`)
+    .join(' und ');
+}
+
+const CLOSE = { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' };
+const CANCEL = { when: 'tool', target: '#tool-cancel', text: 'Brich das hier mit „✕ Abbrechen“ ab.' };
+const DONE = { when: 'mode:belt', target: '#tool-confirm', text: 'Tippe auf „✓ Fertig“.' };
+
+// Ein Gebäude bauen: „🔨 Bauen“ → Bereich im Katalog → Kachel → Platz → „✓ Bauen“.
+// first: was der Meister sagt, solange nichts offen ist; only: Bedingung, unter
+// der diese Hinweise gelten ('no:steinmetz' – danach kommen die Bänder)
+function buildHints(type, first, only = '') {
+  const tab = BUILD_TABS.find((t) => t.buildings.includes(type));
+  const and = (when) => (only ? `${only}&${when}` : when);
+  const name = BUILDINGS[type].name;
+  return [
+    { when: and(`place:${type}`), target: '#tool-confirm', text: 'Schieb die Vorschau auf einen freien Platz – grün heißt, es passt – und tippe auf „✓ Bauen“.' },
+    { when: and(`catalog&catalogtab:${tab.id}`), target: `catalog:${type}`, text: `Tippe auf „${name}“. Kosten: ${amounts(BUILDINGS[type].cost)}.` },
+    { when: and('catalog'), target: `area:${tab.id}`, text: `${name} findest du im Bereich „${tab.name}“: Tippe links darauf.` },
+    { ...CLOSE, when: and('modal') },
+    { ...CANCEL, when: and('tool') },
+    { when: only || undefined, target: '#btn-build', text: first },
+  ];
+}
+
+// Einen Rohstoff einlegen (das Geschenk des Meisters)
+function loadHints(type, raw, first) {
+  return [
+    { when: `info:${type}`, target: `info:load:${raw}`, text: `Tippe auf „➕ 1 einlegen“. Ist kein ${ITEMS[raw].name} mehr da, kaufst du daneben einen.` },
+    CLOSE,
+    CANCEL,
+    { target: `building:${type}`, text: first },
+  ];
+}
+
+// Die Ware eines Rohstoff-Gebäudes ins Laden-Lager bringen (Baumaterial fürs nächste Gebäude)
+function shipHints(type, item, n, next) {
+  const plural = ITEMS[item].plural;
+  return [
+    { when: `mode:belt&!out:${type}`, target: `port:${type}:out`, text: 'Zieh ein Band vom orangen Pfeil zum Versandportal – oder auf ein Band, das schon dorthin läuft.' },
+    DONE,
+    CANCEL,
+    CLOSE,
+    { when: `out:${type}`, target: 'building:versandportal', text: `Für ${next} brauchst du ${n} ${plural} im Laden-Lager. Gleich sind sie da. Kommt nichts an? Das Band muss am Portal enden.` },
+    { target: 'tool:belt', text: `Die ${plural} müssen ins Laden-Lager: Tippe unten rechts auf ➡️ „Förderband“ und zieh ein Band zum Versandportal.` },
+  ];
+}
+
+// Eine Maschine bauen und verbinden, bis die erste Ware kommt.
+// texts: build (noch keine da), into (Band zum blauen Pfeil), out (vom orangen
+// Pfeil weg), waiting (alles verbunden), start (Förderband nehmen)
+function machineHints(type, texts) {
+  return [
+    ...buildHints(type, texts.build, `no:${type}`),
+    { when: `mode:belt&!in:${type}`, target: `port:${type}:in`, text: texts.into },
+    { when: `mode:belt&!out:${type}`, target: `port:${type}:out`, text: texts.out },
+    DONE,
+    CANCEL,
+    CLOSE,
+    { when: `in:${type}&out:${type}`, target: `building:${type}`, text: texts.waiting },
+    { target: 'tool:belt', text: texts.start },
+  ];
+}
+
+export const LESSONS = {
+  // Level 2: Steinmetzin Berta
+  berta: {
+    who: 'berta',
+    title: 'Lehrstunde',
+    level: 2,
+    offer: 'Soll ich dir zeigen, wie aus Felsbrocken Steinplatten werden? Es dauert nicht lang. Stein ist geduldig, ich weniger.',
+    decline: 'Gut. Falls doch: In Hildes Chronik zeige ich es dir jederzeit.',
+    steps: [
+      {
+        id: 'steinbruch',
+        done: ['steht:steinbruch', 'bauen:steinbruch'],
+        hints: buildHints('steinbruch', 'Zuerst brauchst du einen Steinbruch. Tippe auf „🔨 Bauen“.'),
+      },
+      {
+        id: 'felsbrocken',
+        done: ['einlegen:steinbruch', 'geladen:steinbruch'],
+        hints: loadHints('steinbruch', 'felsbrocken', 'Den Felsbrocken habe ich dir mitgebracht. Tippe auf den Steinbruch und leg ihn ein.'),
+      },
+      {
+        id: 'steinbloecke',
+        done: ['lager:steinblock:30', 'steht:steinmetz'],
+        hints: shipHints('steinbruch', 'steinblock', 30, 'einen Steinmetz'),
+      },
+      {
+        id: 'steinmetz',
+        done: 'ware:steinplatte',
+        hints: machineHints('steinmetz', {
+          build: 'Genug Steinblöcke. Jetzt der Steinmetz: Tippe auf „🔨 Bauen“.',
+          into: 'Zieh ein Band vom Band des Steinbruchs bis zum blauen Pfeil des Steinmetzes. Das Band teilt sich.',
+          out: 'Jetzt vom orangen Pfeil des Steinmetzes ein Band zum Versandportal oder auf ein Band dorthin.',
+          waiting: 'Gleich kommt die erste Steinplatte. Kommt nichts? Steinblöcke gehen am blauen Pfeil hinein, Platten am orangen hinaus.',
+          start: 'Jetzt verbindest du den Steinmetz mit dem Steinbruch: Tippe unten rechts auf ➡️ „Förderband“.',
+        }),
+      },
+    ],
+    end: [{ who: 'berta', text: 'Siehst du? Aus fünf Blöcken wird eine Platte, und die hält länger als jedes Brett. Sag das aber nicht Jakob.' }],
+  },
+  // Level 3: Schmied Konrad
+  konrad: {
+    who: 'konrad',
+    title: 'Lehrstunde',
+    level: 3,
+    offer: 'Soll ich dir zeigen, wie aus Erz Eisen wird? Gertrud und ich hätten gerade Zeit.',
+    decline: 'Auch gut. Falls doch: In Hildes Chronik sind Gertrud und ich jederzeit zu finden.',
+    steps: [
+      {
+        id: 'schmelzhuette',
+        done: ['steht:schmelzhuette', 'bauen:schmelzhuette'],
+        hints: buildHints('schmelzhuette', 'Zuerst eine Schmelzhütte. Tippe auf „🔨 Bauen“.'),
+      },
+      {
+        id: 'eisenerz',
+        done: ['einlegen:schmelzhuette', 'geladen:schmelzhuette'],
+        hints: loadHints('schmelzhuette', 'eisenerz', 'Das Eisenerz habe ich dir mitgebracht. Tippe auf die Schmelzhütte und leg es ein.'),
+      },
+      {
+        id: 'eisenbarren',
+        done: ['lager:eisenbarren:30', 'steht:schmiede'],
+        hints: shipHints('schmelzhuette', 'eisenbarren', 30, 'eine Schmiede'),
+      },
+      {
+        id: 'schmiede',
+        done: ['ware:eisenblech', 'ware:eisenstange'],
+        hints: machineHints('schmiede', {
+          build: 'Genug Eisenbarren. Jetzt die Schmiede: Tippe auf „🔨 Bauen“.',
+          into: 'Zieh ein Band vom Band der Schmelzhütte bis zum blauen Pfeil der Schmiede.',
+          out: 'Jetzt vom orangen Pfeil der Schmiede ein Band zum Versandportal oder auf ein Band dorthin.',
+          waiting: 'Gleich kommt das erste Eisen aus der Schmiede. Kommt nichts? Barren gehen am blauen Pfeil hinein.',
+          start: 'Jetzt verbindest du die Schmiede mit der Schmelzhütte: Tippe unten rechts auf ➡️ „Förderband“.',
+        }),
+      },
+    ],
+    end: [{ who: 'konrad', text: 'Gertrud ist zufrieden. Die Schmiede macht erst Bleche; für Stangen stellst du sie um wie Jakobs Sägewerk.' }],
+  },
+  // Level 7: Heilerin Agnes
+  agnes: {
+    who: 'agnes',
+    title: 'Lehrstunde',
+    level: 7,
+    offer: 'Soll ich dir zeigen, wie man Flachs anbaut und daraus Verbände macht? Die wirst du brauchen, glaub mir.',
+    decline: 'Wie du meinst. Falls doch: In Hildes Chronik zeige ich es dir jederzeit.',
+    steps: [
+      {
+        id: 'beet',
+        done: ['steht:beet', 'bauen:beet'],
+        hints: buildHints('beet', 'Zuerst ein Beet. Tippe auf „🔨 Bauen“.'),
+      },
+      {
+        id: 'saeen',
+        done: ['saeen:leinsamen', 'waechst:beet'],
+        hints: [
+          { when: 'info:beet', target: 'info:sow:leinsamen', text: `Tippe auf „Säen: ${ITEMS.leinsamen.name}“. Den Samen habe ich dir mitgebracht.` },
+          CLOSE,
+          CANCEL,
+          { target: 'building:beet', text: 'Tippe auf das Beet und säe den Leinsamen.' },
+        ],
+      },
+      {
+        id: 'erntebank',
+        done: ['steht:flachsbreche', 'bauen:flachsbreche'],
+        hints: buildHints('flachsbreche', 'Der Flachs braucht 30 Minuten. Bau in der Zeit eine Erntebank: Tippe auf „🔨 Bauen“.'),
+      },
+      {
+        id: 'ernten',
+        done: ['einlegen:flachsbreche', 'geladen:flachsbreche'],
+        hints: [
+          { when: 'info:flachsbreche', target: 'info:load:flachspflanze', text: 'Tippe auf „➕ Flachspflanze“. Aus einer Pflanze macht die Erntebank 50 Flachsfasern.' },
+          { when: 'info:beet&ripe:beet', target: 'info:harvest', text: 'Tippe auf „🌾 Ernten“. Die Pflanze kommt ins Laden-Lager.' },
+          CLOSE,
+          CANCEL,
+          { when: 'has:flachspflanze', target: 'building:flachsbreche', text: 'Jetzt die Flachspflanze in die Erntebank legen: Tippe sie an.' },
+          { when: 'ripe:beet', target: 'building:beet', text: 'Der Flachs ist reif! Tippe aufs Beet und ernte ihn.' },
+          { target: 'building:beet', text: 'Der Flachs wächst noch, 30 Minuten dauert das. Bau ruhig weiter, ich melde mich, wenn er reif ist.' },
+        ],
+      },
+      {
+        id: 'webstube',
+        done: 'ware:verband',
+        hints: machineHints('webstube', {
+          build: 'Aus den Fasern macht die Webstube Verbände. Tippe auf „🔨 Bauen“.',
+          into: 'Zieh ein Band vom orangen Pfeil der Erntebank bis zum blauen Pfeil der Webstube.',
+          out: 'Jetzt vom orangen Pfeil der Webstube ein Band zum Versandportal oder auf ein Band dorthin.',
+          waiting: 'Gleich kommt der erste Verband: Fünf Fasern ergeben einen.',
+          start: 'Jetzt verbindest du die Webstube mit der Erntebank: Tippe unten rechts auf ➡️ „Förderband“.',
+        }),
+      },
+    ],
+    end: [{ who: 'agnes', text: 'Fünf Fasern, ein Verband. Damit flicke ich alles, was ihr euch an euren Maschinen klemmt.' }],
+  },
+  // Level 9: Uhrmacher Kaspar
+  kaspar: {
+    who: 'kaspar',
+    title: 'Lehrstunde',
+    level: 9,
+    offer: 'Soll ich dir die Schreibstube zeigen? Ich habe genau bis Viertel nach Zeit.',
+    decline: 'Verstanden. Falls doch: In Hildes Chronik bin ich jederzeit zu finden, pünktlich.',
+    steps: [
+      {
+        id: 'schreibstube',
+        done: ['steht:schreibstube', 'bauen:schreibstube'],
+        hints: buildHints('schreibstube', 'Eine Schreibstube kostet nur wenig, aber zwei besondere Dinge. Tippe auf „🔨 Bauen“.'),
+      },
+      {
+        id: 'zeichenbrett',
+        done: 'ware:zeichenbrett',
+        hints: machineHints('schreibstube', {
+          build: 'Erst die Schreibstube. Tippe auf „🔨 Bauen“.',
+          into: 'Die Schreibstube hat zwei blaue Pfeile: einer bekommt Verstärkte Holzplatten, der andere Flachsfasern. Zieh von dort ein Band hierher.',
+          out: 'Jetzt vom orangen Pfeil der Schreibstube ein Band zum Versandportal oder auf ein Band dorthin.',
+          waiting: 'Gleich kommt das erste Zeichenbrett: 1 Verstärkte Holzplatte und 10 Flachsfasern.',
+          start: 'Verbinde die Schreibstube: Tippe auf ➡️ „Förderband“. Keine freie Straße? Ein Lagerhaus füllst du von Hand.',
+        }),
+      },
+    ],
+    end: [{ who: 'kaspar', text: 'Pünktlich. Auf so einem Brett zeichne ich bald jede Uhr, bevor ich sie baue.' }],
+  },
+  // Level 15: Magier Ambrosius
+  ambrosius: {
+    who: 'ambrosius',
+    title: 'Lehrstunde',
+    level: 15,
+    offer: 'Soll ich dir zeigen, wie man einen Zauberkessel anheizt? Ich weiß es noch, ziemlich sicher.',
+    decline: 'Dann eben nicht. Falls doch: In Hildes Chronik finde ich mich bestimmt wieder.',
+    steps: [
+      {
+        id: 'kessel',
+        done: ['steht:zauberkessel', 'bauen:zauberkessel'],
+        hints: buildHints('zauberkessel', 'Zuerst der Zauberkessel. Tippe auf „🔨 Bauen“.'),
+      },
+      {
+        id: 'feuer',
+        done: ['feuer:zauberkessel', 'brennt:zauberkessel'],
+        hints: [
+          { when: 'info:zauberkessel', target: 'info:refuel', text: 'Tippe auf „🔥 Auffüllen“. Das Feuer nimmt Holzkohle aus dem Laden-Lager, 5 je Trank.' },
+          CLOSE,
+          CANCEL,
+          { target: 'building:zauberkessel', text: 'Ohne Feuer kein Trank. Tippe auf den Kessel und leg Holzkohle nach.' },
+        ],
+      },
+      {
+        id: 'traumtrank',
+        done: 'ware:traumtrank',
+        hints: machineHints('zauberkessel', {
+          build: 'Erst der Zauberkessel. Tippe auf „🔨 Bauen“.',
+          into: 'Der Kessel hat zwei blaue Pfeile: einer bekommt Tinktur, der andere Kamillenblüten. Zieh von dort ein Band hierher.',
+          out: 'Jetzt vom orangen Pfeil des Kessels ein Band zum Versandportal oder auf ein Band dorthin.',
+          waiting: 'Gleich blubbert der erste Traumtrank: 1 Tinktur und 5 Kamillenblüten. Ist das Feuer aus, leg nach.',
+          start: 'Verbinde den Kessel: Tippe auf ➡️ „Förderband“. Keine freie Straße? Ein Lagerhaus füllst du von Hand.',
+        }),
+      },
+    ],
+    end: [{ who: 'ambrosius', text: 'Ein Traumtrank! Hab ich das wirklich so gemacht? Dann war es Absicht.' }],
+  },
+};
+
 // v0.72.0: Führungen – die Einführung mit Hilde und Jakobs Lektion „Stäbe“
 // (beginnt, wenn sein zweiter Auftrag dran ist: story.js, QUEST_TALKS).
 // end: was die Person zum Schluss sagt (statt Hildes Abschlussbrief).
+// v0.75.0: dazu die Lehrstunden der Meister (LESSONS); level: in „📖 Chronik“
+// steht die Führung bei diesem Level (Jakobs Lektion bei Level 1).
 export const GUIDES = {
   einfuehrung: {
     who: 'hilde',
@@ -236,10 +528,12 @@ export const GUIDES = {
   staebe: {
     who: 'jakob',
     title: 'Lektion',
+    level: 1,
     steps: [
       {
         id: 'staebe',
-        done: 'staebe',
+        // v0.75.0: auch das Umstellen selbst (beim Ansehen aus der Chronik)
+        done: ['staebe', 'rezept:holzstab'],
         hints: [
           { when: 'info:saegewerk', target: 'recipe:holzstab', text: `Tippe unter „Umstellen auf“ auf „${ITEMS.holzstab.name}“. Dann macht das Sägewerk ${ITEMS.holzstab.plural} statt Bretter.` },
           { when: 'modal', target: '#modal-close', text: 'Schließ dieses Fenster mit ✕.' },
@@ -250,7 +544,10 @@ export const GUIDES = {
     ],
     end: [{ who: 'jakob', text: 'Genau so. Brauchst du wieder Bretter, stellst du es einfach zurück.' }],
   },
+  ...LESSONS,
 };
 
 // Ereignisse aus der Fabrik (zählen nur bei einem neuen Spiel, siehe oben)
 export const TUTORIAL_FACTORY_EVENTS = ['angekommen', 'verkauft', 'brett', 'staebe'];
+// v0.75.0: Ereignisse aus der Fabrik mit Angabe ('steht:steinbruch' …)
+export const TUTORIAL_FACTORY_KINDS = ['steht', 'geladen', 'lager', 'ware', 'waechst', 'brennt'];

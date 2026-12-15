@@ -18,6 +18,7 @@ import { landMoreAt } from '../core/land.js';
 import { LEVELS, MAX_LEVEL, levelUp, levelUpBlocker, nextLevelCost, unlocksOf } from '../core/levels.js';
 import { COUNTERS, COUNTER_SIZE_NAMES, SHOP_LEVELS } from '../core/data/shop.js';
 import { CHAPTERS, PEOPLE, personOf } from '../core/data/story.js';
+import { GUIDES } from '../core/data/tutorial.js';
 import {
   canDeliver,
   canSkipQuest,
@@ -122,7 +123,8 @@ const TABS = [
 ];
 
 // v0.52.0: onTutorial – „🎓 Einführung ansehen“ im Reiter „Ort & Level“
-export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutorial = null }) {
+// v0.75.0: onLesson(key) – eine Lehrstunde aus der Chronik wiederholen
+export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutorial = null, onLesson = null }) {
   let open = false;
   let tab = 'quests';
   let refs = null;
@@ -306,7 +308,10 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
 
   // ---------- Reiter „Chronik“ (v0.71.0) ----------
 
-  function buildChronicle(body) {
+  // v0.75.0: die Lehrstunde, die zu einem Level gehört (Jakob 1, Berta 2 …)
+  const lessonOf = (level) => Object.keys(GUIDES).find((key) => key !== 'einfuehrung' && GUIDES[key].level === level) ?? null;
+
+  function buildChronicle(body, { makeButton }) {
     const level = state.shopLevel;
     const people = Object.values(PEOPLE).filter((p) => p.arrives <= level);
     body.append(
@@ -328,6 +333,15 @@ export function createLevelView({ state, panels, onLevelUp, onQuestDone, onTutor
         entry.append(el('div', 'chronicle-title', levelTitle(l)), el('p', 'chronicle-story', fillName(LEVELS[l].story, state.playerName)));
         const teacher = teacherOf(l, state.playerName);
         if (teacher) entry.append(el('p', 'chronicle-teacher', `${teacher.icon} ${teacher.name}: „${teacher.text}“`));
+        // v0.75.0: „🎓 Lehrstunde mit Berta“ – noch einmal ansehen
+        const lesson = onLesson ? lessonOf(l) : null;
+        if (lesson) {
+          const guide = GUIDES[lesson];
+          const button = makeButton({ label: `🎓 ${guide.title} mit ${PEOPLE[guide.who].name}`, onClick: () => onLesson(lesson) });
+          button.classList.add('chronicle-lesson');
+          button.id = `lesson-${lesson}`;
+          entry.append(button);
+        }
         list.append(entry);
       }
       if (level > chapter.to && chapter.text) {

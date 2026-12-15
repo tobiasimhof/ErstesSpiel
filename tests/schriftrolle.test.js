@@ -86,7 +86,8 @@ test('Keine Erinnerungen mehr unten: „Auftrag bereit“, „Genug Erfahrung un
     assert.ok(!main.includes(text), `main.js meldet noch „${text}“`);
   }
   assert.ok(main.includes('letters.show({ ...levelUpLetter('), 'der Aufstieg kommt als Schriftrolle');
-  assert.ok(main.includes('talk.show(teacherTalk(level))'), 'danach spricht der Meister (v0.72.0)');
+  // v0.75.0: danach bietet ein neuer Meister seine Lehrstunde an (offerLesson)
+  assert.ok(main.includes('talk.show(teacherTalk(level), { onDone: () => offerLesson(level) })'), 'danach spricht der Meister (v0.72.0)');
   assert.ok(main.includes('letters.show(bailoutLetter())'), 'das Geschenk des Händlers kommt als Schriftrolle');
 });
 

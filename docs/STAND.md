@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.74.0 – Schneller zeichnen |
+| **Aktuelle Version** | v0.75.0 – Die Lehrstunden |
 | **Phase** | M2 – Produktionsketten: Level 1–23 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, je mit mehr Fläche); Plan für Level 24–26 angenommen (Chat 44) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **v0.75.0 „Die Lehrstunden“** (Tobias, Chat 44: „Du kannst gerne anfangen mit v74 und v75“); Tobias liest den Belastungstest neu ab. Danach Level 24, wenn er mit Level 23 durch ist. |
+| **Nächster Schritt** | **Tobias spielt Level 23**, liest den Belastungstest neu ab und schaut sich eine Lehrstunde an („📖 Chronik“ oder neues Spiel). Danach **Level 24 „Die Drahtzieherei“** (Plan in `PLAENE.md`). |
 
 **Tobias' Fabrik (3D) – spielt Level 22** (Chat 42: „dauert schon etwas länger durch die Aufträge, was ich gut finde“; Chat 43: beim dritten oder vierten Auftrag). Der neue Anfang „sieht sehr gut aus. Viel mehr wie ein echtes Spiel.“
 
@@ -25,8 +25,8 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Zauberturm, Klang); **v0.70.0 Level 22**, **v0.71.0 neue Geschichte**, **v0.72.0 der neue Anfang**, **v0.73.0 Level 23**, v0.73.1–v0.73.2 Plan Level 24–26, **v0.74.0 schneller zeichnen**.
-1. **Nach Level 23** (`PLAENE.md`): Plan Level 24–26 angenommen (Chat 44: Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen mit Hanf; 5 neue Gebäude), vorher die Lehrstunden (v0.75.0); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Zauberturm, Klang); **v0.70.0 Level 22**, **v0.71.0 neue Geschichte**, **v0.72.0 der neue Anfang**, **v0.73.0 Level 23**, v0.73.1–v0.73.2 Plan Level 24–26, **v0.74.0 schneller zeichnen**, **v0.75.0 die Lehrstunden**.
+1. **Nach Level 23** (`PLAENE.md`): Plan Level 24–26 angenommen (Chat 44: Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen mit Hanf; 5 neue Gebäude), die Lehrstunden sind fertig (v0.75.0); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41): flach anfangen, Mitte (Stufe 3–4) dick, oben schmal (die „Raute“, Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, z. B. 20 Mörser + 20 andere, mehr Gold, kein Tauschen); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik:** eigene Häuser und 3D-Formen für alle Gebäude und Waren (fertig, Chat 27: „sieht sehr gut aus“). **Für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,6 +58,11 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.75.0 – Die Lehrstunden (15.12.2026)
+
+- **Tobias (Chat 44):** „5. Was beinhaltet Lehrstunden der Meister?“ – erklärt; „Du kannst gerne anfangen mit v74 und v75“.
+- **Claude:** Berta (2), Konrad (3), Agnes (7), Kaspar (9), Ambrosius (15) fragen nach dem Aufstieg „🎓 Zeig’s mir“ / „Kann ich schon“ und führen mit Pfeil bis zur ersten Ware; in der Chronik wiederholbar. **Offen:** Tobias' Eindruck.
+
 ### v0.74.0 – Schneller zeichnen (15.12.2026)
 
 - **Tobias (Chat 44):** „1. Ja … Die Online-Version schieben wir ganz nach hinten … Namen lassen wir noch offen … Du kannst gerne anfangen mit v74 und v75“.
@@ -67,8 +72,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 44):** Plan 24–26 passt („Stufe 9 passt“), Fläche nach Level 25 anpassen; Belastungstest weit 40, nah 60 Bilder/s; Clan-Modus ab einem Level, Militär am Ende, Nahrung als Kapitel; „Was beinhaltet Lehrstunden der Meister?“
 - **Claude:** Lehrstunden erklärt, Fahrplan in 6 Phasen, 4 Fragen. **Offen:** Antworten.
-
-### v0.73.1 – Plan Level 24–26 (14.12.2026, nur Doku)
-
-- **Tobias (Chat 43):** „erstelle schon mal einen Plan für level 24-26 … auf die längeren Straßen … eventuell nochmal ein höheres tier“.
-- **Claude:** Seite „Level 24–26 Plan“: 24 Drahtzieherei (Taschenuhr, Halsuhr), 25 Stadtrecht (Papier, Buch, Stadtchronik auf Stufe 9), 26 Hafen mit Hanf (Seilerei, Flusskarte); 5 Fragen. Beantwortet in v0.73.2.

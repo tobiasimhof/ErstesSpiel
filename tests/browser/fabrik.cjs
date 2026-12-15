@@ -940,7 +940,25 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   );
   check(!letter2.text.includes('Ich bin Berta'), 'Ihr Satz steht nicht mehr im Brief');
   await shot('10d2-berta');
-  check((await finishTalk(page)).length === 1 && !(await game(page, () => window.__game.talk())), '„Weiter ›“ schließt die Sprechblase');
+  // v0.75.0: Danach bietet Berta ihre Lehrstunde an – „Kann ich schon“
+  const bertaSaid = await finishTalk(page, { choose: null });
+  const offer = await page.evaluate(() => ({
+    yes: document.getElementById('talk-choice-ja')?.textContent,
+    no: document.getElementById('talk-choice-nein')?.textContent,
+    next: !document.getElementById('talk-next').hidden,
+  }));
+  check(
+    bertaSaid.length === 2 && bertaSaid[1].startsWith('Soll ich dir zeigen') && offer.yes === '🎓 Zeig’s mir' && offer.no === 'Kann ich schon' && !offer.next,
+    `Berta bietet ihre Lehrstunde an: „${bertaSaid[1]}“ – ${offer.yes} / ${offer.no}`,
+  );
+  await shot('10d3-lehrstunde-angebot');
+  await page.tap('#talk-choice-nein');
+  await sleep(200);
+  const declined = await finishTalk(page);
+  check(
+    declined.length === 1 && declined[0].includes('Chronik') && !(await game(page, () => window.__game.talk())) && (await game(page, () => window.__game.tutorial())) === null,
+    `„Kann ich schon“: Berta sagt, wo man sie findet („${declined[0]}“), keine Führung`,
+  );
   const lvl2 = await game(page, () => ({ level: window.__game.state.shopLevel, rocks: window.__game.state.storage.felsbrocken ?? 0, gold: window.__game.state.gold }));
   check(lvl2.level === 2 && lvl2.rocks === 1, `Aufgestiegen auf Level 2, Gratis-Felsbrocken im Lager (${JSON.stringify(lvl2)})`);
   check(lvl2.gold >= goldBeforeUp - 30 && lvl2.gold <= goldBeforeUp - 30 + 70, `Der Aufstieg kostet 30 Gold (${goldBeforeUp} → ${lvl2.gold})`);

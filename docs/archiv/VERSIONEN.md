@@ -4,6 +4,28 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.75.0 – Die Lehrstunden (15.12.2026)
+
+**Vorgenommen:**
+- Die Lehrstunden der Meister aus der Story (Chat 42, 5a) bauen (Tobias, Chat 44: „Du kannst gerne anfangen mit v74 und v75“).
+
+**Fragen, die wir uns gestellt haben:**
+- Wann fragt der Meister? → Nach Hildes Aufstiegsbrief und seinem eigenen Satz, als Sprechblase mit zwei Knöpfen; läuft schon eine Führung, nicht (dann steht sie in der Chronik).
+- Was, wenn das Baumaterial fürs zweite Gebäude fehlt? → Ein eigener Schritt: die Ware des Rohstoff-Gebäudes per Band ins Laden-Lager, bis es reicht (30 Steinblöcke bzw. Eisenbarren).
+- Wie geht das Wiederholen in einer Fabrik, die alles schon hat? → Hat sie die Ware der Lehrstunde schon gemacht, ist es ein Ansehen wie bei Hildes Einführung; sonst beginnt sie bei dem, was noch fehlt (ein Steinbruch, der schon arbeitet, zählt).
+- Neues Spielstand-Format? → Nein: neue Führungen und Ereignisse passen in `tutorial` (Format 24).
+
+**Gemacht:**
+- `data/tutorial.js`: `LESSONS` (berta, konrad, agnes, kaspar, ambrosius) mit Angebot, Absage, Schritten und Schlusssatz; Bausteine `buildHints` (Katalog), `loadHints`, `shipHints`, `machineHints`; `done` darf eine Liste sein; Jakobs Lektion zählt auch `rezept:holzstab` und steht bei Level 1.
+- `core/tutorial.js`: `doneEvents`, Fabrik-Ereignisse `steht`, `geladen`, `lager`, `ware`, `waechst`, `brennt`; `lessonAt`, `startLesson`.
+- `ui/tutorial.js`: Bedingungen `no`, `in`, `out`, `ripe`, `has`, `catalog`, `catalogtab`; Ziele `catalog:<Gebäude>`, `area:<Bereich>`, `port:…:in` am ersten Eingang ohne Band; „Lehrstunde beenden?“; `startLesson`.
+- `ui/talk.js`: Knöpfe zur Wahl (`choices`); `ui/controller.js`: Ereignisse `bauen`, `rezept`, `saeen`, `ernten`, `feuer`; `main.js`: `offerLesson` nach dem Satz des Meisters; `ui/levels.js`: Knöpfe in der Chronik; `style.css`.
+- Tests: `lehrstunden.test.js` (neu), `einfuehrung.test.js` (neue Bedingungen und Ziele), `schriftrolle.test.js`; Browser-Test: Bertas Angebot mit „Kann ich schon“ (Durchspielen), „🎓 Zeig’s mir“ mit Katalog, Bauen, Einlegen, „Beenden“ und Chronik (Einführung); `finishTalk` lehnt Angebote ab.
+- Doku: `SPIEL.md`, `BEDIENUNG.md`, `LEVEL.md`, `AUSBLICK.md`, `TECHNIK.md`, `STAND.md` (v0.73.1 fällt weg), Archiv; Version 0.75.0.
+
+**Geprüft:**
+- `npm test`: 644 von 644. Browser-Test parallel (29,4 min): 1.811 Prüfungen bestanden (Durchspielen Tablet 663, Handy 676 – je mit Bertas Angebot und „Kann ich schon“; 3D Tablet und Handy je 149; Einführung 174 – mit „🎓 Zeig’s mir“: Bereich „Stein“ im Katalog, Kachel mit Kosten, „✓ Bauen“, Felsbrocken einlegen, Band-Schritt, „Lehrstunde beenden?“, Chronik mit „🎓 Lektion mit Jakob“ und „🎓 Lehrstunde mit Berta“, die bei Schritt 3 weitermacht). Screenshots angesehen: Angebot mit zwei Knöpfen, Katalog mit Pfeil auf dem Steinbruch, Band-Schritt auf dem Handy, Chronik.
+
 ### v0.74.0 – Schneller zeichnen (15.12.2026)
 
 **Vorgenommen:**

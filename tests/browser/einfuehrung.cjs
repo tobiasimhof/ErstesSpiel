@@ -446,6 +446,88 @@ async function runTutorial(browser, baseUrl, device) {
   l = await look(page);
   check(l.tutorial === null && !l.box && !l.mini && !l.ring && !l.arrow, 'Einführung beendet: Fenster, Pfeil und Ring sind weg');
 
+  // v0.75.0: Bertas Lehrstunde – nach dem Aufstieg auf Level 2 bietet sie sie
+  // an; „🎓 Zeig’s mir“ führt durch Katalog, Bauen und Einlegen
+  await game(page, () => {
+    const s = window.__game.state;
+    s.gold = 5000;
+    s.storage.holzplatte = 40;
+    s.storage.holzstab = 40;
+  });
+  await page.tap('#btn-level');
+  await sleep(300);
+  for (let i = 0; i < 4 && (await page.locator('#modal-content button.quest-skip').count()); i++) {
+    await page.locator('#modal-content button.quest-skip').first().tap();
+    await sleep(250);
+  }
+  await page.locator('#modal-content button.level-up').tap();
+  await page.waitForFunction(() => document.getElementById('letter')?.classList.contains('open'), null, { timeout: 5000 });
+  await sleep(600);
+  await page.tap('#letter-ok');
+  await page.waitForFunction(() => !document.getElementById('talk').hidden, null, { timeout: 5000 });
+  const offered = await finishTalk(page, { choose: null });
+  check(offered.length === 2 && offered[0].startsWith('Ich bin Berta') && offered[1].startsWith('Soll ich dir zeigen'), `Level 2: Berta stellt sich vor und fragt („${offered[1]}“)`);
+  await shot('13-lehrstunde-angebot');
+  await page.tap('#talk-choice-ja');
+  await sleep(300);
+  if (await page.isVisible('#modal')) await page.tap('#modal-close');
+  l = await expectHint('#btn-build', 'Lehrstunde Berta: Bauen');
+  const teacher = await page.evaluate(() => ({
+    who: document.getElementById('hilde-name').textContent,
+    seal: document.querySelector('#hilde .hilde-seal').textContent,
+    guide: document.getElementById('hilde').dataset.guide,
+  }));
+  check(
+    teacher.who === 'Steinmetzin Berta' && teacher.seal === '👷‍♀️' && teacher.guide === 'berta' && l.step === 'Schritt 1 von 4' && l.tutorial?.guide === 'berta',
+    `Lehrstunde im kleinen Fenster mit Bertas Gesicht (${teacher.who}, ${l.step})`,
+  );
+  await shot('13b-lehrstunde-bauen');
+  await tapRing();
+  // Im Katalog erst der Bereich „Stein“ (falls ein anderer offen ist), dann die Kachel
+  l = await look(page);
+  if (l.target === 'area:stein') {
+    await expectHint('area:stein', 'Lehrstunde Berta: Bereich Stein');
+    await tapRing();
+  }
+  l = await expectHint('catalog:steinbruch', 'Lehrstunde Berta: Kachel Steinbruch');
+  check(l.text.includes('10 Holzplatten'), `Sie nennt die Kosten („${l.text}“)`);
+  await shot('13c-lehrstunde-katalog');
+  await tapRing();
+  l = await expectHint('#tool-confirm', 'Lehrstunde Berta: Platz wählen');
+  await tapRing();
+  l = await expectHint('building:steinbruch', 'Lehrstunde Berta: Felsbrocken einlegen');
+  check(l.step === 'Schritt 2 von 4' && (await ids()).steinbruch, 'Gebaut → Schritt 2: der Steinbruch steht');
+  await tapRing();
+  l = await expectHint('info:load:felsbrocken', 'Lehrstunde Berta: Infofenster');
+  await tapRing();
+  l = await expectHint('tool:belt', 'Lehrstunde Berta: Band zum Portal');
+  check(l.step === 'Schritt 3 von 4', 'Eingelegt → Schritt 3: die Steinblöcke ins Laden-Lager');
+  await shot('13d-lehrstunde-band');
+  await page.tap('#hilde-end');
+  await page.waitForSelector('#dialog:not([hidden])');
+  await sleep(150);
+  check((await page.textContent('#dialog-title')) === 'Lehrstunde beenden?' && (await page.textContent('#dialog')).includes('Chronik'), '„Beenden“: Lehrstunde beenden? – sie steht in der Chronik');
+  await page.tap('#dialog-ok');
+  await sleep(250);
+  check((await look(page)).tutorial === null, 'Lehrstunde beendet');
+
+  // In der Chronik lässt sie sich wiederholen (Jakobs Lektion ebenso)
+  await page.tap('#btn-level');
+  await sleep(300);
+  await page.tap('#modal-content .tab[data-tab="chronik"]');
+  await sleep(300);
+  check((await page.isVisible('#lesson-staebe')) && (await page.isVisible('#lesson-berta')) && !(await page.isVisible('#lesson-konrad')), 'Chronik: „🎓 Lektion mit Jakob“ und „🎓 Lehrstunde mit Berta“, Konrad noch nicht');
+  await page.locator('#lesson-berta').scrollIntoViewIfNeeded();
+  await shot('13e-chronik-lehrstunde');
+  await page.tap('#lesson-berta');
+  await sleep(300);
+  l = await look(page);
+  check(l.tutorial?.guide === 'berta' && l.tutorial.review === false && (await page.isHidden('#modal')) && l.box, `Aus der Chronik: Berta fängt bei dem an, was noch fehlt (${l.step}, ${l.target})`);
+  await page.tap('#hilde-end');
+  await page.waitForSelector('#dialog:not([hidden])');
+  await page.tap('#dialog-ok');
+  await sleep(250);
+
   check(errors.length === 0, `Keine Fehler im Browser${errors.length ? `: ${errors.join(' | ')}` : ''}`);
 
   await context.close();
