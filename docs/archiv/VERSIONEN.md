@@ -4,6 +4,23 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.73.1 – Plan Level 24–26 (14.12.2026, nur Doku)
+
+**Vorgenommen:**
+- Den Plan für Level 24–26 zeigen (Tobias, Chat 43: „erstelle schon mal einen Plan für level 24-26, der genauso aufgebaut ist wie dein letzter Plan … auf die längeren Straßen … eventuell nochmal ein höheres tier … über neue Gebäude nachdenken“). Spiel unverändert.
+
+**Fragen, die wir uns gestellt haben:**
+- Wie wird die Spitze höher, ohne den Turm von früher zu wiederholen? → Aus der breiten Mitte (Uhrwerk, Stahldraht, Ton, Flachs) zu Taschenuhr (5) und Halsuhr (6); nur zwei Waren auf der neuen Stufe 9, beide aus der Landkarte, die bisher in keinem Rezept steckte.
+- Welche Gebäude bringen Breite? → Drahtzieherei (Stahldraht in 5 Rezepten statt 1), Papiermühle (Flachs), Seilerei (Hanf), dazu zwei Werkstätten für die Spitze (Meisterwerkstatt, Buchbinderei) – alle Kombi-Maschinen sind voll.
+- Zu viele Pflanzen? → Erste Rechnung: Seile aus Zwirn hätten auf Level 26 über 100 Beetrunden gebraucht; deshalb Hanf als Seil-Pflanze (stand schon als Idee im Ausblick) und Papier 10 Bogen je 5 Fasern – jetzt 16 (Level 25) und 33 (Level 26).
+- Wo endet Kapitel 4? → Mit dem Stadtrecht auf Level 25; Level 26 beginnt Kapitel 5 „Die Handelsstadt“ am Fluss, etwas leichter (Maschinenzeit ×0,8).
+
+**Gemacht:**
+- Seite „Level 24–26 Plan“ (Kette nach Stufen, drei Level mit Waren, Gebäuden und Aufträgen, die längsten Straßen, Vergleichsbalken, Raute, Fläche, Schwachstellen, 5 Fragen); Zahlen mit `tools/zahlen.mjs` in einer Kopie. `PLAENE.md` (ganzer Inhalt), `STAND.md` (v0.72.0 fällt weg), `AUSBLICK.md`, `GESPRAECHE.md`; Version 0.73.1.
+
+**Geprüft:**
+- Seite im Browser (breit und Handy): keine Fehler, kein seitliches Überlaufen. `npm test`: 638 von 638.
+
 ### v0.73.0 – Level 23 „Das Badehaus“ (14.12.2026)
 
 **Vorgenommen:**
