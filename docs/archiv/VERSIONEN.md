@@ -4,6 +4,13 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.75.4 – Konzept Militär Runde 2 (15.12.2026, nur Doku)
+
+Nur Doku – am Spiel ändert sich nichts.
+
+- Tobias' Antworten auf die 8 Fragen zum Militär (Chat 45) in `PLAENE.md`; Ton und Stahl bis Level 30, dann Nahrung, am Ende Waffen.
+- `STAND.md` (v0.75.1 fällt weg), `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.75.4; `npm test` grün.
+
 ### v0.75.3 – Antworten zum Plan, Konzept Militär Runde 1 (15.12.2026, nur Doku)
 
 Nur Doku – am Spiel ändert sich nichts.
