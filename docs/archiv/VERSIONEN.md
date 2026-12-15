@@ -4,6 +4,15 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.75.2 – Plan Level 24–26 neu: die Hauptstraße (15.12.2026, nur Doku)
+
+Nur Doku – am Spiel ändert sich nichts.
+
+- Tobias' Antworten zur Leitlinie (Chat 45): angenommen, Weg A, Stahl bleibt teuer, am Ende Landkarte mit der Ton-Stahl-Fabrik verbinden, dann Richtung Militär.
+- `docs/archiv/PLAENE.md` und Seite „Level 24–26 Hauptstraße“: Level 24 durchgerechnet (Federwerk, Kette, Schmelztiegel, Taschenuhr, Halsuhr; 74.454 Gold, 18,5 h; Halsuhr-Straße 48 Gebäude), Level 25 und 26 als Skizze, 4 Fragen.
+- `STAND.md` (v0.74.0 fällt weg), `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.75.2.
+- `npm test`: 644 von 644.
+
 ### v0.75.1 – Tobias' Fabrik in Bildern, Leitlinie „Hauptstraße“ (15.12.2026, nur Doku)
 
 Nur Doku – am Spiel ändert sich nichts.

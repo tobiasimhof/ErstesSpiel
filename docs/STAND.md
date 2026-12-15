@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.75.1 – Tobias' Fabrik in Bildern, Leitlinie „Hauptstraße“ (nur Doku) |
+| **Aktuelle Version** | v0.75.2 – Plan Level 24–26 neu: die Hauptstraße (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–23 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, je mit mehr Fläche); Themen 24–26 stehen, Rezepte neu (Chat 45) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Tobias beantwortet die 4 Fragen zur Leitlinie „Hauptstraße“** (`PLAENE.md`), dann **Plan Level 24–26 neu** (Themen bleiben) und Level 24. Nebenbei: Level 23, Belastungstest, eine Lehrstunde. |
+| **Nächster Schritt** | **Tobias beantwortet 4 Fragen zum neuen Plan Level 24–26** (Seite „Level 24–26 Hauptstraße“, `PLAENE.md`), dann **Level 24**. Nebenbei: Level 23, Belastungstest, eine Lehrstunde. |
 
 **Tobias' Fabrik (3D) – spielt Level 22** (Bilder aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
 
@@ -26,7 +26,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
 - **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.69.1 (u. a. Level 14–21, Katalog, Zauberturm, Klang); **v0.70.0 Level 22**, **v0.71.0 neue Geschichte**, **v0.72.0 der neue Anfang**, **v0.73.0 Level 23**, v0.73.1–v0.73.2 Plan Level 24–26, **v0.74.0 schneller zeichnen**, **v0.75.0 die Lehrstunden**.
-1. **Nach Level 23** (`PLAENE.md`): Themen Level 24–26 angenommen (Chat 44: Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen mit Hanf), Rezepte neu nach der **Leitlinie „Hauptstraße“** (Chat 45: Stahl und Ton wie Holz, Stein, Eisen); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41), die „Raute“ (Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, mehr Gold); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+1. **Nach Level 23** (`PLAENE.md`): Themen Level 24–26 angenommen (Chat 44: Drahtzieherei, Stadtrecht mit Chronik auf Stufe 9, Hafen mit Hanf), Rezepte neu nach der **Leitlinie „Hauptstraße“** (Chat 45, Weg A, Stahl teuer; am Ende Landkarte an die Ton-Stahl-Fabrik, dann Militär); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41), die „Raute“ (Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, mehr Gold); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik, für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,6 +58,10 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.75.2 – Plan Level 24–26 neu: die Hauptstraße (15.12.2026, nur Doku)
+
+- **Tobias (Chat 45):** Leitlinie ja, „Weg A klingt gut“, Fabriken immer größer, am Ende die Landkarte mit der Ton-Stahl-Fabrik verbinden, dann Militär; „stahl soll Teuer bleiben“.
+- **Claude:** Level 24 durchgerechnet (Federwerk, Kette, Schmelztiegel, Taschen- und Halsuhr; Halsuhr-Straße 48 Gebäude), 25–26 als Skizze, 4 Fragen. **Offen:** Antworten.
 ### v0.75.1 – Tobias' Fabrik in Bildern, Leitlinie „Hauptstraße“ (15.12.2026, nur Doku)
 
 - **Tobias (Chat 45):** 7 Bilder seiner Fabrik (Level 22): „in den ersten Schritten eine große Fabrik …, die immer länger wurde“, zuletzt „nur kleine Fabriken“; Stahl und Ton sollen so laufen wie die ersten Rohstoffe („durch … einzelne Punkte viele andere Sachen herstellen“).
@@ -67,8 +71,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 44):** „5. Was beinhaltet Lehrstunden der Meister?“ – erklärt; „Du kannst gerne anfangen mit v74 und v75“.
 - **Claude:** Berta (2), Konrad (3), Agnes (7), Kaspar (9), Ambrosius (15) fragen nach dem Aufstieg „🎓 Zeig’s mir“ / „Kann ich schon“ und führen mit Pfeil bis zur ersten Ware; in der Chronik wiederholbar. **Offen:** Tobias' Eindruck.
-
-### v0.74.0 – Schneller zeichnen (15.12.2026)
-
-- **Tobias (Chat 44):** „1. Ja … Die Online-Version schieben wir ganz nach hinten … Namen lassen wir noch offen … Du kannst gerne anfangen mit v74 und v75“.
-- **Claude:** gleiche Häuser gemeinsam gezeichnet, von weitem ohne Portal-Schimmer, Schatten nur nach Änderungen; Zeichenaufrufe weit 2.260 → 41, nah 1.320 → 280, Aussehen gleich. **Offen:** Tobias' Bilder/s.

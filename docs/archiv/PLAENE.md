@@ -61,7 +61,41 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Leitlinie „Hauptstraße“: Stahl und Ton wie Holz, Stein und Eisen (Chat 45, v0.75.1; Fragen offen)
+### Entwurf Level 24–26 neu: die Hauptstraße aus Stahl und Ton (Chat 45, v0.75.2; Fragen offen)
+
+**Tobias' Antworten zur Leitlinie (Chat 45):** „1. Ja, hast du richtig verstanden. 2. Weg A klingt gut. Ich würde auch gerne, dass wir die neuen Rohstoffe zu anbinden, dass die Fabiken immer größer werden, dann können wir am Ende zb. die Landkarte ( oder was danach kommt ) mit der großen Ton/Stahl Fabrik verbinden und dann langsam richtung Militär gehen. 3. Ja, entwirf den Plan nochmal neu, sodass wir bei Level 24 direkt die Fabriken vergrößern können. 4. Ja, stahl soll Teuer bleiben. Gerne wieder als übersichtliche Seite, aber wir haben schon 76% Token verbraucht“
+
+**Damit gilt:** Leitlinie „Hauptstraße“ angenommen (1); Weg A – Stahldraht, Klinge und Tontopf werden schnell (2); die neuen Rohstoffe so anbinden, dass die Fabriken immer größer werden, am Ende die Landkarte (oder was danach kommt) mit der großen Ton-Stahl-Fabrik verbinden, dann langsam Richtung Militär (2); Plan neu, Level 24 vergrößert die Fabriken sofort (3); Stahl bleibt teuer (4). Die Übersicht liegt als Seite vor (Artifact „Level 24–26 Hauptstraße“, privat bei Tobias); Level 24 ist durchgerechnet (Rechenwerkzeug mit den neuen Rezepten im Speicher, das Spiel ist unverändert), Level 25 und 26 sind Skizzen – Einzelheiten nach Level 24 (Tobias' Token-Hinweis).
+
+**Grundlage (Weg A, ab Level 24):** Schmiede „Stahldraht“ 20 → 5 s, Schleiferei „Klingen“ 30 → 5 s, Töpferei „Töpfe“ 10 → 5 s; eine Maschine braucht dann 4,5 Schmelzhütten bzw. Lehmgruben. Preise bleiben gleich.
+
+**Level 24 „Die Drahtzieherei“** (Lehrer Konrad; Stufe 3–6):
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Federwerk | **Drahtzieherei** (neu, Eisen, 2 Eingänge, 40 Ziegel + 2 Zahnradwellen): 10 Stahldraht + 5 Eisenbleche (Federhaus) | 20 s | 3 | 1.008 |
+| Kette | Drahtzieherei: 10 Stahldraht + 5 Eisenstangen | 20 s | 3 | 1.008 |
+| Schmelztiegel | Töpferei (4. Einstellung, dann voll): 10 Tontöpfe + 5 Steinplatten (mit Steinmehl gemagert) | 20 s | 3 | 324 |
+| Taschenuhr | **Meisterwerkstatt** (neu, Werkstatt, 2 Eingänge, 8 Kacheln + 2 Werkzeugkisten): 1 Uhrwerk + 1 Federwerk | 60 s | 5 | 1.520 |
+| Halsuhr | Meisterwerkstatt: 1 Taschenuhr + 1 Kette | 45 s | 6 | 3.034 |
+
+- **Aufträge:** Konrad 80 Schmelztiegel (25.920) · Kaspar 10 Taschenuhren (15.200) · Konrad 12 Ketten (12.096) · Hilde 7 Halsuhren (21.238) = **74.454 Gold**, 18,5 h Maschinenzeit (Level 23: 20,2 h); Rohstoffe 41.914 Gold (9 Stahlerz, 4,5 Eisenerz, 20 Tonerde, 16,4 Felsbrocken, 6,4 Holzstämme); Engpass einer Straße 5 h an der Lehmgrube. Aufstieg 37.500, 9. Flächenstreifen 125.000 (wie gehabt).
+- **Straßen:** Federwerk und Kette je 24 Gebäude (12 Schmelzhütten Stahl, 6 Eisen), Schmelztiegel 24 (12 Lehmgruben, 6 Steinbrüche), Taschenuhr 29, Halsuhr 48 (10 Schmelzhütten Stahl; alter Plan 34 mit 3).
+- Der Kompass wandert nach Level 26.
+
+**Level 25 „Das Stadtrecht“ (Skizze):** **Gießerei** (neu, Eisen): Ratsglocke = Schmelztiegel + Kette; Meisterwerkstatt: Rathausuhr = Ratsglocke + Uhrwerk; Papier in der Kräutermühle statt eigener Papiermühle; **Buchbinderei** (neu): Buch (10 Papier + 5 Holzplatten), Urkunde, Kettenbuch (Buch + Kette); **Stadtchronik** (Stufe 9) = Landkarte + Kettenbuch – die Landkarte hängt an der Stahl-Straße. Vorschlag: Hellebarden (10 Klingen + 5 Holzstäbe) für die Stadtwache in einer Waffenschmiede.
+
+**Level 26 „Der Hafen“ (Skizze):** Gießerei: Anker = 2 Schmelztiegel + 1 Kette; Drahtzieherei: Kompassnadel = 10 Stahldraht + 5 Steinplatten (Magnetstein); Meisterwerkstatt: Kompass = Kompassnadel + Schmelztiegel, Flusskarte (Stufe 9) = Landkarte + Kompass; Seilerei mit Hanf klein.
+
+**Danach Richtung Militär:** Stahldraht → Kettenhemd, Klinge → Schwert, Hellebarde, Speer, Federwerk → Armbrust, Schmelztiegel → Kanone und Kugeln, Nahrung → Proviant.
+
+**Fragen an Tobias:**
+1. Level 24 so (Federwerk, Kette, Schmelztiegel; Taschenuhr, Halsuhr; Kompass erst in Level 26)?
+2. Aufträge 74.454 Gold und 18,5 h so, oder mehr Masse (120 Schmelztiegel, etwa 23 h)?
+3. Hellebarden schon in Level 25 (Waffenschmiede) oder erst im Militär-Kapitel?
+4. Papier in der Kräutermühle statt eigener Papiermühle?
+
+### Leitlinie „Hauptstraße“: Stahl und Ton wie Holz, Stein und Eisen (Chat 45, v0.75.1; beantwortet, siehe oben)
 
 **Tobias (Chat 45), mit 7 Bildern seiner Fabrik auf Level 22 (`docs/archiv/bilder/fabrik-level22-chat45/`):** „Hey, bring dich auf den aktuellen Stand der Dinge. Wir hatten zuletzt v74 und 75 veröffentlich. Als nächstes wollten wir die nächsten Level angehen und haben dafür schon einen groben Leitfaden. Ich hab dir mal einige Screenshots von meiner Fabrik gemacht. Was mir gut gefällt ist das wir in den ersten Schritten eine große Fabrik gebaut haben, die immer länger wurde wodurch wir Geld bekommen. Bei den letzten Aufträgen habe ich nur kleine Fabriken gebaut und die minimal erweitert. Wir hatten schon besprochen, dass wir längere Straßen bauen wollen mit den neuen Rohstoffen. Ich wollte dir das nur zeigen als visuelle Darstellung, damit du siehst, wie das ganze funktionieren kann. Die ersten Rohstoffe und der Techbaum lief sehr gut und wir konnten durch eine einige einzelne Punkte viele andere Sachen herstellen und somit eine größere Fabrik bauen. So stell ich mir das ganze vor. Damit die nächsten Kapitel mit Stahl und Ton ähnlich laufen, dienen die Screenshots wie gesagt als Orientierung für die Logik“
 
