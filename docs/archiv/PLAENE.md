@@ -61,6 +61,76 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf Level 24–26: breiter, höher, ans Wasser (Chat 43, v0.73.1; offen)
+
+**Tobias (Chat 43):** „… erstelle schon mal einen Plan für level 24-26, der genauso aufgebaut ist wie dein letzter Plan. Die Teile müssen wieder logisch zum genre und zum Spiel passen. Versuche dabei wieder auf die längeren Straßen zu gehen, sodass man nachdem man jetzt in der mitte breiter geworden ist eventuell nochmal ein höheres "tier" erweitert. Wir können auch über neue Gebäude nachdenken, damit wir weiter in die breite gehen können, um längere Straßen zu bauen.“ Die Übersicht liegt als Seite vor (Artifact „Level 24–26 Plan“, privat bei Tobias, Aufbau wie „Level 23 Badehaus“); hier der Inhalt. Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
+
+**Der rote Faden:** erst breiter (neue Grundteile, die viele brauchen: Drahtzieherei, Papiermühle, Seilerei), dann höher (Taschenuhr 5, Halsuhr 6, zwei Waren auf der neuen Stufe 9 aus der Landkarte), dann ein neues Kapitel am Fluss. Fünf neue Gebäude und Hanf als 6. Pflanze; alte Maschinen werden wieder gebraucht (Schmiede, Schlosserei, Zimmerei, Töpferei, Instrumentenbau, Schreibstube, Webstube).
+
+#### Level 24 „Die Drahtzieherei“ (Lehrer Schmied Konrad; Stufe 3–6)
+
+Kaspar will eine Uhr, die in die Tasche passt – mit einer Feder statt Gewichten. Konrad baut am Bach eine Drahtzieherei, Kaspar richtet eine Meisterwerkstatt ein. Konrad: „Draht wird durch immer engere Löcher gezogen, bis er fein genug für eine Feder ist.“
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Uhrfeder | **Drahtzieherei** (neu): 2 Stahldraht → 1 | 20 s | 3 | 173 |
+| Kette | Drahtzieherei: 3 Stahldraht → 1 | 30 s | 3 | 259 |
+| Kompassnadel | Drahtzieherei: 1 Stahldraht → 2 (magnetisiert) | 15 s | 3 | 43 |
+| Kompass | **Meisterwerkstatt** (neu): 1 Kompassnadel + 1 Tontopf (die Nadel schwimmt in einer Schale Wasser – so sahen die ersten Kompasse aus) | 30 s | 4 | 80 |
+| Taschenuhr | Meisterwerkstatt: 1 Uhrwerk + 1 Uhrfeder | 60 s | 5 | 518 |
+| Halsuhr | Meisterwerkstatt: 1 Taschenuhr + 1 Kette (so trugen die ersten Uhrbesitzer ihre Uhr) | 45 s | 6 | 932 |
+
+- **Drahtzieherei:** Bereich Eisen, 1 Eingang, 40 Ziegel + 2 Zahnradwellen (536 Gold); Uhrfedern, Ketten, Kompassnadeln, ab Level 26 Angelhaken (dann voll). 3D: Steinhaus am Bach, ein Wasserrad treibt die Ziehbank, eine Trommel wickelt den Draht auf.
+- **Meisterwerkstatt:** Bereich Werkstatt, 2 Eingänge, 8 Kacheln + 2 Werkzeugkisten (908 Gold); Taschenuhren, Kompasse, Halsuhren, ab Level 26 Flusskarten (dann voll). 3D: Fachwerkhaus mit Zunftschild, an der Werkbank leuchtet eine Lampe hinter einer Lupe.
+- **Aufträge:** Konrad 50 Ketten + 50 Uhrfedern (21.600) · Kaspar 40 Taschenuhren (20.720) · Jakob 100 Kompasse (8.000) · Hilde 25 Halsuhren (23.300) = **73.620 Gold** (×1,2), 26,7 h Maschinenzeit (×1,3), keine Pflanzen; Rohstoffe 24,4 Holzstämme, 24,4 Felsbrocken, 2,5 Tonerde, 12,6 Stahlerz (38.526 Gold); Engpass einer Straße 6,1 h am Holzfällerlager. Aufstieg auf Level 24: 37.500 (die Aufträge von Level 23 bezahlen 60 %).
+
+#### Level 25 „Das Stadtrecht“ (Lehrer Uhrmacher Kaspar; Stufe 2–9; Ende Kapitel 4)
+
+Der Herzog kommt, um das Stadtrecht zu verleihen. Hilde will die Geschichte des Ortes aufschreiben – eine Chronik mit der Karte des Tals. Am Bach klappert eine Papiermühle, Kaspar bindet die Bücher. Kaspar: „Papier aus Flachs, zwischen zwei Holzdeckel gebunden. So hält eine Chronik hundert Jahre.“
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Papier | **Papiermühle** (neu): 5 Flachsfasern → 10 Bogen | 10 s | 2 | 5 |
+| Buch | **Buchbinderei** (neu): 10 Papier + 1 Verstärkte Holzplatte (Deckel) | 60 s | 4 | 319 |
+| Urkunde | Buchbinderei: 2 Papier + 1 Tinte | 30 s | 4 | 144 |
+| Stadtchronik | Buchbinderei: 1 Buch + 1 Landkarte | 90 s | 9 | 4.228 |
+
+- **Papiermühle:** Bereich Holz, 1 Eingang, 30 Ziegel + 2 Zahnradwellen (456 Gold); 3 Plätze frei. 3D: ein Wasserrad hebt Stampfer, auf einer Leine trocknen Bogen.
+- **Buchbinderei:** Bereich Werkstatt, 2 Eingänge, 2 Hobel + 1 Zeichenbrett (557 Gold); 1 Platz frei. 3D: schmales Haus mit Buchpresse, deren Spindel sich dreht.
+- **Aufträge:** Kaspar 60 Bücher (19.140) · Konrad 200 Urkunden (Zunftbriefe, 28.800) · Ambrosius 40 Bücher („Meine Zauberbücher sind damals davongeflogen. Diesmal binde ich sie fester.“, 12.760) · Hilde 6 Stadtchroniken (25.368) = **86.068 Gold** (×1,2), 33,6 h (×1,3), 15,8 Pflanzen (Flachs); Rohstoffe 49,8 Holzstämme, 18,5 Eisenerz, 15,8 Leinsamen, 11,8 Sand (40.691 Gold); Engpass 7,9 h im Beet. Aufstieg auf Level 25: 40.000 (54 %).
+- **Meilenstein Kapitel 4** (Hilde, im Brief zu Level 26): „Der Herzog hat die Urkunde gesiegelt: Wir sind eine Stadt. Ich habe die Chronik gleich um ein Kapitel verlängert.“
+
+#### Level 26 „Der Hafen“ (Lehrer Zimmermann Jakob; Stufe 1–9; Kapitel 5 „Die Handelsstadt“ beginnt)
+
+Mit dem Stadtrecht kommt der Handel. Jakob baut am Fluss einen Hafen, Schiffe legen an; für Taue wächst im Beet jetzt Hanf. Jakob: „Ein Hafen braucht Taue, Netze und Leitern. Hanf hält auch nass, Flachs nicht.“
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Hanfsamen / Hanf / Hanffaser | Händler ab Level 26 (1.200) → Beet (30 min) → Erntebank: 1 Hanf → 50 Hanffasern | 12 s je Stück | 0 / 1 | 29 |
+| Seil | **Seilerei** (neu): 5 Hanffasern | 15 s | 2 | 174 |
+| Strickleiter | Seilerei: 2 Seile + 5 Holzstäbe | 45 s | 3 | 454 |
+| Fischernetz | Seilerei: 2 Seile + 3 Zwirn | 45 s | 3 | 590 |
+| Angelhaken | Drahtzieherei (4. Einstellung): 1 Stahldraht → 10 | 15 s | 3 | 9 |
+| Angelzeug | Seilerei: 1 Zwirn + 5 Angelhaken | 20 s | 4 | 112 |
+| Flusskarte | Meisterwerkstatt (4. Einstellung): 1 Landkarte + 1 Kompass | 90 s | 9 | 3.941 |
+
+- **Seilerei:** Bereich Erde, 2 Eingänge, 40 Holzstäbe + 2 Räderwerke (456 Gold, unter 480); gleich voll. 3D: lange offene Bahn, an deren Ende ein Rad die Seile dreht. Hanf ist die 6. Pflanze (Beet, Erntebank, Pflanzen-Zauber).
+- **Aufträge:** Jakob 60 Seile + 30 Strickleitern (24.060) · Berta 30 Fischernetze (17.700) · Konrad 1.000 Angelhaken + 50 Angelzeug (14.600) · Kaspar 40 Taschenuhren + 60 Kompasse (25.520) · Hilde 6 Flusskarten (23.646) = **105.526 Gold** (×1,2), 28,4 h (×0,8 – ein neues Kapitel fängt leichter an), 33,2 Pflanzen (18 Hanf, 15 Flachs); Rohstoffe 53.365 Gold; Engpass 9 h im Beet (Hanf). Aufstieg auf Level 26: 42.500 (49 %).
+
+#### Straßen, Raute, Fläche
+
+- **Straßen** (Gebäude, damit die letzte Maschine nie wartet): Halsuhr 34 (8 Holzfällerlager, 8 Steinbrüche, Sägewerke, Steinmetze, Zimmereien, Schlosserei; 3 Schmelzhütten, 3 Schmieden, Drahtzieherei für Federn und Ketten; 3 Meisterwerkstätten), Stadtchronik 50 (die ganze Landkarten-Straße plus Papier und Bücher – die längste im Spiel), Flusskarte 46, Fischernetz 30 (20 Beete, mit Zauberbeeten Stufe 3 nur 7). Zum Vergleich Rasierzeug (Level 23): 16.
+- **Raute nach Level 26:** Stufe 1: 14 · 2: 21 · 3: 25 · 4: 15 · 5: 11 · 6: 7 · 7: 2 · 8: 1 · 9: 2 – 98 Waren (nach Level 23: 81). Stahldraht danach in 5 Rezepten, Tontopf in 4, Zwirn in 4, die Landkarte in 2.
+- **Fläche:** Level 24 je Seite ein 9. Streifen für 125.000 (94 × 86), Level 25 ein 10. für 150.000 (102 × 94), wie in Chat 41 abgesprochen; ab Level 26 keiner mehr. Belastungstest dann rund 840 Gebäude. Ruckelt es auf 86 × 78 (Tobias liest es nach Level 23 ab), zuerst eine Version „schneller zeichnen“.
+- **Schwach:** viele Pflanzen auf Level 26; Uhrfeder, Kompassnadel, Angelhaken je nur in einem Rezept, die Kachel nur als Baumaterial (Ideen: Federwaage, Kachelofen fürs Rathaus); Stufe 9 braucht die ganze Landkarten-Straße.
+
+**Fragen an Tobias:**
+1. Themen (Drahtzieherei mit Taschenuhr, Stadtrecht mit Chronik als Ende von Kapitel 4, Hafen mit Hanf) und Kapitel 5 „Die Handelsstadt“ – oder für Kapitel 5 etwas anderes (z. B. Getreide, Mühle, Bäckerei)?
+2. Fünf neue Gebäude und Hanf (Claudes Empfehlung) – oder weniger (Buch, Urkunde, Chronik in der Meisterwerkstatt, dann ohne Halsuhr und Flusskarte)?
+3. Zwei Waren auf Stufe 9 (Empfehlung) – oder höchstens Stufe 7?
+4. Fläche Level 24 für 125.000 und Level 25 für 150.000, danach keine; bei Ruckeln zuerst „schneller zeichnen“?
+5. Reihenfolge: erst v0.74.0 „Die Lehrstunden“, dann Level 24 (Empfehlung) – oder Level 24 gleich nach Level 23?
+
 ### v0.73.0 Level 23 „Das Badehaus“ – umgesetzt (Chat 43)
 
 **Tobias' Antworten (Chat 43):** „1. gerne die längeren. 2. passt so 3. gerne so wie du planst. … 4. Das kann ich gerne machen, nachdem lvl 23 live ist.“
