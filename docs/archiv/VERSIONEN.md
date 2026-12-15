@@ -4,6 +4,15 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.75.1 – Tobias' Fabrik in Bildern, Leitlinie „Hauptstraße“ (15.12.2026, nur Doku)
+
+Nur Doku – am Spiel ändert sich nichts.
+
+- Tobias' 7 Bilder seiner Fabrik auf Level 22 (Chat 45), auf 1.200 Pixel Breite verkleinert (zusammen 0,9 MB), in `docs/archiv/bilder/fabrik-level22-chat45/`: Werkzeuge oben links, Uhren und Instrumente, Schlösser und Stahl, Ton und Stahl oben rechts, Kräuter und Tränke, Überblick.
+- `docs/archiv/PLAENE.md`: was die Bilder zeigen; nachgerechnet, wie viele Gebäude eine Straße braucht (Zahnradwelle 18 Rohstoff-Gebäude und 24 Gebäude, Uhrwerk 24 / 33, Schatztruhe 46 / 67; Tontopf 3 / 4, Messer 3 / 6, Werkzeugkiste 3 / 10); Leitlinie „Hauptstraße“ für Stahl und Ton ab Level 24, Weg A und B, Gold, 4 Fragen. Der Plan Level 24–26 bleibt in den Themen angenommen, die Rezepte werden nach den Antworten neu entworfen.
+- `STAND.md` (v0.73.2 fällt weg; zwei erledigte Angaben gekürzt), `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.75.1.
+- `npm test`: 644 von 644.
+
 ### v0.75.0 – Die Lehrstunden (15.12.2026)
 
 **Vorgenommen:**
