@@ -55,7 +55,8 @@ import { hasPlayerName, setPlayerName } from './core/player.js';
 import { createTutorialView } from './ui/tutorial.js';
 import { createTalkView } from './ui/talk.js';
 import { questTalk, teacherTalk } from './core/data/story.js';
-import { tutorialStep } from './core/tutorial.js';
+import { lessonAt, tutorialStep } from './core/tutorial.js';
+import { GUIDES } from './core/data/tutorial.js';
 
 // v0.54.0: ein Spiel in 3D – die 2D-Welt ist weg (Tobias, Chat 31: „die 2D
 // Welt komplett zu löschen, weil ich sie gar nicht mehr spiele und das 3D game,
@@ -235,7 +236,26 @@ function onLevelUp({ level, gift, moreLand }) {
   // v0.51.0: als Schriftrolle von Hilde (Bauabschnitt, Neues, Geschenk – ab
   // Level 11 keins mehr –, mehr Fläche, erster Auftrag) statt als Meldung unten
   // v0.72.0: Danach spricht der Meister des Levels selbst (Tobias, Chat 42)
-  letters.show({ ...levelUpLetter(state, { level, gift, moreLand }), onRead: () => talk.show(teacherTalk(level)) });
+  // v0.75.0: Kommt er neu, bietet er seine Lehrstunde an
+  letters.show({ ...levelUpLetter(state, { level, gift, moreLand }), onRead: () => talk.show(teacherTalk(level), { onDone: () => offerLesson(level) }) });
+}
+
+// v0.75.0: „🎓 Zeig’s mir“ oder „Kann ich schon“ – nur, wenn gerade keine
+// andere Führung läuft (sonst steht die Lehrstunde in der Chronik)
+function offerLesson(level) {
+  const key = lessonAt(level);
+  const lesson = key ? GUIDES[key] : null;
+  if (!lesson || state.tutorial) return;
+  const choices = [
+    { id: 'ja', label: '🎓 Zeig’s mir' },
+    { id: 'nein', label: 'Kann ich schon' },
+  ];
+  talk.show([{ who: lesson.who, text: lesson.offer, choices }], {
+    onDone(choice) {
+      if (choice === 'ja') tutorial.startGuide(key);
+      else talk.show([{ who: lesson.who, text: lesson.decline }]);
+    },
+  });
 }
 // v0.13.0: Auftrag abgegeben
 // v0.15.0: oder mit dem Test-Knopf als erledigt gewertet (skipped)
@@ -254,7 +274,14 @@ function onQuestDone({ gold, skipped }) {
     3000,
   );
 }
-const levelView = createLevelView({ state, panels, onLevelUp, onQuestDone, onTutorial: () => tutorial.restart() });
+const levelView = createLevelView({
+  state,
+  panels,
+  onLevelUp,
+  onQuestDone,
+  onTutorial: () => tutorial.restart(),
+  onLesson: (key) => tutorial.startLesson(key), // v0.75.0: Lehrstunde aus der Chronik
+});
 function openLevel() {
   controller.closeInfo();
   levelView.open();

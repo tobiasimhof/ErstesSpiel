@@ -13,13 +13,18 @@
 //                                zählen dann nicht (sie liefert ja schon),
 //                                guide = v0.72.0: welche Führung (fehlt bei
 //                                der Einführung mit Hilde; 'staebe' = Jakobs
-//                                Lektion, data/tutorial.js)
+//                                Lektion, data/tutorial.js; v0.75.0 die
+//                                Lehrstunden 'berta', 'konrad', 'agnes',
+//                                'kaspar', 'ambrosius')
 
-import { GUIDES, TUTORIAL, TUTORIAL_FACTORY_EVENTS, TUTORIAL_FIRST_CUSTOMER_SECONDS } from './data/tutorial.js';
-import { productionOf } from './production.js';
+import { GUIDES, TUTORIAL, TUTORIAL_FACTORY_EVENTS, TUTORIAL_FACTORY_KINDS, TUTORIAL_FIRST_CUSTOMER_SECONDS } from './data/tutorial.js';
+import { gardenCrop, isRipe, productionOf } from './production.js';
 
 export const TUTORIAL_STEPS = TUTORIAL.length;
-const EVENTS = new Set(Object.values(GUIDES).flatMap((g) => g.steps.map((step) => step.done)));
+// v0.75.0: Ein Schritt kann mehrere Ereignisse haben – eines genügt
+export const doneEvents = (step) => (Array.isArray(step.done) ? step.done : [step.done]);
+const EVENTS = new Set(Object.values(GUIDES).flatMap((g) => g.steps.flatMap(doneEvents)));
+const isFactoryEvent = (event) => TUTORIAL_FACTORY_EVENTS.includes(event) || TUTORIAL_FACTORY_KINDS.includes(event.split(':')[0]);
 
 export function createTutorial({ review = false, guide = 'einfuehrung' } = {}) {
   const t = { step: 0, seen: [], review: Boolean(review) };
@@ -49,13 +54,21 @@ function factoryEvent(state, event) {
   // v0.72.0: das erste Brett aus dem (alten) Sägewerk; ein Sägewerk auf „Stäbe“
   if (event === 'brett') return (state.produced?.holzplatte ?? 0) > 0;
   if (event === 'staebe') return state.buildings.some((b) => b.type === 'saegewerk' && b.prod?.recipe === 'holzstab');
+  // v0.75.0: Lehrstunden
+  const [kind, arg, n] = event.split(':');
+  const some = (test) => state.buildings.some((b) => b.type === arg && test(b));
+  if (kind === 'steht') return some(() => true);
+  if (kind === 'geladen') return some((b) => Boolean(b.prod?.loaded) || (b.prod?.queued ?? 0) > 0);
+  if (kind === 'lager') return (state.storage[arg] ?? 0) >= Number(n);
+  if (kind === 'ware') return (state.produced?.[arg] ?? 0) > 0;
+  if (kind === 'waechst') return some((b) => Boolean(gardenCrop(b)) || isRipe(b));
+  if (kind === 'brennt') return some((b) => (b.prod?.fuel ?? 0) > 0);
   return false;
 }
 
 function isDone(state, step) {
   const t = state.tutorial;
-  if (t.seen.includes(step.done)) return true;
-  return !t.review && TUTORIAL_FACTORY_EVENTS.includes(step.done) && factoryEvent(state, step.done);
+  return doneEvents(step).some((event) => t.seen.includes(event) || (!t.review && isFactoryEvent(event) && factoryEvent(state, event)));
 }
 
 // Geht weiter, solange der aktuelle Schritt schon erledigt ist. Ergebnis:
@@ -140,6 +153,26 @@ export function startGuide(state, guide) {
   state.tutorial = createTutorial({ guide });
   if (advanceTutorial(state) === 'finished') return false;
   return true;
+}
+
+// v0.75.0: Die Lehrstunde des Meisters, der auf diesem Level ankommt
+// (Schlüssel aus GUIDES, z. B. 'berta') – oder null. Jakobs Lektion (Level 1)
+// kommt mit seinem Auftrag, nicht beim Aufstieg.
+export function lessonAt(level) {
+  return Object.keys(GUIDES).find((key) => GUIDES[key].offer && GUIDES[key].level === level) ?? null;
+}
+
+// v0.75.0: Eine Lehrstunde aus „📖 Chronik“ wiederholen – eine laufende
+// Führung endet dafür. Hat die Fabrik die Ware der Lehrstunde schon gemacht,
+// ist es ein Ansehen: Ereignisse aus der Fabrik zählen dann nicht, weiter geht
+// es mit dem, was man tut, oder mit „Weiter ›“. Ergebnis: true, wenn sie läuft.
+export function startLesson(state, guide) {
+  if (!GUIDES[guide] || guide === 'einfuehrung') return false;
+  const last = GUIDES[guide].steps.at(-1);
+  const review = doneEvents(last).some((event) => isFactoryEvent(event) && factoryEvent(state, event));
+  state.tutorial = createTutorial({ guide, review });
+  advanceTutorial(state);
+  return Boolean(state.tutorial);
 }
 
 // Für die Prüfung des Spielstands
