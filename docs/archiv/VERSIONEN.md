@@ -4,6 +4,14 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.75.3 – Antworten zum Plan, Konzept Militär Runde 1 (15.12.2026, nur Doku)
+
+Nur Doku – am Spiel ändert sich nichts.
+
+- Tobias' Antworten (Chat 45): Plan Level 24–26 angenommen, 18,5 h, noch kein Militär, Papier in der Webstube (später Stoffe).
+- `PLAENE.md`: Tobias' Militär-Idee (Kaserne wie das Nachtdorf, bis etwa Level 40 erarbeiten, Clankrieg wie „Risiko“ mit 8 Clans, Gelände, Konter) und 8 Fragen.
+- `STAND.md` (v0.75.0 fällt weg), `AUSBLICK.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.75.3; `npm test` grün.
+
 ### v0.75.2 – Plan Level 24–26 neu: die Hauptstraße (15.12.2026, nur Doku)
 
 Nur Doku – am Spiel ändert sich nichts.
