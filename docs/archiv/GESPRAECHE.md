@@ -4,11 +4,15 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 14.12.2026 – Chat 43: Stand, Entwurf Level 23 „Das Badehaus“ (v0.72.1)
+### 14.12.2026 – Chat 43: Stand, Entwurf und Umsetzung Level 23 „Das Badehaus“, Auftrag für den Plan Level 24–26 (v0.72.1, v0.73.0)
 
 **Tobias:** „Bringe dich auf den aktuellen Stand und zeige mir den Plan für lvl 23“
 
 **Claude:** Stand v0.72.0 gelesen (Level 1–22 im Spiel, der neue Anfang live, Tobias spielt Level 22). Entwurf Level 23 „Das Badehaus“ als Übersichtsseite (Artifact „Level 23 Badehaus“) und in `PLAENE.md`: Agnes baut am Fluss ein Badehaus, neue Badestube (Bereich Erde, aus 30 Ziegeln + 4 Kacheln) mit Salbe (Tontopf + Heilpuder), Rasierzeug (Messer + Salbe), Nähzeug (Nähnadeln + Zwirn), Badertasche (Schere + Nähzeug); Zwirn neu in der Webstube, Werkzeugkiste (Hobel + Messer) in der Kunstschreinerei. Nach Tobias' Wunsch aus Chat 42 sind die Straßen länger als im Ausblick aus Chat 38 (Kräutermühle und Webstube wieder dabei); je neue Ware eine Straßenliste mit der Zahl der Gebäude (Rasierzeug 16 Gebäude aus vier Bereichen, Badertasche 25). Vier Aufträge (Agnes, Hilde, Jakob, Agnes) mit 62.170 Gold und 20 h Maschinenzeit (je ×1,2) plus rund 21 Pflanzen, Aufstieg 35.000, 8. Flächenstreifen für 100.000 (bis 86 × 78). 4 Fragen: längere oder kurze Rezepte, Mengen, Reihenfolge (Empfehlung: Level 23 vor den Lehrstunden), Belastungstest. Festgehalten als v0.72.1 (nur Doku).
+
+**Tobias:** „1. gerne die längeren. 2. passt so 3. gerne so wie du planst. Ja ich bin beim dritten oder vierten auftrag. Hab ich mir angesehen und sieht sehr gut aus. Viel mehr wie ein echtes Spiel. 4. Das kann ich gerne machen, nachdem lvl 23 live ist. Ich werde jetzt schlafen gehen, wenn du fertig bist arbeite noch weiter und erstelle schon mal einen Plan für level 24-26, der genauso aufgebaut ist wie dein letzter Plan. Die Teile müssen wieder logisch zum genre und zum Spiel passen. Versuche dabei wieder auf die längeren Straßen zu gehen, sodass man nachdem man jetzt in der mitte breiter geworden ist eventuell nochmal ein höheres "tier" erweitert. Wir können auch über neue Gebäude nachdenken, damit wir weiter in die breite gehen können, um längere Straßen zu bauen.“
+
+**Claude:** v0.73.0 Level 23 „Das Badehaus“ umgesetzt wie im Entwurf (längere Rezepte, Aufträge wie geplant, Level 23 vor den Lehrstunden): Badestube mit eigenem Haus in 3D, sechs Warenbilder und 3D-Formen, Agnes' Satz nach dem Aufstiegsbrief, 8. Flächenstreifen, Kamera bis 160, Belastungstest auf 86 × 78. Geprüft und live gestellt. Danach der Plan für Level 24–26 (eigene Doku-Version).
 
 ### 14.12.2026 – Chat 42: Stand, Rückmeldung zu Level 21–22, Story-Fragen Runde 1–3, die neue Geschichte im Spiel, Entwurf „Die Auftritte“, der neue Anfang (v0.70.1–v0.72.0)
 

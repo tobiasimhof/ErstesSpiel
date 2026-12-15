@@ -895,6 +895,68 @@ function medievalBuilding(lib, building) {
       }
       break;
     }
+    case 'badestube': {
+      // v0.73.0: Agnes' Badestube (Level 23) – ein Steinhaus mit Dach in der
+      // Farbe des Bereichs „Erde“ und Schornstein (hier wird Wasser geheizt,
+      // beim Arbeiten raucht es). Davor ein großer Holzzuber mit Eisenreifen,
+      // aus dem beim Arbeiten Dampf steigt, ein Kupferkessel über dem Feuer,
+      // das dann glüht, und eine Leine mit Tüchern, die im Wind schwingen.
+      // Über der Tür eine Messingschüssel – das alte Zeichen der Bader.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall', 'wall'],
+          W: ['wall', 'wall-window-shutters'],
+          E: ['wall-window-shutters', 'wall'],
+          S: ['wall-door', 'wall-window-stone'],
+        },
+      });
+      h.scale.setScalar(0.72);
+      h.position.set(-0.34, 0, -0.34);
+      g.add(h);
+      parts.chimneyTop = chimney(lib, h, { cx: 0.5, cz: -0.5, scale: 0.9, color })
+        .multiplyScalar(0.72)
+        .add(h.position);
+      // Messingschüssel über der Tür, an einem kleinen Arm
+      const front = -0.34 + 0.72 + 0.03;
+      g.add(plain(new THREE.BoxGeometry(0.03, 0.03, 0.12), '#5b6169', { x: -0.7, y: 0.66, z: front + 0.03 }));
+      const basin = plain(new THREE.CylinderGeometry(0.11, 0.08, 0.03, 14), '#c9a23c', { x: -0.7, y: 0.6, z: front + 0.1 });
+      basin.rotation.x = Math.PI / 2;
+      g.add(basin);
+      // Holzzuber mit zwei Eisenreifen, darin warmes Wasser
+      const tx = 0.56;
+      const tz = 0.56;
+      g.add(plain(new THREE.CylinderGeometry(0.28, 0.25, 0.3, 16), '#8a5a2b', { x: tx, y: 0.15, z: tz }));
+      for (const y of [0.07, 0.23]) g.add(plain(new THREE.CylinderGeometry(0.29, 0.29, 0.03, 16), '#4b4f55', { x: tx, y, z: tz }));
+      // das Wasser liegt knapp über dem Holz, sonst verdeckt es der volle Zuber
+      g.add(simpleMesh(new THREE.CylinderGeometry(0.24, 0.24, 0.012, 16), mat('#7fc3d6', { roughness: 0.2 }), { x: tx, y: 0.306, z: tz, shadow: false }));
+      parts.dustSpot = new THREE.Vector3(tx, 0.36, tz);
+      // Kupferkessel auf drei Beinen über dem Feuer
+      const kx = -0.56;
+      const kz = 0.7;
+      for (const a of [0, 2.1, 4.2]) {
+        const leg = plain(new THREE.BoxGeometry(0.03, 0.34, 0.03), '#3f3a36', { x: kx + Math.cos(a) * 0.14, y: 0.17, z: kz + Math.sin(a) * 0.14 });
+        leg.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25);
+        g.add(leg);
+      }
+      g.add(plain(new THREE.CylinderGeometry(0.13, 0.09, 0.14, 12), '#b87333', { x: kx, y: 0.24, z: kz }));
+      g.add(plain(new THREE.CylinderGeometry(0.135, 0.135, 0.02, 12), '#d08a4a', { x: kx, y: 0.31, z: kz }));
+      const fireMat = mat('#ff8a2a', { emissive: '#ff6a00', emissiveIntensity: 1.2 });
+      g.add(simpleMesh(new THREE.ConeGeometry(0.07, 0.12, 7), fireMat, { x: kx, y: 0.08, z: kz, shadow: false }));
+      stones(g, '#5a4a3e', [[kx - 0.1, 0.03, kz + 0.06, 0.6], [kx + 0.1, 0.03, kz + 0.04, 0.6], [kx, 0.03, kz - 0.1, 0.6]], 0.07);
+      parts.glow = [fireMat];
+      // Leine mit Tüchern an der Ostseite – die Tücher schwingen beim Arbeiten
+      const lx = 0.82;
+      for (const z of [-0.7, -0.12]) g.add(plain(new THREE.BoxGeometry(0.04, 0.56, 0.04), '#7a5232', { x: lx, y: 0.28, z }));
+      g.add(plain(new THREE.BoxGeometry(0.015, 0.015, 0.6), '#d9cba6', { x: lx, y: 0.54, z: -0.41 }));
+      parts.sway = [-0.58, -0.41, -0.24].map((z, i) => {
+        const cloth = new THREE.Group();
+        cloth.position.set(lx, 0.54, z);
+        cloth.add(plain(new THREE.BoxGeometry(0.012, 0.22, 0.13), i === 1 ? '#cfe3c8' : '#f4f1e8', { y: -0.11 }));
+        g.add(cloth);
+        return { obj: cloth, axis: 'z', amp: 0.18, speed: 1.8, t: i * 0.9 };
+      });
+      break;
+    }
     case 'lagerhaus': {
       // offener Schuppen auf vier Pfosten, darunter Bretter und ein Karren
       for (const [x, z] of [[-0.88, -0.4], [0.88, -0.4], [-0.88, 0.4], [0.88, 0.4]]) {

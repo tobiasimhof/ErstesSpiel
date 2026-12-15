@@ -29,6 +29,8 @@ export const FACTORY_SOUNDS = {
   schleiferei: HAMMER,
   zauberkessel: BUBBLE,
   elixierkueche: BUBBLE,
+  // v0.73.0: im Zuber der Badestube blubbert das heiße Wasser (Level 23)
+  badestube: BUBBLE,
 };
 
 export const FACTORY_HEAR = {

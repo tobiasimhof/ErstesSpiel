@@ -93,6 +93,12 @@
 | Nähnadeln | Schleiferei: 1 Stahldraht → 5, die Spitzen geschliffen (Nadelbrief aus Papier) | 15 s | 17 je Stück |
 | Schere | Schleiferei: 2 Klingen + 1 Scharnier als Gelenk (gekreuzte Klingen, runde Griffe) | 60 s | 691 |
 | Hobel | Kunstschreinerei: 1 Klinge + 2 Holzplatten (Holzklotz mit Klinge, Knauf und Griff) | 45 s | 101 |
+| Zwirn | Webstube: 5 Flachsfasern, gedreht (Holzspule mit hellem Leinenfaden) | 10 s | 48 |
+| Salbe | Badestube: 1 Tontopf + 1 Heilpuder (kleiner Tontiegel mit goldgelber Ringelblumensalbe) | 20 s | 115 |
+| Nähzeug | Badestube: 5 Nähnadeln + 2 Zwirn, zum Nähen von Wunden (Leinenrolle mit Nadeln und Zwirnspule) | 30 s | 217 |
+| Rasierzeug | Badestube: 1 Messer + 1 Salbe (Rasiermesser mit Holzgriff neben einem Salbentiegel) | 45 s | 259 |
+| Werkzeugkiste | Kunstschreinerei: 1 Hobel + 1 Messer, die Kiste baut die Schreinerei (offene Holzkiste mit Tragegriff) | 45 s | 242 |
+| Badertasche | Badestube: 1 Schere + 1 Nähzeug (brauner Lederbeutel mit Messingschnalle, oben die Griffe einer Schere) | 60 s | 1.090 |
 
 - Rohstoffe und Pflanzen kommen nicht aufs Band und nicht ins Lagerhaus; man legt sie direkt ins Gebäude. Pflanzen kann man nicht kaufen und nicht verkaufen.
 - **Aussehen der Kräuter** (`bloom` in `data/items.js`): Flachs hohe Halme mit kleinen blauen Blüten, Ringelblume eine große orange Blüte mit braunem Knopf, Schafgarbe ein flacher weißer Schirm aus Pünktchen über gefiederten Blättern, Kamille Gänseblümchen mit dickem gelbem Knopf, Farn gefiederte grüne Wedel ohne Blüte mit hellgrünen, eingerollten jungen Spitzen. Samen (beim Farn die Sporen) sind eine Tüte in ihrer Farbe mit dem Bild der Pflanze (`grows`).

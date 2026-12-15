@@ -4,6 +4,33 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.73.0 – Level 23 „Das Badehaus“ (14.12.2026)
+
+**Vorgenommen:**
+- Den Entwurf v0.72.1 umsetzen (Tobias, Chat 43: „1. gerne die längeren. 2. passt so 3. gerne so wie du planst“): Level 23 mit den längeren Rezepten, den Aufträgen wie geplant, vor den Lehrstunden.
+
+**Fragen, die wir uns gestellt haben:**
+- Welche Farbe und welcher Klang für die Badestube? → Dach in der Farbe der Erde (grün) wie die anderen Gebäude von Agnes; Klang „Blubbern“ wie Kessel und Elixierküche (im Zuber blubbert heißes Wasser).
+- Wie zeigt das Haus, dass es arbeitet? → Tücher auf der Leine schwingen, das Feuer unter dem Kupferkessel glüht, der Schornstein raucht und aus dem Zuber steigt Dampf (dieselben Rauchwölkchen wie am Schornstein, `dustSpot`).
+- Neues Spielstand-Format? → Nein: nur neue Waren, ein neues Gebäude und neue Einstellungen; Tobias' Webstube bleibt auf Verbänden.
+- Wie weit herauszoomen auf 86 × 78? → Bis 160 (1,85 × 86 ≈ 159), Nebel 210–450.
+
+**Gemacht:**
+- `data/items.js`: Zwirn (48), Salbe (115), Nähzeug (217), Rasierzeug (259), Werkzeugkiste (242), Badertasche (1.090) mit eigenen Formen (`spool`, `salve`, `sewingkit`, `razor`, `toolbox`, `barberbag`).
+- `data/recipes.js`: Zwirn (Webstube, ab Level 23), Salbe, Rasierzeug, Nähzeug, Badertasche (Badestube), Werkzeugkiste (Kunstschreinerei, ab Level 23).
+- `data/buildings.js`: Badestube (Level 23, Bereich Erde, 2 Eingänge, 30 Ziegel + 4 Kacheln, gleich voll); Webstube mit 2. Einstellung, Kunstschreinerei damit voll; Katalog „Erde“ mit 6 Gebäuden.
+- `data/levels.js`: Level 23 mit Hildes Chronik-Satz, Agnes als Lehrerin, vier Aufträgen (62.170 Gold), Aufstieg 35.000; `data/land.js`: 8. Streifen für 100.000 (bis 86 × 78); `data/shop.js`: Laden wie Level 22.
+- 3D: Haus der Badestube (`kenney3d.js`), sechs Warenformen (`itemForms.js`); Warenbilder (`itemArt.js`); Kamera bis 160 (`camera3d.js`), Nebel 210–450 (`scene3d.js`); Klang (`factorySound.js`); Belastungstest jetzt Level 23 mit 182 Straßen und 546 Gebäuden.
+- Tests: neu `tests/badehaus.test.js` (18 Prüfungen); angepasst `apotheke`, `audio`, `bauleiste`, `belastungstest`, `garden`, `geschichte` (Aufträge je Figur: Hilde 22, Jakob 10, Agnes 21, zusammen 91), `infofenster`, `levels`, `market`, `quests`, `save`, `schleiferei`, `spital`, `sternwarte`, `toepferei`, `waren3d` (81 Waren), `zauberturm`; `ZAHLEN.md` neu geschrieben. Browser: `fabrik.cjs` (Aufstieg auf Level 23, 86 × 78, Katalog „Erde“ mit der Badestube, Badestube bauen und Infofenster, alle neuen Rezepte; auf Level 12 die gesperrte Badestube im Katalog), `spiel3d.cjs` (Haus der Badestube, 81 Waren, Belastungstest 86 × 78, Grenze 3.200 Zeichenaufrufe).
+- Doku: `STAND.md`, `SPIEL.md`, `LEVEL.md`, `GEBAEUDE.md`, `WAREN.md`, `BEDIENUNG.md`, `AUSBLICK.md`, `TECHNIK.md`, Archiv; Version 0.73.0.
+
+**Geprüft:**
+- `npm test`: 638 von 638.
+- Browser-Test parallel (30 min): 3D Tablet 145 und Handy 145, Durchspielen Handy 675 – alle bestanden; Durchspielen Tablet 661 von 662 (Bertas Sprechblase nach dem Brief zu Level 2 noch nicht ganz hereingeglitten) und Einführung 12 von 48 (unter Last kam das Antippen des Portals nicht an, danach nur Folgefehler) – beides ohne Bezug zu Level 23.
+- Einzeln wiederholt: Einführung 71 von 71, Durchspielen Tablet 662 von 662, 3D Tablet 145 von 145 (nach einer kleinen Korrektur: das Wasser im Zuber lag unter dem Holz und war nicht zu sehen, jetzt knapp darüber).
+- Belastungstest 86 × 78 (546 Gebäude, 1.092 Bänder): herausgezoomt 2.256–2.356 Zeichenaufrufe (vorher 2.090–2.170), ganz heraus 2.796–2.799 (vorher 2.470), nah 1.326–1.410; Grenze 2.800 → 3.200. Die ganze Welt passt aufs Tablet (Abstand 148,6) und aufs Handy (159,1).
+- Screenshots angesehen: Haus der Badestube (Zuber, Kessel, Tücher, Messingschüssel), Katalog „Erde“ mit sechs Gebäuden auf dem Handy, Infofenster der Badestube, Level 23 mit Agnes' Auftrag, alle 81 Waren.
+
 ### v0.72.1 – Entwurf Level 23 „Das Badehaus“ (14.12.2026, nur Doku)
 
 **Vorgenommen:**

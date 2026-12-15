@@ -243,12 +243,13 @@ export const BUILDINGS = {
     icon: '🧵',
     size: [2, 2],
     color: TAB_COLORS.kraeuter,
-    tip: 'Flachsfasern kommen am blauen Pfeil hinein, die Verbände am orangen heraus.',
+    tip: 'Flachsfasern kommen am blauen Pfeil hinein, die Verbände (ab Level 23 auch Zwirn) am orangen heraus.',
     ports: [
       { kind: 'in', x: 0, y: 0, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
-    production: { kind: 'workshop', recipes: ['verband'] },
+    // v0.73.0: ab Level 23 dazu Zwirn (5 Flachsfasern → 1); 2 Plätze frei
+    production: { kind: 'workshop', recipes: ['verband', 'zwirn'] },
   },
   // v0.17.0: Level 8 – Kombi-Maschine des Kräuter-Kapitels (zwei Eingänge wie
   // die Zimmerei). Baukosten nur aus Werkzeug-Waren (Tobias).
@@ -391,7 +392,8 @@ export const BUILDINGS = {
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     // v0.70.0: ab Level 22 dazu Hobel (1 Klinge + 2 Holzplatten); ein Platz frei
-    production: { kind: 'workshop', recipes: ['standuhr', 'spieluhr', 'hobel'] },
+    // v0.73.0: ab Level 23 dazu Werkzeugkisten (1 Hobel + 1 Messer) – voll
+    production: { kind: 'workshop', recipes: ['standuhr', 'spieluhr', 'hobel', 'werkzeugkiste'] },
   },
   // v0.63.0: Level 20 – Ambrosius' zweite Zaubermaschine (der Zauberkessel ist
   // voll): verbindet fertige Tränke und Kräuterwaren, ohne Feuer. Neuer Bereich
@@ -469,6 +471,26 @@ export const BUILDINGS = {
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     production: { kind: 'workshop', recipes: ['klinge', 'messer', 'naehnadeln', 'schere'] },
+  },
+  // v0.73.0: Level 23 „Das Badehaus“ (Entwurf v0.72.1, Tobias, Chat 43). Agnes
+  // baut am Fluss ein Badehaus – Bereich „Erde“, 2 Eingänge. Salben,
+  // Rasierzeug, Nähzeug, Badertaschen – damit gleich voll. Gebaut aus Ziegeln
+  // für die Mauern und Kacheln für das Becken (30 Ziegel + 4 Kacheln = 452 Gold,
+  // unter 480 wie die anderen Gebäude der Erde).
+  badestube: {
+    level: 23,
+    name: 'Badestube',
+    cost: { ziegel: 30, kachel: 4 },
+    icon: '🛁',
+    size: [2, 2],
+    color: TAB_COLORS.kraeuter,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['salbe', 'rasierzeug', 'naehzeug', 'badertasche'] },
   },
   // v0.55.0: Level 15 „Der alte Magier“ – Magier Ambrosius bringt den
   // Zauberkessel mit (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“).
@@ -564,7 +586,8 @@ export const BUILD_TABS = [
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.
   // v0.71.0 (Tobias, Chat 42): dazu die Apotheke – sie gehört Heilerin Agnes,
   // der Meisterin der Erde (data/story.js)
-  { id: 'kraeuter', name: 'Erde', item: 'ringelblume', color: TAB_COLORS.kraeuter, buildings: ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke'] },
+  // v0.73.0: dazu die Badestube (Level 23)
+  { id: 'kraeuter', name: 'Erde', item: 'ringelblume', color: TAB_COLORS.kraeuter, buildings: ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube'] },
   // v0.26.0: Die Werkzeuge wachsen ab Level 9 weiter (Tobias, Chat 19). Ihre
   // neuen Maschinen verarbeiten Waren aus mehreren Reitern und passen zu keinem
   // Stoff; je Reiter passen höchstens 4 Gebäude aufs Handy – deshalb ein

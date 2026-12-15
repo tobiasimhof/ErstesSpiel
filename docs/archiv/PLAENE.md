@@ -61,7 +61,15 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf Level 23 „Das Badehaus“ (Chat 43, v0.72.1; offen)
+### v0.73.0 Level 23 „Das Badehaus“ – umgesetzt (Chat 43)
+
+**Tobias' Antworten (Chat 43):** „1. gerne die längeren. 2. passt so 3. gerne so wie du planst. … 4. Das kann ich gerne machen, nachdem lvl 23 live ist.“
+
+**Umgesetzt wie im Entwurf unten:** Waren, Rezepte und Preise, Badestube (30 Ziegel + 4 Kacheln, Bereich Erde, Haus in 3D: Steinhaus mit grünem Dach und Schornstein, Holzzuber mit Dampf, Kupferkessel über glühendem Feuer, Leine mit schwingenden Tüchern, Messingschüssel über der Tür; Klang Blubbern), Zwirn in der Webstube, Werkzeugkiste in der Kunstschreinerei (voll), vier Aufträge, Agnes' Satz nach dem Aufstiegsbrief, Aufstieg 35.000, 8. Flächenstreifen 100.000 (bis 86 × 78), Kamera bis 160, Nebel 210–450, Belastungstest 86 × 78 mit 182 Straßen und 546 Gebäuden. Spielstand-Format bleibt 24. Einzelheiten in `VERSIONEN.md`.
+
+**Als Nächstes:** Plan für Level 24–26 (Tobias, Chat 43), dann v0.74.0 „Die Lehrstunden“.
+
+### Entwurf Level 23 „Das Badehaus“ (Chat 43, v0.72.1; angenommen – umgesetzt in v0.73.0, siehe oben)
 
 **Tobias (Chat 43):** „Bringe dich auf den aktuellen Stand und zeige mir den Plan für lvl 23“. Die Übersicht liegt als Seite vor (Artifact „Level 23 Badehaus“, privat bei Tobias, gleicher Aufbau wie „Level 22 Schleiferei“); hier der Inhalt. Grundlage: Ausblick Level 23 aus v0.67.2 (Tobias, Chat 38: „Das passt so“), Tobias' Wunsch für Level 23 (Chat 42: „dass die Straßen länger werden von den produkten die wir bereits hergestellt haben und neu kombinieren können … und man mehr in die breite produzieren muss“), eine Person je Bereich (Agnes statt eines neuen Baders), 8. Flächenstreifen 100.000 (Chat 41). Die Zahlen hat Claude mit `tools/zahlen.mjs` in einer Kopie des Spiels nachgerechnet (das Spiel selbst ist unverändert).
 

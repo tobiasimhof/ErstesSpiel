@@ -548,6 +548,61 @@ export const ITEM_FORMS = {
     ball('#8a5a2b', 0.035, [0.11, 0.11, 0], 8, 6),
     box('#8a5a2b', [0.06, 0.1, 0.04], [-0.11, 0.12, 0], [0, 0, 0.3]),
   ),
+
+  // ---------- v0.73.0: Level 23 „Das Badehaus“ ----------
+  // Zwirn – eine Holzspule mit hellem Leinenfaden, stehend
+  zwirn: big(
+    cyl('#a0703f', 0.075, 0.075, 0.025, [0, 0.0125, 0], null, 12),
+    cyl('#efe6d2', 0.06, 0.06, 0.13, [0, 0.09, 0], null, 12),
+    ...[0.05, 0.09, 0.13].map((y) => cyl('#d8cdb2', 0.062, 0.062, 0.006, [0, y, 0], null, 12)),
+    cyl('#a0703f', 0.075, 0.075, 0.025, [0, 0.1675, 0], null, 12),
+  ),
+  // Salbe – kleiner Tontiegel, der Deckel liegt schräg daneben, darin goldgelbe
+  // Ringelblumensalbe
+  salbe: big(
+    cyl('#c0703f', 0.09, 0.08, 0.08, [0, 0.04, 0], null, 14),
+    cyl('#f2b13a', 0.08, 0.08, 0.012, [0, 0.082, 0], null, 14),
+    ball('#f7c65a', 0.035, [0.01, 0.09, 0.01], 8, 5),
+    cyl('#a85d32', 0.09, 0.09, 0.018, [0.12, 0.03, 0.06], [0.5, 0, 0.3], 14),
+  ),
+  // Nähzeug – eine aufgeschlagene Leinenrolle, darauf Nadeln und eine Zwirnspule
+  naehzeug: big(
+    box('#d9cba6', [0.26, 0.014, 0.16], [0, 0.007, 0]),
+    cyl('#c9b98f', 0.03, 0.03, 0.16, [-0.13, 0.03, 0], [QUARTER, 0, 0], 10),
+    ...[-0.04, 0, 0.04].map((z) => box('#d3dce6', [0.14, 0.008, 0.008], [0.03, 0.018, z])),
+    cyl('#a0703f', 0.035, 0.035, 0.012, [0.08, 0.02, 0.0], null, 10),
+    cyl('#efe6d2', 0.028, 0.028, 0.05, [0.08, 0.05, 0.0], null, 10),
+    cyl('#a0703f', 0.035, 0.035, 0.012, [0.08, 0.08, 0.0], null, 10),
+  ),
+  // Rasierzeug – ein Rasiermesser mit Holzgriff neben einem kleinen Salbentiegel
+  rasierzeug: big(
+    box('#8a5a2b', [0.17, 0.03, 0.04], [-0.04, 0.015, -0.04]),
+    box('#d3dce6', [0.13, 0.012, 0.05], [0.07, 0.03, -0.04], [0, 0, 0.12]),
+    box('#f4f8fb', [0.12, 0.014, 0.01], [0.07, 0.031, -0.018], [0, 0, 0.12]),
+    cyl('#c0703f', 0.05, 0.045, 0.05, [0.02, 0.025, 0.07], null, 12),
+    cyl('#f2b13a', 0.045, 0.045, 0.008, [0.02, 0.052, 0.07], null, 12),
+  ),
+  // Werkzeugkiste – offene Holzkiste mit Tragegriff, darin Hobel und Messer
+  werkzeugkiste: big(
+    box('#b07a45', [0.28, 0.08, 0.16], [0, 0.04, 0]),
+    box('#8f5f33', [0.27, 0.01, 0.15], [0, 0.081, 0]),
+    ...[-0.12, 0.12].map((x) => box('#8f5f33', [0.02, 0.15, 0.03], [x, 0.11, 0])),
+    box('#6e4826', [0.26, 0.02, 0.025], [0, 0.18, 0]),
+    box('#c48b52', [0.09, 0.04, 0.05], [-0.06, 0.1, 0.035]),
+    box('#d3dce6', [0.012, 0.04, 0.04], [-0.06, 0.125, 0.035]),
+    box('#d3dce6', [0.1, 0.008, 0.03], [0.07, 0.09, -0.04]),
+    box('#8a5a2b', [0.06, 0.02, 0.03], [0.0, 0.095, -0.04]),
+  ),
+  // Badertasche – brauner Lederbeutel mit Messingschnalle, oben schauen die
+  // Griffe einer Schere heraus (anders als die Heilertasche mit grünem Kreuz)
+  badertasche: big(
+    cyl('#7a4a2a', 0.11, 0.12, 0.15, [0, 0.075, 0], null, 12),
+    cyl('#93603a', 0.1, 0.11, 0.03, [0, 0.16, 0], null, 12),
+    box('#5a3b25', [0.025, 0.12, 0.01], [0, 0.09, 0.118]),
+    box('#c9a23c', [0.04, 0.03, 0.012], [0, 0.11, 0.122]),
+    ring('#5b6169', 0.025, 0.008, [-0.03, 0.2, 0], null),
+    ring('#5b6169', 0.025, 0.008, [0.03, 0.2, 0], null),
+  ),
 };
 
 // Die Form einer Ware (fehlt eine, eine Kugel in ihrer Farbe)

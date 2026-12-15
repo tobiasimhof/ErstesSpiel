@@ -45,7 +45,8 @@ test('Einteilung der Reiter (Tobias): Kombi-Maschinen beim Stoff, zu dem sie pas
   // v0.70.0: dazu die Schleiferei (Level 22)
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei']);
   // v0.71.0: die Apotheke zieht von „Werkstatt“ nach „Erde“ (zu Heilerin Agnes)
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke']);
+  // v0.73.0: dazu die Badestube (Level 23)
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
   // v0.60.0: dazu der Instrumentenbau (Level 19)
   assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau']);
   // v0.63.0: Bereich „Zauberei“ mit Zauberkessel und Elixierküche

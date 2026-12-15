@@ -426,6 +426,28 @@ export const LEVELS = {
       { from: 'Heilerin Agnes', text: 'Mit feinen Nadeln nähe ich Wunden, mit der Schere schneide ich die Verbände zu.', items: { naehnadeln: 150, schere: 10 } },
     ],
   },
+  // v0.73.0: Level 23 (Entwurf v0.72.1, Tobias, Chat 43: „1. gerne die
+  // längeren. 2. passt so 3. gerne so wie du planst“). Längere Straßen aus
+  // Waren, die es schon gibt (Tobias, Chat 42): Agnes' Badestube verbindet Ton,
+  // Stahl, Holz und Kräuter – Salbe, Rasierzeug, Nähzeug, Badertasche; dazu
+  // Zwirn in der Webstube und Werkzeugkisten in der Kunstschreinerei.
+  // Kein neuer Bewohner: Agnes (Erde) führt das Badehaus. Gold und Zeit je ×1,2
+  // gegenüber Level 22, dazu rund 21 Pflanzen (vor allem Ringelblumen).
+  // Aufstieg 35.000 Gold, kein Geschenk; je Seite ein 8. Flächenstreifen für
+  // 100.000 Gold (data/land.js).
+  23: {
+    name: 'Das Badehaus',
+    story:
+      'Wer den ganzen Tag an Ofen, Esse und Drehscheibe steht, will abends ins warme Wasser. Agnes baut am Fluss ein Badehaus.',
+    teacher: { from: 'Heilerin Agnes', text: 'Am Fluss baue ich ein Badehaus, zum Baden, Rasieren und Wundenversorgen.' },
+    cost: 35000,
+    quests: [
+      { from: 'Heilerin Agnes', text: 'Ringelblumensalbe hilft bei Schrammen, Blasen und rissigen Händen. Im Badehaus brauche ich jeden Tag einen Topf davon.', items: { salbe: 100 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Das Becken im Badehaus wird gekachelt. Und bevor der Herzog wiederkommt, ist jeder im Ort ordentlich rasiert.', items: { rasierzeug: 50, kachel: 100 } },
+      { from: 'Zimmermann Jakob', text: 'Auf den Baustellen liegt mein Werkzeug überall herum. Jede bekommt eine Kiste mit Hobel und Messer.', items: { werkzeugkiste: 80 } },
+      { from: 'Heilerin Agnes', text: 'Wer Wunden näht, braucht Nadel, Zwirn und Schere griffbereit. Eine Tasche für jeden Weg zu den Kranken.', items: { badertasche: 8, naehzeug: 20 } },
+    ],
+  },
 };
 
 export const MAX_LEVEL = Math.max(...Object.keys(LEVELS).map(Number));

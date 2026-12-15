@@ -135,7 +135,8 @@ test('Vier neue Produkte: Zutaten, Maschine, Zeit, Wert = Zutaten × 1,2', () =>
     assert.equal(isRecipeUnlocked(levelGame(21), key), true, key);
   }
   // Der Tontopf geht in zwei Rezepte (Netz statt Fäden); alte Waren werden wieder gebraucht
-  assert.equal(Object.values(RECIPES).filter((r) => r.inputs.tontopf).length, 2);
+  // v0.73.0: dazu die Salbe (tests/badehaus.test.js)
+  assert.equal(Object.values(RECIPES).filter((r) => r.inputs.tontopf).length, 3);
   for (const old of ['glas', 'flachsfaser', 'kraeutermischung']) assert.ok(NEW.some((t) => RECIPES[t]?.inputs[old]), `${old} wird gebraucht`);
 });
 

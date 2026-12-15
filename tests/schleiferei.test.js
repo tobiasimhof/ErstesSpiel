@@ -67,7 +67,7 @@ const NEW = ['stahlbarren', 'stahldraht', 'klinge', 'messer', 'naehnadeln', 'sch
 // ---------- Datentabellen ----------
 
 test('Level 22 „Die Schleiferei“: Konrad bringt den Stahl, Laden wie auf Level 21, Aufstieg 32.500 Gold ohne Geschenk, mehr Fläche', () => {
-  assert.equal(MAX_LEVEL, 22);
+  assert.ok(MAX_LEVEL >= 22); // v0.73.0: Level 23 kommt dazu
   const def = LEVELS[22];
   assert.equal(def.name, 'Die Schleiferei');
   // v0.71.0: neu erzählt, kürzer
@@ -164,7 +164,8 @@ test('Raute (Tobias, Chat 38): alle neuen Waren auf Stufe 1–4 – Stahlbarren 
 
 test('Schmiede bekommt Stahldraht als 4. Einstellung – damit voll; die Kunstschreinerei Hobel als 3. (ein Platz frei)', () => {
   assert.deepEqual(BUILDINGS.schmiede.production.recipes, ['eisenblech', 'eisenstange', 'flaeschchen', 'stahldraht']);
-  assert.deepEqual(BUILDINGS.kunstschreinerei.production.recipes, ['standuhr', 'spieluhr', 'hobel']);
+  // v0.73.0: ab Level 23 dazu Werkzeugkisten (tests/badehaus.test.js)
+  assert.deepEqual(BUILDINGS.kunstschreinerei.production.recipes, ['standuhr', 'spieluhr', 'hobel', 'werkzeugkiste']);
 });
 
 test('Eisen-Zauber: gilt auch für Stahl, weil die Schmelzhütte ihn schmilzt (Vorrat 4 / 5 / 6)', () => {
@@ -206,7 +207,7 @@ test('Aufträge auf Level 22: vier Aufträge mit viel Masse auf Stufe 3 – zusa
   for (const type of NEW) assert.ok(quests.some((q) => q.items[type]) || type === 'klinge', type);
 });
 
-test('Aufstieg auf Level 22: 32.500 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 78 × 70); danach ist Level 22 das höchste', () => {
+test('Aufstieg auf Level 22: 32.500 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 78 × 70)', () => {
   const state = levelGame(21, 33500);
   const before = { ...state.world };
   assert.deepEqual([before.width, before.height], [70, 62]);
@@ -214,16 +215,13 @@ test('Aufstieg auf Level 22: 32.500 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(levelUp(state), { level: 22, gift: {}, cost: 32500, moreLand: true });
   assert.equal(state.gold, 1000);
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 78, height: 70 });
-  state.gold = 100000;
-  state.quest.index = levelQuests(22).length;
-  assert.equal(levelUpBlocker(state), 'max');
-  assert.equal(levelUp(state), null);
+  // v0.73.0: danach geht es weiter auf Level 23 (tests/badehaus.test.js)
 });
 
 // ---------- Mehr Fläche ab Level 22 ----------
 
 test('Mehr Fläche ab Level 22: je Seite ein 7. Streifen für 75.000 Gold (Reihe 25.000 → 50.000 → 75.000)', () => {
-  assert.deepEqual(LAND_MORE.at(-1), { level: 22, strips: 1, price: 75000 });
+  assert.deepEqual(LAND_MORE.find((row) => row.level === 22), { level: 22, strips: 1, price: 75000 });
   assert.deepEqual([21, 22].map(stripsPerSide), [6, 7]);
   assert.deepEqual([4, 5, 6].map(stripPrice), [25000, 50000, 75000]);
 });

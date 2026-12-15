@@ -74,7 +74,8 @@ test('Datentabellen: Beet 2 × 2 ohne Band, 1 Leinsamen → 1 Flachspflanze in 3
     [BUILDINGS.flachsbreche.production.amount, BUILDINGS.flachsbreche.production.duration, BUILDINGS.flachsbreche.production.capacity],
     [50, 600, 3],
   );
-  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband']);
+  // v0.73.0: ab Level 23 dazu Zwirn (tests/badehaus.test.js)
+  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband', 'zwirn']);
   assert.deepEqual(RECIPES.verband.inputs, { flachsfaser: 5 });
   assert.equal(RECIPES.verband.time, 10);
   for (const type of ['beet', 'flachsbreche', 'webstube']) assert.deepEqual(BUILDINGS[type].size, [2, 2], type);

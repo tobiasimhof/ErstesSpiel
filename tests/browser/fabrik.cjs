@@ -2394,7 +2394,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   // v0.71.0: Die Apotheke gehört Heilerin Agnes und steht im Bereich „Erde“
   await openCatalog(page, 'kraeuter');
   const erde12 = await catalogTiles(page);
-  check(erde12.join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke', `Bereich „Erde“: Beet, Erntebank, Webstube, Kräuterstube, Apotheke (${erde12.join(', ')})`);
+  // v0.73.0: dahinter die gesperrte Badestube (Level 23)
+  check(erde12.join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke,badestube', `Bereich „Erde“: Beet, Erntebank, Webstube, Kräuterstube, Apotheke, dahinter die gesperrte Badestube (${erde12.join(', ')})`);
   const catFits12 = await catalogFits();
   check(catFits12.inView && catFits12.outside.length === 0, `Katalog „Erde“ mit fünf offenen Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits12)})`);
   await shot('19u-erde-apotheke');
@@ -3895,6 +3896,142 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(
     made22.stahldraht === 1 && made22.klinge === 1 && made22.messer === 1 && made22.naehnadeln === 5 && made22.schere === 1 && made22.hobel === 1,
     `Schmiede, Schleiferei und Kunstschreinerei stellen die sechs neuen Produkte her (${JSON.stringify(made22)})`,
+  );
+
+  // ---------- Level 23: Das Badehaus (v0.73.0) ----------
+  await page.tap('#btn-level');
+  await sleep(150);
+  for (let i = 0; i < 4; i++) {
+    await page.locator('#modal-content button', { hasText: '🧪 Test: Auftrag erledigen' }).tap();
+    await sleep(200);
+  }
+  const l22done = await page.textContent('#modal-content');
+  check(
+    l22done.includes('4 von 4') &&
+      l22done.includes('Nächstes Level: Level 23 · Das Badehaus') &&
+      l22done.includes('Badestube') &&
+      l22done.includes('Webstube: Zwirn') &&
+      l22done.includes('Kunstschreinerei: Werkzeugkiste') &&
+      l22done.includes('Mehr Fläche: jede Seite noch einmal erweitern (je 100.000 Gold)') &&
+      !l22done.includes('🎁'),
+    `Level 22 erledigt; Level 23 kündigt Badestube, Zwirn, Werkzeugkiste und mehr Fläche an, ohne Geschenk („${l22done.slice(0, 300)}“)`,
+  );
+  await game(page, () => (window.__game.state.gold += 35000));
+  await sleep(450);
+  await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 23 · 35.000' }).tap();
+  await sleep(150);
+  const letter23 = await readLetter(page);
+  check((await game(page, () => window.__game.state.shopLevel)) === 23, 'Aufstieg auf Level 23 für 35.000 Gold');
+  const lvl23Text = await page.textContent('#modal-content');
+  check(
+    lvl23Text.includes('Level 23 erreicht!') && lvl23Text.includes('Das Badehaus') && lvl23Text.includes('100 Salben') && lvl23Text.includes('0 von 4'),
+    'Level 23: Agnes möchte 100 Salben, Aufträge 0 von 4',
+  );
+  check(letter23.includes('Laden-Level 23!') && letter23.includes('Badehaus') && letter23.includes('Agnes'), `Schriftrolle: Badehaus und Agnes (${letter23.slice(0, 200)})`);
+  const lvl23World = await game(page, () => ({ ...window.__game.state.world }));
+  check(
+    letter23.includes('Mehr Fläche') && lvl23World.width === 86 && lvl23World.height === 78,
+    `Aufstieg auf Level 23: mehr Fläche, die Welt wächst auf 86 × 78 (${lvl23World.width} × ${lvl23World.height})`,
+  );
+  await sleep(300);
+  const fit23 = await fitsWorld();
+  check(
+    fit23.ok || device.viewport.width < 1000,
+    `Nach dem Aufstieg auf Level 23: ganze Welt ${fit23.ok ? 'im Bild' : 'fast im Bild (Handy)'} (Abstand ${fit23.distance}, Ecken ${fit23.box} auf ${fit23.view})`,
+  );
+  await shot('31o-level-23');
+  await page.tap('#modal-close');
+  await sleep(120);
+  // Bereich „Erde“ im Katalog mit der Badestube; sie bauen
+  await game(page, () => {
+    const st = window.__game.state.storage;
+    st.ziegel = (st.ziegel ?? 0) + 30;
+    st.kachel = (st.kachel ?? 0) + 4;
+  });
+  await page.tap('#btn-build');
+  await sleep(120);
+  await openCatalog(page, 'kraeuter');
+  check(
+    (await catalogTiles(page)).join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke,badestube',
+    `Bereich „Erde“: dazu die Badestube (${(await catalogTiles(page)).join(', ')})`,
+  );
+  const catFits23 = await catalogFits();
+  check(catFits23.inView && catFits23.outside.length === 0, `Katalog „Erde“ mit sechs Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits23)})`);
+  await shot('31p-katalog-erde');
+  await tapBuild(page, 'badestube');
+  await sleep(150);
+  if (!(await game(page, () => window.__game.ui.ghost?.valid === true))) {
+    const spot = await game(page, () => {
+      const g = window.__game;
+      const p = g.state.plot;
+      for (let y = p.y; y < p.y + p.height - 1; y++) {
+        for (let x = p.x; x < p.x + p.width - 1; x++) {
+          if ([0, 1].every((dx) => [0, 1].every((dy) => g.isFree(x + dx, y + dy)))) return [x, y];
+        }
+      }
+      return null;
+    });
+    const ghostAt = await game(page, () => ({ ...window.__game.ui.ghost }));
+    if (spot) {
+      await showTiles(page, [[ghostAt.x, ghostAt.y], spot], 2);
+      await touchDragTiles(page, cdp, [[ghostAt.x, ghostAt.y], spot]);
+      await sleep(150);
+    }
+  }
+  check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Badestube wählen: Vorschau auf freier Fläche');
+  await page.tap('#tool-confirm');
+  await sleep(150);
+  await closeCatalog(page);
+  await sleep(100);
+  const bath = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'badestube');
+    return b && { x: b.x, y: b.y, paid: b.paid, recipe: b.prod.recipe };
+  });
+  check(
+    Boolean(bath) && bath.recipe === 'salbe' && bath.paid?.ziegel === 30 && bath.paid?.kachel === 4,
+    `Badestube gebaut für 30 Ziegel + 4 Kacheln (${JSON.stringify(bath)})`,
+  );
+  await tapTile(page, bath.x, bath.y);
+  await sleep(450);
+  check((await page.textContent('#info-title')) === 'Badestube', 'Badestube antippen zeigt Infofenster');
+  check((await page.locator('#info-body .recipe-option').count()) === 3, 'Badestube: 3 andere Einstellungen zur Auswahl');
+  check((await recipeOption(page, 'rasierzeug').getAttribute('aria-label')) === 'Umstellen auf Rasierzeug: 1 Messer + 1 Salbe', 'Umstellen auf Rasierzeug: 1 Messer + 1 Salbe');
+  check((await recipeOption(page, 'naehzeug').getAttribute('aria-label')) === 'Umstellen auf Nähzeug: 5 Nähnadeln + 2 Zwirn', 'Umstellen auf Nähzeug: 5 Nähnadeln + 2 Zwirn');
+  check((await recipeOption(page, 'badertasche').getAttribute('aria-label')) === 'Umstellen auf Badertasche: 1 Schere + 1 Nähzeug', 'Umstellen auf Badertasche: 1 Schere + 1 Nähzeug');
+  check((await infoFits(page)).length === 0, `Infofenster der Badestube: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31q-badestube');
+  await page.tap('#info-close');
+  await sleep(100);
+  // Alle neuen Einstellungen arbeiten (gezählt über „hergestellt“); Webstube
+  // und Kunstschreinerei gibt es in der Fabrik schon
+  const made23 = await game(page, () => {
+    const g = window.__game;
+    const find = (type) => g.state.buildings.find((x) => x.type === type);
+    const result = {};
+    const original = {};
+    for (const [type, recipe, stock, time] of [
+      ['webstube', 'zwirn', { flachsfaser: 5 }, 11],
+      ['badestube', 'salbe', { tontopf: 1, heilpuder: 1 }, 21],
+      ['badestube', 'rasierzeug', { messer: 1, salbe: 1 }, 46],
+      ['badestube', 'naehzeug', { naehnadeln: 5, zwirn: 2 }, 31],
+      ['badestube', 'badertasche', { schere: 1, naehzeug: 1 }, 61],
+      ['kunstschreinerei', 'werkzeugkiste', { hobel: 1, messer: 1 }, 46],
+    ]) {
+      const b = find(type);
+      if (!b) continue;
+      original[type] ??= b.prod.recipe;
+      const before = g.state.produced?.[recipe] ?? 0;
+      Object.assign(b.prod, { recipe, stock, out: null, busy: false, timer: 0 });
+      g.simulate(time);
+      result[recipe] = (g.state.produced?.[recipe] ?? 0) - before;
+    }
+    // Webstube und Kunstschreinerei wieder wie vorher (der Test geht weiter)
+    for (const [type, recipe] of Object.entries(original)) Object.assign(find(type).prod, { recipe, stock: {}, out: null, busy: false, timer: 0 });
+    return result;
+  });
+  check(
+    ['zwirn', 'salbe', 'rasierzeug', 'naehzeug', 'badertasche', 'werkzeugkiste'].every((k) => made23[k] === 1),
+    `Webstube, Badestube und Kunstschreinerei stellen die sechs neuen Produkte her (${JSON.stringify(made23)})`,
   );
 
   await tapTile(page, 3, 3); // Auswahl aufheben (gesperrte Fläche, kein Angebot)
