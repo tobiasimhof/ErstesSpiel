@@ -21,6 +21,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(12);
@@ -104,10 +106,9 @@ test('Wundverband, Kräuterkompresse, Zeichenbrett und Reißzeug werden jetzt we
 // Reiter bekommen“); v0.71.0 zieht sie in den Bereich „Erde“ zu Heilerin Agnes
 // (Story „Bewohner je Bereich“, Tobias, Chat 42).
 test('Bauleiste: Apotheke im Bereich „Erde“ bei Agnes (v0.71.0, vorher „Werkstatt“)', () => {
-  const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
-  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
+  assert.deepEqual(tab25('werkstatt'), ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
   // v0.73.0: dazu die Badestube (Level 23)
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
+  assert.deepEqual(tab25('kraeuter'), ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
   // v0.61.0: Seit dem Katalog „🏭 Gebäude“ gibt es keine Grenze von 4 Gebäuden je Bereich mehr.
 });
 

@@ -30,6 +30,8 @@ import { createNewGame } from '../src/core/state.js';
 import { unlockText } from '../src/ui/levels.js';
 import { moreLandNote } from '../src/ui/letters.js';
 import { itemTier } from '../tools/zahlen.mjs';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25, uses25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(21);
@@ -105,7 +107,7 @@ test('Lehmgrube: Bereich „Stein“, Rohstoff-Gebäude wie der Steinbruch – 1
   assert.equal(isBuildingUnlocked(levelGame(21), 'lehmgrube'), true);
 });
 
-test('Töpferei: Bereich „Stein“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen, Töpfe, Kacheln, Öllampen (ab Level 24 dazu Schmelztiegel); gebaut aus 50 Ziegeln + 2 Räderwerken (616 Gold)', () => {
+test('Töpferei: Bereich „Stein“ (bis Level 25: 5 Gebäude), 2 × 2 mit 2 Eingängen, Töpfe, Kacheln, Öllampen (ab Level 24 dazu Schmelztiegel); gebaut aus 50 Ziegeln + 2 Räderwerken (616 Gold)', () => {
   const def = BUILDINGS.toepferei;
   assert.deepEqual([def.level, def.size, def.color, def.name], [21, [2, 2], TAB_COLORS.stein, 'Töpferei']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
@@ -114,7 +116,7 @@ test('Töpferei: Bereich „Stein“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen
   assert.deepEqual(def.cost, { ziegel: 50, raederwerk: 2 });
   assert.equal(worth(def.cost), 616);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei']);
+  assert.deepEqual(tab25('stein'), ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei']);
   assert.equal(isBuildingUnlocked(levelGame(20), 'toepferei'), false);
   assert.equal(isBuildingUnlocked(levelGame(21), 'toepferei'), true);
 });
@@ -137,7 +139,7 @@ test('Vier neue Produkte: Zutaten, Maschine, Zeit, Wert = Zutaten × 1,2', () =>
   }
   // Der Tontopf geht in zwei Rezepte (Netz statt Fäden); alte Waren werden wieder gebraucht
   // v0.73.0: dazu die Salbe (tests/badehaus.test.js), v0.76.0 der Schmelztiegel
-  assert.equal(Object.values(RECIPES).filter((r) => r.inputs.tontopf).length, 4);
+  assert.equal(uses25('tontopf').length, 4);
   for (const old of ['glas', 'flachsfaser', 'kraeutermischung']) assert.ok(NEW.some((t) => RECIPES[t]?.inputs[old]), `${old} wird gebraucht`);
 });
 

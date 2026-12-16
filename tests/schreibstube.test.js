@@ -19,6 +19,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function level9() {
   const state = createNewGame(9);
@@ -90,14 +92,14 @@ test('Die neuen Stufen verarbeiten Werkzeug-Waren weiter, die bisher Endprodukte
 test('Bauleiste: Kohlenmeiler im Reiter „Holz“, Schreibstube im neuen Reiter „Werkstatt“', () => {
   const tab = (id) => BUILD_TABS.find((t) => t.id === id);
   // v0.63.0: dahinter die Kunstschreinerei; dazu der Bereich „Zauberei“
-  assert.deepEqual(tab('holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
+  assert.deepEqual(tab25('holz'), ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
   assert.deepEqual(
     BUILD_TABS.map((t) => t.name),
     ['Holz', 'Stein', 'Eisen', 'Erde', 'Werkstatt', 'Zauberei'],
   );
   // v0.28.0: dazu die Uhrmacherei (Level 11), v0.29.0 die Apotheke (Level 12)
   // v0.60.0: dazu der Instrumentenbau (Level 19); v0.71.0: die Apotheke zieht nach „Erde“
-  assert.deepEqual(tab('werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
+  assert.deepEqual(tab25('werkstatt'), ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
   assert.equal(tab('werkstatt').item, 'reisszeug');
 });
 

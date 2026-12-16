@@ -18,14 +18,17 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 // v0.70.0: Level 22, 78 × 70 mit 161 Straßen (vorher Level 21, 70 × 62 mit 126)
 // v0.73.0: Level 23, 86 × 78 mit 182 Straßen
 // v0.76.0: Level 24, 94 × 86 mit 232 Straßen
-test('Belastungstest: die größte Fläche (Level 25, 102 × 94) voller Straßen, alle Haus-Arten', () => {
+// v0.77.1: ab Level 25 allgemein – ein neues Level mit mehr Fläche ändert den Test nicht
+test('Belastungstest: die größte Fläche (ab Level 25, mindestens 102 × 94) voller Straßen, alle Haus-Arten', () => {
   const state = createStressFactory();
-  assert.equal(STRESS_LEVEL, 25);
-  assert.equal(state.shopLevel, 25);
-  assert.deepEqual([state.plot.width, state.plot.height], [102, 94]);
+  assert.ok(STRESS_LEVEL >= 25);
+  assert.equal(state.shopLevel, STRESS_LEVEL);
+  assert.ok(state.plot.width >= 102 && state.plot.height >= 94, `${state.plot.width} × ${state.plot.height}`);
   assert.deepEqual(state.plot, state.world);
   assert.deepEqual(state.world, worldForLevel(99), 'keine Fläche ist größer');
-  assert.equal(state.buildings.length, 837, '279 Straßen × 3 Gebäude');
+  const streets = state.buildings.filter((b) => b.type === 'versandportal').length;
+  assert.equal(state.buildings.length, 3 * streets, 'jede Straße mit ihren 3 Gebäuden');
+  assert.ok(streets >= 279, `${streets} Straßen (Level 25: 279 Straßen × 3 Gebäude = 837)`);
   assert.ok(Object.keys(state.belts).length >= 500, `${Object.keys(state.belts).length} Bänder`);
   const types = new Set(state.buildings.map((b) => b.type));
   for (const line of STRESS_LINES) assert.ok(types.has(line.source) && types.has(line.machine), line.source);

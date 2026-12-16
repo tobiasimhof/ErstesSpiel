@@ -22,6 +22,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { buildings25, recipeKeys25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(17);
@@ -53,7 +55,8 @@ test('Tobias (Chat 32): Keine Maschine hat mehr als 4 Einstellungen – voll sin
   for (const [type, def] of Object.entries(BUILDINGS)) {
     const recipes = def.production?.kind === 'workshop' ? def.production.recipes : [];
     assert.ok(recipes.length <= 4, `${type}: ${recipes.length} Einstellungen`);
-    if (recipes.length === 4) full.push(type);
+    // die Liste der vollen Maschinen bis Level 25 (Gebäude und Einstellungen)
+    if (buildings25([type]).length > 0 && recipeKeys25(recipes).length === 4) full.push(type);
   }
   // v0.70.0: dazu Schmiede (Stahldraht) und Schleiferei
   // v0.73.0: dazu Badestube und Kunstschreinerei (Werkzeugkisten)

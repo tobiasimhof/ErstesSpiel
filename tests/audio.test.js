@@ -22,6 +22,8 @@ import { FACTORY_HEAR, FACTORY_SOUNDS, factoryVoices, zoomVolume } from '../src/
 import { CREDITS, CREDITS_NOTE } from '../src/ui/credits.js';
 import { soundNewsNote } from '../src/ui/letters.js';
 import { BUILDINGS } from '../src/core/data/buildings.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { buildings25 } from './bis25.js';
 
 const url = (p) => new URL(`../${p}`, import.meta.url);
 const sources = readFileSync(url('assets/klang/QUELLEN.md'), 'utf8');
@@ -114,7 +116,7 @@ test('Zuordnung Gebäude → Geräusch (Tobias: „Zuordnung passt“)', () => {
   for (const [type, def] of Object.entries(FACTORY_SOUNDS)) {
     assert.ok(BUILDINGS[type], `${type} gibt es`);
     assert.ok(SOUNDS[def.sound], `${type}: ${def.sound}`);
-    (bySound[def.sound] ??= []).push(type);
+    if (buildings25([type]).length > 0) (bySound[def.sound] ??= []).push(type); // die Zuordnung bis Level 25
     if (def.loop) assert.ok(SOUNDS[def.sound].loop, `${type}: Schleife`);
     else assert.ok(def.every[0] > 0 && def.every[1] >= def.every[0], `${type}: Takt`);
   }

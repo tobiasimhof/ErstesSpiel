@@ -31,6 +31,8 @@ import { unlockText } from '../src/ui/levels.js';
 import { moreLandNote } from '../src/ui/letters.js';
 import { ITEM_FORMS } from '../src/view3d/itemForms.js';
 import { itemTier } from '../tools/zahlen.mjs';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { recipes25, tab25, uses25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(23);
@@ -81,7 +83,7 @@ test('Kein neuer Bewohner (eine Person je Bereich): Agnes, Hilde und Jakob gibt 
   assert.equal(levelQuests(23).filter((q) => q.from === 'Heilerin Agnes').length, 2);
 });
 
-test('Badestube: Bereich „Erde“ (jetzt 6 Gebäude), 2 × 2 mit 2 Eingängen, Salben, Rasierzeug, Nähzeug, Badertaschen (voll); gebaut aus 30 Ziegeln + 4 Kacheln (452 Gold)', () => {
+test('Badestube: Bereich „Erde“ (bis Level 25: 6 Gebäude), 2 × 2 mit 2 Eingängen, Salben, Rasierzeug, Nähzeug, Badertaschen (voll); gebaut aus 30 Ziegeln + 4 Kacheln (452 Gold)', () => {
   const def = BUILDINGS.badestube;
   assert.deepEqual([def.level, def.size, def.color, def.name], [23, [2, 2], TAB_COLORS.kraeuter, 'Badestube']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
@@ -89,7 +91,7 @@ test('Badestube: Bereich „Erde“ (jetzt 6 Gebäude), 2 × 2 mit 2 Eingängen,
   assert.deepEqual(def.cost, { ziegel: 30, kachel: 4 });
   assert.equal(worth(def.cost), 452);
   assert.ok(worth(def.cost) <= 480, 'Gebäude der Erde höchstens so viel wie ein Leinsamen als Verbände');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'kraeuter').buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
+  assert.deepEqual(tab25('kraeuter'), ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
   assert.equal(isBuildingUnlocked(levelGame(22), 'badestube'), false);
   assert.equal(isBuildingUnlocked(levelGame(23), 'badestube'), true);
 });
@@ -122,7 +124,7 @@ test('Längere Straßen aus vorhandenen Waren (Tobias, Chat 42 und 43): jede neu
     assert.ok(NEW.some((t) => RECIPES[t].inputs[old]), `${old} wird gebraucht`);
   }
   // Heilpuder und Tontopf gehen jetzt in mehr Rezepte (Netz statt Fäden)
-  const uses = (type) => Object.values(RECIPES).filter((r) => r.inputs[type]).length;
+  const uses = (type) => uses25(type).length;
   assert.equal(uses('heilpuder'), 2, 'Heiltrank und Salbe');
   assert.equal(uses('tontopf'), 4, 'Öllampe, Räucherwerk, Salbe; v0.76.0 dazu der Schmelztiegel');
   assert.equal(uses('messer'), 2, 'Rasierzeug und Werkzeugkiste');
@@ -145,7 +147,7 @@ test('Raute (Tobias, Chat 38): Zwirn auf Stufe 2, Salbe 3, Nähzeug, Rasierzeug 
 
 test('Webstube bekommt Zwirn als 2. Einstellung (2 Plätze frei); die Kunstschreinerei Werkzeugkisten als 4. – damit voll', () => {
   // v0.77.0: dazu Papier (Level 25, tests/stadtrecht.test.js)
-  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband', 'zwirn', 'papier']);
+  assert.deepEqual(recipes25('webstube'), ['verband', 'zwirn', 'papier']);
   assert.deepEqual(BUILDINGS.kunstschreinerei.production.recipes, ['standuhr', 'spieluhr', 'hobel', 'werkzeugkiste']);
 });
 

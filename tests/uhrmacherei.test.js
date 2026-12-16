@@ -19,6 +19,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(11);
@@ -68,13 +70,12 @@ test('Uhrwerk, Gewichtstein, Schlüssel und Vorhängeschloss werden jetzt weiter
 });
 
 test('Bauleiste: Uhrmacherei im Reiter „Werkstatt“ neben der Schreibstube (Tobias: „Ja, mach das in den Reiter.“)', () => {
-  const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
   // v0.29.0: dazu die Apotheke (Level 12), v0.60.0 der Instrumentenbau (Level 19);
   // v0.71.0: die Apotheke zieht nach „Erde“
   // v0.76.0: dazu die Meisterwerkstatt, v0.77.0 die Buchbinderei
-  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
+  assert.deepEqual(tab25('werkstatt'), ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
   // v0.70.0: seit dem Katalog (v0.61.0) gibt es keine Grenze mehr – dazu die Schleiferei
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings.length, 7); // v0.76.0: dazu die Drahtzieherei, v0.77.0 die Gießerei
+  assert.deepEqual(tab25('eisen').length, 7); // v0.76.0: dazu die Drahtzieherei, v0.77.0 die Gießerei
 });
 
 test('Baukosten: 1 Zirkel + 1 Uhrwerk (921 Gold, höchstens ein Eisenerz als Teile)', () => {

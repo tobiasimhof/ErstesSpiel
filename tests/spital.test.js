@@ -32,6 +32,8 @@ import { deserializeGame, isValidState, serializeGame } from '../src/core/save.j
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { WORLD, createNewGame, isOwned } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { BIS } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(10);
@@ -143,7 +145,7 @@ test('Datentabelle: ab Level 10 je Seite ein Streifen mehr für 2.000 Gold; davo
   // v0.55.0: ab Level 15 ein 4. Streifen je Seite für 10.000 Gold (Tobias, Chat 31)
   // v0.64.0: ab Level 20 ein 5. für 25.000 Gold (Tobias, Chat 35)
   // v0.69.0: ab Level 21 ein 6. für 50.000 Gold (Tobias, Chat 40)
-  assert.deepEqual(LAND_MORE, [
+  assert.deepEqual(LAND_MORE.filter((row) => row.level <= BIS), [
     { level: 10, strips: 1, price: 2000 },
     { level: 15, strips: 1, price: 10000 },
     { level: 20, strips: 1, price: 25000 },

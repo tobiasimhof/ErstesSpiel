@@ -4,6 +4,20 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 16.12.2026 – Chat 47: Analyse der Arbeitsweise, Analyse der Testdateien, Tests entflochten (v0.77.1)
+
+**Tobias:** „Strategische Analyse und Optimierung unseres AI-Development-Workflows“ – „Ich möchte unsere Zusammenarbeit bei der Entwicklung des Spiels grundsätzlich analysieren und langfristig effizienter gestalten. Dabei geht es ausdrücklich nicht darum, möglichst viel Code in möglichst kurzer Zeit zu produzieren.“ Untersucht werden sollten Kontextmanagement, Entwicklungsprozess, Automatisierung, Qualitätssicherung, Entwicklung auf dem Tablet, langfristige Entwicklung und die Nutzung verschiedener Modelle („Ungefähr 70 % meiner Claude-Nutzung entfallen auf das Spiel und 30 % auf mein Studium“). „Diese Struktur soll nicht ohne triftigen Grund ersetzt werden.“ „Wichtig: Verändere zunächst keine Dateien und implementiere keine Verbesserungen.“ Gewünscht: ein priorisierter Plan (sofort, mittelfristig, langfristig) und „eine ehrliche Gesamtbewertung unserer bisherigen Arbeitsweise“.
+
+**Claude:** Analyse ohne Änderung (ganz in `PLAENE.md`): Das Einlesen am Anfang kostet wenig, teuer sind lange Chats (jeder Schritt liest den ganzen Chat neu); ein Level ändert etwa 50 Dateien, darunter 18 alte Testdateien, meist nur wegen wachsender Listen; Level-Zahlen stehen bis zu 8-mal in der Doku. Plan: S1–S6 sofort (u. a. eine Version pro Chat, früher wechseln, Sonnet für freigegebene Umsetzungen), M1–M6 mittelfristig (M1 Tests entflechten, M2 Browser-Test datengesteuert, M3 Prüfung bei GitHub, M4 Tabellen erzeugen …), L1–L5 langfristig. Grundstruktur, Freigabe-Regel und direktes Mergen behalten.
+
+**Tobias:** „Ich möchte vorher noch eine genaue Prüfung. Analysiere bitte die 18 bestehenden Testdateien, die bei neuen Levels angepasst werden müssen.“ Fünf Fragen (nur Gesamtzahlen oder Listen? echte Regeln? zentral prüfbar? unbedingt je Level? Gegenüberstellung). „Wichtig: Noch keine Dateien ändern. Ich möchte zunächst sicherstellen, dass wir durch die Vereinfachung keine Testabdeckung verlieren.“
+
+**Claude:** Bei Level 25 mussten in 18 alten Dateien 24 Tests angepasst werden, keiner wegen einer geänderten Regel; über Level 21–25 162 Stellen, davon 6 echte Regeländerungen (Weg A, Schmelzhütte). Vier Plätze für eine Prüfung: Regel-Test, eingefrorener Test bis Level 25, Level-Datei, Zahlen-Abgleich; Gegenüberstellung je Datei; Gegenprobe mit absichtlichen Fehlern und ein Probelauf „Level 26“ vorgeschlagen.
+
+**Tobias:** „Ich bin mit der vorgeschlagenen Umsetzung von M1 grundsätzlich einverstanden. Wir möchten die Teststruktur vereinfachen, ohne bestehende Testabdeckung oder konkrete Spielentscheidungen zu verlieren. Bitte setze ausschließlich M1 um. Keine weiteren Optimierungen nebenbei.“ Neun verbindliche Vorgaben (Zuordnung jeder Prüfzeile vorher; jede Spielentscheidung und jeder alte Zahlenwert bleibt geprüft, „Insbesondere dürfen versehentliche Änderungen an alten Leveln nicht unbemerkt bleiben“; Regeln zentral; Sonderfälle bleiben; nichts löschen ohne Nachweis; Gegenprobe; Level-26-Probelauf; alle 684 Tests; Abdeckung vergleichen). „Triff keine eigenständigen Designentscheidungen. Wenn du während der Umsetzung ein zusätzliches Problem entdeckst, dokumentiere es zunächst“. „Nach Abschluss möchte ich den Umbau gemeinsam mit dir überprüfen, bevor wir die nächste Optimierung angehen.“
+
+**Claude:** Umgesetzt als v0.77.1 (Einzelheiten in `PLAENE.md` und `VERSIONEN.md`): 64 Prüfstellen zugeordnet; die alten Tests prüfen wörtlich bis Level 25 (`tests/bis25.js`), 4 Regeln in `tests/regeln.test.js`, kein Test gelöscht; Level-26-Probe vorher 35 rote Tests, nachher 0; jede absichtliche Fehlerprobe wird weiter erkannt; `npm test` 688 von 688. Offene Punkte nur festgehalten (Browser-Test ist M2, Kamera und Nebel in `src/` hängen an der größten Welt, Belastungstest-Titel, Gebäude ohne Geräusch). Gemeinsame Durchsicht steht aus.
+
 ### 16.12.2026 – Chat 46: Level 24 „Die Drahtzieherei“ (v0.76.0), Entwurf Level 25 (v0.76.1), Level 25 „Das Stadtrecht“ (v0.77.0)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge“

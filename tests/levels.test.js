@@ -27,7 +27,7 @@ import { createNewGame } from '../src/core/state.js';
 // ---------- Datentabellen ----------
 
 test('Level-Tabelle: jedes Level ein Bauabschnitt mit 2–5 Aufträgen; ab Level 2 Preis, Level 2–10 Gratis-Rohstoff (v0.13.0)', () => {
-  assert.equal(MAX_LEVEL, 25); // v0.55.0: Level 15 „Der alte Magier“, v0.57.0: Level 16 „Die Kräutermühle“, v0.58.0: Level 17 „Die Sternwarte“, v0.59.0: Level 18 „Die Zauberei“, v0.60.0: Level 19 „Die Landvermessung“, v0.63.0: Level 20 „Der Zauberturm“, v0.68.0: Level 21 „Die Töpferei“, v0.70.0: Level 22 „Die Schleiferei“, v0.73.0: Level 23 „Das Badehaus“, v0.76.0: Level 24 „Die Drahtzieherei“, v0.77.0: Level 25 „Das Stadtrecht“
+  assert.ok(MAX_LEVEL >= 25); // v0.77.1: bis 25 wörtlich, lückenlos prüft die Schleife; v0.55.0: Level 15 „Der alte Magier“, v0.57.0: Level 16 „Die Kräutermühle“, v0.58.0: Level 17 „Die Sternwarte“, v0.59.0: Level 18 „Die Zauberei“, v0.60.0: Level 19 „Die Landvermessung“, v0.63.0: Level 20 „Der Zauberturm“, v0.68.0: Level 21 „Die Töpferei“, v0.70.0: Level 22 „Die Schleiferei“, v0.73.0: Level 23 „Das Badehaus“, v0.76.0: Level 24 „Die Drahtzieherei“, v0.77.0: Level 25 „Das Stadtrecht“
   let lastCost = 0;
   for (let level = 1; level <= MAX_LEVEL; level++) {
     const def = LEVELS[level];
@@ -197,7 +197,7 @@ test('Aufstieg auf Level 2: erst alle Aufträge, dann kostet er Gold; dafür gib
 test('Level 4 bis 6: Eisenerz als Geschenk (keine Theke mehr, v0.24.0); Level 7 und 8 mit Samen, Level 9 mit Holzstamm, Level 10 mit Schafgarbensamen und mehr Fläche, Level 11 ohne Geschenk für 5.000 Gold, Level 12 für 7.500, Level 13 für 10.000, Level 14 für 12.500, Level 15 für 15.000 mit mehr Fläche, Level 16 für 17.500, Level 17 für 20.000, Level 18 für 22.500, Level 19 für 25.000, Level 20 für 27.500 mit mehr Fläche, Level 21 für 30.000 mit mehr Fläche, Level 22 für 32.500 mit mehr Fläche, Level 23 für 35.000 mit mehr Fläche, Level 24 für 37.500 mit mehr Fläche, Level 25 für 40.000 mit mehr Fläche; danach ist Schluss', () => {
   const state = createNewGame(3);
   state.shopLevel = 3;
-  state.gold = 380000; // v0.59.0/v0.60.0/v0.63.0/v0.68.0/v0.70.0/v0.73.0/v0.76.0: mehr Startgold, damit es bis zum höchsten Level reicht
+  state.gold = 380000; // v0.59.0/v0.60.0/v0.63.0/v0.68.0/v0.70.0/v0.73.0/v0.76.0: mehr Startgold, damit es bis Level 25 reicht
   const results = [];
   for (let i = 0; i < 22; i++) {
     state.quest.index = levelQuests(state.shopLevel).length; // v0.56.0: alle Aufträge abgegeben
@@ -254,10 +254,7 @@ test('Level 4 bis 6: Eisenerz als Geschenk (keine Theke mehr, v0.24.0); Level 7 
   assert.equal(storageCount(state, 'eisenerz'), 3);
   assert.equal(storageCount(state, 'leinsamen'), 1);
   assert.equal(storageCount(state, 'ringelblumensamen'), 1);
-  state.quest.index = levelQuests(25).length;
-  assert.equal(levelUpBlocker(state), 'max', 'höchstes Level');
-  assert.equal(nextLevelCost(state), null);
-  assert.equal(levelUp(state), null);
+  // v0.77.1: dass nach dem höchsten Level Schluss ist, prüft tests/regeln.test.js
   assert.equal(state.shopLevel, 25);
 });
 
