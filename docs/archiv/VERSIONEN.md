@@ -4,6 +4,13 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.76.1 – Entwurf Level 25 „Das Stadtrecht“ (16.12.2026, nur Doku)
+
+Nur Doku – am Spiel ändert sich nichts.
+
+- Tobias testet Level 24 (Chat 46: „Bereite du schon mal den nächsten Schritt vor“); Level 25 mit dem Rechenwerkzeug durchgerechnet (neue Rezepte nur im Speicher): Papier in der Webstube (5 Flachsfasern → 10), Buchbinderei (Buch, Kettenbuch, Stadtchronik auf Stufe 9), Gießerei (Ratsglocke), Rathausuhr in der Meisterwerkstatt; 4 Aufträge 90.242 Gold, 18,3 h, Engpass 3,9 h am Flachs-Beet; Aufstieg 40.000; 10. Streifen 150.000 als Frage.
+- `PLAENE.md` (Entwurf mit Tabelle, Straßen, Texten und 4 Fragen), Seite „Level 25 Stadtrecht“ (privat bei Tobias), `STAND.md` (v0.75.3 fällt weg), `AUSBLICK.md`, `GESPRAECHE.md`; Version 0.76.1; `npm test` grün.
+
 ### v0.76.0 – Level 24 „Die Drahtzieherei“ (16.12.2026)
 
 **Vorgenommen:** Level 24 nach dem angenommenen Plan „Hauptstraße“ (Chat 45) mit Weg A sofort (Tobias, Chat 46: „Ja, setz Level 24 so um“).
