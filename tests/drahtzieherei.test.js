@@ -20,7 +20,7 @@ import { RECIPES } from '../src/core/data/recipes.js';
 import { SHOP_LEVELS } from '../src/core/data/shop.js';
 import { teacherTalk } from '../src/core/data/story.js';
 import { buyLand, fitWorldToLevel, landOffers, stripPrice, stripsPerSide, worldForLevel } from '../src/core/land.js';
-import { isBuildingUnlocked, isRecipeUnlocked, levelUp, levelUpBlocker, recipeLevel, unlocksOf } from '../src/core/levels.js';
+import { isBuildingUnlocked, isRecipeUnlocked, levelUp, recipeLevel, unlocksOf } from '../src/core/levels.js';
 import { applyTestPack } from '../src/core/market.js';
 import { loadInput, setRecipe } from '../src/core/production.js';
 import { levelQuests, questReward, xpOfLevel } from '../src/core/quests.js';
@@ -59,7 +59,7 @@ const NEW = ['federwerk', 'kette', 'schmelztiegel', 'taschenuhr', 'halsuhr'];
 // ---------- Datentabellen ----------
 
 test('Level 24 „Die Drahtzieherei“: Kaspar will Taschenuhren, Konrad zieht Draht; Laden wie auf Level 23, Aufstieg 37.500 Gold ohne Geschenk, mehr Fläche', () => {
-  assert.equal(MAX_LEVEL, 24);
+  assert.ok(MAX_LEVEL >= 24); // v0.77.0: danach Level 25 (tests/stadtrecht.test.js)
   const def = LEVELS[24];
   assert.equal(def.name, 'Die Drahtzieherei');
   for (const word of ['Kaspar', 'Konrad', 'Drahtzieherei', 'Stahldraht']) assert.ok(def.story.includes(word), word);
@@ -83,7 +83,7 @@ test('Kein neuer Bewohner (eine Person je Bereich): Konrad gibt zwei Aufträge, 
   assert.equal(levelQuests(24).filter((q) => q.from === 'Schmied Konrad').length, 2);
 });
 
-test('Drahtzieherei: Bereich „Eisen“ (jetzt 6 Gebäude), 2 × 2 mit 2 Eingängen, Federwerke und Ketten (2 Plätze frei); gebaut aus 40 Ziegeln + 2 Zahnradwellen (536 Gold)', () => {
+test('Drahtzieherei: Bereich „Eisen“ (seit Level 25 mit der Gießerei 7 Gebäude), 2 × 2 mit 2 Eingängen, Federwerke und Ketten (2 Plätze frei); gebaut aus 40 Ziegeln + 2 Zahnradwellen (536 Gold)', () => {
   const def = BUILDINGS.drahtzieherei;
   assert.deepEqual([def.level, def.size, def.color, def.name, def.icon], [24, [2, 2], TAB_COLORS.eisen, 'Drahtzieherei', '🔗']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
@@ -91,20 +91,21 @@ test('Drahtzieherei: Bereich „Eisen“ (jetzt 6 Gebäude), 2 × 2 mit 2 Eingä
   assert.deepEqual(def.cost, { ziegel: 40, zahnradwelle: 2 });
   assert.equal(worth(def.cost), 536);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei']);
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei']);
   assert.equal(isBuildingUnlocked(levelGame(23), 'drahtzieherei'), false);
   assert.equal(isBuildingUnlocked(levelGame(24), 'drahtzieherei'), true);
 });
 
-test('Meisterwerkstatt: Bereich „Werkstatt“ (jetzt 4 Gebäude), 2 × 2 mit 2 Eingängen, Taschenuhren und Halsuhren (2 Plätze frei); gebaut aus 8 Kacheln + 2 Werkzeugkisten (908 Gold)', () => {
+test('Meisterwerkstatt: Bereich „Werkstatt“, 2 × 2 mit 2 Eingängen, Taschenuhren und Halsuhren (ab Level 25 auch Rathausuhren); gebaut aus 8 Kacheln + 2 Werkzeugkisten (908 Gold)', () => {
   const def = BUILDINGS.meisterwerkstatt;
   assert.deepEqual([def.level, def.size, def.color, def.name, def.icon], [24, [2, 2], TAB_COLORS.werkstatt, 'Meisterwerkstatt', '⌚']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr'] });
+  // v0.77.0: dazu die Rathausuhr (Level 25, tests/stadtrecht.test.js)
+  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr', 'rathausuhr'] });
   assert.deepEqual(def.cost, { kachel: 8, werkzeugkiste: 2 });
   assert.equal(worth(def.cost), 908);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt']);
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
   assert.equal(isBuildingUnlocked(levelGame(23), 'meisterwerkstatt'), false);
   assert.equal(isBuildingUnlocked(levelGame(24), 'meisterwerkstatt'), true);
 });
@@ -174,10 +175,10 @@ test('Raute (Tobias, Chat 38): Federwerk, Kette und Schmelztiegel auf Stufe 3, T
   assert.equal(itemTier('landkarte'), 8, 'die Spitze bleibt bei Stufe 8');
 });
 
-test('Töpferei bekommt Schmelztiegel als 4. Einstellung – damit voll; Drahtzieherei und Meisterwerkstatt haben je 2 Plätze frei', () => {
+test('Töpferei bekommt Schmelztiegel als 4. Einstellung – damit voll; Drahtzieherei 2 Plätze frei, Meisterwerkstatt seit Level 25 noch 1', () => {
   assert.deepEqual(BUILDINGS.toepferei.production.recipes, ['tontopf', 'kachel', 'oellampe', 'schmelztiegel']);
   assert.equal(BUILDINGS.drahtzieherei.production.recipes.length, 2);
-  assert.equal(BUILDINGS.meisterwerkstatt.production.recipes.length, 2);
+  assert.equal(BUILDINGS.meisterwerkstatt.production.recipes.length, 3); // v0.77.0: dazu die Rathausuhr
 });
 
 test('Waren: eigene Bilder (2D und 3D); in der Drahtzieherei hämmert es wie in der Schmiede, die Meisterwerkstatt ist leise wie die Uhrmacherei', () => {
@@ -209,7 +210,7 @@ test('Aufträge auf Level 24: Konrad, Kaspar, Konrad, Hilde – zusammen 74.454 
   for (const type of NEW) assert.ok(quests.some((q) => q.items[type]) || type === 'federwerk', type);
 });
 
-test('Aufstieg auf Level 24: 37.500 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 94 × 86); danach ist Level 24 das höchste', () => {
+test('Aufstieg auf Level 24: 37.500 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 94 × 86)', () => {
   const state = levelGame(23, 38500);
   const before = { ...state.world };
   assert.deepEqual([before.width, before.height], [86, 78]);
@@ -217,16 +218,13 @@ test('Aufstieg auf Level 24: 37.500 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(levelUp(state), { level: 24, gift: {}, cost: 37500, moreLand: true });
   assert.equal(state.gold, 1000);
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 94, height: 86 });
-  state.gold = 100000;
-  state.quest.index = levelQuests(24).length;
-  assert.equal(levelUpBlocker(state), 'max');
-  assert.equal(levelUp(state), null);
+  // v0.77.0: danach geht es weiter auf Level 25 (tests/stadtrecht.test.js)
 });
 
 // ---------- Mehr Fläche ab Level 24 ----------
 
 test('Mehr Fläche ab Level 24: je Seite ein 9. Streifen für 125.000 Gold (Reihe 75.000 → 100.000 → 125.000)', () => {
-  assert.deepEqual(LAND_MORE.at(-1), { level: 24, strips: 1, price: 125000 });
+  assert.deepEqual(LAND_MORE.find((row) => row.level === 24), { level: 24, strips: 1, price: 125000 });
   assert.deepEqual([23, 24].map(stripsPerSide), [8, 9]);
   assert.deepEqual([6, 7, 8].map(stripPrice), [75000, 100000, 125000]);
 });

@@ -52,6 +52,8 @@ export const LAND = {
 // Grundstück wächst bis 86 × 78.
 // v0.76.0: Ab Level 24 je Seite ein 9. Streifen für 125.000 Gold – das
 // Grundstück wächst bis 94 × 86.
+// v0.77.0: Ab Level 25 je Seite ein 10. Streifen für 150.000 Gold (Tobias,
+// Chat 46: „Ja, passt alles so“) – das Grundstück wächst bis 102 × 94.
 export const LAND_MORE = [
   { level: 10, strips: 1, price: 2000 },
   { level: 15, strips: 1, price: 10000 },
@@ -60,4 +62,5 @@ export const LAND_MORE = [
   { level: 22, strips: 1, price: 75000 },
   { level: 23, strips: 1, price: 100000 },
   { level: 24, strips: 1, price: 125000 },
+  { level: 25, strips: 1, price: 150000 },
 ];

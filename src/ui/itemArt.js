@@ -2743,6 +2743,192 @@ export function drawItem(ctx, type, cx, cy, size) {
       ctx.fill();
       break;
     }
+    // ---------- v0.77.0: Level 25 „Das Stadtrecht“ ----------
+    case 'paper': {
+      // Papier: drei helle Bogen übereinander, leicht verdreht, mit einer
+      // roten Banderole
+      ctx.translate(cx, cy);
+      [-0.12, 0.06, -0.02].forEach((a, i) => {
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = i % 2 ? shade(def.color, -0.08) : def.color;
+        roundRect(ctx, -s * 0.38, -s * 0.44 + i * s * 0.04, s * 0.76, s * 0.84, s * 0.04);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+      ctx.strokeStyle = 'rgba(90, 70, 40, 0.45)';
+      ctx.lineWidth = Math.max(1, s * 0.04);
+      ctx.beginPath();
+      for (const y of [-0.24, -0.1, 0.18, 0.3]) {
+        ctx.moveTo(-s * 0.26, y * s);
+        ctx.lineTo(s * 0.26, y * s);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#b3362b';
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      roundRect(ctx, -s * 0.44, -s * 0.02, s * 0.88, s * 0.12, s * 0.03);
+      ctx.fill();
+      ctx.stroke();
+      break;
+    }
+    case 'book':
+    case 'chainbook':
+    case 'chronicle': {
+      // Buch: Holzdeckel von vorn, rechts der helle Papierblock, links der
+      // Rücken und zwei Schließen; Kettenbuch: mit Kette nach unten links;
+      // Stadtchronik: dicker, mit Messingecken, Karte und Siegel auf dem Deckel
+      const chained = def.shape === 'chainbook';
+      const chronicle = def.shape === 'chronicle';
+      const w = s * (chronicle ? 0.82 : 0.72);
+      const h = s * (chronicle ? 0.9 : 0.84);
+      const x0 = cx - w / 2 + (chained ? s * 0.08 : 0);
+      const y0 = cy - h / 2 - (chained ? s * 0.06 : 0);
+      ctx.fillStyle = def.page ?? '#f2ead3';
+      roundRect(ctx, x0 + w * 0.1, y0 + h * 0.05, w * 0.95, h * 0.95, s * 0.04);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.color;
+      roundRect(ctx, x0, y0, w * 0.95, h * 0.95, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.25);
+      roundRect(ctx, x0, y0, w * 0.16, h * 0.95, s * 0.04);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.metal && !chronicle ? def.metal : '#c9a23c';
+      for (const fy of [0.25, 0.65]) {
+        roundRect(ctx, x0 + w * 0.82, y0 + h * fy, w * 0.2, h * 0.1, s * 0.02);
+        ctx.fill();
+        ctx.stroke();
+      }
+      if (chronicle) {
+        ctx.fillStyle = def.metal ?? '#c9a23c';
+        for (const [fx, fy] of [[0.16, 0], [0.8, 0], [0.16, 0.83], [0.8, 0.83]]) {
+          ctx.beginPath();
+          ctx.rect(x0 + w * fx, y0 + h * fy, w * 0.13, h * 0.12);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = def.page ?? '#efe0b8';
+        roundRect(ctx, x0 + w * 0.3, y0 + h * 0.22, w * 0.5, h * 0.48, s * 0.02);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#3b7fc4';
+        ctx.lineWidth = Math.max(1, s * 0.05);
+        ctx.beginPath();
+        ctx.moveTo(x0 + w * 0.36, y0 + h * 0.3);
+        ctx.quadraticCurveTo(x0 + w * 0.56, y0 + h * 0.42, x0 + w * 0.46, y0 + h * 0.64);
+        ctx.stroke();
+        ctx.fillStyle = def.seal ?? '#b3362b';
+        ctx.strokeStyle = OUTLINE;
+        ctx.lineWidth = Math.max(1, s * 0.06);
+        ctx.beginPath();
+        ctx.arc(x0 + w * 0.68, y0 + h * 0.6, s * 0.08, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(30, 18, 8, 0.4)';
+        ctx.lineWidth = Math.max(1, s * 0.05);
+        ctx.beginPath();
+        ctx.rect(x0 + w * 0.3, y0 + h * 0.18, w * 0.5, h * 0.55);
+        ctx.stroke();
+        ctx.strokeStyle = OUTLINE;
+      }
+      if (chained) {
+        // Kette aus drei Gliedern zum Ring unten links
+        ctx.lineWidth = Math.max(2, s * 0.12);
+        for (let i = 0; i < 3; i++) {
+          const lx = x0 - s * 0.02 - i * s * 0.13;
+          const ly = y0 + h * 0.9 + i * s * 0.08;
+          ctx.strokeStyle = OUTLINE;
+          ctx.beginPath();
+          ctx.ellipse(lx, ly, s * 0.09, s * 0.055, 0.6, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = Math.max(1, s * 0.06);
+          ctx.strokeStyle = def.metal ?? '#9fa9b7';
+          ctx.stroke();
+          ctx.lineWidth = Math.max(2, s * 0.12);
+        }
+      }
+      break;
+    }
+    case 'bell': {
+      // Ratsglocke: Glocke mit breitem Rand, oben Krone und Kettenglied,
+      // unten der Klöppel
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.18, cy - s * 0.28);
+      ctx.quadraticCurveTo(cx - s * 0.2, cy + s * 0.1, cx - s * 0.42, cy + s * 0.3);
+      ctx.lineTo(cx + s * 0.42, cy + s * 0.3);
+      ctx.quadraticCurveTo(cx + s * 0.2, cy + s * 0.1, cx + s * 0.18, cy - s * 0.28);
+      ctx.quadraticCurveTo(cx, cy - s * 0.38, cx - s * 0.18, cy - s * 0.28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.15);
+      roundRect(ctx, cx - s * 0.46, cy + s * 0.24, s * 0.92, s * 0.12, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 240, 200, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx - s * 0.1, cy - s * 0.04, s * 0.04, s * 0.16, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#4b4f55';
+      ctx.beginPath();
+      ctx.arc(cx, cy + s * 0.42, s * 0.07, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.lineWidth = Math.max(2, s * 0.12);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - s * 0.42, s * 0.07, s * 0.09, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.06);
+      ctx.strokeStyle = def.metal ?? '#9fa9b7';
+      ctx.stroke();
+      break;
+    }
+    case 'towerclock': {
+      // Rathausuhr: Holzgehäuse mit großem Zifferblatt, darüber unter einem
+      // roten Spitzdach die kleine Glocke
+      roundRect(ctx, cx - s * 0.34, cy - s * 0.12, s * 0.68, s * 0.6, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.metal ?? '#c08a3e';
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.08, cy - s * 0.14);
+      ctx.lineTo(cx - s * 0.12, cy - s * 0.26);
+      ctx.lineTo(cx + s * 0.12, cy - s * 0.26);
+      ctx.lineTo(cx + s * 0.08, cy - s * 0.14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#b3362b';
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.3, cy - s * 0.24);
+      ctx.lineTo(cx, cy - s * 0.5);
+      ctx.lineTo(cx + s * 0.3, cy - s * 0.24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.metal ?? '#c08a3e';
+      ctx.beginPath();
+      ctx.arc(cx, cy + s * 0.18, s * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.face ?? '#f3ecd8';
+      ctx.beginPath();
+      ctx.arc(cx, cy + s * 0.18, s * 0.19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + s * 0.18);
+      ctx.lineTo(cx, cy + s * 0.05);
+      ctx.moveTo(cx, cy + s * 0.18);
+      ctx.lineTo(cx + s * 0.1, cy + s * 0.22);
+      ctx.stroke();
+      break;
+    }
     default: {
       ctx.beginPath();
       ctx.arc(cx, cy, s / 2, 0, Math.PI * 2);

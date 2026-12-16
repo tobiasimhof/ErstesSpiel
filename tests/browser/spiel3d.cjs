@@ -706,6 +706,10 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     // Meisterwerkstatt pendelt die Uhr am Schild, das Messingrad dreht sich
     ['drahtzieherei', 'Drahtzieherei: eigenes Haus, beim Arbeiten dreht sich die Ziehtrommel, der Glühofen glüht, die Ketten schwingen und der Schornstein raucht', ['spin', 'glow', 'sway', 'chimneyTop']],
     ['meisterwerkstatt', 'Meisterwerkstatt: eigenes Haus, beim Arbeiten pendelt die Uhr am Schild, das Messingrad dreht sich und die Lampe leuchtet', ['spin', 'glow', 'sway']],
+    // v0.77.0: Gießerei und Buchbinderei (Level 25) – in der Gießgrube glüht der
+    // Stahl, die Glocke schwingt im Gerüst; die Spindel der Buchpresse dreht sich
+    ['giesserei', 'Gießerei: eigenes Haus, beim Arbeiten glüht der Stahl in der Grube, die Glocke schwingt und der Schornstein raucht', ['glow', 'sway', 'chimneyTop']],
+    ['buchbinderei', 'Buchbinderei: eigenes Haus, beim Arbeiten dreht sich die Spindel der Buchpresse und die Lampe am Pult leuchtet', ['spin', 'glow']],
   ]) {
     const id = await game(page, (t) => {
       const g = window.__game;
@@ -740,7 +744,9 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     const types = Object.keys(ITEMS).filter((t) => !ITEMS[t].raw && ITEMS[t].price);
     const g = window.__game;
     const p = g.state.plot;
-    const cols = 10; // v0.68.0: 68 Waren – 10 nebeneinander, damit 7 Reihen reichen (v0.70.0: 75 Waren, 8 Reihen; v0.73.0: 81 Waren, 9 Reihen; v0.76.0: 86 Waren, 9 Reihen)
+    // v0.68.0: 68 Waren – 10 nebeneinander, damit 7 Reihen reichen (v0.70.0: 75 Waren, 8 Reihen; v0.73.0: 81 Waren, 9 Reihen; v0.76.0: 86 Waren, 9 Reihen)
+    // v0.77.0: 92 Waren – 10 nebeneinander (10 Reihen), sonst breiter mit weniger Reihen
+    for (const cols of [10, 12, 14]) {
     const rows = Math.ceil(types.length / cols);
     for (let y0 = p.y; y0 + rows <= p.y + p.height; y0++) {
       for (let x0 = p.x; x0 + cols <= p.x + p.width; x0++) {
@@ -757,6 +763,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
         return { x0, y0, cols, rows, types };
       }
     }
+    }
     return null;
   });
   check(Boolean(goodsArea), `Freie Fläche für ein Band mit allen Waren gefunden (${goodsArea ? `${goodsArea.x0},${goodsArea.y0}` : 'keine'})`);
@@ -765,8 +772,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     const shapes = await game(page, () => window.__game.view3d.itemShapes());
     const byType = new Map(shapes.map((s) => [s.type, s]));
     const missing = goodsArea.types.filter((t) => !byType.has(t));
-    // v0.70.0: 75 Waren (mit Level 22); v0.73.0: 81 Waren (mit Level 23); v0.76.0: 86 Waren (mit Level 24)
-    check(goodsArea.types.length === 86 && missing.length === 0, `Alle ${goodsArea.types.length} Waren liegen auf dem Band und haben eine Form (fehlt: ${missing.join(', ') || '–'})`);
+    // v0.70.0: 75 Waren (mit Level 22); v0.73.0: 81 Waren (mit Level 23); v0.76.0: 86 Waren (mit Level 24); v0.77.0: 92 (mit Level 25)
+    check(goodsArea.types.length === 92 && missing.length === 0, `Alle ${goodsArea.types.length} Waren liegen auf dem Band und haben eine Form (fehlt: ${missing.join(', ') || '–'})`);
     const tooBig = shapes.filter((s) => s.size[0] > 0.62 || s.size[2] > 0.62 || s.size[1] > 0.42).map((s) => `${s.type} ${s.size.join('×')}`);
     check(tooBig.length === 0, `Jede Ware passt aufs Band: höchstens 0,62 breit und 0,42 hoch (${tooBig.join(', ') || 'alle passen'})`);
     const heavy = shapes.filter((s) => s.triangles > 900).map((s) => `${s.type} ${s.triangles}`);
@@ -1110,7 +1117,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   // v0.64.0: auf der größten Fläche (Level 20, 62 × 54, 270 Gebäude) statt Level 13 (46 × 38, 156 Gebäude)
   // v0.69.0: Level 21, 70 × 62, 378 Gebäude; v0.70.0: Level 22, 78 × 70, 483 Gebäude
   // v0.73.0: Level 23, 86 × 78, 546 Gebäude; v0.76.0: Level 24, 94 × 86, 696 Gebäude
-  check(stress.counts.buildings >= 696 && stress.counts.belts >= 1300 && stress.level === 24 && stress.plot.join() === '94,86', `Volle Fabrik in 3D (${JSON.stringify(stress)})`);
+  // v0.77.0: Level 25, 102 × 94, 837 Gebäude
+  check(stress.counts.buildings >= 837 && stress.counts.belts >= 1600 && stress.level === 25 && stress.plot.join() === '102,94', `Volle Fabrik in 3D (${JSON.stringify(stress)})`);
   check(await page.isVisible('#stress-banner'), 'Hinweis „Belastungstest … Bilder/s ablesen“ mit „↩ Beenden“');
   // v0.40.0: 3D schneller – weit weg nur Statuslichter, wenige Zeichenaufrufe je Bild (vorher bis 6.200)
   const view = async (d) => {
@@ -1134,6 +1142,7 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   // ohne Portal-Schimmer und Schatten nur bei Änderungen: gemessen weit 41, ganz 61,
   // nah 280 (vorher 2.260 / 2.790 / 1.320); Grenzen 300 von weitem, 800 nah
   // v0.76.0: 696 Gebäude auf 94 × 86 – gemessen weit 50, ganz 65, nah 379
+  // v0.77.0: 837 Gebäude auf 102 × 94 – gemessen weit 37–38, ganz 62, nah 396–427
   const STRESS_CALLS = 800;
   const FAR_CALLS = 300;
   const far = await view(70);
@@ -1164,7 +1173,8 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   await sleep(900);
   const wholeCalls = await game(page, () => window.__game.view3d.drawCalls());
   // v0.76.0: 94 × 86 – die Kamera darf bis 175 heraus (vorher 160)
-  check(whole.ok && whole.distance <= 175 && wholeCalls < FAR_CALLS, `Ganz herausgezoomt: die ganze Welt 94 × 86 im Bild (Abstand ${whole.distance}, ${wholeCalls} Zeichenaufrufe)`);
+  // v0.77.0: 102 × 94 – bis 190
+  check(whole.ok && whole.distance <= 190 && wholeCalls < FAR_CALLS, `Ganz herausgezoomt: die ganze Welt 102 × 94 im Bild (Abstand ${whole.distance}, ${wholeCalls} Zeichenaufrufe)`);
   await shot('3d-13b-belastungstest-ganz');
   const near = await view(20);
   check(!near.far && near.dots === 0 && near.signs > 0 && near.calls < STRESS_CALLS, `Herangezoomt: Schilder wieder da, ${near.calls} Zeichenaufrufe (${JSON.stringify(near)})`);

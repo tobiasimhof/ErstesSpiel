@@ -243,13 +243,14 @@ export const BUILDINGS = {
     icon: '🧵',
     size: [2, 2],
     color: TAB_COLORS.kraeuter,
-    tip: 'Flachsfasern kommen am blauen Pfeil hinein, die Verbände (ab Level 23 auch Zwirn) am orangen heraus.',
+    tip: 'Flachsfasern kommen am blauen Pfeil hinein, die Verbände (ab Level 23 auch Zwirn, ab Level 25 Papier) am orangen heraus.',
     ports: [
       { kind: 'in', x: 0, y: 0, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     // v0.73.0: ab Level 23 dazu Zwirn (5 Flachsfasern → 1); 2 Plätze frei
-    production: { kind: 'workshop', recipes: ['verband', 'zwirn'] },
+    // v0.77.0: ab Level 25 dazu Papier (5 Flachsfasern → 10); 1 Platz frei für Stoffe
+    production: { kind: 'workshop', recipes: ['verband', 'zwirn', 'papier'] },
   },
   // v0.17.0: Level 8 – Kombi-Maschine des Kräuter-Kapitels (zwei Eingänge wie
   // die Zimmerei). Baukosten nur aus Werkzeug-Waren (Tobias).
@@ -531,7 +532,47 @@ export const BUILDINGS = {
       { kind: 'in', x: 0, y: 1, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
-    production: { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr'] },
+    // v0.77.0: ab Level 25 dazu die Rathausuhr; 1 Platz frei (Kompass, Level 26)
+    production: { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr', 'rathausuhr'] },
+  },
+  // v0.77.0: Level 25 „Das Stadtrecht“ (Entwurf v0.76.1, Tobias, Chat 46: „Ja,
+  // passt alles so“). Konrads Gießerei, Bereich „Eisen“, 2 Eingänge:
+  // Ratsglocken aus Schmelztiegel und Kette (3 Plätze frei: Anker in Level 26,
+  // später fürs Militär). Gebaut aus 30 Ziegeln + 2 Schmelztiegeln für die
+  // Gießgrube (888 Gold, unter 960).
+  giesserei: {
+    level: 25,
+    name: 'Gießerei',
+    cost: { ziegel: 30, schmelztiegel: 2 },
+    icon: '🔔',
+    size: [2, 2],
+    color: TAB_COLORS.eisen,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['ratsglocke'] },
+  },
+  // v0.77.0: Level 25 – Uhrmacher Kaspars Buchbinderei, Bereich „Werkstatt“,
+  // 2 Eingänge: Bücher aus Papier und Holzplatten, Kettenbücher, die
+  // Stadtchronik aus Landkarte und Kettenbuch (1 Platz frei). Gebaut aus
+  // 2 Hobeln für die Deckel + 1 Zeichenbrett (557 Gold, unter 960).
+  buchbinderei: {
+    level: 25,
+    name: 'Buchbinderei',
+    cost: { hobel: 2, zeichenbrett: 1 },
+    icon: '📚',
+    size: [2, 2],
+    color: TAB_COLORS.werkstatt,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['buch', 'kettenbuch', 'stadtchronik'] },
   },
   // v0.55.0: Level 15 „Der alte Magier“ – Magier Ambrosius bringt den
   // Zauberkessel mit (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“).
@@ -621,8 +662,9 @@ export const BUILD_TABS = [
   // v0.63.0: der Zauberkessel zieht in den Bereich „Zauberei“ um
   // v0.68.0: dazu Lehmgrube und Töpferei (Level 21) – Stein hat damit 5 Gebäude
   { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei'] },
-  // v0.70.0: dazu die Schleiferei (Level 22), v0.76.0 die Drahtzieherei (Level 24)
-  { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei'] },
+  // v0.70.0: dazu die Schleiferei (Level 22), v0.76.0 die Drahtzieherei (Level 24),
+  // v0.77.0 die Gießerei (Level 25)
+  { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei'] },
   // v0.19.0 (Tobias): Der Reiter heißt „Erde“ – Holz, Stein, Eisen, Erde. Die
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.
   // v0.71.0 (Tobias, Chat 42): dazu die Apotheke – sie gehört Heilerin Agnes,
@@ -636,8 +678,8 @@ export const BUILD_TABS = [
   // (Tobias, Chat 21) – die Tränke bekommen später einen eigenen Reiter.
   // v0.60.0: dazu der Instrumentenbau (Level 19). v0.71.0: Die Apotheke
   // zieht in den Bereich „Erde“ (Uhrmacher Kaspar ist der Meister der Werkstatt).
-  // v0.76.0: dazu die Meisterwerkstatt (Level 24)
-  { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt'] },
+  // v0.76.0: dazu die Meisterwerkstatt (Level 24), v0.77.0 die Buchbinderei (Level 25)
+  { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei'] },
   // v0.63.0: Bereich „Zauberei“ (Tobias, Chat 34: „Neuer Bereich Zauberei wäre
   // gut, dann können wir den Hexenkessel auch dort hinschieben“) – Zauberkessel
   // und Elixierküche; später auch weitere Maschinen des Magiers

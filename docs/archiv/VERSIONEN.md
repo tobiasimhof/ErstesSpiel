@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.0 – Level 25 „Das Stadtrecht“ (16.12.2026)
+
+**Vorgenommen:** Level 25 genau nach dem Entwurf aus v0.76.1 (Tobias, Chat 46: „Ja, passt alles so“ – alle 4 Fragen mit Ja).
+
+**Fragen:** Rezepte, Aufträge (90.242 Gold, 18,3 h), 10. Flächenstreifen für 150.000 und die zwei neuen Gebäude – alles angenommen.
+
+**Gemacht:**
+- **Daten:** 6 Waren (`papier`, `buch`, `kettenbuch`, `ratsglocke`, `rathausuhr`, `stadtchronik`; Preise = Zutaten × 1,2), 6 Rezepte (Papier in der Webstube 5 Flachsfasern → 10; Buch, Kettenbuch, Stadtchronik in der neuen Buchbinderei; Ratsglocke in der neuen Gießerei; Rathausuhr in der Meisterwerkstatt), 2 Gebäude (`giesserei` im Bereich Eisen aus 30 Ziegeln + 2 Schmelztiegeln, `buchbinderei` im Bereich Werkstatt aus 2 Hobeln + 1 Zeichenbrett); Level 25 (`data/levels.js`: Geschichte mit dem Herzog, Kaspars Satz, 4 Aufträge, Aufstieg 40.000, `MAX_LEVEL` 25); Hildes Text zum Ende von Kapitel 4 (`data/story.js`, erscheint im ersten Brief von Level 26); `LAND_MORE` + Level 25 (150.000, Welt 102 × 94); Theken wie Level 24 (`data/shop.js`); Gießerei klingt nach Hammer.
+- **3D:** Häuser in `kenney3d.js` – Gießerei (Steinhaus, Schornstein raucht, Gießgrube glüht, Glocke im Holzgestell schwingt) und Buchbinderei (Fachwerkhaus mit spitzem Dach, Buchpresse mit drehender Spindel, Lesepult mit Lampe, Bücherstapel); Warenformen in `itemForms.js` (Papierstapel mit Banderole, Buch, Kettenbuch, Glocke, Rathausuhr mit Glocke unterm Dach, dicke Chronik mit Karte, Siegel und Messingecken; Helfer `book`); Warenbilder in `itemArt.js` (`paper`, `book`/`chainbook`/`chronicle`, `bell`, `towerclock`). Kamera bis 190 (statt 175), Nebel 250–530.
+- **Belastungstest:** Level 25, 102 × 94 mit 279 Straßen (837 Gebäude, 1.674 Bänder).
+- **Tests:** neu `tests/stadtrecht.test.js` (19 Tests: Daten, Kapitelende, Gebäude, Rezepte, Anbindung an Kette, Räderuhr und Landkarte, Stufen 2–9, Aufträge, Aufstieg, Fläche, eine Straße Webstube → Buchbinderei → Portal, jedes Rezept mit Zeit, Testpaket, Spielstand); angepasst u. a. `levels`, `save`, `quests`, `geschichte`, `belastungstest`, `market`, `waren3d` (92 Waren), Katalog-Listen; Browser-Test: Aufstieg auf Level 25 mit Bau beider Gebäude und allen 6 Rezepten (`fabrik.cjs`), bewegte Teile, 92 Waren, Belastungstest (`spiel3d.cjs`).
+- **Doku:** `ZAHLEN.md` neu (Level 25: 90.242 Gold, 18,3 h, Engpass 3,9 h Flachs-Beet), `LEVEL.md`, `GEBAEUDE.md`, `WAREN.md`, `BEDIENUNG.md`, `AUSBLICK.md`, `SPIEL.md`, `TECHNIK.md`, `STAND.md` (v0.75.4 fällt weg), `PLAENE.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`.
+
+**Geprüft:** `npm test` 684 von 684. Browser-Test: Fabrik (Tablet 705, Handy 718 Prüfungen) und Einführung (174) fehlerfrei; im 3D-Teil 1 Fehler: Ratsglocke (0,44 hoch), Rathausuhr (0,52 hoch) und Kettenbuch (0,68 breit) passten nicht aufs Band (höchstens 0,62 breit, 0,42 hoch) – die Glocke hat jetzt ein Kettenglied, die Rathausuhr ein niedrigeres Gehäuse, die Kette am Kettenbuch ist kürzer (0,36 / 0,38 hoch, 0,58 breit); 3D-Teil wiederholt: Handy 153 bestanden, Tablet 153 bestanden, keine Fehler. Belastungstest mit 837 Gebäuden: weit 37–38, ganz 62, nah 396–427 Zeichenaufrufe (Grenzen 300 / 800); die ganze Welt 102 × 94 passt aufs Tablet (Abstand 178) und knapp aufs Handy (189). Bilder angesehen: Gießerei und Buchbinderei, alle Waren auf dem Band, die sechs neuen Warenbilder, Katalog „Eisen“ mit 7 Gebäuden, Level-25-Fenster und Infofenster.
+
 ### v0.76.1 – Entwurf Level 25 „Das Stadtrecht“ (16.12.2026, nur Doku)
 
 Nur Doku – am Spiel ändert sich nichts.

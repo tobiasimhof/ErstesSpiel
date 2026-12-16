@@ -469,6 +469,27 @@ export const LEVELS = {
       { from: 'Bürgermeisterin Hilde', text: 'Die Ratsherren bekommen Uhren an einer Kette um den Hals. Dann kommt keiner mehr zu spät zur Sitzung.', items: { halsuhr: 7 } },
     ],
   },
+  // v0.77.0: Level 25 (Entwurf v0.76.1, Tobias, Chat 46: „Ja, passt alles
+  // so“). Ende von Kapitel 4: Der Herzog verleiht das Stadtrecht. Papier in
+  // der Webstube, Kaspars Buchbinderei (Buch, Kettenbuch, Stadtchronik),
+  // Konrads Gießerei (Ratsglocke), die Rathausuhr in der Meisterwerkstatt.
+  // Die Landkarten-Straße und die Räderuhr hängen damit an Stahl und Ton.
+  // Stufe 2–9, Aufträge 90.242 Gold, 18,3 h Maschinenzeit (Level 24: 18,5 h).
+  // Aufstieg 40.000 Gold, kein Geschenk; je Seite ein 10. Flächenstreifen für
+  // 150.000 Gold (data/land.js).
+  25: {
+    name: 'Das Stadtrecht',
+    story:
+      'Der Herzog kommt, um uns das Stadtrecht zu verleihen. Eine Stadt braucht ein Rathaus mit Glocke und Uhr, Ratsbücher und eine Chronik. Agnes macht Papier aus Flachs, Kaspar bindet die Bücher.',
+    teacher: { from: 'Uhrmacher Kaspar', text: 'Papier aus Flachs, zwischen zwei Holzdeckel gebunden. So hält eine Chronik hundert Jahre.' },
+    cost: 40000,
+    quests: [
+      { from: 'Uhrmacher Kaspar', text: 'Der Rat braucht Bücher für Gesetze, Steuern und Urteile. Die wichtigen kommen an eine Kette, sonst nimmt sie jemand mit nach Hause.', items: { buch: 50, kettenbuch: 10 } },
+      { from: 'Schmied Konrad', text: 'Eine Stadt braucht Glocken: am Rathaus, am Tor und am Hafen. Ich gieße sie aus Tiegelstahl und hänge sie an Ketten.', items: { ratsglocke: 15 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Eine Uhr am Rathaus, die die Stunden schlägt. Dann hört jeder, wann die Sitzung anfängt, auch die Ratsherren ohne Halsuhr.', items: { rathausuhr: 6 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Ich schreibe die Chronik unserer Stadt, mit der Karte des Tals vorn. Eine für das Rathaus, eine für den Herzog und je eine für die Zünfte.', items: { stadtchronik: 6 } },
+    ],
+  },
 };
 
 export const MAX_LEVEL = Math.max(...Object.keys(LEVELS).map(Number));

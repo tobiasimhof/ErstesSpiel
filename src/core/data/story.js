@@ -72,7 +72,16 @@ export const CHAPTERS = [
     milestone: 'Fest mit dem Herzog',
     text: 'Der Herzog war da und hat uns das Stadtrecht versprochen. Ich habe es mir schriftlich geben lassen.',
   },
-  { name: 'Die Stadt', from: 19, to: 25, topic: 'Alles mischen, Ton und Stahl', milestone: 'Stadtrecht', text: '' },
+  // v0.77.0: Hildes Satz zum Stadtrecht – steht im Brief zum ersten Level von
+  // Kapitel 5 (Level 26), sobald es das gibt
+  {
+    name: 'Die Stadt',
+    from: 19,
+    to: 25,
+    topic: 'Alles mischen, Ton und Stahl',
+    milestone: 'Stadtrecht',
+    text: 'Der Herzog hat die Urkunde gesiegelt: Wir sind eine Stadt. Ich habe die Chronik gleich um ein Kapitel verlängert.',
+  },
 ];
 
 // Das Kapitel eines Levels und seine Nummer (1–4)

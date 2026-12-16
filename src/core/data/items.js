@@ -263,4 +263,19 @@ export const ITEMS = {
   schmelztiegel: { name: 'Schmelztiegel', plural: 'Schmelztiegel', price: 324, color: '#8f8a84', clay: '#c0703f', shape: 'crucible' },
   taschenuhr: { name: 'Taschenuhr', plural: 'Taschenuhren', price: 1520, color: '#c9a23c', face: '#f3ecd8', shape: 'pocketwatch' },
   halsuhr: { name: 'Halsuhr', plural: 'Halsuhren', price: 3034, color: '#c9a23c', face: '#f3ecd8', metal: '#9fa9b7', shape: 'neckwatch' },
+
+  // v0.77.0: Level 25 „Das Stadtrecht“ (Entwurf v0.76.1, Tobias, Chat 46: „Ja,
+  // passt alles so“; Stufe 2–9). Papier aus Flachs, Bücher wie ein Kombi-Teil
+  // (10 + 5), dann neue Waren aus 1 + 1; Kette, Schmelztiegel, Räderuhr und
+  // Landkarte bekommen neue Abnehmer. Wert = Zutaten × 1,2: Papier 5
+  // Flachsfasern = 40 → 48 für 10 Bogen → 5; Buch 10 Papier + 5 Holzplatten =
+  // 80 → 96; Ratsglocke 1 Schmelztiegel + 1 Kette = 1.332 → 1.598; Kettenbuch
+  // 1 Buch + 1 Kette = 1.104 → 1.325; Rathausuhr 1 Ratsglocke + 1 Räderuhr =
+  // 2.168 → 2.602; Stadtchronik 1 Landkarte + 1 Kettenbuch = 4.529 → 5.435.
+  papier: { name: 'Papier', plural: 'Papier', price: 5, color: '#f2ead3', shape: 'paper' },
+  buch: { name: 'Buch', plural: 'Bücher', price: 96, color: '#8a5a2b', page: '#f2ead3', shape: 'book' },
+  ratsglocke: { name: 'Ratsglocke', plural: 'Ratsglocken', price: 1598, color: '#c08a3e', metal: '#9fa9b7', shape: 'bell' },
+  kettenbuch: { name: 'Kettenbuch', plural: 'Kettenbücher', price: 1325, color: '#7a3b2a', page: '#f2ead3', metal: '#9fa9b7', shape: 'chainbook' },
+  rathausuhr: { name: 'Rathausuhr', plural: 'Rathausuhren', price: 2602, color: '#8a5a2b', face: '#f3ecd8', metal: '#c08a3e', shape: 'towerclock' },
+  stadtchronik: { name: 'Stadtchronik', plural: 'Stadtchroniken', price: 5435, color: '#5a2f22', page: '#efe0b8', metal: '#c9a23c', seal: '#b3362b', shape: 'chronicle' },
 };

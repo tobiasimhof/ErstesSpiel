@@ -1082,6 +1082,120 @@ function medievalBuilding(lib, building) {
       }
       break;
     }
+    case 'giesserei': {
+      // v0.77.0: Konrads Gießerei (Level 25) – ein Steinhaus in der Farbe des
+      // Bereichs „Eisen“ mit hohem Schornstein (raucht beim Arbeiten). Davor
+      // die gemauerte Gießgrube: Beim Arbeiten glüht darin der flüssige Stahl,
+      // daneben steht ein Schmelztiegel. Rechts ein Holzgerüst, in dem eine
+      // frisch gegossene Glocke an einer Kette hängt und beim Arbeiten schwingt.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall', 'wall'],
+          W: ['wall-window-stone', 'wall'],
+          E: ['wall', 'wall-window-stone'],
+          S: ['wall-doorway-round', 'wall-window-stone'],
+        },
+        roof: 'roof-gable',
+      });
+      h.scale.setScalar(0.7);
+      h.position.set(-0.34, 0, -0.38);
+      g.add(h);
+      parts.chimneyTop = chimney(lib, h, { cx: -0.5, cz: -0.5, scale: 1.15, color })
+        .multiplyScalar(0.7)
+        .add(h.position);
+      // Gießgrube: gemauerter Rand, innen dunkel, darin glüht der Stahl
+      const px = -0.42;
+      const pz = 0.62;
+      g.add(plain(new THREE.BoxGeometry(0.56, 0.1, 0.42), '#6f6a63', { x: px, y: 0.05, z: pz }));
+      g.add(plain(new THREE.BoxGeometry(0.44, 0.012, 0.3), '#2e2620', { x: px, y: 0.104, z: pz }));
+      const meltMat = mat('#ff8a2a', { emissive: '#ff6a00', emissiveIntensity: 1.3 });
+      g.add(simpleMesh(new THREE.BoxGeometry(0.3, 0.012, 0.18), meltMat, { x: px, y: 0.112, z: pz, shadow: false }));
+      parts.glow = [meltMat];
+      // ein Schmelztiegel neben der Grube (grau, mit Band in Terrakotta)
+      g.add(plain(new THREE.CylinderGeometry(0.08, 0.055, 0.15, 10), '#8f8a84', { x: -0.02, y: 0.075, z: 0.7 }));
+      g.add(plain(new THREE.CylinderGeometry(0.075, 0.072, 0.03, 10), '#c0703f', { x: -0.02, y: 0.07, z: 0.7 }));
+      // Glockengerüst: zwei Pfosten und ein Querbalken, daran die Glocke
+      const bx = 0.66;
+      const bz = 0.52;
+      for (const dx of [-0.26, 0.26]) g.add(plain(new THREE.BoxGeometry(0.06, 0.76, 0.06), '#7a5232', { x: bx + dx, y: 0.38, z: bz }));
+      g.add(plain(new THREE.BoxGeometry(0.62, 0.06, 0.08), '#7a5232', { x: bx, y: 0.77, z: bz }));
+      const bell = new THREE.Group();
+      bell.position.set(bx, 0.74, bz);
+      const chainLink = new THREE.TorusGeometry(0.025, 0.008, 4, 8);
+      for (let k = 0; k < 2; k++) {
+        const l = plain(chainLink, k % 2 ? '#b3bdca' : '#9fa9b7', { y: -0.03 - k * 0.04 });
+        if (k % 2) l.rotation.y = Math.PI / 2;
+        bell.add(l);
+      }
+      bell.add(plain(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 10), '#a87a3a', { y: -0.11 }));
+      bell.add(plain(new THREE.CylinderGeometry(0.07, 0.15, 0.22, 14), '#c08a3e', { y: -0.24 }));
+      bell.add(plain(new THREE.CylinderGeometry(0.16, 0.16, 0.025, 14), '#a87a3a', { y: -0.36 }));
+      bell.add(plain(new THREE.SphereGeometry(0.035, 8, 6), '#4b4f55', { y: -0.37 }));
+      g.add(bell);
+      parts.sway = [{ obj: bell, axis: 'z', amp: 0.22, speed: 1.8, t: 0 }];
+      break;
+    }
+    case 'buchbinderei': {
+      // v0.77.0: Kaspars Buchbinderei (Level 25) – ein schmales Fachwerkhaus
+      // mit spitzem Dach in der Farbe des Bereichs „Werkstatt“. Davor die
+      // Buchpresse: zwei Pfosten mit Querbalken, durch den eine Spindel mit
+      // Griffstange läuft – sie dreht sich beim Arbeiten; darunter ein Stapel
+      // Bücher. Rechts ein Pult mit aufgeschlagenem Buch und einer Lampe, die
+      // beim Arbeiten leuchtet, daneben fertige Bücherstapel.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall-wood', 'wall-wood'],
+          W: ['wall-wood', 'wall-wood-window-shutters'],
+          E: ['wall-wood-window-glass', 'wall-wood'],
+          S: ['wall-wood-door', 'wall-wood-window-glass'],
+        },
+        roof: 'roof-point',
+      });
+      h.scale.set(0.56, 0.8, 0.7);
+      h.position.set(-0.48, 0, -0.36);
+      g.add(h);
+      // Buchpresse
+      const qx = 0.42;
+      const qz = 0.56;
+      g.add(plain(new THREE.BoxGeometry(0.56, 0.06, 0.34), '#6a4527', { x: qx, y: 0.03, z: qz }));
+      for (const dx of [-0.23, 0.23]) g.add(plain(new THREE.BoxGeometry(0.06, 0.66, 0.06), '#7a5232', { x: qx + dx, y: 0.33, z: qz }));
+      g.add(plain(new THREE.BoxGeometry(0.56, 0.08, 0.1), '#7a5232', { x: qx, y: 0.66, z: qz }));
+      ['#7a3b2a', '#2f5a7a', '#8a5a2b', '#4f6b3a'].forEach((c, i) => {
+        g.add(plain(new THREE.BoxGeometry(0.28, 0.045, 0.2), c, { x: qx + (i % 2 ? 0.01 : -0.01), y: 0.085 + i * 0.047, z: qz }));
+        g.add(plain(new THREE.BoxGeometry(0.26, 0.03, 0.205), '#f2ead3', { x: qx + 0.012 + (i % 2 ? 0.01 : -0.01), y: 0.085 + i * 0.047, z: qz }));
+      });
+      g.add(plain(new THREE.BoxGeometry(0.34, 0.04, 0.24), '#8a6a42', { x: qx, y: 0.3, z: qz }));
+      const screw = new THREE.Group();
+      screw.position.set(qx, 0.5, qz);
+      screw.add(plain(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), '#5b6169', { y: 0 }));
+      screw.add(plain(new THREE.BoxGeometry(0.4, 0.026, 0.026), '#5b6169', { y: 0.24 }));
+      for (const dx of [-0.2, 0.2]) screw.add(plain(new THREE.SphereGeometry(0.028, 8, 6), '#8a5a2b', { x: dx, y: 0.24 }));
+      g.add(screw);
+      parts.spin = [{ obj: screw, axis: 'y', speed: 1.2 }];
+      // Pult mit aufgeschlagenem Buch und Lampe
+      const lx = 0.46;
+      const lz = -0.3;
+      g.add(plain(new THREE.BoxGeometry(0.06, 0.4, 0.06), '#7a5232', { x: lx, y: 0.2, z: lz }));
+      const desk = plain(new THREE.BoxGeometry(0.28, 0.025, 0.2), '#8a5a2b', { x: lx, y: 0.42, z: lz });
+      desk.rotation.x = 0.35;
+      g.add(desk);
+      for (const dx of [-0.065, 0.065]) {
+        const page = plain(new THREE.BoxGeometry(0.12, 0.01, 0.16), '#f2ead3', { x: lx + dx, y: 0.44, z: lz });
+        page.rotation.x = 0.35;
+        g.add(page);
+      }
+      const lampMat = mat('#ffe3a3', { emissive: '#ffb347', emissiveIntensity: 1.2 });
+      g.add(plain(new THREE.BoxGeometry(0.03, 0.3, 0.03), '#3f3a36', { x: lx + 0.24, y: 0.15, z: lz }));
+      g.add(simpleMesh(new THREE.SphereGeometry(0.05, 10, 6), lampMat, { x: lx + 0.24, y: 0.33, z: lz, shadow: false }));
+      parts.glow = [lampMat];
+      // fertige Bücherstapel an der Ostseite
+      [[0.84, -0.62, 3], [0.84, -0.06, 2]].forEach(([x, z, n]) => {
+        for (let i = 0; i < n; i++) {
+          g.add(plain(new THREE.BoxGeometry(0.2, 0.05, 0.16), i % 2 ? '#2f5a7a' : '#7a3b2a', { x, y: 0.025 + i * 0.052, z }));
+        }
+      });
+      break;
+    }
     case 'lagerhaus': {
       // offener Schuppen auf vier Pfosten, darunter Bretter und ein Karren
       for (const [x, z] of [[-0.88, -0.4], [0.88, -0.4], [-0.88, 0.4], [0.88, 0.4]]) {

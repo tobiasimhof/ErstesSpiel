@@ -97,7 +97,7 @@ test('Bauleiste: Kohlenmeiler im Reiter „Holz“, Schreibstube im neuen Reiter
   );
   // v0.28.0: dazu die Uhrmacherei (Level 11), v0.29.0 die Apotheke (Level 12)
   // v0.60.0: dazu der Instrumentenbau (Level 19); v0.71.0: die Apotheke zieht nach „Erde“
-  assert.deepEqual(tab('werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt']); // v0.76.0: dazu die Meisterwerkstatt
+  assert.deepEqual(tab('werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
   assert.equal(tab('werkstatt').item, 'reisszeug');
 });
 

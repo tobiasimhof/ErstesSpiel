@@ -61,7 +61,23 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### Entwurf Level 25 „Das Stadtrecht“ (Chat 46, v0.76.1; Fragen offen)
+### v0.77.0 Level 25 „Das Stadtrecht“ – umgesetzt (Chat 46)
+
+**Tobias (Chat 46):** „Ja, passt alles so“ – alle 4 Fragen des Entwurfs (unten) mit Ja.
+
+**Umgesetzt** genau nach dem Entwurf:
+- **Webstube:** Papier (5 Flachsfasern → 10 Papier, 10 s, 5 Gold das Blatt) – 3. Einstellung, 1 Platz frei.
+- **Buchbinderei** (Bereich Werkstatt, 📚, 2 Hobel + 1 Zeichenbrett = 557 Gold): Buch (10 Papier + 5 Holzplatten, 20 s, 96), Kettenbuch (1 Buch + 1 Kette, 30 s, 1.325), Stadtchronik (1 Landkarte + 1 Kettenbuch, 90 s, 5.435, Stufe 9). In 3D ein Fachwerkhaus mit spitzem Dach, Buchpresse mit drehender Spindel, Lesepult mit offenem Buch und Lampe, Bücherstapel; arbeitet leise.
+- **Gießerei** (Bereich Eisen, 🔔, 30 Ziegel + 2 Schmelztiegel = 888 Gold): Ratsglocke (1 Schmelztiegel + 1 Kette, 60 s, 1.598). In 3D ein Steinhaus mit Schornstein, glühende Gießgrube mit Tiegel, ein Holzgestell, in dem eine Glocke schwingt; Klang Hammer.
+- **Meisterwerkstatt:** Rathausuhr (1 Ratsglocke + 1 Räderuhr, 60 s, 2.602) – 3. Einstellung.
+- **Aufträge** (Lehrer Kaspar): Kaspar 50 Bücher + 10 Kettenbücher, Konrad 15 Ratsglocken, Hilde 6 Rathausuhren, Hilde 6 Stadtchroniken – zusammen 90.242 Gold, 27.073 Erfahrung, etwa 18,3 h (Engpass 3,9 h am Flachs-Beet); Aufstieg 40.000 Gold, kein Geschenk.
+- **Kapitel 4 endet:** Hildes Text („Der Herzog hat die Urkunde gesiegelt: Wir sind eine Stadt. Ich habe die Chronik gleich um ein Kapitel verlängert.“) steht in `story.js` und erscheint im ersten Brief von Level 26.
+- **Fläche:** je Seite ein 10. Streifen für 150.000 Gold (bis 102 × 94); Kamera bis Abstand 190, Nebel 250–530; der Belastungstest hat jetzt 837 Gebäude auf 102 × 94.
+- **Waren:** 6 neue Formen und Bilder im Infofenster; 92 Waren.
+
+**Als Nächstes:** Tobias spielt Level 24 und 25; danach Level 26 „Der Hafen“ durchrechnen oder den Zauberturm um Ton und Stahl erweitern.
+
+### Entwurf Level 25 „Das Stadtrecht“ (Chat 46, v0.76.1; angenommen, umgesetzt in v0.77.0)
 
 **Tobias (Chat 46):** „Ich teste Level 24 und melde mich mit Feedback. Bereite du schon mal den nächsten Schritt vor“ – Claude rechnet die Skizze (unten, „Hauptstraße“) mit dem Rechenwerkzeug durch (neue Rezepte nur im Speicher, das Spiel bleibt unverändert). Seine Rückmeldung zu Level 24 kann den Plan noch ändern. Übersicht als Seite „Level 25 Stadtrecht“ (privat bei Tobias).
 

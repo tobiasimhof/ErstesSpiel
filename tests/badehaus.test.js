@@ -144,7 +144,8 @@ test('Raute (Tobias, Chat 38): Zwirn auf Stufe 2, Salbe 3, Nähzeug, Rasierzeug 
 });
 
 test('Webstube bekommt Zwirn als 2. Einstellung (2 Plätze frei); die Kunstschreinerei Werkzeugkisten als 4. – damit voll', () => {
-  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband', 'zwirn']);
+  // v0.77.0: dazu Papier (Level 25, tests/stadtrecht.test.js)
+  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband', 'zwirn', 'papier']);
   assert.deepEqual(BUILDINGS.kunstschreinerei.production.recipes, ['standuhr', 'spieluhr', 'hobel', 'werkzeugkiste']);
 });
 

@@ -191,4 +191,25 @@ export const RECIPES = {
   // Halsuhr – Taschenuhr an einer Kette
   taschenuhr: { building: 'meisterwerkstatt', label: 'Taschenuhren', inputs: { uhrwerk: 1, federwerk: 1 }, output: 'taschenuhr', amount: 1, time: 60 },
   halsuhr: { building: 'meisterwerkstatt', label: 'Halsuhren', inputs: { taschenuhr: 1, kette: 1 }, output: 'halsuhr', amount: 1, time: 45 },
+
+  // v0.77.0: Level 25 „Das Stadtrecht“ (Entwurf v0.76.1, Tobias, Chat 46: „Ja,
+  // passt alles so“). Papier ist ein schnelles Grundteil aus Flachs (5 Fasern
+  // → 10 Bogen, sonst bräuchte es zu viele Beete), das Buch ein Kombi-Teil
+  // aus 10 + 5, dann 1 + 1 wie in Level 24.
+  // Webstube (alt, 3. Einstellung): Flachsfasern zu Brei geschlagen und
+  // geschöpft (Tobias, Chat 45: „Webstuhl … da könnten wir evtl. Papier rein
+  // machen und später dann einstellungen für Stoffe“)
+  papier: { building: 'webstube', label: 'Papier', inputs: { flachsfaser: 5 }, output: 'papier', amount: 10, time: 10, level: 25 },
+  // Buchbinderei (neu): Buch – Papier zwischen zwei Holzdeckeln; Kettenbuch –
+  // wertvolle Bücher lagen an der Kette; Stadtchronik – die Karte des Tals
+  // in einem Kettenbuch, die erste Ware auf Stufe 9
+  buch: { building: 'buchbinderei', label: 'Bücher', inputs: { papier: 10, holzplatte: 5 }, output: 'buch', amount: 1, time: 20 },
+  kettenbuch: { building: 'buchbinderei', label: 'Kettenbücher', inputs: { buch: 1, kette: 1 }, output: 'kettenbuch', amount: 1, time: 30 },
+  stadtchronik: { building: 'buchbinderei', label: 'Stadtchroniken', inputs: { landkarte: 1, kettenbuch: 1 }, output: 'stadtchronik', amount: 1, time: 90 },
+  // Gießerei (neu): Ratsglocke – Tiegelstahl in die Form gegossen, an einer
+  // Kette aufgehängt
+  ratsglocke: { building: 'giesserei', label: 'Ratsglocken', inputs: { schmelztiegel: 1, kette: 1 }, output: 'ratsglocke', amount: 1, time: 60 },
+  // Meisterwerkstatt (alt, 3. Einstellung): Rathausuhr – die Räderuhr mit
+  // Gewicht treibt das Uhrwerk, die Ratsglocke schlägt die Stunden
+  rathausuhr: { building: 'meisterwerkstatt', label: 'Rathausuhren', inputs: { ratsglocke: 1, raederuhr: 1 }, output: 'rathausuhr', amount: 1, time: 60, level: 25 },
 };

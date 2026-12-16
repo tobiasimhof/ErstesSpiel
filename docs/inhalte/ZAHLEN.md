@@ -32,6 +32,7 @@
 | 22 Die Schleiferei | 200 Stahlbarren + 50 Stahldraht + 200 Messer + 150 Hobel + 150 Nähnadeln + 10 Scheren | 50.810 | 15.243 | 17,5 Holzstämme, 3,8 Eisenerz, 12,3 Stahlerz | 32.898 | – | 14,1 h | 4,4 h (Holzfällerlager: Holzstamm) | Gold ×1,2, Zeit ×1,1 |
 | 23 Das Badehaus | 100 Salben + 50 Rasierzeug + 100 Kacheln + 80 Werkzeugkisten + 8 Badertaschen + 20 Nähzeug | 62.170 | 18.651 | 10,5 Holzstämme, 3 Eisenerz, 5,6 Leinsamen, 15 Ringelblumensamen, 2 Sand, 6,3 Tonerde, 6,4 Stahlerz | 34.155 | 20,6 | 18,3 h | 7,5 h (Beet: Ringelblume) | Gold ×1,2, Zeit ×1,3 |
 | 24 Die Drahtzieherei | 80 Schmelztiegel + 10 Taschenuhren + 12 Ketten + 7 Halsuhren | 74.454 | 22.336 | 6,4 Holzstämme, 16,4 Felsbrocken, 4,5 Eisenerz, 20 Tonerde, 9 Stahlerz | 41.897 | – | 18,5 h | 5 h (Lehmgrube: Tonerde) | Gold ×1,2, Zeit ×1 |
+| 25 Das Stadtrecht | 50 Bücher + 10 Kettenbücher + 15 Ratsglocken + 6 Rathausuhren + 6 Stadtchroniken | 90.242 | 27.073 | 13,8 Holzstämme, 6,4 Felsbrocken, 10,6 Eisenerz, 7,8 Leinsamen, 1,8 Sand, 5,3 Tonerde, 9,3 Stahlerz | 40.139 | 7,8 | 18,3 h | 3,9 h (Beet: Flachspflanze) | Gold ×1,2, Zeit ×1 |
 
 ## Aufstieg und Theken
 
@@ -62,7 +63,8 @@
 | 21 | 32.500 | 41.090 | 79 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 | 22 | 35.000 | 50.810 | 69 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
 | 23 | 37.500 | 62.170 | 60 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
-| 24 | – (letztes Level) | 74.454 | – | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 24 | 40.000 | 74.454 | 54 % | 69 | Landkarte (3.204) | 439.406 / 1.318.217 Gold/h (6 Theken) | 4,6 Stück/h = 14.647 Gold/h |
+| 25 | – (letztes Level) | 90.242 | – | 69 | Stadtchronik (5.435) | 745.371 / 2.236.114 Gold/h (6 Theken) | 4 Stück/h = 21.740 Gold/h |
 
 ## Wofür man Gold ausgibt
 
@@ -81,6 +83,7 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | mehr Fläche (je Seite 1 Streifen) | 22 | 75.000 je Streifen | 300.000 |
 | mehr Fläche (je Seite 1 Streifen) | 23 | 100.000 je Streifen | 400.000 |
 | mehr Fläche (je Seite 1 Streifen) | 24 | 125.000 je Streifen | 500.000 |
+| mehr Fläche (je Seite 1 Streifen) | 25 | 150.000 je Streifen | 600.000 |
 
 ## Neue Gebäude je Level
 
@@ -116,12 +119,14 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | 23 | Badestube | 30 Ziegel + 4 Kacheln | 452 | 0,08 Sand, 0,4 Tonerde (381 Gold) |
 | 24 | Drahtzieherei | 40 Ziegel + 2 Zahnradwellen | 536 | 0,5 Holzstämme, 0,25 Felsbrocken, 0,4 Tonerde (430 Gold) |
 | 24 | Meisterwerkstatt | 8 Kacheln + 2 Werkzeugkisten | 908 | 0,2 Holzstämme, 0,16 Sand, 0,2 Tonerde, 0,1 Stahlerz (579 Gold) |
+| 25 | Gießerei | 30 Ziegel + 2 Schmelztiegel | 888 | 0,25 Felsbrocken, 0,8 Tonerde (631 Gold) |
+| 25 | Buchbinderei | 2 Hobel + 1 Zeichenbrett | 557 | 0,35 Holzstämme, 0,13 Eisenerz, 0,2 Leinsamen, 0,05 Stahlerz (330 Gold) |
 
 ## Je Ware
 
 *Stufe:* Rohstoffe und Pflanzen sind Stufe 0, was ein Rohstoff-Gebäude macht Stufe 1, jede andere Ware eine Stufe höher als ihre höchste Zutat. *Aufschlag:* wie viel mehr die Ware bringt, als ihre Rohstoffe beim Händler kosten.
 
-**Waren je Stufe:** Stufe 1: 13 · Stufe 2: 19 · Stufe 3: 22 · Stufe 4: 11 · Stufe 5: 11 · Stufe 6: 7 · Stufe 7: 2 · Stufe 8: 1 (zusammen 86)
+**Waren je Stufe:** Stufe 1: 13 · Stufe 2: 20 · Stufe 3: 23 · Stufe 4: 13 · Stufe 5: 11 · Stufe 6: 8 · Stufe 7: 2 · Stufe 8: 1 · Stufe 9: 1 (zusammen 92)
 
 | Ware | ab Level | Stufe | Wert | Rohstoffe darin | Rohstoffe kosten | Aufschlag | Maschinenzeit je Stück | Engpass je Stück | eine Straße: Gold/h |
 |---|---|---|---|---|---|---|---|---|---|
@@ -211,3 +216,9 @@ Neben Rohstoffen und Aufstiegen (Preise aus `data/shop.js` und `data/land.js`):
 | Kette | 24 | 3 | 1.008 | 0,13 Eisenerz, 0,25 Stahlerz | 642 | +57 % | 432,5 s | 225 s | 16.128 |
 | Taschenuhr | 24 | 5 | 1.520 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,13 Eisenerz, 0,25 Stahlerz | 779 | +95 % | 1.387,5 s | 337,5 s | 16.213 |
 | Halsuhr | 24 | 6 | 3.034 | 0,38 Holzstämme, 0,38 Felsbrocken, 0,25 Eisenerz, 0,5 Stahlerz | 1.420 | +114 % | 1.865 s | 450 s | 24.272 |
+| Papier | 25 | 2 | 5 | 0,01 Leinsamen | 3,2 | +56 % | 7 s | 18 s | 1.000 |
+| Buch | 25 | 3 | 96 | 0,13 Holzstämme, 0,1 Leinsamen | 54,9 | +75 % | 227,5 s | 180 s | 1.920 |
+| Kettenbuch | 25 | 4 | 1.325 | 0,13 Holzstämme, 0,13 Eisenerz, 0,1 Leinsamen, 0,25 Stahlerz | 696 | +90 % | 690 s | 225 s | 21.200 |
+| Ratsglocke | 25 | 4 | 1.598 | 0,13 Felsbrocken, 0,13 Eisenerz, 0,25 Tonerde, 0,25 Stahlerz | 847 | +89 % | 925 s | 225 s | 25.568 |
+| Rathausuhr | 25 | 6 | 2.602 | 0,38 Holzstämme, 0,75 Felsbrocken, 0,25 Eisenerz, 0,25 Tonerde, 0,25 Stahlerz | 1.122 | +132 % | 2.372,5 s | 675 s | 13.877 |
+| Stadtchronik | 25 | 9 | 5.435 | 0,68 Holzstämme, 1 Eisenerz, 0,3 Leinsamen, 0,3 Sand, 0,25 Stahlerz | 1.832 | +197 % | 3.257,5 s | 900 s | 21.740 |

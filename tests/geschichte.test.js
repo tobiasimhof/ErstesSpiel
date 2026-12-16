@@ -61,8 +61,9 @@ test('Alle Aufträge kommen von den sieben Figuren, und nur von denen, die schon
   const count = Object.fromEntries(Object.values(PEOPLE).map((p) => [p.name, quests.filter((q) => personOf(q.from) === p).length]));
   // v0.73.0: Level 23 – Agnes zwei Aufträge, Hilde und Jakob je einen
   // v0.76.0: Level 24 – Konrad zwei Aufträge, Kaspar und Hilde je einen
-  assert.deepEqual(count, { Hilde: 23, Jakob: 10, Berta: 8, Konrad: 14, Agnes: 21, Kaspar: 10, Ambrosius: 9 });
-  assert.equal(quests.length, 95);
+  // v0.77.0: Level 25 – Hilde zwei Aufträge, Kaspar und Konrad je einen
+  assert.deepEqual(count, { Hilde: 25, Jakob: 10, Berta: 8, Konrad: 15, Agnes: 21, Kaspar: 11, Ambrosius: 9 });
+  assert.equal(quests.length, 99);
 });
 
 test('Jedes Level hat einen Lehrmeister, der dann schon im Ort wohnt; wer ankommt, ist Lehrmeister seines Levels', () => {
