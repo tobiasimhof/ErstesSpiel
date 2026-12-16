@@ -4,6 +4,24 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.1 – Tests entflochten (M1) (16.12.2026, nur Tests)
+
+**Vorgenommen:** Maßnahme M1 aus Claudes Analyse der Arbeitsweise (Tobias, Chat 47: „Bitte setze ausschließlich M1 um. Keine weiteren Optimierungen nebenbei.“). Ein reines neues Level soll keine alten Testdateien mehr ändern, ohne dass Abdeckung oder eine Spielentscheidung verloren geht. Am Spiel ändert sich nichts.
+
+**Fragen:** Wo landet jede betroffene Prüfzeile? → Zuordnung von 64 Stellen vor dem Umbau (`PLAENE.md`): 43 eingefroren (gleiche Datei, gleicher Test, wörtlich bis Level 25), 9 allgemein an gleicher Stelle, 3 zentral, 1 eingefroren und zentral, 8 nur Testtitel. Lieber löschen oder einfrieren? → Einfrieren: Jede alte Liste und Zahl bleibt wörtlich geprüft.
+
+**Gemacht:**
+- Neu `tests/bis25.js` (Hilfen: Gebäude, Einstellungen, Abnehmer und Waren bis Level 25) und `tests/regeln.test.js` (4 Tests: Katalog-Bereiche nach Level sortiert; Aufstieg bis zum höchsten Level wie in der Level-Tabelle, danach Schluss auch mit viel Gold; jedes Level 1 bis zum höchsten ist ein gültiger Spielstand, eins darüber nicht; jedes abgeschlossene Kapitel hat seinen Meilenstein-Satz).
+- 25 Testdateien angepasst (apotheke, audio, badehaus, bauleiste, belastungstest, drahtzieherei, garden, geschichte, glashuette, infofenster, kraeutermuehle, landvermessung, levels, market, quests, save, schleiferei, schreibstube, spital, stadtrecht, sternwarte, toepferei, uhrmacherei, waren3d, zauberturm): Bereichs- und Rezeptlisten, Abnehmer, 92 Waren, 99 Aufträge, Kapitel, Erfahrung, Landkauf, Geräusche, späte Gebäude, volle Maschinen bis Level 25; „höchstes Level 25“ und Format 25 als `>= 25`; Belastungstest „ab Level 25, mindestens 102 × 94“, 3 Häuser je Straße; 6 Prüfzeilen (levels 3, stadtrecht 2, save 1) nach `regeln`. Kein Test gelöscht.
+- Doku: `TECHNIK.md` (Tests; die Dopplung zu `CLAUDE.md` gekürzt), `STAND.md` (v0.76.0 fällt weg), Archiv mit beiden Analysen aus Chat 47 in `PLAENE.md`. Versionsnummer 0.77.1.
+
+**Geprüft:**
+- `npm test`: 688 von 688 (684 alte + 4 neue).
+- Level-26-Probelauf in einer Wegwerf-Kopie (nur Daten): alter Stand 35 (breit 41) rote Tests, neuer Stand 0.
+- Absichtliche Fehler in Wegwerf-Kopien, rote Tests vorher → nachher, Namen einzeln verglichen: Apotheke im Bereich Holz 10 → 11 (+ neue Regel), Kachel roh gelöscht 19 → 19, Lupe sauber entfernt 13 → 13, Erfahrung Level 7 geändert 3 → 3, Webstube Zwirn/Verband vertauscht 5 → 5, Klinge und Stahldraht vertauscht 10 → 10. Die neuen Regeln schlagen an (Gebäude vor die Gießerei: R1; leerer Meilenstein-Satz: R4).
+- Heute liefern die eingefrorenen Hilfen genau die vollen Listen (143 Vergleiche); Abdeckung von `src/` unverändert, Prüfaufrufe 3.423 → 3.428.
+- Browser-Test nicht gelaufen: kein Spielcode geändert (nur `src/version.js` und die `?v=` in `index.html`).
+
 ### v0.77.0 – Level 25 „Das Stadtrecht“ (16.12.2026)
 
 **Vorgenommen:** Level 25 genau nach dem Entwurf aus v0.76.1 (Tobias, Chat 46: „Ja, passt alles so“ – alle 4 Fragen mit Ja).

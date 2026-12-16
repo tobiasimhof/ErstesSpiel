@@ -15,6 +15,8 @@ import { SAVE_VERSION, deserializeGame, serializeGame } from '../src/core/save.j
 import { createNewGame } from '../src/core/state.js';
 import { levelUpLetter } from '../src/ui/letters.js';
 import { giftFromText, personIcon, teacherOf } from '../src/ui/levels.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { BIS } from './bis25.js';
 
 const levels = Array.from({ length: MAX_LEVEL }, (_, i) => i + 1);
 const quests = levels.flatMap((level) => LEVELS[level].quests.map((q) => ({ ...q, level })));
@@ -58,12 +60,13 @@ test('Alle Aufträge kommen von den sieben Figuren, und nur von denen, die schon
     assert.ok(person.arrives <= q.level, `Level ${q.level}: ${person.name} kommt erst auf Level ${person.arrives}`);
   }
   // Tobias (Chat 42, Runde 2): „5. so lassen“ – Hilde gibt 21 von 87 Aufträgen
-  const count = Object.fromEntries(Object.values(PEOPLE).map((p) => [p.name, quests.filter((q) => personOf(q.from) === p).length]));
+  const quests25 = quests.filter((q) => q.level <= BIS); // die Aufträge bis Level 25
+  const count = Object.fromEntries(Object.values(PEOPLE).map((p) => [p.name, quests25.filter((q) => personOf(q.from) === p).length]));
   // v0.73.0: Level 23 – Agnes zwei Aufträge, Hilde und Jakob je einen
   // v0.76.0: Level 24 – Konrad zwei Aufträge, Kaspar und Hilde je einen
   // v0.77.0: Level 25 – Hilde zwei Aufträge, Kaspar und Konrad je einen
   assert.deepEqual(count, { Hilde: 25, Jakob: 10, Berta: 8, Konrad: 15, Agnes: 21, Kaspar: 11, Ambrosius: 9 });
-  assert.equal(quests.length, 99);
+  assert.equal(quests25.length, 99);
 });
 
 test('Jedes Level hat einen Lehrmeister, der dann schon im Ort wohnt; wer ankommt, ist Lehrmeister seines Levels', () => {
@@ -83,7 +86,7 @@ test('Jedes Level hat einen Lehrmeister, der dann schon im Ort wohnt; wer ankomm
 
 test('Vier Kapitel ohne Lücke von Level 1 bis 25, je mit Meilenstein; Hilde feiert ihn beim Aufstieg ins nächste Kapitel', () => {
   assert.deepEqual(
-    CHAPTERS.map((c) => [c.name, c.from, c.to, c.milestone]),
+    CHAPTERS.filter((c) => c.from <= BIS).map((c) => [c.name, c.from, c.to, c.milestone]),
     [
       ['Die Siedlung', 1, 6, 'Ortsschild'],
       ['Das Dorf', 7, 12, 'Marktrecht'],
@@ -95,7 +98,7 @@ test('Vier Kapitel ohne Lücke von Level 1 bis 25, je mit Meilenstein; Hilde fei
   for (const level of levels) assert.ok(chapterOf(level), `Level ${level} gehört zu einem Kapitel`);
   assert.equal(chapterOf(13).number, 3);
   assert.deepEqual(
-    levels.filter((l) => chapterEndedBefore(l)),
+    levels.filter((l) => l <= BIS && chapterEndedBefore(l)),
     [7, 13, 19],
     'Ortsschild, Marktrecht und Fest mit dem Herzog; das Stadtrecht kommt nach Level 25',
   );

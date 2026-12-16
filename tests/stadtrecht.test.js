@@ -31,6 +31,8 @@ import { unlockText } from '../src/ui/levels.js';
 import { moreLandNote } from '../src/ui/letters.js';
 import { ITEM_FORMS } from '../src/view3d/itemForms.js';
 import { itemTier } from '../tools/zahlen.mjs';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { BIS, items25, recipes25, tab25, uses25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(25);
@@ -51,14 +53,14 @@ function drag(state, points) {
 }
 
 const worth = (items) => Object.entries(items).reduce((sum, [t, n]) => sum + ITEMS[t].price * n, 0);
-const uses = (type) => Object.keys(RECIPES).filter((key) => RECIPES[key].inputs[type]);
+const uses = uses25; // die Abnehmer bis Level 25
 
 const NEW = ['papier', 'buch', 'ratsglocke', 'kettenbuch', 'rathausuhr', 'stadtchronik'];
 
 // ---------- Datentabellen ----------
 
 test('Level 25 „Das Stadtrecht“: der Herzog kommt, Kaspar bindet Bücher; Laden wie auf Level 24, Aufstieg 40.000 Gold ohne Geschenk, mehr Fläche', () => {
-  assert.equal(MAX_LEVEL, 25);
+  assert.ok(MAX_LEVEL >= 25);
   const def = LEVELS[25];
   assert.equal(def.name, 'Das Stadtrecht');
   for (const word of ['Herzog', 'Stadtrecht', 'Chronik', 'Papier', 'Kaspar']) assert.ok(def.story.includes(word), word);
@@ -81,7 +83,7 @@ test('Kapitel 4 „Die Stadt“ endet mit Level 25: Hildes Satz zum Stadtrecht s
   const ended = chapterEndedBefore(26);
   assert.equal(ended.milestone, 'Stadtrecht');
   assert.equal(ended.text, 'Der Herzog hat die Urkunde gesiegelt: Wir sind eine Stadt. Ich habe die Chronik gleich um ein Kapitel verlängert.');
-  assert.ok(CHAPTERS.every((c) => c.text), 'jedes Kapitel hat seinen Meilenstein-Satz');
+  assert.ok(CHAPTERS.filter((c) => c.from <= BIS).every((c) => c.text), 'jedes Kapitel bis Level 25 hat seinen Meilenstein-Satz'); // abgeschlossene Kapitel allgemein: tests/regeln.test.js
   // die Urkunde gibt es nur in der Geschichte, nicht als Ware (Tobias, Chat 46)
   assert.equal(ITEMS.urkunde, undefined);
 });
@@ -96,29 +98,29 @@ test('Kein neuer Bewohner: Hilde gibt zwei Aufträge, Kaspar und Konrad je einen
   );
 });
 
-test('Gießerei: Bereich „Eisen“ (jetzt 7 Gebäude), 2 × 2 mit 2 Eingängen, Ratsglocken (3 Plätze frei); gebaut aus 30 Ziegeln + 2 Schmelztiegeln (888 Gold)', () => {
+test('Gießerei: Bereich „Eisen“ (bis Level 25: 7 Gebäude), 2 × 2 mit 2 Eingängen, Ratsglocken (3 Plätze frei); gebaut aus 30 Ziegeln + 2 Schmelztiegeln (888 Gold)', () => {
   const def = BUILDINGS.giesserei;
   assert.deepEqual([def.level, def.size, def.color, def.name, def.icon], [25, [2, 2], TAB_COLORS.eisen, 'Gießerei', '🔔']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['ratsglocke'] });
+  assert.deepEqual({ ...def.production, recipes: recipes25('giesserei') }, { kind: 'workshop', recipes: ['ratsglocke'] });
   assert.deepEqual(def.cost, { ziegel: 30, schmelztiegel: 2 });
   assert.equal(worth(def.cost), 888);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings.at(-1), 'giesserei');
-  assert.equal(BUILD_TABS.find((t) => t.id === 'eisen').buildings.length, 7);
+  assert.deepEqual(tab25('eisen').at(-1), 'giesserei');
+  assert.equal(tab25('eisen').length, 7);
   assert.equal(isBuildingUnlocked(levelGame(24), 'giesserei'), false);
   assert.equal(isBuildingUnlocked(levelGame(25), 'giesserei'), true);
 });
 
-test('Buchbinderei: Bereich „Werkstatt“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen, Bücher, Kettenbücher, Stadtchroniken (1 Platz frei); gebaut aus 2 Hobeln + 1 Zeichenbrett (557 Gold)', () => {
+test('Buchbinderei: Bereich „Werkstatt“ (bis Level 25: 5 Gebäude), 2 × 2 mit 2 Eingängen, Bücher, Kettenbücher, Stadtchroniken (1 Platz frei); gebaut aus 2 Hobeln + 1 Zeichenbrett (557 Gold)', () => {
   const def = BUILDINGS.buchbinderei;
   assert.deepEqual([def.level, def.size, def.color, def.name, def.icon], [25, [2, 2], TAB_COLORS.werkstatt, 'Buchbinderei', '📚']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['buch', 'kettenbuch', 'stadtchronik'] });
+  assert.deepEqual({ ...def.production, recipes: recipes25('buchbinderei') }, { kind: 'workshop', recipes: ['buch', 'kettenbuch', 'stadtchronik'] });
   assert.deepEqual(def.cost, { hobel: 2, zeichenbrett: 1 });
   assert.equal(worth(def.cost), 557);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
+  assert.deepEqual(tab25('werkstatt'), ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
   assert.equal(isBuildingUnlocked(levelGame(24), 'buchbinderei'), false);
   assert.equal(isBuildingUnlocked(levelGame(25), 'buchbinderei'), true);
 });
@@ -172,15 +174,15 @@ test('Raute (Tobias, Chat 38): Papier Stufe 2, Buch 3, Ratsglocke und Kettenbuch
     ],
   );
   const goods = Object.keys(ITEMS).filter((t) => !ITEMS[t].raw && ITEMS[t].price);
-  assert.equal(goods.length, 92);
-  assert.deepEqual(goods.filter((t) => itemTier(t) >= 8).sort(), ['landkarte', 'stadtchronik']);
+  assert.equal(items25(goods).length, 92);
+  assert.deepEqual(items25(goods).filter((t) => itemTier(t) >= 8).sort(), ['landkarte', 'stadtchronik']);
 });
 
 test('Einstellungen: Webstube und Meisterwerkstatt bekommen die 3., die Buchbinderei hat 3 – je 1 Platz frei; die Gießerei 3 Plätze frei', () => {
-  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband', 'zwirn', 'papier']);
-  assert.deepEqual(BUILDINGS.meisterwerkstatt.production.recipes, ['taschenuhr', 'halsuhr', 'rathausuhr']);
+  assert.deepEqual(recipes25('webstube'), ['verband', 'zwirn', 'papier']);
+  assert.deepEqual(recipes25('meisterwerkstatt'), ['taschenuhr', 'halsuhr', 'rathausuhr']);
   for (const type of ['webstube', 'meisterwerkstatt', 'buchbinderei', 'giesserei']) assert.ok(BUILDINGS[type].production.recipes.length <= 4, `${type}: höchstens 4`);
-  assert.equal(BUILDINGS.giesserei.production.recipes.length, 1);
+  assert.equal(recipes25('giesserei').length, 1);
 });
 
 test('Waren: eigene Bilder (2D und 3D); in der Gießerei hämmert es wie in der Schmiede, die Buchbinderei ist leise', () => {
@@ -206,7 +208,7 @@ test('Aufträge auf Level 25: Kaspar, Konrad, Hilde, Hilde – zusammen 90.242 G
   for (const type of NEW) assert.ok(quests.some((q) => q.items[type]) || type === 'papier', type);
 });
 
-test('Aufstieg auf Level 25: 40.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 102 × 94); danach ist Level 25 das höchste', () => {
+test('Aufstieg auf Level 25: 40.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 102 × 94)', () => {
   const state = levelGame(24, 41000);
   const before = { ...state.world };
   assert.deepEqual([before.width, before.height], [94, 86]);
@@ -214,16 +216,13 @@ test('Aufstieg auf Level 25: 40.000 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(levelUp(state), { level: 25, gift: {}, cost: 40000, moreLand: true });
   assert.equal(state.gold, 1000);
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 102, height: 94 });
-  state.gold = 100000;
-  state.quest.index = levelQuests(25).length;
-  assert.equal(levelUpBlocker(state), 'max');
-  assert.equal(levelUp(state), null);
+  // v0.77.1: dass nach dem höchsten Level Schluss ist, prüft tests/regeln.test.js
 });
 
 // ---------- Mehr Fläche ab Level 25 ----------
 
 test('Mehr Fläche ab Level 25: je Seite ein 10. Streifen für 150.000 Gold (Reihe 100.000 → 125.000 → 150.000)', () => {
-  assert.deepEqual(LAND_MORE.at(-1), { level: 25, strips: 1, price: 150000 });
+  assert.deepEqual(LAND_MORE.find((row) => row.level === 25), { level: 25, strips: 1, price: 150000 });
   assert.deepEqual([24, 25].map(stripsPerSide), [9, 10]);
   assert.deepEqual([7, 8, 9].map(stripPrice), [100000, 125000, 150000]);
 });
@@ -307,7 +306,7 @@ test('Testpaket auf Level 25: die neuen Waren; auf Level 24 noch nicht', () => {
 });
 
 test('Spielstand: Gießerei, Buchbinderei auf Stadtchroniken, Webstube auf Papier und die neuen Waren bleiben erhalten – Format bleibt 25', () => {
-  assert.equal(SAVE_VERSION, 25, 'nichts umzuwandeln');
+  assert.ok(SAVE_VERSION >= 25); // Level 25 brauchte kein neues Format (nichts umzuwandeln)
   const state = levelGame(25);
   const giess = placeBuilding(state, 'giesserei', 4, 6, 0);
   const binder = placeBuilding(state, 'buchbinderei', 9, 6, 0);

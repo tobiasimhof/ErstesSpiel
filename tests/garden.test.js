@@ -41,6 +41,8 @@ import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
 import { canStoreItem } from '../src/core/warehouse.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { recipes25 } from './bis25.js';
 
 const GROW = 1800; // 30 Minuten (Tobias)
 
@@ -75,7 +77,7 @@ test('Datentabellen: Beet 2 × 2 ohne Band, 1 Leinsamen → 1 Flachspflanze in 3
     [50, 600, 3],
   );
   // v0.73.0: ab Level 23 dazu Zwirn (tests/badehaus.test.js), v0.77.0 ab Level 25 Papier
-  assert.deepEqual(BUILDINGS.webstube.production.recipes, ['verband', 'zwirn', 'papier']);
+  assert.deepEqual(recipes25('webstube'), ['verband', 'zwirn', 'papier']);
   assert.deepEqual(RECIPES.verband.inputs, { flachsfaser: 5 });
   assert.equal(RECIPES.verband.time, 10);
   for (const type of ['beet', 'flachsbreche', 'webstube']) assert.deepEqual(BUILDINGS[type].size, [2, 2], type);

@@ -61,6 +61,348 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### v0.77.1 Tests entflochten (M1) – umgesetzt (Chat 47)
+
+**Tobias (Chat 47):** „Ich bin mit der vorgeschlagenen Umsetzung von M1 grundsätzlich einverstanden. Wir möchten die Teststruktur vereinfachen, ohne bestehende Testabdeckung oder konkrete Spielentscheidungen zu verlieren. Bitte setze ausschließlich M1 um. Keine weiteren Optimierungen nebenbei.“ Verbindlich: jede betroffene Prüfzeile vorher einer neuen Prüfstelle zuordnen; jede Spielentscheidung und jeder alte Zahlenwert bleibt geprüft; allgemeine Regeln zentral; Sonderfälle bleiben; nichts löschen ohne Nachweis; Gegenprobe in einer Wegwerf-Kopie (Apotheke in falschen Bereich, alte Ware entfernen, Erfahrung eines alten Levels ändern, Rezepte vertauschen); Level-26-Probelauf; alle 684 schnellen Tests; Abdeckung vorher und nachher vergleichen.
+
+**Ziel:** Ein reines neues Level ändert keine alten Testdateien mehr. Bisher brachen bei jedem Level 18 alte Dateien (bei Level 25: 24 Tests, gut 50 Zeilen), fast nur, weil eine Liste länger oder eine Zahl größer wurde.
+
+**Umgesetzt:**
+- **Einfrieren statt Löschen:** Die alten Tests prüfen ihre Listen und Zahlen weiter wörtlich, aber nur für die Inhalte bis Level 25. Hilfsfunktionen in `tests/bis25.js` (`tab25`, `recipes25`, `uses25`, `items25`, `buildings25`, `recipeKeys25`, `BIS = 25`). Ändert sich ein alter Inhalt – auch nur sein Level –, schlagen die Tests weiter an.
+- **Zentral** in `tests/regeln.test.js` (4 neue Tests): R1 jeder Bereich im Katalog nach Level sortiert; R2 Aufstieg Schritt für Schritt bis zum höchsten Level wie in der Level-Tabelle (Preis, Geschenk, mehr Fläche), danach „max“, kein Preis, kein Aufstieg, auch mit viel Gold; R3 Spielstand: jedes Level von 1 bis zum höchsten gültig, eins darüber nicht; R4 jedes abgeschlossene Kapitel hat seinen Meilenstein-Satz.
+- **Allgemein an gleicher Stelle:** höchstes Level `>= 25`, Spielstand-Format `>= 25`, Belastungstest „ab Level 25, mindestens 102 × 94“, 3 Häuser je Straße und mindestens 279 Straßen (837 Gebäude).
+- **Testtitel** ohne wachsende Zahl („bis Level 25: 7 Gebäude“).
+- 25 Testdateien geändert, 2 neu; am Spiel (`src/`) nichts.
+
+**Geprüft:**
+- **Level-26-Probelauf** (Wegwerf-Kopie, nur Daten: 2 neue Gebäude in Eisen und Werkstatt, neue Einstellungen in Webstube und Meisterwerkstatt, 4 Waren, Aufträge, Landstreifen, Kapitel 5; breite Fassung zusätzlich 4 Gebäude in Holz, Stein, Kräuter, Zauberei und neue Einstellungen in 5 alten Maschinen): vorher 35 bzw. 41 Tests rot, nachher **0** (688 grün).
+- **Gegenprobe der neuen Regeln** in der Probe: neues Gebäude vor die Gießerei gestellt → R1 rot; Meilenstein-Satz von Kapitel 4 geleert → R4 und stadtrecht rot.
+- **Absichtliche Fehler** (rote Tests vorher → nachher, Testnamen einzeln verglichen): Apotheke in Bereich Holz 10 → 11 (dieselben + R1); Ware Kachel roh gelöscht 19 → 19; Lupe sauber entfernt 13 → 13; Erfahrung Level 7 geändert 3 → 3; Webstube Zwirn/Verband vertauscht 5 → 5; Klinge und Stahldraht in die jeweils andere Maschine 10 → 10.
+- **Gleichheit:** Heute liefern die eingefrorenen Hilfen genau die vollen Listen (143 Vergleiche).
+- **Abdeckung:** Zeilen-, Zweig- und Funktionsabdeckung von `src/` unverändert; Prüfaufrufe 3.423 → 3.428; `npm test` 688 von 688.
+
+**Bewusst nicht umgestellt** (wächst mit einem normalen Level nicht): Namen der Bereiche, sieben Figuren, Elemente des Techbaums, Rohstoffe alter Rohstoff-Gebäude, volle Maschinen mit 4 Einstellungen. Ein neuer Bereich, eine neue Figur, ein neues Rohstoff-Gebäude oder ein neuer Rohstoff für ein altes Gebäude ändert diese Tests weiter (z. B. im Kapitel „Nahrung“).
+
+**Offen, nur festgehalten (nicht Teil von M1):**
+- Der Browser-Test (`fabrik.cjs`, `spiel3d.cjs`) hat weiter Level-25-Zahlen (837, 102 × 94, Abstand 190, Katalog-Listen) – das ist M2.
+- In `src/` hängen Kamera-Abstand (`camera3d.js`) und Nebel (`scene3d.js`) an der größten Welt; ein neuer Landstreifen ändert sie.
+- Belastungstest: Der Titel sagt „alle Haus-Arten“, gebaut werden nur die 4 Straßen-Arten (war schon so).
+- Ein neues Gebäude ohne Geräusch fällt zentral nicht auf (war schon so).
+- Ein neuer Level-Test soll nur sein Level prüfen; bekommt Level 26 eigene Listen, braucht seine Datei eine eigene Grenze (`bis 26`), sonst bricht sie bei Level 27. Wie das aussieht, entscheiden wir bei Level 26.
+- R1 (Katalog nach Level) und R4 (Meilenstein-Satz) sind neue, ausdrücklich formulierte Regeln aus der bisherigen Praxis – Tobias prüft sie bei der gemeinsamen Durchsicht.
+
+#### Zuordnung: jede betroffene Prüfzeile → neue Prüfstelle (vor dem Umbau, Stand v0.77.0)
+
+Quelle: der Level-26-Probelauf am alten Stand (eng: 35 Tests rot, breit: 41) und die Suche nach demselben Muster.
+
+**Prüfstellen:**
+- **E** = eingefroren: bleibt in derselben Datei und demselben Test und prüft die Inhalte bis Level 25 weiterhin wörtlich. Hilfsfunktionen: `tests/bis25.js`.
+- **A** = an derselben Stelle allgemein formuliert (z. B. `>= 25` statt `=== 25`).
+- **Z** = zentral in `tests/regeln.test.js`.
+- **T** = nur Testtitel (eine Zahl, die mit jedem Level falsch würde).
+
+| Nr | Datei:Zeile | Bisher geprüft | Neu | Stelle |
+|---|---|---|---|---|
+| 1 | apotheke:108 | Werkstatt = 5 Gebäude wörtlich | gleiche Liste, Gebäude bis Level 25 | E |
+| 2 | apotheke:110 | Erde = 6 Gebäude wörtlich | gleiche Liste bis Level 25 | E |
+| 3 | audio:113–128 | Zuordnung Gebäude → Geräusch, alle 4 Geräusche wörtlich | gleiche Zuordnung für Gebäude bis Level 25; „jedes Geräusch gibt es, Schleife/Takt stimmt“ weiter für **alle** | E |
+| 4 | badehaus:84 | Titel „(jetzt 6 Gebäude)“ | „(bis Level 25: 6 Gebäude)“ | T |
+| 5 | badehaus:92 | Erde-Liste | gleiche Liste bis Level 25 | E |
+| 6 | badehaus:126–128 | Heilpuder 2, Tontopf 4, Messer 2 Abnehmer | gleiche Zahlen, Rezepte bis Level 25 | E |
+| 7 | badehaus:148 | Webstube = Verband, Zwirn, Papier | gleiche Liste, Einstellungen bis Level 25 | E |
+| 8 | bauleiste:39–53 | alle 6 Bereichs-Listen wörtlich | gleiche 6 Listen bis Level 25 | E |
+| 9 | belastungstest:21 | Titel „(Level 25, 102 × 94)“ | „(ab Level 25, mindestens 102 × 94)“ | T |
+| 10 | belastungstest:23 | Belastungs-Level = 25 | ≥ 25; bleibt „die größte Fläche“ (Zeile 26 unverändert) | A |
+| 11 | belastungstest:25 | Fläche 102 × 94 | mindestens 102 × 94 (genau 102 × 94 für Level 25 prüft stadtrecht:70) | A |
+| 12 | belastungstest:28 | 837 Gebäude | jede Straße hat ihre 3 Häuser (3 × Zahl der Portale) und mindestens 837 | A |
+| 13 | drahtzieherei:86 | Titel „(seit Level 25 … 7 Gebäude)“ | „(bis Level 25: 7 Gebäude)“ | T |
+| 14 | drahtzieherei:90 | Drahtzieherei = Federwerk, Kette (ganzes `production`) | gleiches Objekt, Einstellungen bis Level 25 | E |
+| 15 | drahtzieherei:94 | Eisen-Liste | bis Level 25 | E |
+| 16 | drahtzieherei:104 | Meisterwerkstatt = 3 Einstellungen (ganzes `production`) | gleiches Objekt bis Level 25 | E |
+| 17 | drahtzieherei:108 | Werkstatt-Liste | bis Level 25 | E |
+| 18 | drahtzieherei:145–147 | Stahldraht 3, Tontopf 4, Uhrwerk 4 Abnehmer | gleiche Zahlen bis Level 25 | E |
+| 19 | drahtzieherei:180–181 | Drahtzieherei 2, Meisterwerkstatt 3 Einstellungen | gleiche Zahlen bis Level 25 | E |
+| 20 | drahtzieherei:347 | Spielstand-Format = 25 | ≥ 25 (wie in allen älteren Dateien; die Umwandlung von 24 prüft der Test weiter) | A |
+| 21 | garden:78 | Webstube-Liste | bis Level 25 | E |
+| 22 | geschichte:61–66 | Aufträge je Figur, zusammen 99 | gleiche Zahlen für die Aufträge bis Level 25 | E |
+| 23 | geschichte:85–93 | 4 Kapitel wörtlich | die Kapitel, die bis Level 25 beginnen, wörtlich | E |
+| 24 | geschichte:97–101 | Kapitelwechsel vor Level 7, 13, 19 | gleiche Liste für Level bis 25 | E |
+| 25 | glashuette:58 | Holz-Liste | bis Level 25 | E |
+| 26 | infofenster:43 | Erde-Liste | bis Level 25 | E |
+| 27 | kraeutermuehle:92 | Kräutermühle = Heilpuder (ganzes `production`) | gleiches Objekt bis Level 25 | E |
+| 28 | kraeutermuehle:95 | Stein-Liste | bis Level 25 | E |
+| 29 | landvermessung:75 | Werkstatt-Liste | bis Level 25 | E |
+| 30 | levels:30 | höchstes Level = 25 | ≥ 25; dass alle Level lückenlos da sind, prüft die Schleife darunter schon für alle | A |
+| 31 | levels:200 | Kommentar „bis zum höchsten Level“ | „bis Level 25“ (22 Aufstiege, Ergebnis-Tabelle Level 4–25 und Gold bleiben wörtlich) | A |
+| 32 | levels:257–260 | nach Level 25: „max“, kein Preis, kein Aufstieg | auf dem höchsten Level, mit genug Gold und allen Aufträgen | Z |
+| 33 | market:384 | späte Gebäude (10) wörtlich | gleiche Liste unter den Gebäuden bis Level 25; „alle anderen baubar“ weiter für **alle** | E |
+| 34 | quests:119 | Erfahrung für Level 1–25 | dieselben 25 Zahlen (die ersten 25) | E |
+| 35 | save:364 | Level 26 ist ungültig | höchstes Level + 1 ist ungültig; dazu jedes Level 1 bis höchstes gültig (ersetzt die Einzelzeile, die jedes neue Level ergänzt hat; Zeilen 352–363 bleiben) | Z |
+| 36 | schleiferei:111 | Titel „(jetzt 5 Gebäude)“ | „(auf Level 22 das 5. Gebäude)“ | T |
+| 37 | schleiferei:120 | Eisen-Liste | bis Level 25 | E |
+| 38 | schreibstube:93 | Holz-Liste | bis Level 25 | E |
+| 39 | schreibstube:100 | Werkstatt-Liste | bis Level 25 | E |
+| 40 | spital:146–160 | Landkauf-Tabelle, 8 Zeilen | dieselben 8 Zeilen (bis Level 25) | E |
+| 41 | sternwarte:61 | Liste der vollen Maschinen (14) | gleiche Liste, gezählt mit Einstellungen und Gebäuden bis Level 25; „höchstens 4“ weiter für **alle** | E |
+| 42 | toepferei:108 | Titel „(jetzt 5 Gebäude)“ | „(bis Level 25: 5 Gebäude)“ | T |
+| 43 | toepferei:117 | Stein-Liste | bis Level 25 | E |
+| 44 | toepferei:140 | Tontopf 4 Abnehmer | gleiche Zahl bis Level 25 | E |
+| 45 | uhrmacherei:75 | Werkstatt-Liste | bis Level 25 | E |
+| 46 | uhrmacherei:77 | Eisen hat 7 Gebäude | 7 bis Level 25 | E |
+| 47 | waren3d:16 | 92 Waren | 92 Waren bis Level 25; „jede Ware hat eine eigene Form“ weiter für **alle** | E |
+| 48 | zauberturm:93 | Zauberei-Liste | bis Level 25 | E |
+| 49 | stadtrecht:61 | höchstes Level = 25 | ≥ 25 | A |
+| 50 | stadtrecht:84 | jedes Kapitel hat seinen Meilenstein-Satz | jedes Kapitel bis Level 25 (E) **und** jedes abgeschlossene Kapitel (Z) | E + Z |
+| 51 | stadtrecht:99 | Titel „(jetzt 7 Gebäude)“ | „(bis Level 25: 7 Gebäude)“ | T |
+| 52 | stadtrecht:103 | Gießerei = Ratsglocke (ganzes `production`) | gleiches Objekt bis Level 25 | E |
+| 53 | stadtrecht:107–108 | Gießerei ist das letzte von 7 Eisen-Gebäuden | gleich, unter den Gebäuden bis Level 25 | E |
+| 54 | stadtrecht:113 | Titel „(jetzt 5 Gebäude)“ | „(bis Level 25: 5 Gebäude)“ | T |
+| 55 | stadtrecht:117 | Buchbinderei = 3 Einstellungen (ganzes `production`) | gleiches Objekt bis Level 25 | E |
+| 56 | stadtrecht:121 | Werkstatt-Liste | bis Level 25 | E |
+| 57 | stadtrecht:54/154–159 | Abnehmer von Kette, Schmelztiegel, Räderuhr, Landkarte wörtlich | gleiche Listen, Rezepte bis Level 25 | E |
+| 58 | stadtrecht:175–176 | 92 Waren; Stufe ≥ 8 nur Landkarte, Stadtchronik | gleich, Waren bis Level 25 | E |
+| 59 | stadtrecht:180–181 | Webstube, Meisterwerkstatt wörtlich | bis Level 25 | E |
+| 60 | stadtrecht:183 | Gießerei hat 1 Einstellung | 1 bis Level 25 | E |
+| 61 | stadtrecht:209 | Titel „danach ist Level 25 das höchste“ | Satz entfällt (Prüfung wandert nach Z, wie bei Level 24 in v0.77.0) | T |
+| 62 | stadtrecht:217–220 | nach Level 25: „max“, kein Aufstieg | → Nr 32 | Z |
+| 63 | stadtrecht:226 | letzte Landkauf-Zeile = Level 25 | die Zeile für Level 25 | A |
+| 64 | stadtrecht:310 | Spielstand-Format = 25 | ≥ 25 | A |
+
+**Neu in `tests/regeln.test.js` (zentral):**
+- **R1** Jeder Bereich im Katalog ist nach Freischalt-Level sortiert. Das sichert, dass ein neues Gebäude hinter den alten steht; bisher prüfte das die ganze Liste bzw. `.at(-1)`.
+- **R2** Aufstiegs-Kette bis zum höchsten Level: Jeder Aufstieg kostet, was die Level-Tabelle sagt, bringt sein Geschenk und mehr Fläche genau dann, wenn es einen Landstreifen gibt. Auf dem höchsten Level gilt: „max“, kein Preis, kein Aufstieg, auch mit viel Gold (Nr 32, 62).
+- **R3** Spielstand: jedes Level von 1 bis zum höchsten ist gültig, eins darüber nicht (Nr 35).
+- **R4** Jedes abgeschlossene Kapitel hat seinen Meilenstein-Satz für den Brief zum nächsten Kapitel (Nr 50).
+
+**Bewusst nicht umgestellt** (kein wachsender Zähler eines normalen Levels):
+- Volle Maschinen mit 4 Einstellungen: Ihre Listen können nicht wachsen, die Regel „höchstens 4“ steht schon zentral.
+- Namen der Bereiche (schreibstube:95), sieben Figuren (geschichte), Elemente des Techbaums (techbaum:93, schleiferei:173, toepferei:167), Rohstoffe alter Rohstoff-Gebäude (glashuette:61, kraeutergarten:70, schreibstube:52). Das ändert sich nur bei einem neuen Bereich, einer neuen Figur, einem neuen Rohstoff-Gebäude oder einem neuen Rohstoff für ein altes Gebäude. Solche Änderungen sollen weiter auffallen (→ Bericht).
+
+#### Vorher in Chat 47: Analyse der Arbeitsweise (nur Planung, keine Datei geändert)
+
+**Tobias (Chat 47):** „Strategische Analyse und Optimierung unseres AI-Development-Workflows“ – Kontext, Prozess, Automatisierung, Tests, Tablet, langfristige Entwicklung, Modelle und Kontingent; ein priorisierter Plan (sofort, mittelfristig, langfristig) mit Zeitersparnis, Kontingent, Codequalität, Aufwand, Risiken und eine ehrliche Gesamtbewertung. „Wichtig: Verändere zunächst keine Dateien und implementiere keine Verbesserungen.“
+
+#### Kurzfassung
+
+1. **Deine Vermutung stimmt nur zum Teil.** Das Einlesen zu Beginn eines Chats kostet wenig, etwa 8–10 Tsd. Tokens. Teuer ist, dass jede Sitzung sehr lang wird: Bei **jedem einzelnen Arbeitsschritt** wird der ganze bisherige Chat erneut verarbeitet. Kürzere Sitzungen sind der größte Hebel, und sie kosten keinen Aufwand.
+2. **Bei jedem neuen Level gibt es viel Nacharbeit.** Ein Level ändert etwa 50 Dateien. Darunter sind **18 alte Testdateien**, die meist nur angepasst werden, weil irgendwo eine Liste oder Zählung um einen Eintrag wächst. Dazu kommen etwa 180 neue Zeilen im Browser-Test und Einträge in **13 Doku-Dateien**.
+3. **Viele Angaben stehen mehrfach in der Doku.** Die Zahl „90.242 Gold“ (Level 25) steht **15-mal in 8 Dateien**. Die Tabellen in `WAREN.md`, `GEBAEUDE.md` und `LEVEL.md` sind Abschriften der Datentabellen im Code.
+4. **Die Grundlage ist gut.** Ablauf, Versionen, die Trennung von Spielregeln und Darstellung, die Datentabellen, 684 schnelle Tests und das Rechenwerkzeug passen. Die Struktur muss nicht ersetzt werden, sie braucht weniger Doppelarbeit.
+
+#### 6. Priorisierter Verbesserungsplan
+
+Bewertung: **hoch / mittel / gering**. Zahlen sind Schätzungen.
+
+##### Kategorie 1: Sofort umsetzbar (kein oder kaum Code)
+
+| # | Maßnahme | Zeit | Kontingent | Codequalität | Aufwand | Nachteile, Risiken |
+|---|---|---|---|---|---|---|
+| S1 | **Eine Version pro Chat; Planung und Umsetzung in getrennten Chats; Wechsel bei ~150–200 Tsd. statt 400 Tsd.** | gering | **hoch** (30–50 % des Spiel-Anteils) | – | keiner | mehr Chatwechsel; STAND muss aktuell sein (ist es) |
+| S2 | **Früh und schlank sichern:** Entscheidungen festhalten, sobald sie fallen, nur in `GESPRAECHE` + `STAND` (+ `PLAENE` bei Plänen). Doku-Stände ohne neue Versionsnummer (**deine Entscheidung**) | mittel | mittel | – | gering (Regel in CLAUDE.md) | etwas weniger feine Versionsliste; Git hat trotzdem jeden Stand |
+| S3 | **Sonnet für freigegebene Umsetzungen**, Opus für Planung | – | **hoch** in diesen Chats | evtl. leicht schlechter bei 3D-Optik | keiner | erst bei einem Level vergleichen |
+| S4 | **`STAND.md` aufräumen** (Erledigtes ins Archiv); in `SPIEL.md` nur Mechaniken, Level-Inhalte nach `LEVEL.md` | gering | gering | – | gering (Doku) | keine |
+| S5 | **Screenshots gezielt:** nur neue Bildschirme, am Ende der Prüfung | gering | gering bis mittel | – | keiner | Fehler in alten Bildschirmen fallen später auf (Test 3 fängt sie) |
+| S6 | Plan-Seite nur mit Übersicht und Fragen, die Einzelheiten einmal in `PLAENE.md` | gering | gering | – | keiner | – |
+
+##### Kategorie 2: Mittelfristig (je eine Version mit deinem OK)
+
+| # | Maßnahme | Zeit | Kontingent | Codequalität | Aufwand | Nachteile, Risiken |
+|---|---|---|---|---|---|---|
+| M1 | **Tests entflechten:** eine Regel-Testdatei für alle Waren und Gebäude; alte Level-Tests zählen keine Gesamtlisten mehr (18 Dateien je Level werden zu ~2) | mittel | **mittel bis hoch** (geschätzt 20–40 Schritte weniger je Level) | **hoch** | mittel (1 Version) | kurzzeitig prüfen, dass nichts an Abdeckung verloren geht |
+| M2 | **Browser-Test datengesteuert** (Level-Schleife statt ~180 Zeilen je Level) und **drei Stufen** | **hoch** (Schnelltest statt 25 min) | mittel | hoch | mittel bis hoch (`fabrik.cjs` umbauen) | großer Umbau eines Tests; vorher alter und neuer Test parallel |
+| M3 | **Automatische Prüfung bei GitHub** (alle Tests bei jeder Pull-Anfrage) | mittel | gering | mittel (Sicherheitsnetz) | gering | unzuverlässige Tests blockieren; Bilder von dort lassen sich aus dem Chat schlecht ansehen |
+| M4 | **Waren-, Gebäude- und Level-Tabellen automatisch erzeugen** (Rechenwerkzeug erweitern); die Doku behält nur Begründungen | mittel | mittel | mittel (keine Widersprüche mehr) | mittel | die Tabellen sehen etwas anders aus |
+| M5 | **Entwurfsdatei für neue Level** (Plan als Daten → Zahlen → Seite → Übernahme) | mittel | mittel | hoch | mittel (nach M4) | neue Gewohnheit beim Planen |
+| M6 | Archiv nach Kapiteln aufteilen, wenn eine Datei > 500 KB ist | – | – | – | gering | – |
+
+##### Kategorie 3: Langfristig (strategisch)
+
+| # | Maßnahme | Zeit | Kontingent | Codequalität | Aufwand | Nachteile, Risiken |
+|---|---|---|---|---|---|---|
+| L1 | **Inhaltsdateien je Kapitel aufteilen** (Warenbilder, Häuser, Level), am besten zum Start des Kapitels „Nahrung“ | gering | mittel | hoch | mittel | großer, aber rein mechanischer Umbau |
+| L2 | **Warenbilder aus den 3D-Formen erzeugen**: eine Zeichnung je Ware statt zwei | mittel | **hoch** je neuer Ware | hoch | hoch | **die Optik der Symbole ändert sich**, deine Entscheidung nach einem Probebild |
+| L3 | **Simulation einer Musterfabrik** je Level (schaffbar in X Stunden auf Y Fläche?) | mittel | gering | mittel | mittel bis hoch | erst sinnvoll vor Militär und Clan |
+| L4 | **Online vorbereiten ohne zu bauen:** ein Test, der sicherstellt, dass `src/core/` nie von der Oberfläche abhängt | – | – | mittel | gering | keine; Server erst, wenn es so weit ist |
+| L5 | Die geplante Code-Durchsicht (`main.js`, `controller.js`) beim nächsten Umbau der Bedienung | – | gering | mittel | mittel | – |
+
+**Empfohlene Reihenfolge:** S1–S6 sofort. Als erste Code-Version **M1**, weil sie jedes weitere Level billiger macht. Dann M2 + M3, und M4/M5 vor Level 26 oder spätestens vor dem nächsten Kapitel.
+
+---
+
+#### 7. Ehrliche Gesamtbewertung
+
+**Da seid ihr gut aufgestellt, besser als die meisten Hobby-Projekte mit KI:**
+- Planen vor Programmieren, kleine Versionen mit Rückweg, direkt live.
+- Saubere Trennung von Spielregeln und Darstellung, Inhalte in Datentabellen, Spielstand-Umwandlung.
+- 684 Tests in 8 Sekunden und ein Rechenwerkzeug fürs Gleichgewicht.
+- Du triffst die Gestaltungsentscheidungen, und sie sind mit deinen Worten belegt.
+
+**Da macht ihr euch unnötig Arbeit:**
+- Tests, die ganze Listen abschreiben, und ein Browser-Test, der jedes Level wörtlich nachspielt.
+- Doku, die die Datentabellen abschreibt, und dieselbe Tatsache an bis zu 8 Stellen.
+- Für jede kleine Sicherung das volle Versions-Ritual, und das genau am teuersten Punkt des Chats.
+- Sehr lange Chats.
+
+**Was messbar etwas bringt:**
+1. Kürzere Chats (S1), kostet keinen Aufwand.
+2. Sonnet für Umsetzungen (S3).
+3. Tests entflechten (M1, M2).
+4. Erzeugen statt Abschreiben (M4, M5).
+
+**Was ich nicht ändern würde:** die Doku-Grundstruktur, deine Freigabe-Regel, direktes Mergen, kein Build-Schritt, three.js, ES-Module und LocalStorage. Für den heutigen Stand ist das alles richtig.
+
+#### Vorher in Chat 47: Analyse der 18 Testdateien (nur Planung, keine Datei geändert)
+
+**Tobias (Chat 47):** „Ich möchte vorher noch eine genaue Prüfung. Analysiere bitte die 18 bestehenden Testdateien, die bei neuen Levels angepasst werden müssen.“ (5 Fragen: nur Gesamtzahlen oder Listen? echte Regeln und Sonderfälle? zentral prüfbar? unbedingt je Level? Gegenüberstellung). „Wichtig: Noch keine Dateien ändern.“
+
+#### Ergebnis vorweg
+
+- **Keine der Anpassungen bei Level 25 betraf eine geänderte Spielregel.** In 18 alten Dateien mussten 24 Tests angepasst werden, zusammen gut 50 Zeilen. Jede Änderung war nur die Folge davon, dass etwas dazukam: Eine Liste wurde länger, eine Zahl größer, oder „Level 24 ist das höchste“ stimmte nicht mehr.
+- **Über Level 21–25 gezählt:** 162 geänderte Stellen in alten Tests, also rund 32 pro Level. Nur 6 davon waren echte Regeländerungen: die Zeiten von Tontopf, Stahldraht und Klinge (Weg A) und das Bild der Schmelzhütte mit Stahlerz. Solche Änderungen sollen auch künftig auffallen.
+- **Die Abdeckung bleibt vollständig erhalten**, wenn jede Prüfung einen festen Platz bekommt (siehe unten). An einer Stelle wird sie sogar besser.
+
+**Die vier Plätze für eine Prüfung** (diese Begriffe verwende ich unten):
+
+| Platz | Was dort geprüft wird | Ändert ein neues Level ihn? |
+|---|---|---|
+| **Regel-Test** (eine zentrale Stelle) | Was für alle Level gilt, z. B. „jeder Bereich ist nach Level sortiert“ | Nein, er gilt automatisch auch für Level 26 |
+| **Eingefrorener Test** (in der alten Datei) | Alte Inhalte wörtlich, aber nur „bis Level 25“ | Nein |
+| **Level-Datei** (wie heute `stadtrecht.test.js`) | Alles Neue des Levels wörtlich | Wird neu geschrieben, wie heute |
+| **Zahlen-Abgleich** (`zahlen.test.js` mit `ZAHLEN.md`) | Jede Ware, jeder Auftrag, Erfahrung und Baukosten je Level | Wird automatisch neu erzeugt |
+
+Wichtig: Regel-Tests prüfen nur Regeln, keine Zahlen. Jede konkrete Zahl (z. B. 27.073 Erfahrung für Level 25) steht weiter wörtlich in genau einem Test. Würde ein Test seinen Sollwert aus denselben Daten berechnen, die er prüft, könnte er einen Fehler nie bemerken.
+
+---
+
+#### 1. Welche Tests prüfen nur Gesamtzahlen oder Listen?
+
+**Fast reine Listen-Tests (4):**
+- `bauleiste` „Einteilung der Reiter“: alle 6 Bereiche wörtlich.
+- `quests` „Erfahrung je Level“: 25 Zahlen. Der Titel verspricht eine Regel („steigt im Werkzeug-Kapitel …“), geprüft wird aber nur die Liste.
+- `spital` „Datentabelle“: die Landkauf-Tabelle mit einer Zeile je Level.
+- `audio` „Zuordnung Gebäude → Geräusch“: die komplette Zuordnung. Dazu kommt eine echte Regel: Jedes Geräusch muss es auch geben.
+
+**20 gemischte Tests:** Sie prüfen echte Dinge, enthalten aber 1–3 Zeilen, die bei jedem Level brechen.
+
+| Art der Zeile | Beispiel | Wo |
+|---|---|---|
+| Bereichs-Listen | Die Werkstatt-Liste steht **5×** wörtlich, die Eisen-Liste **4×** | apotheke, landvermessung, schreibstube, uhrmacherei, schleiferei, drahtzieherei (2×) |
+| Rezeptlisten alter Maschinen | Webstube [Verband, Zwirn, Papier] steht 2× | garden, badehaus, drahtzieherei (Meisterwerkstatt) |
+| Gesamtzahlen | 92 Waren, 99 Aufträge, Aufträge je Figur, „Eisen hat 7 Gebäude“ | waren3d, geschichte, uhrmacherei, drahtzieherei |
+| „Höchstes Level“ | Level 25 gültig, 26 nicht; Belastungstest Level 25 mit 102 × 94 Feldern und 837 Gebäuden; Aufstiegskette bis 25 | save, belastungstest, levels, drahtzieherei |
+| Eine Zeile je Level | „späte“ Gebäude im Testpaket | market |
+
+Dazu kommen Testtitel wie „jetzt 6 Gebäude“, die bei jedem Level umbenannt werden mussten (20 Stellen in fünf Leveln).
+
+#### 2. Welche Tests prüfen echte levelbezogene Regeln und Sonderfälle?
+
+Diese Inhalte der 18 Dateien sind echt und bleiben erhalten:
+- **Frühe Level:**
+  - Gratis-Rohstoff nur auf Level 2–10, Eisenerz-Geschenk auf Level 4–6, Samen auf Level 7/8, 2–5 Aufträge je Level, steigender Aufstiegspreis (levels).
+  - Landstreifen für 170 und 500 Gold vor Level 10 (spital).
+  - Testpaket auf Level 1 und 6 (market).
+- **Regeln für alle Level:**
+  - Aufträge kommen nur von Figuren, die schon im Ort wohnen (geschichte).
+  - Erfahrung ersetzt keinen Auftrag (quests).
+  - Kaputte Spielstände werden erkannt (save).
+  - Belastungstest: Die Fläche ist die größte Welt, alles liegt im Grundstück, die Fabrik läuft (belastungstest).
+- **Maschinen-Fakten je Level:**
+  - Beet 2 × 2 mit 30 Minuten (garden), Zwirn als 2. Einstellung der Webstube (badehaus).
+  - Drahtzieherei für 536 Gold, Töpferei mit Schmelztiegel (drahtzieherei).
+  - Instrumentenbau 950 Gold, unter 960 (landvermessung).
+  - 1 Stahlerz → 40 Klingen (schleiferei).
+- **Deine Entscheidungen zur Einordnung:** Apotheke im Bereich „Erde“, Uhrmacherei neben der Schreibstube, Ofen im Bereich „Holz“.
+- **Sonderfälle:** Linse aus 10 Glas statt 5, Weg-A-Zeiten, Fläschchen erst ab Level 13, Wundverband erst ab Level 10, obwohl seine Maschine früher kommt.
+
+#### 3. Was kann in zentrale Regel-Tests?
+
+Ich habe die Regeln mit einem Skript gegen die heutigen Daten geprüft, das nur liest:
+
+| Zentrale Regel | Ersetzt | Stimmt heute? |
+|---|---|---|
+| Jeder Bereich ist nach Freischalt-Level sortiert | Die Reihenfolge in allen Bereichs-Listen | ✓ alle 6 Bereiche |
+| Jedes Gebäude ist erreichbar | – (gibt es schon in `bauleiste`) | ✓ |
+| Auf dem höchsten Level ist kein Aufstieg möglich | Die Prüfung, die bisher von Level-Datei zu Level-Datei wandert | neu, an einer Stelle |
+| Spielstand: Level 1 bis höchstes gültig, eins darüber ungültig | 13 Einzelzeilen in `save` | ✓, und jetzt lückenlos |
+| Belastungstest auf dem höchsten Level in der größten Welt, 3 Gebäude je Straße | „25 / 102 × 94 / 837“ | ✓ |
+| Landkauf: Level aufsteigend, Preise steigen | Die Reihenfolge der Landkauf-Tabelle | ✓ |
+| Die Aufstiegskette läuft bis zum höchsten Level, statt fest 22 Schritte | Schleifenlänge und Gold in `levels` | neu |
+| Höchstens 4 Einstellungen, höchstens 2 Eingänge, Rezepte passen zu Maschinen, jede Ware hat 2D- und 3D-Bild | – | ✓ gibt es schon |
+
+#### 4. Was muss levelbezogen bleiben?
+
+**a) In der Level-Datei des neuen Levels** (wie heute):
+- Geschichte, Lehrer, Preis, Freischalt-Text.
+- Neue Gebäude mit Größe, Eingängen, Kosten, **Bereich** und Geräusch (oder bewusst still). Der Bereich muss dort wörtlich stehen, weil er deine Entscheidung ist und sich aus keiner Regel ergibt.
+- Neue Rezepte mit Zutaten, Zeit, Menge und Wert.
+- Eine Produktionsstraße, der Landstreifen, Aufträge und Gold.
+- Testpaket auf Level N gegenüber N−1, und ein Spielstand, der gespeichert und unverändert wieder geladen wird.
+
+**b) Eingefroren in den alten Dateien, wörtlich bis Level 25:**
+- Bereichs-Listen, Erfahrung für Level 1–25, Landkauf-Zeilen, Aufträge je Figur, späte Gebäude im Testpaket, Geräusch-Zuordnung.
+- Die ersten Rezepte alter Maschinen („Webstube beginnt mit Verband, Zwirn“).
+
+Eine versehentliche Änderung an altem Inhalt fällt damit genauso auf wie heute. Nur neue Einträge am Ende brechen die Tests nicht mehr.
+
+**c) Echte Regeländerungen:** Ändert ein neues Level alte Werte (wie Weg A), muss der alte Test weiterhin fehlschlagen. Das ist gewollt.
+
+#### 5. Gegenüberstellung je Datei
+
+| Datei | Bei Level 25 geändert | Vorschlag | Abdeckung |
+|---|---|---|---|
+| apotheke | Werkstatt-Liste | Zeile fällt weg; „Apotheke in Erde“ bleibt | gleich |
+| audio | Geräusch-Zuordnung | eingefroren bis 25; die Level-Datei nennt Geräusch oder still | gleich |
+| badehaus | Webstube-Rezepte | „die ersten zwei: Verband, Zwirn“ | gleich |
+| bauleiste | alle Bereichs-Listen | eingefroren bis 25, dazu die Regel „nach Level sortiert“ | gleich + Regel |
+| belastungstest | 25 / 102 × 94 / 837 | höchstes Level, größte Welt, 3 Gebäude je Straße | gleich |
+| drahtzieherei | höchstes Level, 2 Listen, Meisterwerkstatt-Rezepte und deren Anzahl, Landkauf | Level-24-Fakten gezielt nachschlagen statt „letzte Zeile“; Listen fallen weg; „kein Aufstieg“ zentral | gleich |
+| garden | Webstube-Rezepte (doppelt) | wie badehaus | gleich |
+| geschichte | Aufträge je Figur, 99 | Zählung bis Level 25 eingefroren; die Regel bleibt | gleich |
+| landvermessung | Werkstatt-Liste | Zeile fällt weg | gleich |
+| levels | Kette bis 25, Gold, Grenze | Kette aus der Level-Tabelle, Werte bis 25 eingefroren | gleich |
+| market | Liste der späten Gebäude | nur Gebäude bis 25 wörtlich; „alle anderen baubar“ bleibt | gleich |
+| quests | Erfahrungs-Liste | die ersten 25 Werte eingefroren | gleich |
+| save | Level 25 gültig / 26 ungültig | alle Level 1 bis höchstes, plus die Grenze | **besser** |
+| schleiferei | Eisen-Liste | Zeile fällt weg (Weg-A-Zeiten bleiben!) | gleich |
+| schreibstube | Werkstatt-Liste | Zeile fällt weg | gleich |
+| spital | Landkauf-Zeile 25 | eingefroren bis 25, dazu die Regel „Preise steigen“ | gleich + Regel |
+| uhrmacherei | Werkstatt-Liste, „Eisen hat 7“ | beide Zeilen fallen weg; „neben der Schreibstube“ bleibt | gleich |
+| waren3d | „92 Waren“ | Zahl fällt weg; „jede Ware hat eine Form“ bleibt | gleich |
+
+**Insgesamt:**
+
+| | Heute (Level 25) | Vorschlag |
+|---|---|---|
+| Alte Testdateien, die ein neues Level anfasst | 18 (24 Tests, gut 50 Zeilen) | **0**, solange das Level nur etwas hinzufügt |
+| Werkstatt-Liste wörtlich | 5× | 1× (eingefroren) plus in der Level-Datei |
+| Spielstand-Level geprüft | 13 Einzelwerte | alle |
+| Level-Datei | ca. 330 Zeilen | etwa gleich, aber ohne „höchstes Level“ |
+
+**Wo die Tests bewusst lockerer werden:** Die Gesamtzahlen (92 Waren, 99 Aufträge, 837 Gebäude) stehen nicht mehr wörtlich da. Eine versehentlich gelöschte alte Ware oder ein gelöschter Auftrag fällt trotzdem auf: in den eingefrorenen Listen und in `ZAHLEN.md`, die jede Ware und jeden Auftrag je Level auflistet.
+
+**Zwei Lücken, die es schon heute gibt (der Umbau ändert daran nichts):**
+- Der Belastungstest heißt „alle Haus-Arten“, baut aber nur 4 Straßenarten, also nur einen kleinen Teil der 32 Gebäudearten.
+- Ein neues Gebäude ohne Geräusch fällt keinem Test auf, solange es die Level-Datei nicht hinschreibt.
+
+**Die 19. Datei gehört dazu:** `stadtrecht.test.js` enthält schon 8 Stellen, die bei Level 26 brechen würden, z. B.:
+- „Level 25 ist das höchste“ und „kein Aufstieg nach Level 25“
+- „Eisen hat 7 Gebäude“, „92 Waren“
+- „Gießerei hat 1 Rezept“, Spielstand-Format 25
+
+Ohne Umbau wächst das Problem mit jedem Level nach. Künftige Level-Dateien sollten nur prüfen, was ihr Level neu bringt.
+
+**Nicht Teil der 18: die Browser-Tests.** `fabrik.cjs` (+168 Zeilen bei Level 25) und `spiel3d.cjs` haben dasselbe Muster. Ein Teil davon ist aber echt levelbezogen: Die Zoom-Grenze (Abstand ≤ 190) wurde für Level 25 neu gemessen. Das würde ich später als eigenen Schritt angehen.
+
+**So stellen wir sicher, dass nichts verloren geht:**
+1. Vorher wird jede heutige Prüfzeile der 18 Dateien ihrem neuen Platz zugeordnet (die Tabelle oben, Zeile für Zeile).
+2. Nach dem Umbau müssen alle 684 Tests grün sein. Da sich das Spiel nicht ändert, reicht `npm test`; der lange Browser-Test ist für diesen Schritt nicht nötig.
+3. **Gegenprobe:** In einer Wegwerf-Kopie baue ich absichtlich Fehler ein, z. B. die Apotheke in einen anderen Bereich, eine alte Ware löschen, die Erfahrung von Level 7 ändern, Webstube-Rezepte vertauschen. Jeder Fehler muss vorher **und** nachher erkannt werden.
+4. **Probelauf „Level 26“:** In der Kopie hänge ich ein leeres Level an und zähle, welche alten Dateien noch brechen. Ziel: keine.
+
+Den Umbau der Tests beginne ich erst nach deiner ausdrücklichen Freigabe.
+
+Soll ich diese Test-Analyse und die Workflow-Analyse von vorhin als reine Doku-Version v0.77.1 im Ordner `docs/` festhalten und auf `main` mergen?
+
 ### v0.77.0 Level 25 „Das Stadtrecht“ – umgesetzt (Chat 46)
 
 **Tobias (Chat 46):** „Ja, passt alles so“ – alle 4 Fragen des Entwurfs (unten) mit Ja.

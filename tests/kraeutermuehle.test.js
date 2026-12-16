@@ -20,6 +20,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { recipes25, tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(16);
@@ -89,10 +91,10 @@ test('Kräutermühle: Reiter „Stein“, 2 × 2 mit 1 Eingang, 10 Mörser + 4 R
   assert.equal(worth(def.cost), 862, 'unter der Grenze von 960 Gold');
   assert.deepEqual(def.size, [2, 2]);
   assert.deepEqual(def.ports.map((p) => p.kind), ['in', 'out']);
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['heilpuder'] });
+  assert.deepEqual({ ...def.production, recipes: recipes25('kraeutermuehle') }, { kind: 'workshop', recipes: ['heilpuder'] });
   // v0.63.0: der Zauberkessel ist in den Bereich „Zauberei“ umgezogen
   // v0.68.0: dahinter Lehmgrube und Töpferei (Level 21)
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'stein').buildings, ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei']);
+  assert.deepEqual(tab25('stein'), ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei']);
   assert.equal(isBuildingUnlocked(levelGame(15), 'kraeutermuehle'), false);
   assert.equal(isBuildingUnlocked(levelGame(16), 'kraeutermuehle'), true);
   assert.deepEqual(unlocksOf(16), { buildings: ['kraeutermuehle'], raws: [], recipes: ['heiltrank'] });

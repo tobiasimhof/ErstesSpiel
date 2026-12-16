@@ -25,6 +25,8 @@ import {
 } from '../src/core/quests.js';
 import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { BIS } from './bis25.js';
 
 function fillFor(state, quest) {
   for (const [type, n] of Object.entries(quest.items)) state.storage[type] = (state.storage[type] ?? 0) + n;
@@ -116,7 +118,7 @@ test('Erfahrung je Level: steigt im Werkzeug-Kapitel, das Kräuter-Kapitel fäng
   // v0.63.0: Level 20 „Der Zauberturm“, v0.68.0: Level 21 „Die Töpferei“
   // v0.70.0: Level 22 „Die Schleiferei“, v0.73.0: Level 23 „Das Badehaus“
   // v0.76.0: Level 24 „Die Drahtzieherei“, v0.77.0: Level 25 „Das Stadtrecht“
-  assert.deepEqual(needs, [81, 90, 162, 714, 1495, 1840, 816, 1305, 1657, 2116, 2550, 2722, 3147, 3976, 4820, 5818, 7031, 8367, 10050, 9985, 12327, 15243, 18651, 22336, 27073]);
+  assert.deepEqual(needs.slice(0, BIS), [81, 90, 162, 714, 1495, 1840, 816, 1305, 1657, 2116, 2550, 2722, 3147, 3976, 4820, 5818, 7031, 8367, 10050, 9985, 12327, 15243, 18651, 22336, 27073]);
 });
 
 // ---------- Abgeben ----------

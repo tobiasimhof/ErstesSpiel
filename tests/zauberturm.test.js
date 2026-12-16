@@ -27,6 +27,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(20);
@@ -90,7 +92,7 @@ test('Elixierküche: neuer Bereich „Zauberei“ (mit dem Zauberkessel), 2 × 2
   // v0.68.0: ab Level 21 dazu Räucherwerk (tests/toepferei.test.js)
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['jugendtrank', 'gutenachtkorb', 'reiseapotheke', 'raeucherwerk'] });
   const zauberei = BUILD_TABS.find((t) => t.id === 'zauberei');
-  assert.deepEqual([zauberei.name, zauberei.buildings], ['Zauberei', ['zauberkessel', 'elixierkueche']]);
+  assert.deepEqual([zauberei.name, tab25('zauberei')], ['Zauberei', ['zauberkessel', 'elixierkueche']]);
   assert.equal(BUILDINGS.zauberkessel.color, TAB_COLORS.zauberei, 'der Zauberkessel bekommt das violette Dach');
   assert.equal(isBuildingUnlocked(levelGame(19), 'elixierkueche'), false);
   assert.equal(isBuildingUnlocked(levelGame(20), 'elixierkueche'), true);

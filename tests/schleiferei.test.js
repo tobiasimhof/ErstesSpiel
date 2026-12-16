@@ -33,6 +33,8 @@ import { unlockText } from '../src/ui/levels.js';
 import { moreLandNote } from '../src/ui/letters.js';
 import { ITEM_FORMS } from '../src/view3d/itemForms.js';
 import { itemTier } from '../tools/zahlen.mjs';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(22);
@@ -108,7 +110,7 @@ test('Schmelzhütte: nimmt ab Level 22 auch Stahlerz – 1 → 200 Stahlbarren i
   assert.equal(itemLevel('stahlbarren'), 22);
 });
 
-test('Schleiferei: Bereich „Eisen“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen, Klingen, Messer, Nähnadeln, Scheren (voll); gebaut aus 50 Ziegeln + 2 Zahnradwellen (616 Gold)', () => {
+test('Schleiferei: Bereich „Eisen“ (auf Level 22 das 5. Gebäude), 2 × 2 mit 2 Eingängen, Klingen, Messer, Nähnadeln, Scheren (voll); gebaut aus 50 Ziegeln + 2 Zahnradwellen (616 Gold)', () => {
   const def = BUILDINGS.schleiferei;
   assert.deepEqual([def.level, def.size, def.color, def.name], [22, [2, 2], TAB_COLORS.eisen, 'Schleiferei']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
@@ -117,7 +119,7 @@ test('Schleiferei: Bereich „Eisen“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingäng
   assert.equal(worth(def.cost), 616);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
   assert.ok(itemLevel('ziegel') === 21, 'Ziegel – das Baumaterial von Level 21');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei']); // v0.76.0: Drahtzieherei, v0.77.0: Gießerei
+  assert.deepEqual(tab25('eisen'), ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei']); // v0.76.0: Drahtzieherei, v0.77.0: Gießerei
   assert.equal(isBuildingUnlocked(levelGame(21), 'schleiferei'), false);
   assert.equal(isBuildingUnlocked(levelGame(22), 'schleiferei'), true);
 });

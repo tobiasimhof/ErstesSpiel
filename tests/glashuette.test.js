@@ -24,6 +24,8 @@ import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
 import { unlockText } from '../src/ui/levels.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(13);
@@ -55,7 +57,7 @@ test('Ofen (bisher Kohlenmeiler): heißt in allen Leveln „Ofen“, ab Level 9,
   const def = BUILDINGS.kohlenmeiler;
   assert.deepEqual([def.name, def.level, def.size, def.color], ['Ofen', 9, [2, 2], TAB_COLORS.holz]);
   // v0.63.0: dahinter die Kunstschreinerei (Level 20)
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'holz').buildings, ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
+  assert.deepEqual(tab25('holz'), ['holzfaeller', 'saegewerk', 'zimmerei', 'kohlenmeiler', 'kunstschreinerei']);
   // Tobias: „Glas gibt es nur dort, also aus Sand wird dort Glas.“
   // v0.68.0: ab Level 21 dazu Tonerde → Ziegel
   assert.deepEqual(def.production.inputs, { holzstamm: 'holzkohle', sand: 'glas', tonerde: 'ziegel' });

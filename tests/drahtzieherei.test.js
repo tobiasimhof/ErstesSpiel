@@ -33,6 +33,8 @@ import { unlockText } from '../src/ui/levels.js';
 import { moreLandNote } from '../src/ui/letters.js';
 import { ITEM_FORMS } from '../src/view3d/itemForms.js';
 import { itemTier } from '../tools/zahlen.mjs';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { recipes25, tab25, uses25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(24);
@@ -83,15 +85,15 @@ test('Kein neuer Bewohner (eine Person je Bereich): Konrad gibt zwei Aufträge, 
   assert.equal(levelQuests(24).filter((q) => q.from === 'Schmied Konrad').length, 2);
 });
 
-test('Drahtzieherei: Bereich „Eisen“ (seit Level 25 mit der Gießerei 7 Gebäude), 2 × 2 mit 2 Eingängen, Federwerke und Ketten (2 Plätze frei); gebaut aus 40 Ziegeln + 2 Zahnradwellen (536 Gold)', () => {
+test('Drahtzieherei: Bereich „Eisen“ (bis Level 25: 7 Gebäude), 2 × 2 mit 2 Eingängen, Federwerke und Ketten (2 Plätze frei); gebaut aus 40 Ziegeln + 2 Zahnradwellen (536 Gold)', () => {
   const def = BUILDINGS.drahtzieherei;
   assert.deepEqual([def.level, def.size, def.color, def.name, def.icon], [24, [2, 2], TAB_COLORS.eisen, 'Drahtzieherei', '🔗']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['federwerk', 'kette'] });
+  assert.deepEqual({ ...def.production, recipes: recipes25('drahtzieherei') }, { kind: 'workshop', recipes: ['federwerk', 'kette'] });
   assert.deepEqual(def.cost, { ziegel: 40, zahnradwelle: 2 });
   assert.equal(worth(def.cost), 536);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei']);
+  assert.deepEqual(tab25('eisen'), ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei']);
   assert.equal(isBuildingUnlocked(levelGame(23), 'drahtzieherei'), false);
   assert.equal(isBuildingUnlocked(levelGame(24), 'drahtzieherei'), true);
 });
@@ -101,11 +103,11 @@ test('Meisterwerkstatt: Bereich „Werkstatt“, 2 × 2 mit 2 Eingängen, Tasche
   assert.deepEqual([def.level, def.size, def.color, def.name, def.icon], [24, [2, 2], TAB_COLORS.werkstatt, 'Meisterwerkstatt', '⌚']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
   // v0.77.0: dazu die Rathausuhr (Level 25, tests/stadtrecht.test.js)
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr', 'rathausuhr'] });
+  assert.deepEqual({ ...def.production, recipes: recipes25('meisterwerkstatt') }, { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr', 'rathausuhr'] });
   assert.deepEqual(def.cost, { kachel: 8, werkzeugkiste: 2 });
   assert.equal(worth(def.cost), 908);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'werkstatt').buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
+  assert.deepEqual(tab25('werkstatt'), ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']);
   assert.equal(isBuildingUnlocked(levelGame(23), 'meisterwerkstatt'), false);
   assert.equal(isBuildingUnlocked(levelGame(24), 'meisterwerkstatt'), true);
 });
@@ -141,7 +143,7 @@ test('Leitlinie „Hauptstraße“: Stahl und Ton als 10 + 5 mit den alten Grund
   // die Taschenuhr nimmt das Uhrwerk aus der großen Fabrik von Level 6
   assert.equal(RECIPES.taschenuhr.inputs.uhrwerk, 1);
   // mehr Abnehmer für dieselben Grundteile
-  const uses = (type) => Object.values(RECIPES).filter((r) => r.inputs[type]).length;
+  const uses = (type) => uses25(type).length;
   assert.equal(uses('stahldraht'), 3, 'Nähnadeln, Federwerk, Kette');
   assert.equal(uses('tontopf'), 4, 'Öllampe, Räucherwerk, Salbe, Schmelztiegel');
   assert.equal(uses('uhrwerk'), 4, 'Räderuhr, Sternenuhr, Spieluhr, Taschenuhr');
@@ -177,8 +179,8 @@ test('Raute (Tobias, Chat 38): Federwerk, Kette und Schmelztiegel auf Stufe 3, T
 
 test('Töpferei bekommt Schmelztiegel als 4. Einstellung – damit voll; Drahtzieherei 2 Plätze frei, Meisterwerkstatt seit Level 25 noch 1', () => {
   assert.deepEqual(BUILDINGS.toepferei.production.recipes, ['tontopf', 'kachel', 'oellampe', 'schmelztiegel']);
-  assert.equal(BUILDINGS.drahtzieherei.production.recipes.length, 2);
-  assert.equal(BUILDINGS.meisterwerkstatt.production.recipes.length, 3); // v0.77.0: dazu die Rathausuhr
+  assert.equal(recipes25('drahtzieherei').length, 2);
+  assert.equal(recipes25('meisterwerkstatt').length, 3); // v0.77.0: dazu die Rathausuhr
 });
 
 test('Waren: eigene Bilder (2D und 3D); in der Drahtzieherei hämmert es wie in der Schmiede, die Meisterwerkstatt ist leise wie die Uhrmacherei', () => {
@@ -344,7 +346,7 @@ test('Spielstand: Drahtzieherei auf Ketten, Meisterwerkstatt auf Halsuhren und d
 });
 
 test('Spielstand-Format 25: Tobias’ Fabrik von Level 22 lädt unverändert, zeigt einmal die Neuigkeit zu Weg A, und seine Schmiede zieht Stahldraht in 5 s', () => {
-  assert.equal(SAVE_VERSION, 25);
+  assert.ok(SAVE_VERSION >= 25); // v0.77.1: wie in den älteren Dateien – ein neues Format ändert den Test nicht
   const state = levelGame(22);
   const schmiede = placeBuilding(state, 'schmiede', 4, 6, 0);
   placeBuilding(state, 'versandportal', 6, 6, 0);

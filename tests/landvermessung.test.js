@@ -23,6 +23,8 @@ import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { storageCount } from '../src/core/shop.js';
 import { simulate } from '../src/core/sim.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function levelGame(level, gold = 0) {
   const state = createNewGame(19);
@@ -70,9 +72,8 @@ test('Instrumentenbau: Reiter „Werkstatt“, 2 × 2 mit 2 Eingängen, 1 Zirkel
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
   // v0.63.0: ab Level 20 dazu Landkarten
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe', 'landkarte'] });
-  const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
   // v0.71.0: ohne die Apotheke (jetzt „Erde“)
-  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
+  assert.deepEqual(tab25('werkstatt'), ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
   assert.equal(isBuildingUnlocked(levelGame(18), 'instrumentenbau'), false);
   assert.equal(isBuildingUnlocked(levelGame(19), 'instrumentenbau'), true);
 });

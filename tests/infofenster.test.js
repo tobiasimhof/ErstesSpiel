@@ -25,6 +25,8 @@ import { SAVE_VERSION, deserializeGame, isValidState, serializeGame } from '../s
 import { storageCapacity, storageCount } from '../src/core/shop.js';
 import { createNewGame } from '../src/core/state.js';
 import { formatDuration } from '../src/ui/format.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { tab25 } from './bis25.js';
 
 function level8() {
   const state = createNewGame(8);
@@ -40,7 +42,7 @@ test('Reiter „Erde“: Name geändert, Kennung bleibt (gemerkter Reiter passt 
   const tab = BUILD_TABS.find((t) => t.id === 'kraeuter');
   assert.equal(tab.name, 'Erde');
   // v0.73.0: dazu die Badestube (Level 23)
-  assert.deepEqual(tab.buildings, ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
+  assert.deepEqual(tab25('kraeuter'), ['beet', 'flachsbreche', 'webstube', 'kraeuterstube', 'apotheke', 'badestube']);
 });
 
 test('Jedes Gebäude hat einen kurzen Tipp und keine lange Beschreibung mehr', () => {

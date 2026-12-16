@@ -24,6 +24,8 @@ import { simulate } from '../src/core/sim.js';
 import { deserializeGame, serializeGame } from '../src/core/save.js';
 import { canAfford, missingFor, storageCount } from '../src/core/shop.js';
 import { createNewGame } from '../src/core/state.js';
+// v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
+import { buildings25 } from './bis25.js';
 
 // Leeres Grundstück (ohne Startgebäude) mit bestimmtem Lager.
 function emptyGame(storage = {}, gold = 0) {
@@ -381,7 +383,7 @@ test('Testpaket auf Level 6: Kombi-Teile nur je 5 Stück, alle Gebäude aus frü
   // v0.73.0: die Badestube (Level 23) kostet Ziegel und Kacheln
   // v0.76.0: Drahtzieherei (Ziegel) und Meisterwerkstatt (Kacheln, Werkzeugkisten)
   // v0.77.0: Gießerei (Ziegel, Schmelztiegel) und Buchbinderei (Hobel, Zeichenbrett)
-  assert.deepEqual(late.sort(), ['badestube', 'buchbinderei', 'drahtzieherei', 'elixierkueche', 'giesserei', 'instrumentenbau', 'kraeutermuehle', 'meisterwerkstatt', 'schleiferei', 'toepferei']);
+  assert.deepEqual(buildings25(late).sort(), ['badestube', 'buchbinderei', 'drahtzieherei', 'elixierkueche', 'giesserei', 'instrumentenbau', 'kraeutermuehle', 'meisterwerkstatt', 'schleiferei', 'toepferei']);
   for (const type of BUILD_MENU.filter((t) => !late.includes(t))) assert.ok(canAfford(state, BUILDINGS[type].cost), `${type} baubar`);
 });
 
