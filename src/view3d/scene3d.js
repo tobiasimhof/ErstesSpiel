@@ -293,7 +293,8 @@ export function createScene3d({ lib }) {
   // v0.69.0: 155–340 → 170–370 für die Welt ab Level 21 (70 × 62)
   // v0.70.0: 170–370 → 190–410 für die Welt ab Level 22 (78 × 70)
   // v0.73.0: 190–410 → 210–450 für die Welt ab Level 23 (86 × 78)
-  scene.fog = new THREE.Fog(COLOR.sky, 210, 450);
+  // v0.76.0: 210–450 → 230–490 für die Welt ab Level 24 (94 × 86)
+  scene.fog = new THREE.Fog(COLOR.sky, 230, 490);
 
   // Licht
   const hemi = new THREE.HemisphereLight('#e8f4ff', '#6f8f4f', 1.4);

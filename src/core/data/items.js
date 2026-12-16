@@ -250,4 +250,17 @@ export const ITEMS = {
   rasierzeug: { name: 'Rasierzeug', plural: 'Rasierzeug', price: 259, color: '#d3dce6', wood: '#8a5a2b', clay: '#c0703f', shape: 'razor' },
   werkzeugkiste: { name: 'Werkzeugkiste', plural: 'Werkzeugkisten', price: 242, color: '#b07a45', blade: '#d3dce6', shape: 'toolbox' },
   badertasche: { name: 'Badertasche', plural: 'Badertaschen', price: 1090, color: '#7a4a2a', metal: '#c9a23c', shape: 'barberbag' },
+
+  // v0.76.0: Level 24 „Die Drahtzieherei“ (Entwurf v0.75.2, Leitlinie
+  // „Hauptstraße“, Tobias, Chat 45: „Die neuen Level gefallen mir deutlich
+  // besser“; Stufe 3–6). Stahl und Ton hängen an den alten Grundteilen:
+  // Wert = Zutaten × 1,2: Federwerk 10 Stahldraht + 5 Eisenbleche = 840 →
+  // 1.008; Kette 10 Stahldraht + 5 Eisenstangen = 840 → 1.008; Schmelztiegel
+  // 10 Tontöpfe + 5 Steinplatten = 270 → 324; Taschenuhr 1 Uhrwerk +
+  // 1 Federwerk = 1.267 → 1.520; Halsuhr 1 Taschenuhr + 1 Kette = 2.528 → 3.034.
+  federwerk: { name: 'Federwerk', plural: 'Federwerke', price: 1008, color: '#b3c0cf', metal: '#a9b4c2', shape: 'springbox' },
+  kette: { name: 'Kette', plural: 'Ketten', price: 1008, color: '#9fa9b7', shape: 'chain' },
+  schmelztiegel: { name: 'Schmelztiegel', plural: 'Schmelztiegel', price: 324, color: '#8f8a84', clay: '#c0703f', shape: 'crucible' },
+  taschenuhr: { name: 'Taschenuhr', plural: 'Taschenuhren', price: 1520, color: '#c9a23c', face: '#f3ecd8', shape: 'pocketwatch' },
+  halsuhr: { name: 'Halsuhr', plural: 'Halsuhren', price: 3034, color: '#c9a23c', face: '#f3ecd8', metal: '#9fa9b7', shape: 'neckwatch' },
 };

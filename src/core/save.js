@@ -96,7 +96,10 @@ import { MAGIC_IDS, createMagicState, magicOfType, maxStage, syncMagic } from '.
 // 'brief') und zwei Schritte mehr (altes Sägewerk, Jakob) vor dem letzten;
 // eine Führung kann auch eine Lektion sein (tutorial.guide). Wer gerade in der
 // Einführung ist, bleibt an seiner Stelle.
-export const SAVE_VERSION = 24;
+// v0.76.0: Format 25 – Weg A der Leitlinie „Hauptstraße“: Tontopf, Stahldraht
+// und Klinge brauchen 5 s statt 10, 20 und 30 s. Am Spielstand ändert sich
+// nichts; das neue Format sorgt dafür, dass main.js die Neuigkeit einmal zeigt.
+export const SAVE_VERSION = 25;
 
 // v0.13.0 (Tobias): Namen, die zu den Zutaten passen. Rezepte und Werte bleiben.
 const RENAMED_V11 = {
@@ -302,6 +305,7 @@ function migrate(state, from, notes = []) {
     if (t.step === 7) t.step = 9;
     if (Array.isArray(t.seen)) t.seen = t.seen.map((e) => (e === 'brief' ? 'vorspann' : e));
   }
+  // v0.75 → v0.76: nichts umzuwandeln (siehe SAVE_VERSION)
   return state;
 }
 

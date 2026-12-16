@@ -379,7 +379,8 @@ test('Testpaket auf Level 6: Kombi-Teile nur je 5 Stück, alle Gebäude aus frü
   // Zahnradwellen) ist schon baubar
   // v0.70.0: die Schleiferei (Level 22) kostet Ziegel
   // v0.73.0: die Badestube (Level 23) kostet Ziegel und Kacheln
-  assert.deepEqual(late.sort(), ['badestube', 'elixierkueche', 'instrumentenbau', 'kraeutermuehle', 'schleiferei', 'toepferei']);
+  // v0.76.0: Drahtzieherei (Ziegel) und Meisterwerkstatt (Kacheln, Werkzeugkisten)
+  assert.deepEqual(late.sort(), ['badestube', 'drahtzieherei', 'elixierkueche', 'instrumentenbau', 'kraeutermuehle', 'meisterwerkstatt', 'schleiferei', 'toepferei']);
   for (const type of BUILD_MENU.filter((t) => !late.includes(t))) assert.ok(canAfford(state, BUILDINGS[type].cost), `${type} baubar`);
 });
 

@@ -18,7 +18,7 @@ import { RECIPES } from '../src/core/data/recipes.js';
 import { SHOP_LEVELS } from '../src/core/data/shop.js';
 import { teacherTalk } from '../src/core/data/story.js';
 import { buyLand, fitWorldToLevel, landOffers, stripPrice, stripsPerSide, worldForLevel } from '../src/core/land.js';
-import { isBuildingUnlocked, isRecipeUnlocked, levelUp, levelUpBlocker, recipeLevel, unlocksOf } from '../src/core/levels.js';
+import { isBuildingUnlocked, isRecipeUnlocked, levelUp, recipeLevel, unlocksOf } from '../src/core/levels.js';
 import { applyTestPack } from '../src/core/market.js';
 import { setRecipe } from '../src/core/production.js';
 import { levelQuests, questReward, xpOfLevel } from '../src/core/quests.js';
@@ -57,7 +57,7 @@ const NEW = ['zwirn', 'salbe', 'naehzeug', 'rasierzeug', 'werkzeugkiste', 'bader
 // ---------- Datentabellen ----------
 
 test('Level 23 „Das Badehaus“: Agnes baut am Fluss ein Badehaus, Laden wie auf Level 22, Aufstieg 35.000 Gold ohne Geschenk, mehr Fläche', () => {
-  assert.equal(MAX_LEVEL, 23);
+  assert.ok(MAX_LEVEL >= 23); // v0.76.0: Level 24 kommt dazu
   const def = LEVELS[23];
   assert.equal(def.name, 'Das Badehaus');
   for (const word of ['Agnes', 'Badehaus', 'Fluss']) assert.ok(def.story.includes(word), word);
@@ -124,7 +124,7 @@ test('Längere Straßen aus vorhandenen Waren (Tobias, Chat 42 und 43): jede neu
   // Heilpuder und Tontopf gehen jetzt in mehr Rezepte (Netz statt Fäden)
   const uses = (type) => Object.values(RECIPES).filter((r) => r.inputs[type]).length;
   assert.equal(uses('heilpuder'), 2, 'Heiltrank und Salbe');
-  assert.equal(uses('tontopf'), 3, 'Öllampe, Räucherwerk, Salbe');
+  assert.equal(uses('tontopf'), 4, 'Öllampe, Räucherwerk, Salbe; v0.76.0 dazu der Schmelztiegel');
   assert.equal(uses('messer'), 2, 'Rasierzeug und Werkzeugkiste');
 });
 
@@ -174,7 +174,7 @@ test('Aufträge auf Level 23: Agnes, Hilde, Jakob, Agnes – zusammen 62.170 Gol
   for (const type of NEW) assert.ok(quests.some((q) => q.items[type]) || type === 'zwirn', type);
 });
 
-test('Aufstieg auf Level 23: 35.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 86 × 78); danach ist Level 23 das höchste', () => {
+test('Aufstieg auf Level 23: 35.000 Gold, die Welt rückt an jeder Seite 4 Felder nach außen (bis 86 × 78)', () => {
   const state = levelGame(22, 36000);
   const before = { ...state.world };
   assert.deepEqual([before.width, before.height], [78, 70]);
@@ -182,16 +182,13 @@ test('Aufstieg auf Level 23: 35.000 Gold, die Welt rückt an jeder Seite 4 Felde
   assert.deepEqual(levelUp(state), { level: 23, gift: {}, cost: 35000, moreLand: true });
   assert.equal(state.gold, 1000);
   assert.deepEqual(state.world, { x: before.x - 4, y: before.y - 4, width: 86, height: 78 });
-  state.gold = 100000;
-  state.quest.index = levelQuests(23).length;
-  assert.equal(levelUpBlocker(state), 'max');
-  assert.equal(levelUp(state), null);
+  // v0.76.0: danach geht es weiter auf Level 24 (tests/drahtzieherei.test.js)
 });
 
 // ---------- Mehr Fläche ab Level 23 ----------
 
 test('Mehr Fläche ab Level 23: je Seite ein 8. Streifen für 100.000 Gold (Reihe 50.000 → 75.000 → 100.000)', () => {
-  assert.deepEqual(LAND_MORE.at(-1), { level: 23, strips: 1, price: 100000 });
+  assert.deepEqual(LAND_MORE.find((row) => row.level === 23), { level: 23, strips: 1, price: 100000 });
   assert.deepEqual([22, 23].map(stripsPerSide), [7, 8]);
   assert.deepEqual([5, 6, 7].map(stripPrice), [50000, 75000, 100000]);
 });

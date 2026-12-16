@@ -105,11 +105,12 @@ test('Lehmgrube: Bereich „Stein“, Rohstoff-Gebäude wie der Steinbruch – 1
   assert.equal(isBuildingUnlocked(levelGame(21), 'lehmgrube'), true);
 });
 
-test('Töpferei: Bereich „Stein“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen, Töpfe, Kacheln, Öllampen (4. Einstellung frei); gebaut aus 50 Ziegeln + 2 Räderwerken (616 Gold)', () => {
+test('Töpferei: Bereich „Stein“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen, Töpfe, Kacheln, Öllampen (ab Level 24 dazu Schmelztiegel); gebaut aus 50 Ziegeln + 2 Räderwerken (616 Gold)', () => {
   const def = BUILDINGS.toepferei;
   assert.deepEqual([def.level, def.size, def.color, def.name], [21, [2, 2], TAB_COLORS.stein, 'Töpferei']);
   assert.equal(def.ports.filter((p) => p.kind === 'in').length, 2, 'höchstens 2 Eingänge');
-  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['tontopf', 'kachel', 'oellampe'] });
+  // v0.76.0: ab Level 24 dazu Schmelztiegel – voll (tests/drahtzieherei.test.js)
+  assert.deepEqual(def.production, { kind: 'workshop', recipes: ['tontopf', 'kachel', 'oellampe', 'schmelztiegel'] });
   assert.deepEqual(def.cost, { ziegel: 50, raederwerk: 2 });
   assert.equal(worth(def.cost), 616);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
@@ -120,7 +121,7 @@ test('Töpferei: Bereich „Stein“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingängen
 
 test('Vier neue Produkte: Zutaten, Maschine, Zeit, Wert = Zutaten × 1,2', () => {
   const want = {
-    tontopf: ['toepferei', { tonklumpen: 5 }, 10, 24],
+    tontopf: ['toepferei', { tonklumpen: 5 }, 5, 24], // v0.76.0: Weg A – 5 s statt 10 s
     kachel: ['toepferei', { tonklumpen: 5, glas: 2 }, 20, 53],
     oellampe: ['toepferei', { tontopf: 1, flachsfaser: 5 }, 20, 77],
     raeucherwerk: ['elixierkueche', { tontopf: 1, kraeutermischung: 1 }, 30, 288],
@@ -135,8 +136,8 @@ test('Vier neue Produkte: Zutaten, Maschine, Zeit, Wert = Zutaten × 1,2', () =>
     assert.equal(isRecipeUnlocked(levelGame(21), key), true, key);
   }
   // Der Tontopf geht in zwei Rezepte (Netz statt Fäden); alte Waren werden wieder gebraucht
-  // v0.73.0: dazu die Salbe (tests/badehaus.test.js)
-  assert.equal(Object.values(RECIPES).filter((r) => r.inputs.tontopf).length, 3);
+  // v0.73.0: dazu die Salbe (tests/badehaus.test.js), v0.76.0 der Schmelztiegel
+  assert.equal(Object.values(RECIPES).filter((r) => r.inputs.tontopf).length, 4);
   for (const old of ['glas', 'flachsfaser', 'kraeutermischung']) assert.ok(NEW.some((t) => RECIPES[t]?.inputs[old]), `${old} wird gebraucht`);
 });
 
@@ -296,7 +297,7 @@ test('Eine Straße: Lehmgrube → Töpferei (Töpfe) → Portal – aus 1 Tonerd
 
 test('Jede neue Einstellung braucht ihre Zeit und liefert 1 Stück', () => {
   const cases = [
-    ['toepferei', 'tontopf', { tonklumpen: 5 }, 10],
+    ['toepferei', 'tontopf', { tonklumpen: 5 }, 5], // v0.76.0: Weg A
     ['toepferei', 'kachel', { tonklumpen: 5, glas: 2 }, 20],
     ['toepferei', 'oellampe', { tontopf: 1, flachsfaser: 5 }, 20],
     ['elixierkueche', 'raeucherwerk', { tontopf: 1, kraeutermischung: 1 }, 30],

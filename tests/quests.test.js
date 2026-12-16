@@ -115,7 +115,8 @@ test('Erfahrung je Level: steigt im Werkzeug-Kapitel, das Kräuter-Kapitel fäng
   // v0.59.0: Level 18 „Die Zauberei“, v0.60.0: Level 19 „Die Landvermessung“
   // v0.63.0: Level 20 „Der Zauberturm“, v0.68.0: Level 21 „Die Töpferei“
   // v0.70.0: Level 22 „Die Schleiferei“, v0.73.0: Level 23 „Das Badehaus“
-  assert.deepEqual(needs, [81, 90, 162, 714, 1495, 1840, 816, 1305, 1657, 2116, 2550, 2722, 3147, 3976, 4820, 5818, 7031, 8367, 10050, 9985, 12327, 15243, 18651]);
+  // v0.76.0: Level 24 „Die Drahtzieherei“
+  assert.deepEqual(needs, [81, 90, 162, 714, 1495, 1840, 816, 1305, 1657, 2116, 2550, 2722, 3147, 3976, 4820, 5818, 7031, 8367, 10050, 9985, 12327, 15243, 18651, 22336]);
 });
 
 // ---------- Abgeben ----------

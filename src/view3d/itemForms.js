@@ -19,6 +19,8 @@ const box = (c, s, p, r) => ({ k: 'box', c, s, p, r });
 const cyl = (c, rTop, rBottom, h, p, r, seg = 12) => ({ k: 'cyl', c, s: [rTop, rBottom, h, seg], p, r });
 const ball = (c, radius, p, seg = 12, rings = 8) => ({ k: 'ball', c, s: [radius, seg, rings], p });
 const ring = (c, radius, tube, p, r, arc = Math.PI * 2) => ({ k: 'ring', c, s: [radius, tube, 6, 16, arc], p, r });
+// v0.76.0: dünner Ring mit weniger Ecken (Kettenglieder, Federn) – höchstens 900 Dreiecke je Ware
+const link = (c, radius, tube, p, r, tubeSeg = 4, ringSeg = 10) => ({ k: 'ring', c, s: [radius, tube, tubeSeg, ringSeg, Math.PI * 2], p, r });
 const group = (parts, p, r, sc = 1) => ({ k: 'group', parts, p, r, sc });
 
 const QUARTER = Math.PI / 2;
@@ -603,7 +605,62 @@ export const ITEM_FORMS = {
     ring('#5b6169', 0.025, 0.008, [-0.03, 0.2, 0], null),
     ring('#5b6169', 0.025, 0.008, [0.03, 0.2, 0], null),
   ),
+
+  // ---------- v0.76.0: Level 24 „Die Drahtzieherei“ ----------
+  // Federwerk – flaches Federhaus aus Eisenblech, oben offen: darin die
+  // aufgewundene Feder aus Stahldraht (Windungen von außen nach innen), in der
+  // Mitte die Achse, außen das eingehängte Federende
+  federwerk: big(
+    cyl('#a9b4c2', 0.115, 0.115, 0.05, [0, 0.025, 0], null, 18),
+    cyl('#5d636b', 0.1, 0.1, 0.006, [0, 0.051, 0], null, 18),
+    ...[0.09, 0.072, 0.054, 0.036].map((radius, i) => link(i % 2 ? '#d3dce6' : '#b3c0cf', radius, 0.008, [0, 0.058, 0], [QUARTER, 0, 0], 4, 16)),
+    cyl('#6e747c', 0.014, 0.014, 0.05, [0, 0.07, 0], null, 8),
+    box('#b3c0cf', [0.05, 0.012, 0.012], [0.105, 0.058, 0.02], [0, -0.6, 0]),
+  ),
+  // Kette – fünf Glieder aus Stahldraht, abwechselnd liegend und stehend
+  kette: big(
+    ...[-0.16, -0.08, 0, 0.08, 0.16].map((x, i) =>
+      i % 2 ? link('#b3bdca', 0.042, 0.011, [x, 0.05, 0], null) : link('#9fa9b7', 0.042, 0.011, [x, 0.012, 0], [QUARTER, 0, 0]),
+    ),
+  ),
+  // Schmelztiegel – grauer Tiegel aus gemagertem Ton, oben weiter als unten,
+  // mit Ausguss und einem Band in Terrakotta; innen glüht noch etwas Stahl
+  schmelztiegel: big(
+    cyl('#8f8a84', 0.11, 0.075, 0.17, [0, 0.085, 0], null, 12),
+    cyl('#c0703f', 0.1, 0.098, 0.025, [0, 0.07, 0], null, 12),
+    cyl('#7a756f', 0.12, 0.11, 0.02, [0, 0.18, 0], null, 12),
+    cyl('#3a2a22', 0.1, 0.1, 0.006, [0, 0.191, 0], null, 12),
+    cyl('#ff8a2a', 0.06, 0.06, 0.006, [0, 0.194, 0], null, 10),
+    box('#7a756f', [0.06, 0.02, 0.05], [0.13, 0.18, 0], [0, 0, 0.3]),
+  ),
+  // Taschenuhr – liegt flach: goldenes Gehäuse, helles Zifferblatt mit zwei
+  // Zeigern, an der Seite Krone und Bügel
+  taschenuhr: big(...pocketWatch([0, 0, 0], 1)),
+  // Halsuhr – eine kleinere Taschenuhr an einer langen Kette, die als Schlaufe
+  // daneben liegt
+  halsuhr: big(
+    ...pocketWatch([0.1, 0, 0], 0.75),
+    ...Array.from({ length: 11 }, (_, i) => {
+      const a = ((i + 1) / 12) * Math.PI * 2;
+      const x = -0.085 + Math.cos(a) * 0.115;
+      const z = Math.sin(a) * 0.115;
+      return i % 2 ? link('#b3bdca', 0.022, 0.007, [x, 0.024, z], [0, -(a + QUARTER), 0], 3, 8) : link('#9fa9b7', 0.022, 0.007, [x, 0.008, z], [QUARTER, 0, 0], 3, 8);
+    }),
+  ),
 };
+
+// v0.76.0: Taschenuhr (für Taschenuhr und Halsuhr) – Mitte p, Größe sc
+function pocketWatch([x, y, z], sc) {
+  const h = 0.035 * sc;
+  return [
+    cyl('#c9a23c', 0.1 * sc, 0.1 * sc, h, [x, y + h / 2, z], null, 18),
+    cyl('#f3ecd8', 0.084 * sc, 0.084 * sc, 0.006, [x, y + h + 0.003, z], null, 18),
+    box('#2a2018', [0.008, 0.004, 0.06 * sc], [x, y + h + 0.008, z - 0.025 * sc]),
+    box('#2a2018', [0.045 * sc, 0.004, 0.008], [x + 0.02 * sc, y + h + 0.008, z]),
+    cyl('#c9a23c', 0.016 * sc, 0.016 * sc, 0.03 * sc, [x - 0.115 * sc, y + h / 2, z], [0, 0, QUARTER], 8),
+    link('#c9a23c', 0.028 * sc, 0.008, [x - 0.15 * sc, y + h / 2, z], [QUARTER, 0, 0], 4, 12),
+  ];
+}
 
 // Die Form einer Ware (fehlt eine, eine Kugel in ihrer Farbe)
 export function itemForm(type, color = '#cccccc') {

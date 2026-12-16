@@ -449,7 +449,8 @@ export const BUILDINGS = {
       { kind: 'in', x: 0, y: 1, side: 'W' },
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
-    production: { kind: 'workshop', recipes: ['tontopf', 'kachel', 'oellampe'] },
+    // v0.76.0: ab Level 24 dazu Schmelztiegel (10 Tontöpfe + 5 Steinplatten) – voll
+    production: { kind: 'workshop', recipes: ['tontopf', 'kachel', 'oellampe', 'schmelztiegel'] },
   },
   // v0.70.0: Level 22 „Die Schleiferei“ (Entwurf v0.69.1, Tobias, Chat 41:
   // „Schleiferei passt“). Bereich „Eisen“, 2 Eingänge (für das Messer: Klinge
@@ -491,6 +492,46 @@ export const BUILDINGS = {
       { kind: 'out', x: 1, y: 0, side: 'E' },
     ],
     production: { kind: 'workshop', recipes: ['salbe', 'rasierzeug', 'naehzeug', 'badertasche'] },
+  },
+  // v0.76.0: Level 24 „Die Drahtzieherei“ (Entwurf v0.75.2, Leitlinie
+  // „Hauptstraße“, Tobias, Chat 45). Konrads Drahtzieherei, Bereich „Eisen“,
+  // 2 Eingänge: Stahldraht mit Eisenblechen zu Federwerken, mit Eisenstangen zu
+  // Ketten (2 Plätze frei für Level 25–26). Gebaut aus 40 Ziegeln + 2
+  // Zahnradwellen für die Ziehbank (536 Gold, unter 960).
+  drahtzieherei: {
+    level: 24,
+    name: 'Drahtzieherei',
+    cost: { ziegel: 40, zahnradwelle: 2 },
+    icon: '🔗',
+    size: [2, 2],
+    color: TAB_COLORS.eisen,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['federwerk', 'kette'] },
+  },
+  // v0.76.0: Level 24 – Uhrmacher Kaspars Meisterwerkstatt, Bereich
+  // „Werkstatt“, 2 Eingänge (Uhrmacherei und Instrumentenbau sind voll):
+  // Taschenuhren aus Uhrwerk und Federwerk, Halsuhren aus Taschenuhr und Kette
+  // (2 Plätze frei). Gebaut aus 8 Kacheln für den Boden + 2 Werkzeugkisten
+  // (908 Gold, unter 960).
+  meisterwerkstatt: {
+    level: 24,
+    name: 'Meisterwerkstatt',
+    cost: { kachel: 8, werkzeugkiste: 2 },
+    icon: '⌚',
+    size: [2, 2],
+    color: TAB_COLORS.werkstatt,
+    tip: 'Zwei Eingänge links – am besten jede Zutat über ihren eigenen.',
+    ports: [
+      { kind: 'in', x: 0, y: 0, side: 'W' },
+      { kind: 'in', x: 0, y: 1, side: 'W' },
+      { kind: 'out', x: 1, y: 0, side: 'E' },
+    ],
+    production: { kind: 'workshop', recipes: ['taschenuhr', 'halsuhr'] },
   },
   // v0.55.0: Level 15 „Der alte Magier“ – Magier Ambrosius bringt den
   // Zauberkessel mit (Entwurf v0.55.0, Tobias, Chat 31: „Passt so für mich“).
@@ -580,8 +621,8 @@ export const BUILD_TABS = [
   // v0.63.0: der Zauberkessel zieht in den Bereich „Zauberei“ um
   // v0.68.0: dazu Lehmgrube und Töpferei (Level 21) – Stein hat damit 5 Gebäude
   { id: 'stein', name: 'Stein', item: 'felsbrocken', color: TAB_COLORS.stein, buildings: ['steinbruch', 'steinmetz', 'kraeutermuehle', 'lehmgrube', 'toepferei'] },
-  // v0.70.0: dazu die Schleiferei (Level 22)
-  { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei'] },
+  // v0.70.0: dazu die Schleiferei (Level 22), v0.76.0 die Drahtzieherei (Level 24)
+  { id: 'eisen', name: 'Eisen', item: 'eisenerz', color: TAB_COLORS.eisen, buildings: ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei'] },
   // v0.19.0 (Tobias): Der Reiter heißt „Erde“ – Holz, Stein, Eisen, Erde. Die
   // id bleibt, damit der gemerkte Reiter in den Einstellungen weiter passt.
   // v0.71.0 (Tobias, Chat 42): dazu die Apotheke – sie gehört Heilerin Agnes,
@@ -595,7 +636,8 @@ export const BUILD_TABS = [
   // (Tobias, Chat 21) – die Tränke bekommen später einen eigenen Reiter.
   // v0.60.0: dazu der Instrumentenbau (Level 19). v0.71.0: Die Apotheke
   // zieht in den Bereich „Erde“ (Uhrmacher Kaspar ist der Meister der Werkstatt).
-  { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'instrumentenbau'] },
+  // v0.76.0: dazu die Meisterwerkstatt (Level 24)
+  { id: 'werkstatt', name: 'Werkstatt', item: 'reisszeug', color: TAB_COLORS.werkstatt, buildings: ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt'] },
   // v0.63.0: Bereich „Zauberei“ (Tobias, Chat 34: „Neuer Bereich Zauberei wäre
   // gut, dann können wir den Hexenkessel auch dort hinschieben“) – Zauberkessel
   // und Elixierküche; später auch weitere Maschinen des Magiers

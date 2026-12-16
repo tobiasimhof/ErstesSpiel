@@ -276,7 +276,7 @@ test('Jakobs Lektion „Stäbe“: beginnt nur ohne andere Führung, erledigt, s
 });
 
 test('Spielstand-Format 24: wer mitten in der Einführung ist, bleibt an seiner Stelle', () => {
-  assert.equal(SAVE_VERSION, 24);
+  assert.ok(SAVE_VERSION >= 24); // v0.76.0: Format 25 (Weg A, tests/drahtzieherei.test.js)
   for (const [before, after] of [
     [{ step: 7, seen: ['brief', 'einlegen:holzfaeller'], review: false }, { step: 9, seen: ['vorspann', 'einlegen:holzfaeller'], review: false }],
     [{ step: 0, seen: [], review: false }, { step: 0, seen: [], review: false }],
