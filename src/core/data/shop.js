@@ -59,6 +59,8 @@ export const SHOP_LEVELS = {
   22: { storage: 1000, counterSize: 30, customerSeconds: [45, 60] },
   // v0.73.0: Level 23 – der Laden bleibt wie auf Level 7 bis 22.
   23: { storage: 1000, counterSize: 30, customerSeconds: [45, 60] },
+  // v0.76.0: Level 24 – der Laden bleibt wie auf Level 7 bis 23.
+  24: { storage: 1000, counterSize: 30, customerSeconds: [45, 60] },
 };
 
 // Namen der Theken-Größen für Texte (v0.10.1)

@@ -4,6 +4,22 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.76.0 – Level 24 „Die Drahtzieherei“ (16.12.2026)
+
+**Vorgenommen:** Level 24 nach dem angenommenen Plan „Hauptstraße“ (Chat 45) mit Weg A sofort (Tobias, Chat 46: „Ja, setz Level 24 so um“).
+
+**Fragen:** Weg A sofort oder erst ab Level 24 – „ab sofort“; Texte vorab lesen – nein, im Spiel; Zauberturm für Ton und Stahl – später, eigener Schritt.
+
+**Gemacht:**
+- **Weg A** (`data/recipes.js`): Tontopf 10 → 5 s, Stahldraht 20 → 5 s, Klinge 30 → 5 s. Spielstand-Format 24 → 25 (nichts umzuwandeln), damit `main.js` einmal die Neuigkeit zeigt („Neu: Töpfe, Stahldraht und Klingen sind jetzt in 5 Sekunden fertig …“).
+- **Daten:** 5 Waren (`federwerk`, `kette`, `schmelztiegel`, `taschenuhr`, `halsuhr`; Preise = Zutaten × 1,2), 5 Rezepte, 2 Gebäude (`drahtzieherei` im Bereich Eisen, `meisterwerkstatt` im Bereich Werkstatt), Töpferei + Schmelztiegel; Level 24 (`data/levels.js`: Geschichte, Konrads Satz, 4 Aufträge, Aufstieg 37.500); `LAND_MORE` + Level 24 (125.000, Welt 94 × 86); Theken wie Level 23 (`data/shop.js`); Klang Hammer für die Drahtzieherei.
+- **3D:** Häuser in `kenney3d.js` – Drahtzieherei (Steinhaus, Schornstein, Ziehbank mit drehender Trommel, Glühofen glüht, 3 Ketten schwingen) und Meisterwerkstatt (runde Fenster, Taschenuhr am Schild pendelt, Messingrad dreht sich, Lampe leuchtet, Kiste mit Uhren); Warenformen in `itemForms.js` (Federhaus mit Feder, Kette aus 5 Gliedern, Tiegel mit Glut, Taschenuhr, Halsuhr mit Kettenschlaufe) und Bilder in `itemArt.js`. Kamera bis 175 (`MAX_DISTANCE`), Nebel 230–490.
+- **Belastungstest:** nimmt von selbst das letzte Flächen-Level – jetzt Level 24, 94 × 86 mit 232 Straßen (696 Gebäude, 1.392 Bänder).
+- **Tests:** neu `tests/drahtzieherei.test.js` (21 Tests: Daten, Anbindung ans alte Netz, Weg A, Stufen, Aufträge, Fläche, eine Straße Drahtzieherei → Meisterwerkstatt → Portal, jedes Rezept mit Zeit, Lehmgrube → Töpferei 40 Töpfe in 920 s, Format 25 mit Neuigkeit); angepasst u. a. `levels`, `save`, `toepferei`, `schleiferei`, `badehaus`, `belastungstest`, `geschichte`, `market`, `quests`; Browser: Aufstieg auf Level 24 mit Katalog, beiden Gebäuden und Produktion (`fabrik.cjs`), Häuser mit bewegten Teilen, 86 Waren, Belastungstest 696 Gebäude und ganze Welt 94 × 86 (`spiel3d.cjs`).
+- **Doku:** `ZAHLEN.md` neu (Level 24: 74.454 Gold, 18,5 h, Engpass 5 h Lehmgrube; Level 22 jetzt 14,1 h Maschinenzeit wegen Weg A), `LEVEL.md`, `GEBAEUDE.md`, `WAREN.md`, `BEDIENUNG.md`, `AUSBLICK.md`, `SPIEL.md`, `TECHNIK.md`, `STAND.md` (v0.75.2 fällt weg), `PLAENE.md`, `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`.
+
+**Geprüft:** `npm test` 665 von 665. Browser-Test im ersten Lauf 4 Fehler, behoben: drei neue Warenformen hatten zu viele Dreiecke (Federwerk 956, Kette 960, Halsuhr 2.504; Grenze 900) – Kettenglieder und Federn jetzt als dünne Ringe mit weniger Ecken (`link`, höchstens 824); im Fabrik-Test stand die neue Drahtzieherei zufällig am Ausgang eines alten Zauberbeets, das dann in sie erntete – die neuen Gebäude bekommen im Test ein Feld Abstand; die erwartete Spielstand-Version 24 → 25. Danach alle Teile grün: Fabrik Handy 697, Fabrik Tablet 684, 3D Handy 151, 3D Tablet 151, Einführung 174. Belastungstest mit 696 Gebäuden: weit 50, ganz heraus 65, nah 379 Zeichenaufrufe (Grenzen 300 / 800). Screenshots angesehen: Drahtzieherei und Meisterwerkstatt in 3D, alle 86 Waren auf dem Band, Katalog „Eisen“, Infofenster, ganze Welt 94 × 86 auf dem Handy.
+
 ### v0.75.4 – Konzept Militär Runde 2 (15.12.2026, nur Doku)
 
 Nur Doku – am Spiel ändert sich nichts.

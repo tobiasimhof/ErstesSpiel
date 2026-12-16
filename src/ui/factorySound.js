@@ -27,6 +27,8 @@ export const FACTORY_SOUNDS = {
   schlosserei: HAMMER,
   // v0.70.0: die Schleiferei schmiedet ihre Klingen selbst (Level 22)
   schleiferei: HAMMER,
+  // v0.76.0: in der Drahtzieherei hämmert Konrad die Kettenglieder (Level 24)
+  drahtzieherei: HAMMER,
   zauberkessel: BUBBLE,
   elixierkueche: BUBBLE,
   // v0.73.0: im Zuber der Badestube blubbert das heiße Wasser (Level 23)

@@ -50,6 +50,8 @@ export const LAND = {
 // 125.000 / 150.000, die Zeilen kommen mit dem jeweiligen Level.
 // v0.73.0: Ab Level 23 je Seite ein 8. Streifen für 100.000 Gold – das
 // Grundstück wächst bis 86 × 78.
+// v0.76.0: Ab Level 24 je Seite ein 9. Streifen für 125.000 Gold – das
+// Grundstück wächst bis 94 × 86.
 export const LAND_MORE = [
   { level: 10, strips: 1, price: 2000 },
   { level: 15, strips: 1, price: 10000 },
@@ -57,4 +59,5 @@ export const LAND_MORE = [
   { level: 21, strips: 1, price: 50000 },
   { level: 22, strips: 1, price: 75000 },
   { level: 23, strips: 1, price: 100000 },
+  { level: 24, strips: 1, price: 125000 },
 ];

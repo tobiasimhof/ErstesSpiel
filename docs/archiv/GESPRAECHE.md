@@ -4,6 +4,20 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 16.12.2026 – Chat 46: Level 24 „Die Drahtzieherei“ (v0.76.0)
+
+**Tobias:** „Bring dich auf den aktuellen Stand der Dinge“
+
+**Claude:** Stand v0.75.4 zusammengefasst (Level 1–23 im Spiel, Chat 45 nur Planung: Leitlinie „Hauptstraße“, Level 24–26 neu geplant, Militär nur Richtung); nächster Schritt Level 24 mit Drahtzieherei, Meisterwerkstatt, Schmelztiegel, 4 Aufträgen (74.454 Gold), Aufstieg 37.500, 9. Streifen 125.000. Zwei Fragen: 1. Weg A ändert die Fabrik sofort (Stahldraht 4-mal, Klinge 6-mal, Tontopf doppelt so schnell) – sofort oder erst ab Level 24? 2. Texte erst vorlegen oder direkt im Spiel lesen?
+
+**Tobias:** „2. Ich lese sie direkt im Spiel, das hat bisher immer besser geklappt. Lehrstunde hat gut funktioniert. Test hab ich noch keinen gemacht, weil es viel flüssiger wirkt. Ich weiß ehrlich gesagt, nicht mehr welche Auswirkungen Weg B hatte, aber wir können das gerne ab sofort machen. Der Zauberturm wird ja dann logischerweise um Ton und Stahl erweitert, sodass man die gebäude auch upgraden kann, aber das kann gern ein ein separater schritt werden, wenn wir wissen, welche bauteile wir letztendes doch umsetzen. Wichtig ist jetzt, dass wir die Straße mit den neuen Rohstoffen wieder an ein gutes Netz anknüpfen, damit wir genauso produzieren können wie bis Level 20, Lvl 23 bin ich gerade am ausprobieren“
+
+**Claude:** Weg A und B zur Erinnerung (A gewählt: Stahldraht, Klinge, Tontopf in 5 s, die Inseln werden der Anfang der großen Straße; B verworfen: neue Grundteile in einer neuen Maschine). Tabelle, wie Level 24 am alten Netz hängt (Federwerk: Stahldraht + Eisenbleche, Kette: Stahldraht + Eisenstangen, Schmelztiegel: Tontöpfe + Steinplatten, Taschenuhr: Federwerk + Uhrwerk, Halsuhr: Taschenuhr + Kette); eine Federwerk-Straße hat 24 Gebäude wie die Zahnradwelle, die Halsuhr-Straße 48. Zauberturm: eigener Schritt später (Lehmgrube zählt schon zu „Stein“, Stahl-Schmelzhütte zu „Eisen“). Inhalt von v0.76.0 aufgezählt, um OK gebeten.
+
+**Tobias:** „Ja, setz Level 24 so um“
+
+**Claude:** Umgesetzt als v0.76.0 (Einzelheiten in `PLAENE.md` und `VERSIONEN.md`): Weg A sofort mit Neuigkeit beim Öffnen, Drahtzieherei und Meisterwerkstatt mit eigenen Häusern, Schmelztiegel, 5 neue Warenformen, Konrads Aufträge und Texte, 9. Flächenstreifen bis 94 × 86.
+
 ### 15.12.2026 – Chat 45: Tobias' Fabrik in Bildern, die Logik der ersten Kapitel für Stahl und Ton (v0.75.1)
 
 **Tobias** (mit 7 Bildern seiner Fabrik auf Level 22, gespeichert in `docs/archiv/bilder/fabrik-level22-chat45/`): „Hey, bring dich auf den aktuellen Stand der Dinge. Wir hatten zuletzt v74 und 75 veröffentlich. Als nächstes wollten wir die nächsten Level angehen und haben dafür schon einen groben Leitfaden. Ich hab dir mal einige Screenshots von meiner Fabrik gemacht. Was mir gut gefällt ist das wir in den ersten Schritten eine große Fabrik gebaut haben, die immer länger wurde wodurch wir Geld bekommen. Bei den letzten Aufträgen habe ich nur kleine Fabriken gebaut und die minimal erweitert. Wir hatten schon besprochen, dass wir längere Straßen bauen wollen mit den neuen Rohstoffen. Ich wollte dir das nur zeigen als visuelle Darstellung, damit du siehst, wie das ganze funktionieren kann. Die ersten Rohstoffe und der Techbaum lief sehr gut und wir konnten durch eine einige einzelne Punkte viele andere Sachen herstellen und somit eine größere Fabrik bauen. So stell ich mir das ganze vor. Damit die nächsten Kapitel mit Stahl und Ton ähnlich laufen, dienen die Screenshots wie gesagt als Orientierung für die Logik“

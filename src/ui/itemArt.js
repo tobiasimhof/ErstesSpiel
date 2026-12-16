@@ -2591,6 +2591,158 @@ export function drawItem(ctx, type, cx, cy, size) {
       ctx.stroke();
       break;
     }
+    // ---------- v0.76.0: Level 24 „Die Drahtzieherei“ ----------
+    case 'springbox': {
+      // Federwerk: rundes Federhaus aus Eisenblech, darin die aufgewundene
+      // Feder als Spirale, in der Mitte die Achse
+      ctx.fillStyle = def.metal ?? '#a9b4c2';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#5d636b';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = def.color;
+      ctx.lineWidth = Math.max(1.2, s * 0.07);
+      ctx.beginPath();
+      for (let i = 0; i <= 64; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const r = s * (0.08 + (0.28 * i) / 64);
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r;
+        if (i) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.fillStyle = '#6e747c';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.09, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      break;
+    }
+    case 'chain': {
+      // Kette: vier Glieder schräg, abwechselnd von vorn (Ring) und von der
+      // Seite (schmaler Steg)
+      ctx.translate(cx, cy);
+      ctx.rotate(-Math.PI / 4);
+      for (let i = 0; i < 4; i++) {
+        const x = (i - 1.5) * s * 0.3;
+        if (i % 2 === 0) {
+          ctx.lineWidth = Math.max(2, s * 0.2);
+          ctx.strokeStyle = OUTLINE;
+          ctx.beginPath();
+          ctx.ellipse(x, 0, s * 0.2, s * 0.13, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = Math.max(1, s * 0.1);
+          ctx.strokeStyle = def.color;
+          ctx.stroke();
+        } else {
+          ctx.lineWidth = Math.max(1, s * 0.09);
+          ctx.strokeStyle = OUTLINE;
+          ctx.fillStyle = shade(def.color, 0.2);
+          roundRect(ctx, x - s * 0.2, -s * 0.06, s * 0.4, s * 0.12, s * 0.06);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+      break;
+    }
+    case 'crucible': {
+      // Schmelztiegel: grauer Tiegel, oben weiter als unten, mit Band in
+      // Terrakotta, Ausguss rechts und glühendem Stahl darin
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.42, cy - s * 0.3);
+      ctx.lineTo(cx - s * 0.28, cy + s * 0.46);
+      ctx.lineTo(cx + s * 0.28, cy + s * 0.46);
+      ctx.lineTo(cx + s * 0.42, cy - s * 0.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.clay ?? '#c0703f';
+      ctx.beginPath();
+      ctx.moveTo(cx - s * 0.37, cy - s * 0.02);
+      ctx.lineTo(cx - s * 0.34, cy + s * 0.12);
+      ctx.lineTo(cx + s * 0.34, cy + s * 0.12);
+      ctx.lineTo(cx + s * 0.37, cy - s * 0.02);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = shade(def.color, -0.15);
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 0.36, cy - s * 0.42);
+      ctx.lineTo(cx + s * 0.58, cy - s * 0.38);
+      ctx.lineTo(cx + s * 0.4, cy - s * 0.24);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      roundRect(ctx, cx - s * 0.48, cy - s * 0.44, s * 0.92, s * 0.16, s * 0.06);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ff8a2a';
+      ctx.beginPath();
+      ctx.ellipse(cx - s * 0.02, cy - s * 0.36, s * 0.32, s * 0.05, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffe3a3';
+      ctx.beginPath();
+      ctx.ellipse(cx - s * 0.08, cy - s * 0.37, s * 0.12, s * 0.025, 0, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'pocketwatch':
+    case 'neckwatch': {
+      // Taschenuhr: goldenes Gehäuse mit hellem Zifferblatt, oben Krone und
+      // Bügel; Halsuhr: dieselbe Uhr kleiner, an einer Kette als Schlaufe
+      const neck = def.shape === 'neckwatch';
+      const r = s * (neck ? 0.32 : 0.42);
+      const wy = cy + s * (neck ? 0.16 : 0.08);
+      if (neck) {
+        ctx.lineWidth = Math.max(2, s * 0.12);
+        ctx.strokeStyle = OUTLINE;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - s * 0.24, s * 0.42, s * 0.26, 0, Math.PI * 0.62, Math.PI * 2.38);
+        ctx.stroke();
+        ctx.lineWidth = Math.max(1, s * 0.06);
+        ctx.strokeStyle = def.metal ?? '#9fa9b7';
+        ctx.setLineDash([s * 0.07, s * 0.04]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = OUTLINE;
+      }
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.fillStyle = def.color;
+      ctx.beginPath();
+      ctx.ellipse(cx, wy - r - s * 0.1, s * 0.08, s * 0.07, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      roundRect(ctx, cx - s * 0.06, wy - r - s * 0.06, s * 0.12, s * 0.1, s * 0.02);
+      ctx.fill();
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.09);
+      ctx.beginPath();
+      ctx.arc(cx, wy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = def.face ?? '#f3ecd8';
+      ctx.beginPath();
+      ctx.arc(cx, wy, r * 0.78, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, s * 0.07);
+      ctx.beginPath();
+      ctx.moveTo(cx, wy);
+      ctx.lineTo(cx, wy - r * 0.6);
+      ctx.moveTo(cx, wy);
+      ctx.lineTo(cx + r * 0.42, wy + r * 0.12);
+      ctx.stroke();
+      ctx.fillStyle = OUTLINE;
+      ctx.beginPath();
+      ctx.arc(cx, wy, s * 0.04, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
     default: {
       ctx.beginPath();
       ctx.arc(cx, cy, s / 2, 0, Math.PI * 2);

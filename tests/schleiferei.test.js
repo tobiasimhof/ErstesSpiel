@@ -117,15 +117,16 @@ test('Schleiferei: Bereich „Eisen“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingäng
   assert.equal(worth(def.cost), 616);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
   assert.ok(itemLevel('ziegel') === 21, 'Ziegel – das Baumaterial von Level 21');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei']);
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei']); // v0.76.0: dazu die Drahtzieherei
   assert.equal(isBuildingUnlocked(levelGame(21), 'schleiferei'), false);
   assert.equal(isBuildingUnlocked(levelGame(22), 'schleiferei'), true);
 });
 
 test('Sechs neue Rezepte: Zutaten, Maschine, Zeit, Menge, Wert = Zutaten × 1,2', () => {
   const want = {
-    stahldraht: ['schmiede', { stahlbarren: 5 }, 20, 1, 72],
-    klinge: ['schleiferei', { stahlbarren: 5 }, 30, 1, 72],
+    // v0.76.0: Weg A – Stahldraht und Klinge in 5 s statt 20 und 30 s (tests/drahtzieherei.test.js)
+    stahldraht: ['schmiede', { stahlbarren: 5 }, 5, 1, 72],
+    klinge: ['schleiferei', { stahlbarren: 5 }, 5, 1, 72],
     messer: ['schleiferei', { klinge: 1, holzstab: 2 }, 30, 1, 101],
     naehnadeln: ['schleiferei', { stahldraht: 1 }, 15, 5, 17],
     schere: ['schleiferei', { klinge: 2, scharnier: 1 }, 60, 1, 691],
@@ -282,15 +283,16 @@ test('Eine Straße: Schmelzhütte → Schleiferei (Klingen) → Portal – aus 1
   assert.equal(s.prod.recipe, 'klinge');
   state.storage.stahlerz = 1;
   assert.ok(loadInput(state, huette, 'stahlerz'));
-  // 200 Barren in 15 Minuten, 40 Klingen à 30 s = 20 Minuten
+  // 200 Barren in 15 Minuten (v0.76.0: Klingen in 5 s – die Schmelzhütte ist der Engpass)
   simulate(state, 1260);
   assert.equal(storageCount(state, 'klinge'), 40, '200 Stahlbarren = 40 Klingen');
 });
 
 test('Jede neue Einstellung braucht ihre Zeit und liefert ihre Menge', () => {
   const cases = [
-    ['schmiede', 'stahldraht', { stahlbarren: 5 }, 20, 1],
-    ['schleiferei', 'klinge', { stahlbarren: 5 }, 30, 1],
+    // v0.76.0: Weg A – 5 s statt 20 und 30 s
+    ['schmiede', 'stahldraht', { stahlbarren: 5 }, 5, 1],
+    ['schleiferei', 'klinge', { stahlbarren: 5 }, 5, 1],
     ['schleiferei', 'messer', { klinge: 1, holzstab: 2 }, 30, 1],
     ['schleiferei', 'naehnadeln', { stahldraht: 1 }, 15, 5],
     ['schleiferei', 'schere', { klinge: 2, scharnier: 1 }, 60, 1],

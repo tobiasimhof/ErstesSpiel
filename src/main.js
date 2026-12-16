@@ -632,6 +632,10 @@ function showStartToasts() {
       from < 24
         ? 'Neu: Ein neuer Anfang mit Vorspann und dem alten Sägewerk, an dem Jakob zurückkommt. Ansehen: „Laden-Level“ → „🏘️ Ort & Level“ → „🎓 Einführung ansehen“.'
         : '',
+      // v0.76.0: Weg A der Leitlinie „Hauptstraße“ (Tobias, Chat 46: „ab sofort“)
+      from < 25
+        ? 'Neu: Töpfe, Stahldraht und Klingen sind jetzt in 5 Sekunden fertig, so schnell wie Platten und Bleche. Eine Töpferei, Schmiede oder Schleiferei braucht dafür jetzt 4 bis 5 Lehmgruben oder Schmelzhütten.'
+        : '',
       ...(loaded.notes ?? []),
       loaded.worldGrew ? moreLandNote(state.shopLevel) : '',
       loaded.counterNote ?? '',

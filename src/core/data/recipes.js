@@ -137,19 +137,24 @@ export const RECIPES = {
   // als Glasur), die Öllampe aus Tontopf und Flachsfasern (der Docht). Die 4.
   // Einstellung der Töpferei bleibt frei. Räucherwerk in der Elixierküche
   // (damit voll): Tontopf + Kräutermischung, eine Räucherschale für Ambrosius.
-  tontopf: { building: 'toepferei', label: 'Töpfe', inputs: { tonklumpen: 5 }, output: 'tontopf', amount: 1, time: 10 },
+  // v0.76.0: Weg A der Leitlinie „Hauptstraße“ (Tobias, Chat 45: „Weg A klingt
+  // gut“; Chat 46: „wir können das gerne ab sofort machen“) – Tontopf,
+  // Stahldraht und Klinge sind Grundteile wie Platten und Bleche: 5 s statt
+  // 10, 20 und 30 s, für alle sofort.
+  tontopf: { building: 'toepferei', label: 'Töpfe', inputs: { tonklumpen: 5 }, output: 'tontopf', amount: 1, time: 5 },
   kachel: { building: 'toepferei', label: 'Kacheln', inputs: { tonklumpen: 5, glas: 2 }, output: 'kachel', amount: 1, time: 20 },
   oellampe: { building: 'toepferei', label: 'Öllampen', inputs: { tontopf: 1, flachsfaser: 5 }, output: 'oellampe', amount: 1, time: 20 },
   raeucherwerk: { building: 'elixierkueche', label: 'Räucherwerk', inputs: { tontopf: 1, kraeutermischung: 1 }, output: 'raeucherwerk', amount: 1, time: 30, level: 21 },
 
   // v0.70.0: Level 22 „Die Schleiferei“ (Entwurf v0.69.1). Stahl ist härter als
-  // Eisen – die Rezepte brauchen länger als Bleche und Stangen (5 s).
+  // Eisen – die Rezepte brauchten länger als Bleche und Stangen (5 s).
+  // v0.76.0: Weg A – Stahldraht und Klinge in 5 s wie Bleche und Stangen.
   // Schmiede (alt, 4. Einstellung): Draht ziehen
-  stahldraht: { building: 'schmiede', label: 'Stahldraht', inputs: { stahlbarren: 5 }, output: 'stahldraht', amount: 1, time: 20, level: 22 },
+  stahldraht: { building: 'schmiede', label: 'Stahldraht', inputs: { stahlbarren: 5 }, output: 'stahldraht', amount: 1, time: 5, level: 22 },
   // Schleiferei (neu): Klinge geschmiedet und am Schleifstein scharf
   // geschliffen; Messer mit Holzgriff; Nadeln aus Draht, die Spitzen
   // geschliffen; Schere aus zwei Klingen mit einem Scharnier als Gelenk
-  klinge: { building: 'schleiferei', label: 'Klingen', inputs: { stahlbarren: 5 }, output: 'klinge', amount: 1, time: 30 },
+  klinge: { building: 'schleiferei', label: 'Klingen', inputs: { stahlbarren: 5 }, output: 'klinge', amount: 1, time: 5 },
   messer: { building: 'schleiferei', label: 'Messer', inputs: { klinge: 1, holzstab: 2 }, output: 'messer', amount: 1, time: 30 },
   naehnadeln: { building: 'schleiferei', label: 'Nähnadeln', inputs: { stahldraht: 1 }, output: 'naehnadeln', amount: 5, time: 15 },
   schere: { building: 'schleiferei', label: 'Scheren', inputs: { klinge: 2, scharnier: 1 }, output: 'schere', amount: 1, time: 60 },
@@ -170,4 +175,20 @@ export const RECIPES = {
   // Kunstschreinerei (alt, 4. Einstellung – dann voll): eine Kiste für Hobel
   // und Messer, die Kiste baut die Schreinerei selbst
   werkzeugkiste: { building: 'kunstschreinerei', label: 'Werkzeugkisten', inputs: { hobel: 1, messer: 1 }, output: 'werkzeugkiste', amount: 1, time: 45, level: 23 },
+
+  // v0.76.0: Level 24 „Die Drahtzieherei“ (Entwurf v0.75.2, Leitlinie
+  // „Hauptstraße“, Tobias, Chat 45). Kombi-Teile aus 10 + 5 wie Wellen und
+  // Scharniere: Stahl und Ton mit den alten Grundteilen, damit die alte Reihe
+  // am Zaun mitwächst.
+  // Drahtzieherei (neu): Federwerk – Stahldraht zur Feder gewunden, im Federhaus
+  // aus Eisenblech; Kette – Glieder aus Stahldraht, an Eisenstangen gebogen
+  federwerk: { building: 'drahtzieherei', label: 'Federwerke', inputs: { stahldraht: 10, eisenblech: 5 }, output: 'federwerk', amount: 1, time: 20 },
+  kette: { building: 'drahtzieherei', label: 'Ketten', inputs: { stahldraht: 10, eisenstange: 5 }, output: 'kette', amount: 1, time: 20 },
+  // Töpferei (alt, 4. Einstellung – dann voll): Schmelztiegel aus Ton, mit
+  // Steinmehl gemagert, damit er die Hitze aushält
+  schmelztiegel: { building: 'toepferei', label: 'Schmelztiegel', inputs: { tontopf: 10, steinplatte: 5 }, output: 'schmelztiegel', amount: 1, time: 20, level: 24 },
+  // Meisterwerkstatt (neu): Taschenuhr – Uhrwerk mit Federwerk statt Gewicht;
+  // Halsuhr – Taschenuhr an einer Kette
+  taschenuhr: { building: 'meisterwerkstatt', label: 'Taschenuhren', inputs: { uhrwerk: 1, federwerk: 1 }, output: 'taschenuhr', amount: 1, time: 60 },
+  halsuhr: { building: 'meisterwerkstatt', label: 'Halsuhren', inputs: { taschenuhr: 1, kette: 1 }, output: 'halsuhr', amount: 1, time: 45 },
 };

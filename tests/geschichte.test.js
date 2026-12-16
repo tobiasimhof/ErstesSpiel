@@ -60,8 +60,9 @@ test('Alle Aufträge kommen von den sieben Figuren, und nur von denen, die schon
   // Tobias (Chat 42, Runde 2): „5. so lassen“ – Hilde gibt 21 von 87 Aufträgen
   const count = Object.fromEntries(Object.values(PEOPLE).map((p) => [p.name, quests.filter((q) => personOf(q.from) === p).length]));
   // v0.73.0: Level 23 – Agnes zwei Aufträge, Hilde und Jakob je einen
-  assert.deepEqual(count, { Hilde: 22, Jakob: 10, Berta: 8, Konrad: 12, Agnes: 21, Kaspar: 9, Ambrosius: 9 });
-  assert.equal(quests.length, 91);
+  // v0.76.0: Level 24 – Konrad zwei Aufträge, Kaspar und Hilde je einen
+  assert.deepEqual(count, { Hilde: 23, Jakob: 10, Berta: 8, Konrad: 14, Agnes: 21, Kaspar: 10, Ambrosius: 9 });
+  assert.equal(quests.length, 95);
 });
 
 test('Jedes Level hat einen Lehrmeister, der dann schon im Ort wohnt; wer ankommt, ist Lehrmeister seines Levels', () => {

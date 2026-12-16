@@ -448,6 +448,27 @@ export const LEVELS = {
       { from: 'Heilerin Agnes', text: 'Wer Wunden näht, braucht Nadel, Zwirn und Schere griffbereit. Eine Tasche für jeden Weg zu den Kranken.', items: { badertasche: 8, naehzeug: 20 } },
     ],
   },
+  // v0.76.0: Level 24 (Entwurf v0.75.2, Leitlinie „Hauptstraße“, Tobias,
+  // Chat 45: „Die neuen Level gefallen mir deutlich besser. So werden die
+  // Straßen länger“; „die 18,5h finde ich ganz gut fürs erste“). Stahl und Ton
+  // hängen an den alten Grundteilen: Konrads Drahtzieherei (Federwerk, Kette),
+  // Schmelztiegel in der Töpferei, Kaspars Meisterwerkstatt (Taschenuhr aus
+  // Uhrwerk und Federwerk, Halsuhr). Stufe 3–6, Aufträge 74.454 Gold, 18,5 h
+  // Maschinenzeit (Level 23: 20,2 h). Aufstieg 37.500 Gold, kein Geschenk; je
+  // Seite ein 9. Flächenstreifen für 125.000 Gold (data/land.js).
+  24: {
+    name: 'Die Drahtzieherei',
+    story:
+      'Kaspar will Uhren bauen, die in jede Tasche passen. Dafür braucht er Federn aus feinem Stahldraht, und Konrad richtet eine Drahtzieherei ein.',
+    teacher: { from: 'Schmied Konrad', text: 'Durch immer engere Löcher gezogen, wird Stahl zu feinem Draht. Daraus winde ich Federn und biege Ketten.' },
+    cost: 37500,
+    quests: [
+      { from: 'Schmied Konrad', text: 'Guter Stahl schmilzt im Tiegel. Berta mischt Steinmehl in den Ton, dann halten die Tiegel die Hitze aus.', items: { schmelztiegel: 80 } },
+      { from: 'Uhrmacher Kaspar', text: 'Eine Uhr für die Tasche, {name}! Statt eines Gewichts treibt sie ein Federwerk an.', items: { taschenuhr: 10 } },
+      { from: 'Schmied Konrad', text: 'Am Brunnen, am Stadttor und an der Fähre reißen die alten Seile. Ketten aus Stahl halten viel länger.', items: { kette: 12 } },
+      { from: 'Bürgermeisterin Hilde', text: 'Die Ratsherren bekommen Uhren an einer Kette um den Hals. Dann kommt keiner mehr zu spät zur Sitzung.', items: { halsuhr: 7 } },
+    ],
+  },
 };
 
 export const MAX_LEVEL = Math.max(...Object.keys(LEVELS).map(Number));

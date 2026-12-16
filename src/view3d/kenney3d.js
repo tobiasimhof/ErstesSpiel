@@ -957,6 +957,131 @@ function medievalBuilding(lib, building) {
       });
       break;
     }
+    case 'drahtzieherei': {
+      // v0.76.0: Konrads Drahtzieherei (Level 24) – ein Steinhaus mit hohem Dach
+      // in der Farbe des Bereichs „Eisen“, rundem Tor und Schornstein (der
+      // Glühofen raucht beim Arbeiten). Davor die Ziehbank: Der Draht läuft
+      // durch das Zieheisen auf eine Trommel, die sich beim Arbeiten dreht; im
+      // Glühofen daneben glüht es. An der Ostseite ein Gestell, an dem fertige
+      // Ketten hängen und beim Arbeiten schwingen.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall', 'wall'],
+          W: ['wall', 'wall-window-small'],
+          E: ['wall-window-small', 'wall'],
+          S: ['wall-doorway-round', 'wall-window-small'],
+        },
+        roof: 'roof-high-gable',
+      });
+      h.scale.setScalar(0.7);
+      h.position.set(-0.34, 0, -0.36);
+      g.add(h);
+      parts.chimneyTop = chimney(lib, h, { cx: 0.5, cz: -0.5, scale: 0.9, color })
+        .multiplyScalar(0.7)
+        .add(h.position);
+      // Ziehbank: lange Holzbank auf zwei Böcken
+      const bz = 0.56;
+      g.add(plain(new THREE.BoxGeometry(1.0, 0.06, 0.2), '#6a4527', { x: 0.12, y: 0.3, z: bz }));
+      for (const dx of [-0.3, 0.52]) g.add(plain(new THREE.BoxGeometry(0.06, 0.28, 0.18), '#7a5232', { x: dx, y: 0.14, z: bz }));
+      // Zieheisen (links) mit einer Drahtrolle davor
+      g.add(plain(new THREE.BoxGeometry(0.06, 0.2, 0.16), '#4b4f55', { x: -0.22, y: 0.43, z: bz }));
+      for (const y of [0.34, 0.36]) {
+        const coil = plain(new THREE.TorusGeometry(0.08, 0.015, 5, 14), '#b3c0cf', { x: -0.4, y, z: bz });
+        coil.rotation.x = Math.PI / 2;
+        g.add(coil);
+      }
+      // der Draht und die Trommel (rechts), die ihn aufwickelt
+      g.add(plain(new THREE.BoxGeometry(0.66, 0.012, 0.012), '#d3dce6', { x: 0.14, y: 0.44, z: bz }));
+      const drum = new THREE.Group();
+      drum.position.set(0.5, 0.44, bz);
+      const roll = plain(new THREE.CylinderGeometry(0.09, 0.09, 0.16, 12), '#b3c0cf');
+      roll.rotation.x = Math.PI / 2;
+      drum.add(roll);
+      for (const dz of [-0.09, 0.09]) {
+        const flange = plain(new THREE.CylinderGeometry(0.12, 0.12, 0.02, 12), '#6a4527', { z: dz });
+        flange.rotation.x = Math.PI / 2;
+        drum.add(flange);
+      }
+      drum.add(plain(new THREE.BoxGeometry(0.03, 0.2, 0.03), '#5b6169', { y: 0.1, z: 0.12 }));
+      g.add(drum);
+      parts.spin = [{ obj: drum, axis: 'z', speed: -3 }];
+      // Glühofen: kleiner gemauerter Kasten mit glühender Öffnung
+      const ox = -0.72;
+      const oz = 0.12;
+      g.add(plain(new THREE.BoxGeometry(0.26, 0.26, 0.26), '#6f6a63', { x: ox, y: 0.13, z: oz }));
+      const glowMat = mat('#ff8a2a', { emissive: '#ff6a00', emissiveIntensity: 1.2 });
+      g.add(simpleMesh(new THREE.BoxGeometry(0.12, 0.08, 0.02), glowMat, { x: ox, y: 0.12, z: oz + 0.135, shadow: false }));
+      parts.glow = [glowMat];
+      // Gestell mit hängenden Ketten an der Ostseite
+      const rx = 0.78;
+      for (const z of [-0.74, -0.06]) g.add(plain(new THREE.BoxGeometry(0.05, 0.62, 0.05), '#7a5232', { x: rx, y: 0.31, z }));
+      g.add(plain(new THREE.BoxGeometry(0.05, 0.05, 0.74), '#7a5232', { x: rx, y: 0.62, z: -0.4 }));
+      const link = new THREE.TorusGeometry(0.03, 0.009, 4, 8);
+      parts.sway = [-0.6, -0.4, -0.2].map((z, i) => {
+        const chainGroup = new THREE.Group();
+        chainGroup.position.set(rx, 0.6, z);
+        const count = 5 + (i % 2);
+        for (let k = 0; k < count; k++) {
+          const l = plain(link, k % 2 ? '#b3bdca' : '#9fa9b7', { y: -0.04 - k * 0.05 });
+          if (k % 2) l.rotation.y = Math.PI / 2;
+          chainGroup.add(l);
+        }
+        g.add(chainGroup);
+        return { obj: chainGroup, axis: 'z', amp: 0.12, speed: 2.4, t: i * 0.7 };
+      });
+      break;
+    }
+    case 'meisterwerkstatt': {
+      // v0.76.0: Kaspars Meisterwerkstatt (Level 24) – ein feines Steinhaus mit
+      // hohem Dach in der Farbe des Bereichs „Werkstatt“ und runden Fenstern.
+      // Über der Tür hängt als Ladenschild eine große Taschenuhr, die beim
+      // Arbeiten leicht schwingt. Davor eine Werkbank mit einem Messing-
+      // Zahnrad, das sich beim Arbeiten dreht, und einer Lampe, die dann
+      // leuchtet; daneben eine Kiste mit fertigen Uhren.
+      const h = house(lib, color, {
+        walls: {
+          N: ['wall', 'wall'],
+          W: ['wall', 'wall-window-shutters'],
+          E: ['wall-window-round', 'wall'],
+          S: ['wall-door', 'wall-window-round'],
+        },
+        roof: 'roof-high-gable',
+      });
+      h.scale.setScalar(0.74);
+      h.position.set(-0.3, 0, -0.32);
+      g.add(h);
+      // Ladenschild: Arm aus Eisen, daran die Taschenuhr an einer kurzen Kette
+      const front = -0.32 + 0.74 + 0.03;
+      g.add(plain(new THREE.BoxGeometry(0.03, 0.03, 0.26), '#3f3a36', { x: -0.66, y: 0.8, z: front + 0.1 }));
+      const sign = new THREE.Group();
+      sign.position.set(-0.66, 0.79, front + 0.2);
+      sign.add(plain(new THREE.BoxGeometry(0.012, 0.08, 0.012), '#9fa9b7', { y: -0.04 }));
+      const caseMesh = plain(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 18), '#c9a23c', { y: -0.24 });
+      caseMesh.rotation.x = Math.PI / 2;
+      sign.add(caseMesh);
+      const face = plain(new THREE.CylinderGeometry(0.12, 0.12, 0.012, 18), '#f3ecd8', { y: -0.24, z: 0.026 });
+      face.rotation.x = Math.PI / 2;
+      sign.add(face);
+      sign.add(plain(new THREE.BoxGeometry(0.012, 0.09, 0.006), '#2a2018', { y: -0.2, z: 0.034 }));
+      sign.add(plain(new THREE.BoxGeometry(0.07, 0.012, 0.006), '#2a2018', { x: 0.03, y: -0.24, z: 0.034 }));
+      sign.add(plain(new THREE.CylinderGeometry(0.025, 0.025, 0.04, 8), '#c9a23c', { y: -0.08 }));
+      g.add(sign);
+      parts.sway = [{ obj: sign, axis: 'x', amp: 0.14, speed: 1.6, t: 0 }];
+      // Werkbank mit Messing-Zahnrad und Lampe
+      put(lib, g, FT, 'stall-bench', { x: 0.6, z: 0.6, rot: Math.PI / 2, scale: 1.0, ...opts });
+      parts.spin = [{ obj: gear(lib, g, { x: 0.52, y: 0.42, z: 0.62, scale: 0.26, variant: 'messing' }), axis: 'z', speed: 1.4 }];
+      const lampMat = mat('#ffe3a3', { emissive: '#ffb347', emissiveIntensity: 1.2 });
+      g.add(plain(new THREE.BoxGeometry(0.03, 0.18, 0.03), '#3f3a36', { x: 0.84, y: 0.37, z: 0.6 }));
+      g.add(simpleMesh(new THREE.SphereGeometry(0.05, 10, 6), lampMat, { x: 0.84, y: 0.48, z: 0.6, shadow: false }));
+      parts.glow = [lampMat];
+      // Kiste mit fertigen Uhren an der Ostseite
+      g.add(plain(new THREE.BoxGeometry(0.28, 0.14, 0.2), '#8a5a2b', { x: 0.74, y: 0.07, z: -0.2 }));
+      for (const dx of [-0.07, 0.07]) {
+        const w = plain(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 12), '#c9a23c', { x: 0.74 + dx, y: 0.15, z: -0.2 });
+        g.add(w);
+      }
+      break;
+    }
     case 'lagerhaus': {
       // offener Schuppen auf vier Pfosten, darunter Bretter und ein Karren
       for (const [x, z] of [[-0.88, -0.4], [0.88, -0.4], [-0.88, 0.4], [0.88, 0.4]]) {

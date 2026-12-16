@@ -123,7 +123,7 @@ test('Zuordnung Gebäude → Geräusch (Tobias: „Zuordnung passt“)', () => {
     hacken: ['holzfaeller'],
     saege: ['kunstschreinerei', 'saegewerk', 'zimmerei'],
     // v0.70.0: dazu die Schleiferei (sie schmiedet ihre Klingen selbst)
-    hammer: ['feinschmiede', 'schleiferei', 'schlosserei', 'schmiede'],
+    hammer: ['drahtzieherei', 'feinschmiede', 'schleiferei', 'schlosserei', 'schmiede'], // v0.76.0: dazu die Drahtzieherei
     // v0.73.0: dazu die Badestube (der Zuber blubbert)
     blubbern: ['badestube', 'elixierkueche', 'zauberkessel'],
   });
