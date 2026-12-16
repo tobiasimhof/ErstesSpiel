@@ -25,7 +25,8 @@ export const MIN_DISTANCE = 6;
 // v0.70.0: 130 → 145 für die Welt ab Level 22 (bis 78 × 70; 1,85 × 78 ≈ 144)
 // v0.73.0: 145 → 160 für die Welt ab Level 23 (bis 86 × 78; 1,85 × 86 ≈ 159)
 // v0.76.0: 160 → 175 für die Welt ab Level 24 (bis 94 × 86; 1,85 × 94 ≈ 174)
-export const MAX_DISTANCE = 175;
+// v0.77.0: 175 → 190 für die Welt ab Level 25 (bis 102 × 94; 1,85 × 102 ≈ 189)
+export const MAX_DISTANCE = 190;
 // So weit darf man je nach Weltgröße heraus (das Wievielfache der längeren Seite)
 const ZOOM_OUT = 1.85;
 const NEAR_PITCH = 0.74; // Neigung ganz nah (etwa 42°)

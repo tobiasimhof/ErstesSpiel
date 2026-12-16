@@ -281,8 +281,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#catalog .catalog-area[data-tab="eisen"]');
   await sleep(80);
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei',
-    `Bereich „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei, dahinter die gesperrten Schleiferei (v0.70.0) und Drahtzieherei (v0.76.0) (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei, dahinter die gesperrten Schleiferei (v0.70.0), Drahtzieherei (v0.76.0) und Gießerei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
   );
   check((await makesOf('schmiede')).join() === 'eisenblech,eisenstange', `Kachel Schmiede: Bleche und Stangen – Fläschchen erst ab Level 13 (${(await makesOf('schmiede')).join(', ')})`);
   const catalogFits = () =>
@@ -2303,8 +2303,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   // v0.60.0: dahinter der Instrumentenbau (Level 19); v0.71.0: die Apotheke steht im Bereich „Erde“
   const instLocked11 = await page.locator('#catalog .build-item[data-tool="instrumentenbau"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 19'));
   check(
-    werkstatt11.join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt' && instLocked11,
-    `Bereich „Werkstatt“: Schreibstube und Uhrmacherei, dahinter Instrumentenbau („🔒 Level 19“) und Meisterwerkstatt (v0.76.0) (${werkstatt11.join(', ')})`,
+    werkstatt11.join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei' && instLocked11,
+    `Bereich „Werkstatt“: Schreibstube und Uhrmacherei, dahinter Instrumentenbau („🔒 Level 19“) Meisterwerkstatt (v0.76.0) und Buchbinderei (v0.77.0) (${werkstatt11.join(', ')})`,
   );
   const catFits11 = await catalogFits();
   check(catFits11.inView && catFits11.outside.length === 0, `Katalog „Werkstatt“ passt auf den Bildschirm (${JSON.stringify(catFits11)})`);
@@ -3804,8 +3804,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'eisen');
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei',
-    `Bereich „Eisen“: dazu die Schleiferei, dahinter die gesperrte Drahtzieherei (v0.76.0) (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“: dazu die Schleiferei, dahinter die gesperrten Drahtzieherei (v0.76.0) und Gießerei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
   );
   await shot('31l-katalog-eisen');
   await tapBuild(page, 'schleiferei');
@@ -4136,11 +4136,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'eisen');
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei',
-    `Bereich „Eisen“: dazu die Drahtzieherei (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“: dazu die Drahtzieherei, dahinter die gesperrte Gießerei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
   );
   const catFits24 = await catalogFits();
-  check(catFits24.inView && catFits24.outside.length === 0, `Katalog „Eisen“ mit sechs Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits24)})`);
+  check(catFits24.inView && catFits24.outside.length === 0, `Katalog „Eisen“ mit sieben Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits24)})`);
   await shot('31s-katalog-eisen');
   await tapBuild(page, 'drahtzieherei');
   await sleep(150);
@@ -4172,8 +4172,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'werkstatt');
   check(
-    (await catalogTiles(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt',
-    `Bereich „Werkstatt“: dazu die Meisterwerkstatt (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei',
+    `Bereich „Werkstatt“: dazu die Meisterwerkstatt, dahinter die gesperrte Buchbinderei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
   );
   await tapBuild(page, 'meisterwerkstatt');
   await sleep(150);
@@ -4231,6 +4231,163 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   check(
     ['federwerk', 'kette', 'schmelztiegel', 'taschenuhr', 'halsuhr', 'stahldraht', 'tontopf', 'klinge'].every((k) => made24[k] === 1),
     `Drahtzieherei, Töpferei und Meisterwerkstatt stellen die fünf neuen Produkte her; Stahldraht, Tontopf und Klinge in 5 s (${JSON.stringify(made24)})`,
+  );
+
+  // ---------- Level 25: Das Stadtrecht (v0.77.0) ----------
+  await page.tap('#btn-level');
+  await sleep(150);
+  for (let i = 0; i < 4; i++) {
+    await page.locator('#modal-content button', { hasText: '🧪 Test: Auftrag erledigen' }).tap();
+    await sleep(200);
+  }
+  const l24done = await page.textContent('#modal-content');
+  check(
+    l24done.includes('4 von 4') &&
+      l24done.includes('Nächstes Level: Level 25 · Das Stadtrecht') &&
+      l24done.includes('Gießerei') &&
+      l24done.includes('Buchbinderei') &&
+      l24done.includes('Webstube: Papier') &&
+      l24done.includes('Meisterwerkstatt: Rathausuhr') &&
+      l24done.includes('Mehr Fläche: jede Seite noch einmal erweitern (je 150.000 Gold)') &&
+      !l24done.includes('🎁'),
+    `Level 24 erledigt; Level 25 kündigt Gießerei, Buchbinderei, Papier, Rathausuhr und mehr Fläche an, ohne Geschenk („${l24done.slice(0, 300)}“)`,
+  );
+  await game(page, () => (window.__game.state.gold += 40000));
+  await sleep(450);
+  await page.locator('#modal-content button', { hasText: 'Aufsteigen auf Level 25 · 40.000' }).tap();
+  await sleep(150);
+  const letter25 = await readLetter(page);
+  check((await game(page, () => window.__game.state.shopLevel)) === 25, 'Aufstieg auf Level 25 für 40.000 Gold');
+  const lvl25Text = await page.textContent('#modal-content');
+  check(
+    lvl25Text.includes('Level 25 erreicht!') && lvl25Text.includes('Das Stadtrecht') && lvl25Text.includes('50 Bücher') && lvl25Text.includes('0 von 4'),
+    `Level 25: Kaspar möchte 50 Bücher, Aufträge 0 von 4 („${lvl25Text.slice(0, 200)}“)`,
+  );
+  check(
+    letter25.includes('Laden-Level 25!') && letter25.includes('Herzog') && letter25.includes('Kaspar') && letter25.includes('Gießerei'),
+    `Schriftrolle: der Herzog, Kaspar und die Gießerei (${letter25.slice(0, 200)})`,
+  );
+  const lvl25World = await game(page, () => ({ ...window.__game.state.world }));
+  check(
+    letter25.includes('Mehr Fläche') && lvl25World.width === 102 && lvl25World.height === 94,
+    `Aufstieg auf Level 25: mehr Fläche, die Welt wächst auf 102 × 94 (${lvl25World.width} × ${lvl25World.height})`,
+  );
+  await sleep(300);
+  const fit25 = await fitsWorld();
+  check(
+    fit25.ok || device.viewport.width < 1000,
+    `Nach dem Aufstieg auf Level 25: ganze Welt ${fit25.ok ? 'im Bild' : 'fast im Bild (Handy)'} (Abstand ${fit25.distance}, Ecken ${fit25.box} auf ${fit25.view})`,
+  );
+  await shot('31v-level-25');
+  await page.tap('#modal-close');
+  await sleep(120);
+  // Bereich „Eisen“ mit der Gießerei; sie bauen
+  await game(page, () => {
+    const st = window.__game.state.storage;
+    st.ziegel = (st.ziegel ?? 0) + 30;
+    st.schmelztiegel = (st.schmelztiegel ?? 0) + 2;
+    st.hobel = (st.hobel ?? 0) + 2;
+    st.zeichenbrett = (st.zeichenbrett ?? 0) + 1;
+  });
+  await page.tap('#btn-build');
+  await sleep(120);
+  await openCatalog(page, 'eisen');
+  check(
+    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“: dazu die Gießerei (${(await catalogTiles(page)).join(', ')})`,
+  );
+  const catFits25 = await catalogFits();
+  check(catFits25.inView && catFits25.outside.length === 0, `Katalog „Eisen“ mit sieben Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits25)})`);
+  await shot('31w-katalog-eisen');
+  await tapBuild(page, 'giesserei');
+  await sleep(150);
+  await ghostToFreeSpot();
+  check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Gießerei wählen: Vorschau auf freier Fläche');
+  await page.tap('#tool-confirm');
+  await sleep(150);
+  await closeCatalog(page);
+  await sleep(100);
+  const foundry = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'giesserei');
+    return b && { x: b.x, y: b.y, paid: b.paid, recipe: b.prod.recipe };
+  });
+  check(
+    Boolean(foundry) && foundry.recipe === 'ratsglocke' && foundry.paid?.ziegel === 30 && foundry.paid?.schmelztiegel === 2,
+    `Gießerei gebaut für 30 Ziegel + 2 Schmelztiegel (${JSON.stringify(foundry)})`,
+  );
+  await tapTile(page, foundry.x, foundry.y);
+  await sleep(450);
+  check((await page.textContent('#info-title')) === 'Gießerei', 'Gießerei antippen zeigt Infofenster');
+  check((await page.locator('#info-body .recipe-option').count()) === 0, 'Gießerei: nur Ratsglocken, nichts umzustellen');
+  check((await infoFits(page)).length === 0, `Infofenster der Gießerei: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31x-giesserei');
+  await page.tap('#info-close');
+  await sleep(100);
+  // Bereich „Werkstatt“ mit der Buchbinderei; sie bauen
+  await page.tap('#btn-build');
+  await sleep(120);
+  await openCatalog(page, 'werkstatt');
+  check(
+    (await catalogTiles(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei',
+    `Bereich „Werkstatt“: dazu die Buchbinderei (${(await catalogTiles(page)).join(', ')})`,
+  );
+  await tapBuild(page, 'buchbinderei');
+  await sleep(150);
+  await ghostToFreeSpot();
+  check((await mode(page)) === 'place' && (await game(page, () => window.__game.ui.ghost?.valid === true)), 'Buchbinderei wählen: Vorschau auf freier Fläche');
+  await page.tap('#tool-confirm');
+  await sleep(150);
+  await closeCatalog(page);
+  await sleep(100);
+  const bindery = await game(page, () => {
+    const b = window.__game.state.buildings.find((x) => x.type === 'buchbinderei');
+    return b && { x: b.x, y: b.y, paid: b.paid, recipe: b.prod.recipe };
+  });
+  check(
+    Boolean(bindery) && bindery.recipe === 'buch' && bindery.paid?.hobel === 2 && bindery.paid?.zeichenbrett === 1,
+    `Buchbinderei gebaut für 2 Hobel + 1 Zeichenbrett (${JSON.stringify(bindery)})`,
+  );
+  await tapTile(page, bindery.x, bindery.y);
+  await sleep(450);
+  check((await page.textContent('#info-title')) === 'Buchbinderei', 'Buchbinderei antippen zeigt Infofenster');
+  check((await page.locator('#info-body .recipe-option').count()) === 2, 'Buchbinderei: 2 andere Einstellungen zur Auswahl (Kettenbuch, Stadtchronik)');
+  check(
+    (await recipeOption(page, 'stadtchronik').getAttribute('aria-label')) === 'Umstellen auf Stadtchronik: 1 Landkarte + 1 Kettenbuch',
+    'Umstellen auf Stadtchronik: 1 Landkarte + 1 Kettenbuch',
+  );
+  check((await infoFits(page)).length === 0, `Infofenster der Buchbinderei: nichts ragt heraus (${(await infoFits(page)).join(' | ')})`);
+  await shot('31y-buchbinderei');
+  await page.tap('#info-close');
+  await sleep(100);
+  // Alle neuen Einstellungen arbeiten (gezählt über „hergestellt“; Papier kommt zu zehnt)
+  const made25 = await game(page, () => {
+    const g = window.__game;
+    const find = (type) => g.state.buildings.find((x) => x.type === type);
+    const result = {};
+    const original = {};
+    for (const [type, recipe, stock, time] of [
+      ['webstube', 'papier', { flachsfaser: 5 }, 11],
+      ['buchbinderei', 'buch', { papier: 10, holzplatte: 5 }, 21],
+      ['buchbinderei', 'kettenbuch', { buch: 1, kette: 1 }, 31],
+      ['buchbinderei', 'stadtchronik', { landkarte: 1, kettenbuch: 1 }, 91],
+      ['giesserei', 'ratsglocke', { schmelztiegel: 1, kette: 1 }, 61],
+      ['meisterwerkstatt', 'rathausuhr', { ratsglocke: 1, raederuhr: 1 }, 61],
+    ]) {
+      const b = find(type);
+      if (!b) continue;
+      original[type] ??= b.prod.recipe;
+      const before = g.state.produced?.[recipe] ?? 0;
+      Object.assign(b.prod, { recipe, stock, out: null, busy: false, timer: 0 });
+      g.simulate(time);
+      result[recipe] = (g.state.produced?.[recipe] ?? 0) - before;
+    }
+    // die Maschinen wieder wie vorher (der Test geht weiter)
+    for (const [type, recipe] of Object.entries(original)) Object.assign(find(type).prod, { recipe, stock: {}, out: null, busy: false, timer: 0 });
+    return result;
+  });
+  check(
+    made25.papier === 10 && ['buch', 'kettenbuch', 'stadtchronik', 'ratsglocke', 'rathausuhr'].every((k) => made25[k] === 1),
+    `Webstube, Buchbinderei, Gießerei und Meisterwerkstatt stellen die sechs neuen Waren her (${JSON.stringify(made25)})`,
   );
 
   await tapTile(page, 3, 3); // Auswahl aufheben (gesperrte Fläche, kein Angebot)

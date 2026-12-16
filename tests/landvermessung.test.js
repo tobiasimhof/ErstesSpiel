@@ -72,7 +72,7 @@ test('Instrumentenbau: Reiter „Werkstatt“, 2 × 2 mit 2 Eingängen, 1 Zirkel
   assert.deepEqual(def.production, { kind: 'workshop', recipes: ['astrolabium', 'messtisch', 'lupe', 'landkarte'] });
   const werkstatt = BUILD_TABS.find((t) => t.id === 'werkstatt');
   // v0.71.0: ohne die Apotheke (jetzt „Erde“)
-  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt']); // v0.76.0: dazu die Meisterwerkstatt
+  assert.deepEqual(werkstatt.buildings, ['schreibstube', 'uhrmacherei', 'instrumentenbau', 'meisterwerkstatt', 'buchbinderei']); // v0.76.0: Meisterwerkstatt, v0.77.0: Buchbinderei
   assert.equal(isBuildingUnlocked(levelGame(18), 'instrumentenbau'), false);
   assert.equal(isBuildingUnlocked(levelGame(19), 'instrumentenbau'), true);
 });

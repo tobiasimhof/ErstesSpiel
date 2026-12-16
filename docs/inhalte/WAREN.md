@@ -104,6 +104,12 @@
 | Schmelztiegel | Töpferei: 10 Tontöpfe + 5 Steinplatten als Steinmehl, damit er die Hitze aushält (grauer Tiegel mit Ausguss und Glut) | 20 s | 324 |
 | Taschenuhr | Meisterwerkstatt: 1 Uhrwerk + 1 Federwerk (liegt flach: goldenes Gehäuse, helles Zifferblatt, Krone und Bügel) | 60 s | 1.520 |
 | Halsuhr | Meisterwerkstatt: 1 Taschenuhr + 1 Kette (kleinere Taschenuhr an einer langen Kette, die als Schlaufe daneben liegt) | 45 s | 3.034 |
+| Papier | Webstube: 5 Flachsfasern → 10 Blatt, aus Leinenfasern geschöpft (kleiner Stapel heller Blätter mit roter Banderole) | 10 s | 5 |
+| Buch | Buchbinderei: 10 Papier + 5 Holzplatten als Deckel (braunes Buch mit hellem Schnitt) | 20 s | 96 |
+| Kettenbuch | Buchbinderei: 1 Buch + 1 Kette, damit es im Rathaus bleibt (dunkelrotes Buch mit Kette und Ring) | 30 s | 1.325 |
+| Ratsglocke | Gießerei: 1 Schmelztiegel + 1 Kette, aus Tiegelstahl gegossen (Bronzeglocke mit Krone, Klöppel und zwei Kettengliedern) | 60 s | 1.598 |
+| Rathausuhr | Meisterwerkstatt: 1 Ratsglocke + 1 Räderuhr (Holzgehäuse mit Zifferblatt, oben die Glocke unter einem Dach) | 60 s | 2.602 |
+| Stadtchronik | Buchbinderei: 1 Landkarte + 1 Kettenbuch, Stufe 9 (dickes Buch mit der Karte des Tals vorn, Messingecken und rotem Siegel) | 90 s | 5.435 |
 
 - Rohstoffe und Pflanzen kommen nicht aufs Band und nicht ins Lagerhaus; man legt sie direkt ins Gebäude. Pflanzen kann man nicht kaufen und nicht verkaufen.
 - **Aussehen der Kräuter** (`bloom` in `data/items.js`): Flachs hohe Halme mit kleinen blauen Blüten, Ringelblume eine große orange Blüte mit braunem Knopf, Schafgarbe ein flacher weißer Schirm aus Pünktchen über gefiederten Blättern, Kamille Gänseblümchen mit dickem gelbem Knopf, Farn gefiederte grüne Wedel ohne Blüte mit hellgrünen, eingerollten jungen Spitzen. Samen (beim Farn die Sporen) sind eine Tüte in ihrer Farbe mit dem Bild der Pflanze (`grows`).

@@ -117,7 +117,7 @@ test('Schleiferei: Bereich „Eisen“ (jetzt 5 Gebäude), 2 × 2 mit 2 Eingäng
   assert.equal(worth(def.cost), 616);
   assert.ok(worth(def.cost) <= 960, 'Grenze für Baukosten ab Eisen');
   assert.ok(itemLevel('ziegel') === 21, 'Ziegel – das Baumaterial von Level 21');
-  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei']); // v0.76.0: dazu die Drahtzieherei
+  assert.deepEqual(BUILD_TABS.find((t) => t.id === 'eisen').buildings, ['schmelzhuette', 'schmiede', 'feinschmiede', 'schlosserei', 'schleiferei', 'drahtzieherei', 'giesserei']); // v0.76.0: Drahtzieherei, v0.77.0: Gießerei
   assert.equal(isBuildingUnlocked(levelGame(21), 'schleiferei'), false);
   assert.equal(isBuildingUnlocked(levelGame(22), 'schleiferei'), true);
 });

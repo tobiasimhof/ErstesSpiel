@@ -647,7 +647,83 @@ export const ITEM_FORMS = {
       return i % 2 ? link('#b3bdca', 0.022, 0.007, [x, 0.024, z], [0, -(a + QUARTER), 0], 3, 8) : link('#9fa9b7', 0.022, 0.007, [x, 0.008, z], [QUARTER, 0, 0], 3, 8);
     }),
   ),
+
+  // ---------- v0.77.0: Level 25 „Das Stadtrecht“ ----------
+  // Papier – ein Stapel heller Bogen, leicht verschoben, mit einer Banderole
+  papier: big(
+    ...[0, 1, 2, 3, 4].map((i) => box(i % 2 ? '#f2ead3' : '#e8dcbc', [0.24, 0.012, 0.17], [(i % 3) * 0.008 - 0.008, 0.006 + i * 0.013, (i % 2) * 0.006], [0, (i - 2) * 0.04, 0])),
+    box('#b3362b', [0.03, 0.07, 0.18], [0, 0.034, 0.003]),
+  ),
+  // Buch – zwei Holzdeckel, dazwischen der Papierblock, Rücken aus Leder und
+  // zwei Schließen aus Messing
+  buch: big(...book('#8a5a2b', [0, 0, 0], 1)),
+  // Kettenbuch – rotbraunes Buch, an der Ecke eine Kette mit Ring
+  kettenbuch: big(
+    ...book('#7a3b2a', [0.05, 0, 0], 0.92),
+    ...[0, 1, 2, 3].map((i) =>
+      i % 2 ? link('#b3bdca', 0.026, 0.008, [-0.095 - i * 0.038, 0.02, 0.08 + i * 0.02], [0, 0.4, 0], 3, 8) : link('#9fa9b7', 0.026, 0.008, [-0.095 - i * 0.038, 0.01, 0.08 + i * 0.02], [QUARTER, 0, -0.4], 3, 8),
+    ),
+    link('#9fa9b7', 0.035, 0.009, [-0.26, 0.01, 0.17], [QUARTER, 0, 0], 4, 12),
+  ),
+  // Ratsglocke – eine Glocke aus Tiegelstahl mit Bronze-Glanz, unten ein
+  // dicker Rand, oben die Krone mit zwei Kettengliedern, innen der Klöppel
+  ratsglocke: big(
+    cyl('#c08a3e', 0.07, 0.15, 0.18, [0, 0.12, 0], null, 16),
+    cyl('#a87a3a', 0.16, 0.16, 0.03, [0, 0.03, 0], null, 16),
+    cyl('#a87a3a', 0.075, 0.075, 0.02, [0, 0.22, 0], null, 12),
+    box('#a87a3a', [0.05, 0.03, 0.02], [0, 0.245, 0]),
+    link('#9fa9b7', 0.026, 0.008, [0, 0.282, 0], null, 3, 8),
+    ball('#4b4f55', 0.03, [0, 0.03, 0], 8, 6),
+  ),
+  // Rathausuhr – ein hölzernes Uhrgehäuse mit großem Zifferblatt nach vorn,
+  // darüber unter einem kleinen Dach die Glocke, die die Stunden schlägt
+  rathausuhr: big(
+    box('#8a5a2b', [0.24, 0.2, 0.12], [0, 0.1, 0]),
+    cyl('#c08a3e', 0.088, 0.088, 0.012, [0, 0.105, 0.064], [QUARTER, 0, 0], 16),
+    cyl('#f3ecd8', 0.074, 0.074, 0.01, [0, 0.105, 0.072], [QUARTER, 0, 0], 16),
+    box('#2a2018', [0.01, 0.06, 0.006], [0, 0.13, 0.08]),
+    box('#2a2018', [0.045, 0.01, 0.006], [0.018, 0.105, 0.08]),
+    box('#6a4527', [0.04, 0.07, 0.04], [-0.09, 0.235, 0]),
+    box('#6a4527', [0.04, 0.07, 0.04], [0.09, 0.235, 0]),
+    cyl('#c08a3e', 0.025, 0.05, 0.055, [0, 0.235, 0], null, 12),
+    cyl('#b3362b', 0.004, 0.17, 0.06, [0, 0.3, 0], null, 4),
+  ),
+  // Stadtchronik – ein dickes Buch mit Messingecken, auf dem Deckel die
+  // gefaltete Karte des Tals mit rotem Siegel, an der Seite ein Stück Kette
+  stadtchronik: big(
+    ...book('#5a2f22', [0, 0, 0], 1.15, 1.6),
+    box('#efe0b8', [0.17, 0.006, 0.12], [0.01, 0.127, 0]),
+    box('#3b7fc4', [0.012, 0.004, 0.1], [-0.02, 0.131, 0], [0, 0.5, 0]),
+    box('#4f8a3c', [0.045, 0.004, 0.035], [0.045, 0.131, -0.025]),
+    cyl('#b3362b', 0.024, 0.024, 0.012, [0.065, 0.134, 0.04], null, 10),
+    ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => box('#c9a23c', [0.035, 0.014, 0.035], [sx * 0.155, 0.122, sz * 0.11])),
+    link('#9fa9b7', 0.026, 0.008, [-0.2, 0.03, 0.06], [QUARTER, 0, 0], 3, 8),
+    link('#b3bdca', 0.026, 0.008, [-0.245, 0.04, 0.07], [0, 0.4, 0], 3, 8),
+  ),
 };
+
+// v0.77.0: ein liegendes Buch (Buch, Kettenbuch, Stadtchronik) – Deckel in
+// Farbe c, Mitte p, Größe sc, Dicke thick (Vielfaches)
+function book(c, [x, y, z], sc, thick = 1) {
+  const w = 0.3 * sc;
+  const d = 0.22 * sc;
+  const pages = 0.05 * sc * thick;
+  const cover = 0.014 * sc;
+  return [
+    box(c, [w, cover, d], [x, y + cover / 2, z]),
+    box('#f2ead3', [w - 0.02, pages, d - 0.02], [x + 0.008, y + cover + pages / 2, z]),
+    box(c, [w, cover, d], [x, y + cover * 1.5 + pages, z]),
+    box(shadeHex(c), [0.022 * sc, pages + cover * 2, d], [x - w / 2, y + (pages + cover * 2) / 2, z]),
+    ...[-0.05, 0.05].map((dz) => box('#c9a23c', [0.03 * sc, pages + cover * 2.2, 0.02 * sc], [x + w / 2, y + (pages + cover * 2) / 2, z + dz * sc])),
+  ];
+}
+
+// etwas dunkler (Buchrücken aus Leder)
+function shadeHex(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v) => Math.round(v * 0.72).toString(16).padStart(2, '0');
+  return `#${f(n >> 16)}${f((n >> 8) & 255)}${f(n & 255)}`;
+}
 
 // v0.76.0: Taschenuhr (für Taschenuhr und Halsuhr) – Mitte p, Größe sc
 function pocketWatch([x, y, z], sc) {

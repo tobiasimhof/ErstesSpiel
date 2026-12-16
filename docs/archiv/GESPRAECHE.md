@@ -4,7 +4,7 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
-### 16.12.2026 – Chat 46: Level 24 „Die Drahtzieherei“ (v0.76.0), Entwurf Level 25 (v0.76.1)
+### 16.12.2026 – Chat 46: Level 24 „Die Drahtzieherei“ (v0.76.0), Entwurf Level 25 (v0.76.1), Level 25 „Das Stadtrecht“ (v0.77.0)
 
 **Tobias:** „Bring dich auf den aktuellen Stand der Dinge“
 
@@ -21,6 +21,10 @@ Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umg
 **Tobias:** „Ich teste Level 24 und melde mich mit Feedback. Bereite du schon mal den nächsten Schritt vor“
 
 **Claude:** Level 25 „Das Stadtrecht“ durchgerechnet und als v0.76.1 festgehalten (nur Doku; `PLAENE.md`, Seite „Level 25 Stadtrecht“): Papier in der Webstube (5 Flachsfasern → 10), Buchbinderei (Buch, Kettenbuch, Stadtchronik auf Stufe 9 aus Landkarte + Kettenbuch), Gießerei (Ratsglocke aus Schmelztiegel + Kette), Rathausuhr in der Meisterwerkstatt (Ratsglocke + Räderuhr); 4 Aufträge, 90.242 Gold, 18,3 h; Aufstieg 40.000; 10. Streifen 150.000 als Frage. Vier Fragen (Rezepte, Aufträge, Streifen, zwei neue Gebäude); umgesetzt wird erst nach Tobias' Rückmeldung zu Level 24 und seinem OK.
+
+**Tobias:** „Ja, passt alles so“ (alle 4 Fragen mit Ja: Rezepte, Aufträge 90.242 Gold / 18,3 h, 10. Streifen für 150.000, Gießerei und Buchbinderei)
+
+**Claude:** Umgesetzt als v0.77.0 (Einzelheiten in `PLAENE.md` und `VERSIONEN.md`): Gießerei und Buchbinderei mit eigenen Häusern (schwingende Glocke, drehende Buchpresse), Papier, Buch, Kettenbuch, Ratsglocke, Rathausuhr, Stadtchronik mit Warenformen und -bildern, 4 Aufträge von Kaspar, Konrad und Hilde, Aufstieg 40.000, 10. Flächenstreifen bis 102 × 94; Hildes Text zum Stadtrecht steht bereit für den ersten Brief von Level 26.
 
 ### 15.12.2026 – Chat 45: Tobias' Fabrik in Bildern, die Logik der ersten Kapitel für Stahl und Ton (v0.75.1)
 
