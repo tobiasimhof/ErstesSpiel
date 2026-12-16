@@ -61,6 +61,42 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf Level 25 „Das Stadtrecht“ (Chat 46, v0.76.1; Fragen offen)
+
+**Tobias (Chat 46):** „Ich teste Level 24 und melde mich mit Feedback. Bereite du schon mal den nächsten Schritt vor“ – Claude rechnet die Skizze (unten, „Hauptstraße“) mit dem Rechenwerkzeug durch (neue Rezepte nur im Speicher, das Spiel bleibt unverändert). Seine Rückmeldung zu Level 24 kann den Plan noch ändern. Übersicht als Seite „Level 25 Stadtrecht“ (privat bei Tobias).
+
+**Leitlinie:** Papier entsteht schnell aus Flachs, Bücher aus 10 Papier + 5 Holzplatten (wie ein Kombi-Teil), dann neue Waren aus 1 + 1. Die Kette aus Level 24 bekommt zwei neue Abnehmer (Ratsglocke, Kettenbuch), der Schmelztiegel einen. Die Räderuhr (bisher nur für die Standuhr) wird zur Turmuhr am Rathaus, die Landkarte zur Stadtchronik. So hängen die alte Landkarten-Straße und die Uhren-Straße an Stahl und Ton (Tobias, Chat 45: „am Ende zb. die Landkarte … mit der großen Ton/Stahl Fabrik verbinden“). Keine Hellebarden, kein Militär (Chat 45). Die Urkunde kommt nur in der Geschichte vor, nicht als Ware.
+
+| Ware | Herstellung | Zeit | Stufe | Wert |
+|---|---|---|---|---|
+| Papier | Webstube (3. Einstellung, dann 1 Platz frei für Stoffe): 5 Flachsfasern → 10 Papier | 10 s | 2 | 5 |
+| Buch | **Buchbinderei** (neu): 10 Papier + 5 Holzplatten | 20 s | 3 | 96 |
+| Ratsglocke | **Gießerei** (neu, Eisen): 1 Schmelztiegel + 1 Kette (in Tiegelstahl gegossen, an der Kette aufgehängt) | 60 s | 4 | 1.598 |
+| Kettenbuch | Buchbinderei: 1 Buch + 1 Kette (wertvolle Bücher lagen an der Kette) | 30 s | 4 | 1.325 |
+| Rathausuhr | Meisterwerkstatt (3. Einstellung): 1 Ratsglocke + 1 Räderuhr | 60 s | 6 | 2.602 |
+| Stadtchronik | Buchbinderei: 1 Landkarte + 1 Kettenbuch | 90 s | **9** | 5.435 |
+
+- **Gebäude:** **Gießerei** (Bereich Eisen, 2 Eingänge, 30 Ziegel + 2 Schmelztiegel = 888 Gold; 3 Plätze frei: Anker in Level 26, später fürs Militär). In 3D ein Steinhaus mit hohem Schornstein, glühende Gießgrube, eine Glocke schwingt im Holzgerüst. **Buchbinderei** (Bereich Werkstatt, 2 Eingänge, 2 Hobel + 1 Zeichenbrett = 557 Gold; 1 Platz frei). In 3D ein schmales Fachwerkhaus, Buchpresse mit drehender Spindel, Bücherstapel.
+- **Warenformen:** Papierstapel, Buch mit Holzdeckeln, Buch an der Kette, Glocke mit Kette, Uhrzifferblatt mit Glocke darüber, dicke Chronik mit Karte und Siegel.
+- **Aufträge** (Lehrer Uhrmacher Kaspar: „Papier aus Flachs, zwischen zwei Holzdeckel gebunden. So hält eine Chronik hundert Jahre.“):
+  1. Kaspar: 50 Bücher + 10 Kettenbücher (18.050) – Ratsbücher an Ketten, „sonst nimmt sie jemand mit nach Hause“.
+  2. Konrad: 15 Ratsglocken (23.970) – für Rathaus, Tor und Hafen, aus Tiegelstahl gegossen, an Ketten.
+  3. Hilde: 6 Rathausuhren (15.612) – „dann hört jeder, wann die Sitzung anfängt, auch die Ratsherren ohne Halsuhr“.
+  4. Hilde: 6 Stadtchroniken (32.610) – eine für das Rathaus, eine für den Herzog, die anderen für die Zünfte.
+- **Zahlen:** **90.242 Gold**, 27.073 Erfahrung, **18,3 h** Maschinenzeit (Level 24: 18,5 h); Rohstoffe 40.139 Gold (7,8 Leinsamen, 13,8 Holzstämme, 9,3 Stahlerz, 10,6 Eisenerz, 5,3 Tonerde, 6,4 Felsbrocken, 1,8 Sand), 7,8 Flachs-Pflanzen; Engpass ein Beet 3,9 h. Raute danach 1:13 · 2:20 · 3:23 · 4:13 · 5:11 · 6:8 · 7:2 · 8:1 · 9:1 – 92 Waren (heute 86).
+- **Straßen** (so viele Gebäude, dass die letzte Maschine nie wartet): Buch 13 + 9 Beete; Ratsglocke 19 (4 Lehmgruben, 4 Schmelzhütten Stahl, 2 Eisen); Kettenbuch 26 + 6 Beete; Rathausuhr 48 (Räderuhr-Straße mit 12 Steinbrüchen dazu); Stadtchronik 48 + 6 Beete (Landkarten-Straße, 10 Schmelzhütten Eisen, 3 Stahl, 3 Buchbindereien).
+- **Aufstieg** 40.000 Gold (54 % der Aufträge von Level 24), kein Geschenk.
+- **Fläche:** je Seite ein 10. Streifen für 150.000 Gold (bis 102 × 94); Belastungstest dann etwa 840 Gebäude, Kamera bis etwa 190 – oder kein neuer Streifen (Frage 3).
+- **Geschichte:** Der Herzog verleiht das Stadtrecht; Hilde schreibt die Chronik mit der Karte des Tals, Agnes macht Papier aus Flachs, Kaspar bindet die Bücher, Konrad gießt die Glocken. **Kapitel 4 endet** (Meilenstein „Stadtrecht“; Hildes Satz steht im Brief zu Level 26): „Der Herzog hat die Urkunde gesiegelt: Wir sind eine Stadt. Ich habe die Chronik gleich um ein Kapitel verlängert.“ Kapitel 5 hieße „Die Handelsstadt“.
+- **Danach frei:** Webstube 1 (Stoffe), Meisterwerkstatt 1 (Kompass, Level 26), Buchbinderei 1, Gießerei 3 (Anker). Die Flusskarte (Level 26) braucht dann einen anderen Platz als die Meisterwerkstatt – klären wir mit Level 26.
+- **Verworfen:** Papier 1 : 1 (16 Pflanzen, Engpass 9,2 h am Beet – zu viele Beete); Rathausuhr mit Uhrwerk statt Räderuhr (die Räderuhr bekäme sonst nie einen zweiten Abnehmer); Urkunde als Ware.
+
+**Fragen an Tobias:**
+1. Rezepte so (Papier 5 → 10 in der Webstube, Rathausuhr aus Ratsglocke + Räderuhr, Stadtchronik aus Landkarte + Kettenbuch, keine Urkunde als Ware)?
+2. Aufträge 90.242 Gold und 18,3 h so lassen?
+3. 10. Flächenstreifen für 150.000 Gold (bis 102 × 94) – ja, oder reicht die Fläche (Chat 44: Streifen nachjustieren, wenn Level 25 feststeht)?
+4. Zwei neue Gebäude (Gießerei, Buchbinderei) in Ordnung?
+
 ### v0.76.0 Level 24 „Die Drahtzieherei“ – umgesetzt (Chat 46)
 
 **Tobias (Chat 46):** „Ich lese sie direkt im Spiel, das hat bisher immer besser geklappt. Lehrstunde hat gut funktioniert. Test hab ich noch keinen gemacht, weil es viel flüssiger wirkt. Ich weiß ehrlich gesagt, nicht mehr welche Auswirkungen Weg B hatte, aber wir können das gerne ab sofort machen. Der Zauberturm wird ja dann logischerweise um Ton und Stahl erweitert, sodass man die gebäude auch upgraden kann, aber das kann gern ein ein separater schritt werden, wenn wir wissen, welche bauteile wir letztendes doch umsetzen. Wichtig ist jetzt, dass wir die Straße mit den neuen Rohstoffen wieder an ein gutes Netz anknüpfen, damit wir genauso produzieren können wie bis Level 20, Lvl 23 bin ich gerade am ausprobieren“ – nach Claudes Erklärung (Weg A gewählt: drei vorhandene Teile werden schnell; Weg B verworfen: ganz neue Grundteile in einer neuen Maschine, die Inseln wären Inseln geblieben; Tabelle, wie jede neue Ware ein Teil aus dem alten Netz nimmt): „Ja, setz Level 24 so um“.
