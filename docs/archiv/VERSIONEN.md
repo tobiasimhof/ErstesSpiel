@@ -4,6 +4,20 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.2 – Abschluss M1 (16.12.2026, nur Doku)
+
+Nur Doku – am Spiel und an den Tests ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Gemeinsame Durchsicht von v0.77.1 (Tobias, Chat 47: „Der M1-Umbau sieht für mich grundsätzlich erfolgreich aus.“) und drei Punkte vor dem Abhaken.
+
+**Gemacht:**
+- **Testabdeckung genauer:** In `PLAENE.md` und im Eintrag v0.77.1 ersetzt „Abdeckung unverändert“ eine Liste: nachgewiesen sind die Zuordnung aller 64 Prüfstellen, gleiche Werte heute (143 Vergleiche), 6 Fehlerproben mit denselben roten Tests (Stichprobe) und derselbe durchlaufene Spielcode (Messung von Node je Datei in `src/`, misst nicht, ob jedes Ergebnis geprüft wird); nicht nachgewiesen ist eine Aussage über die gesamte Abdeckung; bewusst enger sind Inhalte über Level 25 und die Gesamtzahlen; nicht betrachtet der Browser-Test.
+- **Grundsatz „drei Plätze für eine Prüfung“** in `CLAUDE.md` (Technische Regeln), Verweis in `TECHNIK.md`; keine Automatisierung oder Umstrukturierung daraus.
+- **Designkonventionen:** Katalog-Reihenfolge (`GEBAEUDE.md`) und Meilenstein-Satz (`LEVEL.md`), begründete Ausnahme möglich.
+- `STAND.md` (v0.76.1 fällt weg), `GESPRAECHE.md`, `ENTSCHEIDUNGEN.md`; Version 0.77.2.
+
+**Geprüft:** `npm test` grün.
+
 ### v0.77.1 – Tests entflochten (M1) (16.12.2026, nur Tests)
 
 **Vorgenommen:** Maßnahme M1 aus Claudes Analyse der Arbeitsweise (Tobias, Chat 47: „Bitte setze ausschließlich M1 um. Keine weiteren Optimierungen nebenbei.“). Ein reines neues Level soll keine alten Testdateien mehr ändern, ohne dass Abdeckung oder eine Spielentscheidung verloren geht. Am Spiel ändert sich nichts.
@@ -19,7 +33,7 @@ Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 - `npm test`: 688 von 688 (684 alte + 4 neue).
 - Level-26-Probelauf in einer Wegwerf-Kopie (nur Daten): alter Stand 35 (breit 41) rote Tests, neuer Stand 0.
 - Absichtliche Fehler in Wegwerf-Kopien, rote Tests vorher → nachher, Namen einzeln verglichen: Apotheke im Bereich Holz 10 → 11 (+ neue Regel), Kachel roh gelöscht 19 → 19, Lupe sauber entfernt 13 → 13, Erfahrung Level 7 geändert 3 → 3, Webstube Zwirn/Verband vertauscht 5 → 5, Klinge und Stahldraht vertauscht 10 → 10. Die neuen Regeln schlagen an (Gebäude vor die Gießerei: R1; leerer Meilenstein-Satz: R4).
-- Heute liefern die eingefrorenen Hilfen genau die vollen Listen (143 Vergleiche); Abdeckung von `src/` unverändert, Prüfaufrufe 3.423 → 3.428.
+- Heute liefern die eingefrorenen Hilfen genau die vollen Listen (143 Vergleiche); beim Testen läuft derselbe Spielcode wie vorher (Messung von Node je Datei in `src/` gleich – sie misst nicht, ob jedes Ergebnis geprüft wird; genauer gefasst in v0.77.2), Prüfaufrufe 3.423 → 3.428.
 - Browser-Test nicht gelaufen: kein Spielcode geändert (nur `src/version.js` und die `?v=` in `index.html`).
 
 ### v0.77.0 – Level 25 „Das Stadtrecht“ (16.12.2026)

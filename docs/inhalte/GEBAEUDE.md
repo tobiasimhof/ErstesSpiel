@@ -42,6 +42,8 @@
 
 **Regeln für Baukosten:** Das Sägewerk kostet nur Holzblöcke (erste Maschine ohne Platten). Jedes Gebäude kostet Waren früherer Stufen, damit sie ihren Wert behalten. Kein Gebäude kostet mehr, als ein Rohstoff seines Levels als Teile einbringt (Holz und Stein 240 Gold, ab Eisen 960; Kräuter-Gebäude höchstens 480, so viel wie ein Leinsamen als Verbände). Kräuter-Gebäude kosten nur Werkzeug-Waren (Tobias: aus Verbänden wird keine Maschine). Ein Test prüft die Grenze.
 
+**Reihenfolge im Katalog** (bewusste Designkonvention, keine unumstößliche Regel; Tobias, Chat 47): In jedem Bereich stehen die Gebäude nach ihrem Level, ein neues kommt hinter die alten. Eine begründete Ausnahme bleibt möglich; dann wird die Prüfung in `tests/regeln.test.js` mit Tobias' OK angepasst.
+
 Intern heißen die Erntebank `flachsbreche` und der Ofen `kohlenmeiler` (alte Namen, damit Spielstände passen).
 
 **Techbaum des Magiers „✨ Zauberturm“ (ab Level 20, `data/magic.js`):** Jede Stufe gilt für alle Gebäude des Elements, auch später gebaute. Warenwert in Klammern.
