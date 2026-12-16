@@ -57,6 +57,8 @@ Der Ort am Fluss ist verlassen, nur Bürgermeisterin Hilde wohnt noch dort. Mit 
 | 3 · Der Marktflecken | 13–18 | Glas, Tränke und Zauberei | Fest mit dem Herzog |
 | 4 · Die Stadt | 19–25 | Alles mischen, Ton und Stahl, längere Straßen | Stadtrecht (Hildes Text steht im ersten Brief von Level 26) |
 
+**Meilenstein-Satz** (bewusste Designkonvention, keine unumstößliche Regel; Tobias, Chat 47): Jedes abgeschlossene Kapitel hat einen Satz von Hilde für den Aufstiegsbrief. Eine begründete Ausnahme bleibt möglich; dann wird die Prüfung in `tests/regeln.test.js` mit Tobias' OK angepasst.
+
 - **Lehrer je Level** (spricht nach Hildes Aufstiegsbrief in der Sprechblase): 1 Jakob, 2 Berta, 3 Konrad, 4 Jakob, 5 Konrad, 6 Konrad, 7 Agnes, 8 Agnes, 9 Kaspar, 10 Agnes, 11 Kaspar, 12 Agnes, 13 Konrad, 14 Agnes, 15 Ambrosius, 16 Berta, 17 Berta, 18 Ambrosius, 19 Kaspar, 20 Ambrosius, 21 Berta, 22 Konrad, 23 Agnes, 24 Konrad, 25 Kaspar. Jeder Meister lehrt in seinem Ankunftslevel.
 - **„📖 Chronik“** im Level-Fenster: wer im Ort wohnt, dann je Kapitel die erreichten Level mit Name, Geschichte und Lehrer-Satz, am Kapitelende Hildes Meilenstein.
 - **Der Anfang** (seit v0.72.0, `BEDIENUNG.md`): Vorspann mit Hildes Namensfrage, das alte Sägewerk steht in einem neuen Spiel gratis da, beim ersten Brett kommt Jakob zurück („He, ihr benutzt ja mein Sägewerk!“). In Level 1 zeigt Jakob nach seinem ersten Auftrag in einer Lektion das Umstellen auf Stäbe; nach seinen Stäben fragt Hilde „Du bleibst doch?“ (`story.js`, `QUEST_TALKS`).

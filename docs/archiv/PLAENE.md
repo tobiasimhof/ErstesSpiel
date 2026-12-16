@@ -61,7 +61,7 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
-### v0.77.1 Tests entflochten (M1) – umgesetzt (Chat 47)
+### v0.77.1 Tests entflochten (M1) – umgesetzt (Chat 47; abgeschlossen mit v0.77.2)
 
 **Tobias (Chat 47):** „Ich bin mit der vorgeschlagenen Umsetzung von M1 grundsätzlich einverstanden. Wir möchten die Teststruktur vereinfachen, ohne bestehende Testabdeckung oder konkrete Spielentscheidungen zu verlieren. Bitte setze ausschließlich M1 um. Keine weiteren Optimierungen nebenbei.“ Verbindlich: jede betroffene Prüfzeile vorher einer neuen Prüfstelle zuordnen; jede Spielentscheidung und jeder alte Zahlenwert bleibt geprüft; allgemeine Regeln zentral; Sonderfälle bleiben; nichts löschen ohne Nachweis; Gegenprobe in einer Wegwerf-Kopie (Apotheke in falschen Bereich, alte Ware entfernen, Erfahrung eines alten Levels ändern, Rezepte vertauschen); Level-26-Probelauf; alle 684 schnellen Tests; Abdeckung vorher und nachher vergleichen.
 
@@ -79,7 +79,17 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 - **Gegenprobe der neuen Regeln** in der Probe: neues Gebäude vor die Gießerei gestellt → R1 rot; Meilenstein-Satz von Kapitel 4 geleert → R4 und stadtrecht rot.
 - **Absichtliche Fehler** (rote Tests vorher → nachher, Testnamen einzeln verglichen): Apotheke in Bereich Holz 10 → 11 (dieselben + R1); Ware Kachel roh gelöscht 19 → 19; Lupe sauber entfernt 13 → 13; Erfahrung Level 7 geändert 3 → 3; Webstube Zwirn/Verband vertauscht 5 → 5; Klinge und Stahldraht in die jeweils andere Maschine 10 → 10.
 - **Gleichheit:** Heute liefern die eingefrorenen Hilfen genau die vollen Listen (143 Vergleiche).
-- **Abdeckung:** Zeilen-, Zweig- und Funktionsabdeckung von `src/` unverändert; Prüfaufrufe 3.423 → 3.428; `npm test` 688 von 688.
+- `npm test` 688 von 688.
+
+**Was zur Abdeckung nachgewiesen ist** (genauer gefasst in v0.77.2, Tobias: „Eine vollständige Aussage über die gesamte Testabdeckung sollten wir aber nur treffen, wenn sie entsprechend nachgewiesen wurde.“):
+- **Zuordnung:** Jede der 64 betroffenen Prüfstellen hat einen nachvollziehbaren neuen Platz (Tabelle unten); kein Test gelöscht.
+- **Gleiche Werte heute:** Die eingefrorenen Listen sind heute genau die vollen Listen (143 Vergleiche) – die alten Tests prüfen heute dieselben Werte wie vorher.
+- **Fehlerproben:** Bei 6 absichtlichen Fehlern schlagen dieselben Tests an wie vorher (bei der Apotheke zusätzlich die Katalog-Prüfung). Das ist eine Stichprobe, keine vollständige Fehleranalyse.
+- **Durchlaufener Spielcode:** Die Messung von Node (`--experimental-test-coverage`) zeigt für jede Datei in `src/` dieselben Werte wie vorher (Zeilen, Zweige, Funktionen). Sie misst nur, welcher Code beim Testen läuft, nicht, ob jedes Ergebnis geprüft wird.
+- **Zählung:** Prüfaufrufe im Testcode 3.423 → 3.428 (eine Zählung, kein Maß für die Stärke); `npm test` 688 von 688.
+- **Nicht nachgewiesen:** eine Aussage über die gesamte Testabdeckung im Sinn von „jeder mögliche Fehler wird gleich gut erkannt“.
+- **Bewusst enger:** Inhalte über Level 25 prüfen die alten Dateien nicht mehr, das übernimmt der Test des neuen Levels; die Gesamtzahlen (92 Waren, 99 Aufträge) gelten wörtlich nur bis Level 25, der Belastungstest prüft mindestens 279 Straßen mit je 3 Häusern.
+- **Nicht betrachtet:** der Browser-Test (unverändert, für v0.77.1 nicht gelaufen).
 
 **Bewusst nicht umgestellt** (wächst mit einem normalen Level nicht): Namen der Bereiche, sieben Figuren, Elemente des Techbaums, Rohstoffe alter Rohstoff-Gebäude, volle Maschinen mit 4 Einstellungen. Ein neuer Bereich, eine neue Figur, ein neues Rohstoff-Gebäude oder ein neuer Rohstoff für ein altes Gebäude ändert diese Tests weiter (z. B. im Kapitel „Nahrung“).
 
@@ -89,7 +99,14 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 - Belastungstest: Der Titel sagt „alle Haus-Arten“, gebaut werden nur die 4 Straßen-Arten (war schon so).
 - Ein neues Gebäude ohne Geräusch fällt zentral nicht auf (war schon so).
 - Ein neuer Level-Test soll nur sein Level prüfen; bekommt Level 26 eigene Listen, braucht seine Datei eine eigene Grenze (`bis 26`), sonst bricht sie bei Level 27. Wie das aussieht, entscheiden wir bei Level 26.
-- R1 (Katalog nach Level) und R4 (Meilenstein-Satz) sind neue, ausdrücklich formulierte Regeln aus der bisherigen Praxis – Tobias prüft sie bei der gemeinsamen Durchsicht.
+- R1 (Katalog nach Level) und R4 (Meilenstein-Satz) sind neue, ausdrücklich formulierte Regeln aus der bisherigen Praxis – Tobias prüft sie bei der gemeinsamen Durchsicht. → Tobias (v0.77.2): bewusste Designkonventionen, eine begründete Ausnahme bleibt möglich.
+
+**Abschluss M1 (Chat 47, v0.77.2, nur Doku):** Tobias: „Der M1-Umbau sieht für mich grundsätzlich erfolgreich aus.“ Vor dem Abhaken drei Punkte, alle nur in der Doku, am Code nichts:
+1. **Testabdeckung genauer:** die Aussage „Abdeckung unverändert“ ersetzt durch die Liste oben (was nachgewiesen ist, was nicht).
+2. **Grundsatz „drei Plätze für eine Prüfung“** in `CLAUDE.md` (Technische Regeln) und als Verweis in `TECHNIK.md`: Der Test eines neuen Levels prüft dessen konkrete Inhalte, die eingefrorenen Tests schützen alte Inhalte, zentrale Tests prüfen allgemeingültige Regeln. Tobias: „Bitte keine zusätzliche Automatisierung oder Umstrukturierung daraus ableiten.“
+3. **Katalog-Reihenfolge und Meilenstein-Satz** sind bewusste Designkonventionen, keine unumstößlichen Spielregeln (`GEBAEUDE.md`, `LEVEL.md`); eine begründete Ausnahme bleibt möglich, dann wird die Prüfung in `tests/regeln.test.js` mit Tobias' OK angepasst. Im Testcode heißen sie unverändert wie in v0.77.1.
+
+M1 ist damit abgeschlossen. M2 (Browser-Test) wird erst besprochen, bevor etwas umgesetzt wird.
 
 #### Zuordnung: jede betroffene Prüfzeile → neue Prüfstelle (vor dem Umbau, Stand v0.77.0)
 
