@@ -9,13 +9,15 @@ import assert from 'node:assert/strict';
 import { ITEMS } from '../src/core/data/items.js';
 import { ITEM_FORMS, formParts, itemForm } from '../src/view3d/itemForms.js';
 // v0.77.1: Inhalte bis Level 25 wörtlich, neue Level ändern das nicht (tests/bis25.js)
-import { items25 } from './bis25.js';
+import { WAREN25, items25 } from './bis25.js';
 
 const goods = Object.keys(ITEMS).filter((t) => !ITEMS[t].raw && ITEMS[t].price);
 const KINDS = { box: 3, cyl: 4, ball: 3, ring: 5 };
 
 test('Jede Ware, die auf ein Band kann, hat eine eigene 3D-Form – keine Kugel mehr', () => {
   assert.equal(items25(goods).length, 92, '92 Waren bis Level 25 (ohne Rohstoffe, Samen und Pflanzen; v0.55.0 mit dem Traumtrank, v0.57.0 mit Heilpuder und Heiltrank, v0.58.0 mit Linse, Kristallsand und Fernrohr, v0.59.0 mit Farnwedel, Lebenstrank und Manatrank, v0.60.0 mit Astrolabium, Messtisch, Lupe, Heilertasche, Schatztruhe und Laterne, v0.63.0 mit Standuhr, Spieluhr, Gute-Nacht-Korb, Trank der Jugend, Reiseapotheke, Tinte und Landkarte, v0.68.0 mit Tonklumpen, Ziegel, Tontopf, Kachel, Öllampe und Räucherwerk, v0.70.0 mit Stahlbarren, Stahldraht, Klinge, Messer, Nähnadeln, Schere und Hobel, v0.73.0 mit Zwirn, Salbe, Nähzeug, Rasierzeug, Werkzeugkiste und Badertasche, v0.76.0 mit Federwerk, Kette, Schmelztiegel, Taschenuhr und Halsuhr, v0.77.0 mit Papier, Buch, Ratsglocke, Kettenbuch, Rathausuhr und Stadtchronik)');
+  // v0.77.3 (M2 Teil A): nicht nur 92, sondern genau diese Waren bis Level 25
+  assert.deepEqual([...items25(goods)].sort(), [...WAREN25].sort(), 'die Waren bis Level 25 sind genau die aus tests/bis25.js');
   for (const type of goods) assert.ok(ITEM_FORMS[type], `${type} hat eine Form`);
   for (const type of Object.keys(ITEM_FORMS)) assert.ok(goods.includes(type), `${type} ist eine Ware`);
   for (const type of goods) {

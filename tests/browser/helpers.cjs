@@ -179,6 +179,11 @@ async function tapBuild(page, tool) {
 }
 // v0.61.0: was der Katalog im offenen Bereich zeigt (Reihenfolge der Kacheln)
 const catalogTiles = (page) => page.evaluate(() => [...document.querySelectorAll('#catalog .catalog-grid .build-item')].map((b) => b.dataset.tool));
+// v0.77.3 (M2 Teil A, wie M1): Die alten Level-Abschnitte prüfen den Katalog
+// wörtlich bis Level 25 (tests/bis25.js) – der Katalog zeigt auch gesperrte
+// spätere Gebäude, ein neues Level ändert diese Prüfungen deshalb nicht.
+const bis25 = () => import('../bis25.js');
+const catalogTiles25 = async (page) => (await bis25()).buildings25(await catalogTiles(page));
 // v0.61.0: Bereich eines Gebäudes im Katalog (aus der Datentabelle)
 const tabOf = (page, tool) =>
   page.evaluate(async (t) => {
@@ -405,6 +410,8 @@ module.exports = {
   tapBuild,
   openCatalog,
   catalogTiles,
+  catalogTiles25,
+  bis25,
   tabOf,
   catalogItem,
   closeCatalog,
