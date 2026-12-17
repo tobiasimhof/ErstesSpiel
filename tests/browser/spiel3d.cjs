@@ -32,6 +32,7 @@ const {
   removeOldSawmill,
   readLetter,
   setDevice,
+  bis25,
 } = require('./helpers.cjs');
 
 // v0.34.0: 3D-Test (Tobias, Chat 24) – Level 1 in der neuen Grafik; seit
@@ -773,7 +774,12 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     const byType = new Map(shapes.map((s) => [s.type, s]));
     const missing = goodsArea.types.filter((t) => !byType.has(t));
     // v0.70.0: 75 Waren (mit Level 22); v0.73.0: 81 Waren (mit Level 23); v0.76.0: 86 Waren (mit Level 24); v0.77.0: 92 (mit Level 25)
-    check(goodsArea.types.length === 92 && missing.length === 0, `Alle ${goodsArea.types.length} Waren liegen auf dem Band und haben eine Form (fehlt: ${missing.join(', ') || '–'})`);
+    // v0.77.3 (M2 Teil A): alle Waren des Spiels auf dem Band mit Form; darunter genau die
+    // 92 Waren bis Level 25 aus tests/bis25.js (nicht nur ihre Anzahl) – neue Level kommen dazu
+    const { WAREN25, items25 } = await bis25();
+    const old25 = items25(goodsArea.types);
+    const sameOld = old25.length === WAREN25.length && [...old25].sort().join() === [...WAREN25].sort().join();
+    check(missing.length === 0 && sameOld, `Alle ${goodsArea.types.length} Waren liegen auf dem Band und haben eine Form, darunter genau die ${WAREN25.length} Waren bis Level 25 (fehlt: ${missing.join(', ') || '–'}; bis Level 25: ${old25.length}${sameOld ? '' : `, anders als tests/bis25.js: ${[...old25.filter((x) => !WAREN25.includes(x)), ...WAREN25.filter((x) => !old25.includes(x))].join(', ')}`})`);
     const tooBig = shapes.filter((s) => s.size[0] > 0.62 || s.size[2] > 0.62 || s.size[1] > 0.42).map((s) => `${s.type} ${s.size.join('×')}`);
     check(tooBig.length === 0, `Jede Ware passt aufs Band: höchstens 0,62 breit und 0,42 hoch (${tooBig.join(', ') || 'alle passen'})`);
     const heavy = shapes.filter((s) => s.triangles > 900).map((s) => `${s.type} ${s.triangles}`);
@@ -1118,7 +1124,12 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
   // v0.69.0: Level 21, 70 × 62, 378 Gebäude; v0.70.0: Level 22, 78 × 70, 483 Gebäude
   // v0.73.0: Level 23, 86 × 78, 546 Gebäude; v0.76.0: Level 24, 94 × 86, 696 Gebäude
   // v0.77.0: Level 25, 102 × 94, 837 Gebäude
-  check(stress.counts.buildings >= 837 && stress.counts.belts >= 1600 && stress.level === 25 && stress.plot.join() === '102,94', `Volle Fabrik in 3D (${JSON.stringify(stress)})`);
+  // v0.77.3 (M2 Teil A, wie tests/belastungstest.test.js seit M1): mindestens die Fabrik von
+  // Level 25 – ein neues Level mit mehr Fläche macht sie größer und ändert diese Zeile nicht
+  check(
+    stress.counts.buildings >= 837 && stress.counts.belts >= 1600 && stress.level >= 25 && stress.plot[0] >= 102 && stress.plot[1] >= 94,
+    `Volle Fabrik in 3D, mindestens wie auf Level 25 (102 × 94, 837 Gebäude, 1.600 Bänder): ${JSON.stringify(stress)}`,
+  );
   check(await page.isVisible('#stress-banner'), 'Hinweis „Belastungstest … Bilder/s ablesen“ mit „↩ Beenden“');
   // v0.40.0: 3D schneller – weit weg nur Statuslichter, wenige Zeichenaufrufe je Bild (vorher bis 6.200)
   const view = async (d) => {
@@ -1168,13 +1179,23 @@ async function run3d(browser, baseUrl, device, expectedVersion) {
     return {
       ok: corners.every((p) => p.visible && p.x >= -1 && p.y >= -1 && p.x <= camera.viewWidth + 1 && p.y <= camera.viewHeight + 1),
       distance: Math.round(camera.distance * 10) / 10,
+      world: [w.width, w.height],
     };
   });
   await sleep(900);
   const wholeCalls = await game(page, () => window.__game.view3d.drawCalls());
   // v0.76.0: 94 × 86 – die Kamera darf bis 175 heraus (vorher 160)
   // v0.77.0: 102 × 94 – bis 190
-  check(whole.ok && whole.distance <= 190 && wholeCalls < FAR_CALLS, `Ganz herausgezoomt: die ganze Welt 102 × 94 im Bild (Abstand ${whole.distance}, ${wholeCalls} Zeichenaufrufe)`);
+  // v0.77.3 (M2 Teil A, Tobias: „Die gesamte Welt muss im Bild bleiben.“): Die eigentliche
+  // Prüfung ist whole.ok – die vier Ecken der Welt, mit der echten Kamera auf den
+  // Bildschirm gerechnet, liegen alle im Bild. Die Grenze für den Abstand folgt der Welt
+  // (1,85 × die längere Seite, wie in camera3d.js) statt der festen 190; sie wiederholt
+  // nur die Regel der Kamera und kann allein nichts beweisen.
+  const zoomLimit = Math.round(1.85 * Math.max(...whole.world) * 10) / 10;
+  check(
+    whole.ok && whole.distance <= zoomLimit + 0.1 && wholeCalls < FAR_CALLS,
+    `Ganz herausgezoomt: die ganze Welt ${whole.world.join(' × ')} im Bild (Abstand ${whole.distance} ≤ ${zoomLimit}, ${wholeCalls} Zeichenaufrufe)`,
+  );
   await shot('3d-13b-belastungstest-ganz');
   const near = await view(20);
   check(!near.far && near.dots === 0 && near.signs > 0 && near.calls < STRESS_CALLS, `Herangezoomt: Schilder wieder da, ${near.calls} Zeichenaufrufe (${JSON.stringify(near)})`);

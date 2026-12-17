@@ -24,3 +24,35 @@ export const recipes25 = (type) => recipeKeys25(BUILDINGS[type].production.recip
 
 // die Einstellungen bis Level 25, die eine Ware als Zutat nehmen
 export const uses25 = (item) => recipeKeys25(Object.keys(RECIPES).filter((key) => RECIPES[key].inputs[item]));
+
+// v0.77.3 (M2 Teil A, Tobias: „Eine reine Anzahl von 92 Waren reicht mir nicht.
+// Die Identität der alten Waren muss erhalten bleiben.“): die Waren bis Level 25
+// wörtlich, je Zeile ein Level (ohne Rohstoffe, Samen und Pflanzen). Geprüft in
+// tests/waren3d.test.js und im Browser-Test (Waren auf dem Band, spiel3d.cjs).
+export const WAREN25 = [
+  ...['holzblock', 'holzplatte', 'holzstab'],
+  ...['steinblock', 'steinplatte', 'steinzahnrad'],
+  ...['eisenbarren', 'eisenblech', 'eisenstange'],
+  ...['zahnradwelle', 'raederwerk', 'verstaerkteholzplatte'],
+  ...['scharnier', 'schluessel', 'zirkel'],
+  ...['gewichtstein', 'uhrwerk', 'vorhaengeschloss'],
+  ...['flachsfaser', 'verband'],
+  ...['ringelbluete', 'heilverband', 'kraeuterkompresse'],
+  ...['holzkohle', 'zeichenbrett', 'reisszeug'],
+  ...['schafgarbenbluete', 'wundverband'],
+  ...['raederuhr', 'kastenschloss', 'sternenuhr'],
+  ...['kamillenbluete', 'kraeutermischung', 'kamillenkissen', 'heilpaeckchen', 'reissbrett'],
+  ...['glas', 'flaeschchen'],
+  ...['moerser', 'tinktur'],
+  ...['traumtrank'],
+  ...['heilpuder', 'heiltrank'],
+  ...['linse', 'kristallsand', 'fernrohr'],
+  ...['farnwedel', 'lebenstrank', 'manatrank'],
+  ...['astrolabium', 'messtisch', 'lupe', 'heilertasche', 'schatztruhe', 'laterne'],
+  ...['standuhr', 'spieluhr', 'gutenachtkorb', 'jugendtrank', 'reiseapotheke', 'tinte', 'landkarte'],
+  ...['tonklumpen', 'ziegel', 'tontopf', 'kachel', 'oellampe', 'raeucherwerk'],
+  ...['stahlbarren', 'stahldraht', 'klinge', 'messer', 'naehnadeln', 'schere', 'hobel'],
+  ...['zwirn', 'salbe', 'naehzeug', 'rasierzeug', 'werkzeugkiste', 'badertasche'],
+  ...['federwerk', 'kette', 'schmelztiegel', 'taschenuhr', 'halsuhr'],
+  ...['papier', 'buch', 'ratsglocke', 'kettenbuch', 'rathausuhr', 'stadtchronik'],
+];

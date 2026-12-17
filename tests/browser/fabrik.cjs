@@ -24,6 +24,7 @@ const {
   tapBuild,
   openCatalog,
   catalogTiles,
+  catalogTiles25,
   tabOf,
   catalogItem,
   closeCatalog,
@@ -260,9 +261,12 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
     `Katalog hat die Bereiche Holz, Stein, Eisen, Erde, Werkstatt, Zauberei (${areaNames.join(', ')})`,
   );
   check((await catalogArea()) === 'holz', 'Bereich „Holz“ ist zu Beginn offen');
+  // v0.77.3 (M2 Teil A, wie M1): Die Kataloglisten der alten Level-Abschnitte gelten bis
+  // Level 25 (catalogTiles25, tests/bis25.js) – ein neues Level prüft seinen Bereich in
+  // seinem eigenen Abschnitt; „passt auf den Bildschirm“ zählt weiter alle Kacheln.
   check(
-    (await catalogTiles(page)).join() === 'holzfaeller,saegewerk,zimmerei,kohlenmeiler,kunstschreinerei',
-    `Bereich „Holz“: Holzfällerlager, Sägewerk, dahinter die gesperrten Zimmerei, Ofen und Kunstschreinerei (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'holzfaeller,saegewerk,zimmerei,kohlenmeiler,kunstschreinerei',
+    `Bereich „Holz“ bis Level 25: Holzfällerlager, Sägewerk, dahinter die gesperrten Zimmerei, Ofen und Kunstschreinerei (${(await catalogTiles25(page)).join(', ')})`,
   );
   check(
     (await page.locator('#catalog .catalog-area[data-tab="stein"]').evaluate((b) => b.classList.contains('locked'))) &&
@@ -281,8 +285,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#catalog .catalog-area[data-tab="eisen"]');
   await sleep(80);
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
-    `Bereich „Eisen“: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei, dahinter die gesperrten Schleiferei (v0.70.0), Drahtzieherei (v0.76.0) und Gießerei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“ bis Level 25: Schmelzhütte, Schmiede, Feinschmiede, Schlosserei, dahinter die gesperrten Schleiferei (v0.70.0), Drahtzieherei (v0.76.0) und Gießerei (v0.77.0) (${(await catalogTiles25(page)).join(', ')})`,
   );
   check((await makesOf('schmiede')).join() === 'eisenblech,eisenstange', `Kachel Schmiede: Bleche und Stangen – Fläschchen erst ab Level 13 (${(await makesOf('schmiede')).join(', ')})`);
   const catalogFits = () =>
@@ -2299,12 +2303,12 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#btn-build');
   await sleep(80);
   await openCatalog(page, 'werkstatt');
-  const werkstatt11 = await catalogTiles(page);
+  const werkstatt11 = await catalogTiles25(page);
   // v0.60.0: dahinter der Instrumentenbau (Level 19); v0.71.0: die Apotheke steht im Bereich „Erde“
   const instLocked11 = await page.locator('#catalog .build-item[data-tool="instrumentenbau"]').evaluate((b) => b.classList.contains('locked') && b.textContent.includes('Level 19'));
   check(
     werkstatt11.join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei' && instLocked11,
-    `Bereich „Werkstatt“: Schreibstube und Uhrmacherei, dahinter Instrumentenbau („🔒 Level 19“) Meisterwerkstatt (v0.76.0) und Buchbinderei (v0.77.0) (${werkstatt11.join(', ')})`,
+    `Bereich „Werkstatt“ bis Level 25: Schreibstube und Uhrmacherei, dahinter Instrumentenbau („🔒 Level 19“) Meisterwerkstatt (v0.76.0) und Buchbinderei (v0.77.0) (${werkstatt11.join(', ')})`,
   );
   const catFits11 = await catalogFits();
   check(catFits11.inView && catFits11.outside.length === 0, `Katalog „Werkstatt“ passt auf den Bildschirm (${JSON.stringify(catFits11)})`);
@@ -2411,9 +2415,9 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(80);
   // v0.71.0: Die Apotheke gehört Heilerin Agnes und steht im Bereich „Erde“
   await openCatalog(page, 'kraeuter');
-  const erde12 = await catalogTiles(page);
+  const erde12 = await catalogTiles25(page);
   // v0.73.0: dahinter die gesperrte Badestube (Level 23)
-  check(erde12.join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke,badestube', `Bereich „Erde“: Beet, Erntebank, Webstube, Kräuterstube, Apotheke, dahinter die gesperrte Badestube (${erde12.join(', ')})`);
+  check(erde12.join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke,badestube', `Bereich „Erde“ bis Level 25: Beet, Erntebank, Webstube, Kräuterstube, Apotheke, dahinter die gesperrte Badestube (${erde12.join(', ')})`);
   const catFits12 = await catalogFits();
   check(catFits12.inView && catFits12.outside.length === 0, `Katalog „Erde“ mit fünf offenen Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits12)})`);
   await shot('19u-erde-apotheke');
@@ -3379,7 +3383,7 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await page.tap('#btn-build');
   await sleep(120);
   await openCatalog(page, 'zauberei');
-  check((await catalogTiles(page)).join() === 'zauberkessel,elixierkueche', `Bereich „Zauberei“: Zauberkessel und Elixierküche (${(await catalogTiles(page)).join(', ')})`);
+  check((await catalogTiles25(page)).join() === 'zauberkessel,elixierkueche', `Bereich „Zauberei“ bis Level 25: Zauberkessel und Elixierküche (${(await catalogTiles25(page)).join(', ')})`);
   await shot('31b-katalog-zauberei');
   await tapBuild(page, 'elixierkueche');
   await sleep(150);
@@ -3644,8 +3648,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'stein');
   check(
-    (await catalogTiles(page)).join() === 'steinbruch,steinmetz,kraeutermuehle,lehmgrube,toepferei',
-    `Bereich „Stein“: dazu Lehmgrube und Töpferei (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'steinbruch,steinmetz,kraeutermuehle,lehmgrube,toepferei',
+    `Bereich „Stein“ bis Level 25: dazu Lehmgrube und Töpferei (${(await catalogTiles25(page)).join(', ')})`,
   );
   await shot('31h-katalog-stein');
   await tapBuild(page, 'toepferei');
@@ -3804,8 +3808,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'eisen');
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
-    `Bereich „Eisen“: dazu die Schleiferei, dahinter die gesperrten Drahtzieherei (v0.76.0) und Gießerei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“ bis Level 25: dazu die Schleiferei, dahinter die gesperrten Drahtzieherei (v0.76.0) und Gießerei (v0.77.0) (${(await catalogTiles25(page)).join(', ')})`,
   );
   await shot('31l-katalog-eisen');
   await tapBuild(page, 'schleiferei');
@@ -3970,11 +3974,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'kraeuter');
   check(
-    (await catalogTiles(page)).join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke,badestube',
-    `Bereich „Erde“: dazu die Badestube (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'beet,flachsbreche,webstube,kraeuterstube,apotheke,badestube',
+    `Bereich „Erde“ bis Level 25: dazu die Badestube (${(await catalogTiles25(page)).join(', ')})`,
   );
   const catFits23 = await catalogFits();
-  check(catFits23.inView && catFits23.outside.length === 0, `Katalog „Erde“ mit sechs Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits23)})`);
+  check(catFits23.inView && catFits23.outside.length === 0, `Katalog „Erde“ mit ${(await catalogTiles(page)).length} Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits23)})`);
   await shot('31p-katalog-erde');
   await tapBuild(page, 'badestube');
   await sleep(150);
@@ -4136,11 +4140,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'eisen');
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
-    `Bereich „Eisen“: dazu die Drahtzieherei, dahinter die gesperrte Gießerei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“ bis Level 25: dazu die Drahtzieherei, dahinter die gesperrte Gießerei (v0.77.0) (${(await catalogTiles25(page)).join(', ')})`,
   );
   const catFits24 = await catalogFits();
-  check(catFits24.inView && catFits24.outside.length === 0, `Katalog „Eisen“ mit sieben Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits24)})`);
+  check(catFits24.inView && catFits24.outside.length === 0, `Katalog „Eisen“ mit ${(await catalogTiles(page)).length} Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits24)})`);
   await shot('31s-katalog-eisen');
   await tapBuild(page, 'drahtzieherei');
   await sleep(150);
@@ -4172,8 +4176,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'werkstatt');
   check(
-    (await catalogTiles(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei',
-    `Bereich „Werkstatt“: dazu die Meisterwerkstatt, dahinter die gesperrte Buchbinderei (v0.77.0) (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei',
+    `Bereich „Werkstatt“ bis Level 25: dazu die Meisterwerkstatt, dahinter die gesperrte Buchbinderei (v0.77.0) (${(await catalogTiles25(page)).join(', ')})`,
   );
   await tapBuild(page, 'meisterwerkstatt');
   await sleep(150);
@@ -4293,11 +4297,11 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'eisen');
   check(
-    (await catalogTiles(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
-    `Bereich „Eisen“: dazu die Gießerei (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'schmelzhuette,schmiede,feinschmiede,schlosserei,schleiferei,drahtzieherei,giesserei',
+    `Bereich „Eisen“ bis Level 25: dazu die Gießerei (${(await catalogTiles25(page)).join(', ')})`,
   );
   const catFits25 = await catalogFits();
-  check(catFits25.inView && catFits25.outside.length === 0, `Katalog „Eisen“ mit sieben Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits25)})`);
+  check(catFits25.inView && catFits25.outside.length === 0, `Katalog „Eisen“ mit ${(await catalogTiles(page)).length} Gebäuden passt auf den Bildschirm (${JSON.stringify(catFits25)})`);
   await shot('31w-katalog-eisen');
   await tapBuild(page, 'giesserei');
   await sleep(150);
@@ -4328,8 +4332,8 @@ async function runDevice(browser, baseUrl, device, expectedVersion) {
   await sleep(120);
   await openCatalog(page, 'werkstatt');
   check(
-    (await catalogTiles(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei',
-    `Bereich „Werkstatt“: dazu die Buchbinderei (${(await catalogTiles(page)).join(', ')})`,
+    (await catalogTiles25(page)).join() === 'schreibstube,uhrmacherei,instrumentenbau,meisterwerkstatt,buchbinderei',
+    `Bereich „Werkstatt“ bis Level 25: dazu die Buchbinderei (${(await catalogTiles25(page)).join(', ')})`,
   );
   await tapBuild(page, 'buchbinderei');
   await sleep(150);
