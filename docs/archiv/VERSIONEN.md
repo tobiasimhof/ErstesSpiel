@@ -4,6 +4,28 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.3 – Browser-Test eingefroren (M2 Teil A) (17.12.2026, nur Tests)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Maßnahme M2 Teil A aus der Analyse der übrigen Maßnahmen (Chat 47, Kurzfassung in `PLAENE.md`): Die Prüfungen im Browser-Test, die ein reines neues Level bisher ändern musste, nach dem Muster von M1 einfrieren. Tobias: „Bitte weiterhin ausschließlich M2 Teil A. Keine datengetriebenen Level-Abschnitte, kein kurzer Browser-Test und keine weiteren Optimierungen nebenbei.“
+
+**Fragen:** Kamera-Abstand? → Die feste 190 wird „höchstens 1,85 × die längere Weltseite“; die eigentliche Prüfung bleibt „die ganze Welt im Bild“ (Tobias: „Die Formel allein darf nicht zum Selbstzweck werden.“ – geprüft: das Bild wird mit der echten Kamera gerechnet, die Formel allein beweist nichts). Reicht die Anzahl der alten Waren? → Nein (Tobias): Liste der 92 Waren statt nur der Zahl; alte Gebäude schützt M1 schon mit Einträgen, Bereichen und Reihenfolge (`bauleiste.test.js`).
+
+**Gemacht:**
+- `fabrik.cjs`: 12 Kataloglisten der alten Level-Abschnitte (Holz, Stein und Zauberei je 1, Eisen 4, Werkstatt 3, Erde 2; Zuordnung in `PLAENE.md`) vergleichen bis Level 25 (`catalogTiles25`); „Katalog passt auf den Bildschirm“ zählt weiter alle Kacheln, drei Meldungen nennen die echte Zahl der Kacheln.
+- `spiel3d.cjs`: Waren auf dem Band – alle mit Form, darunter genau die 92 aus `WAREN25`; Belastungstest „mindestens“ wie auf Level 25 (102 × 94, 837 Gebäude, 1.600 Bänder); ganz herausgezoomt die ganze Welt im Bild, Abstand höchstens 1,85 × längere Weltseite.
+- `helpers.cjs`: `catalogTiles25`, `bis25`; `tests/bis25.js`: Liste `WAREN25`; `waren3d.test.js` vergleicht die Namen (im bestehenden Test, weiter 688 Tests).
+- Unverändert: Spielstand-Format 25, 6 Bereiche, alle Abläufe, 3D-Prüfungen, Zeichenaufruf-Grenzen, Level-Abschnitte mit ihren Inhalten.
+- Doku: `CLAUDE.md` („drei Plätze“ auch im Browser-Test), `TECHNIK.md`, `STAND.md` (v0.77.0 fällt weg), Archiv mit Tobias' Entscheidungen zur Analyse (`ENTSCHEIDUNGEN.md`: Reihenfolge M2a → M5 → Level 26 mit M2 Teil B und Prüfbildern, danach wieder Spielentwicklung). Version 0.77.3.
+
+**Geprüft:**
+- Level-26-Probe (Wegwerf-Kopie, Gebäude in allen sechs Bereichen, Fläche, Kamera; Tablet, Fabrik und 3D): vorher 15 rote Browser-Prüfungen – genau die der Zuordnung –, nachher 0 (705 + 153 bestanden); schnelle Tests in der Kopie 688 grün.
+- Austausch-Probe je alter Ware (alle 92 einzeln umbenannt, schnelle Tests): vorher fiel jeder Austausch schon durch 5–73 rote Tests auf, nachher bei jeder Ware genau einer mehr (die neue Liste).
+- Fehlerproben im Browser: Apotheke bei „Werkstatt“ 6 rote Prüfungen; Schlosserei/Schleiferei vertauscht 3 (Level 22, 24, 25 – auf Level 1 sortiert der Katalog gesperrte Gebäude selbst); Ware ausgetauscht 1 (Waren auf dem Band); Level 25 ohne Flächenstreifen und Kamera nur bis 120 zusammen 2 (Belastungstest; „ganz herausgezoomt“ mit „Abstand 120 ≤ 173.9“ – die Formel war erfüllt, rot wurde die Prüfung, weil die Welt nicht ganz im Bild lag). Dazu einmal Bertas Sprechblase unter Last (bekannt seit v0.73.0).
+- Am echten Stand: `npm test` 688 von 688; voller Browser-Test 1.903 bestanden, keine rote Prüfung (Fabrik Handy 718, Tablet 705; 3D Tablet und Handy je 153; Einführung 174; 33,7 min), Screenshots angesehen.
+- Grenzen: Die Proben zeigen, dass die gewählten Fehler auffallen, nicht jede denkbare Fehlerart; die Level-26-Probe lief nur auf dem Tablet; die Kamera prüfen nur die Browser-Tests (vier Bodenecken auf der Zeichenfläche, nicht Nebel oder verdeckende Knöpfe).
+
 ### v0.77.2 – Abschluss M1 (16.12.2026, nur Doku)
 
 Nur Doku – am Spiel und an den Tests ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).

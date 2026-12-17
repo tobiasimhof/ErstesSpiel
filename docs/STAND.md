@@ -60,13 +60,13 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ### v0.77.3 – Browser-Test eingefroren (M2 Teil A) (17.12.2026, nur Tests)
 
-- **Tobias (Chat 47):** Analyse M2–L5 durchgesehen, Reihenfolge M2a → M5 → Level 26 mit M2 Teil B; „Bitte weiterhin ausschließlich M2 Teil A.“
-- **Claude:** ERGEBNIS_STAND **Offen:** gemeinsame Durchsicht, dann M5.
+- **Tobias (Chat 47):** nach der Analyse M2–L5 Reihenfolge M2a → M5 → Level 26 mit M2 Teil B; „Bitte weiterhin ausschließlich M2 Teil A.“
+- **Claude:** 12 Kataloglisten, Waren (jetzt mit Namen), Belastungstest, Kamera eingefroren (geprüft wird das Bild, nicht die Formel); Level-26-Probe 15 → 0, Fehlerproben erkannt, alles grün. **Offen:** gemeinsame Durchsicht, dann M5.
 ### v0.77.2 – Abschluss M1 (16.12.2026, nur Doku)
 
-- **Tobias (Chat 47):** „Der M1-Umbau sieht für mich grundsätzlich erfolgreich aus“; drei Punkte für die Doku; „M2 besprechen wir separat“.
-- **Claude:** Abdeckung genauer (`PLAENE.md`), „drei Plätze“ in `CLAUDE.md`, zwei Konventionen. **Offen:** M2 besprechen.
+- **Tobias (Chat 47):** M1 „grundsätzlich erfolgreich“; drei Punkte für die Doku.
+- **Claude:** Abdeckung genauer (`PLAENE.md`), „drei Plätze“ in `CLAUDE.md`, zwei Konventionen.
 ### v0.77.1 – Tests entflochten (M1) (16.12.2026, nur Tests)
 
 - **Tobias (Chat 47):** Analyse der Arbeitsweise und der Testdateien; dann „Bitte setze ausschließlich M1 um“, ohne Abdeckung zu verlieren.
-- **Claude:** Alte Tests wörtlich bis Level 25 (`tests/bis25.js`), Regeln für alle Level in `tests/regeln.test.js`; Level-26-Probe 35 → 0 rote Tests, Fehlerproben erkannt, 688 grün. **Offen:** gemeinsame Durchsicht.
+- **Claude:** Alte Tests wörtlich bis Level 25 (`tests/bis25.js`), Regeln für alle Level in `tests/regeln.test.js`; Level-26-Probe 35 → 0 rote Tests, Fehlerproben erkannt, 688 grün.

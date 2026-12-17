@@ -61,6 +61,76 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### v0.77.3 Browser-Test eingefroren (M2 Teil A) – umgesetzt (Chat 47)
+
+**Analyse der übrigen Maßnahmen** (Tobias, Chat 47, nach v0.77.2: „die noch offenen Maßnahmen aus deiner ursprünglichen Analyse einmal vollständig und anhand des aktuellen Repository-Zustands überprüfen“; reine Analyse, nichts geändert). Kennzeichnung: ✅ nachgewiesen, 🔶 begründete Vermutung, ⚪ Möglichkeit ohne erkennbaren Bedarf.
+
+| Maßnahme | Befund (kurz) | Einteilung |
+|---|---|---|
+| M2 Browser-Test | ✅ letzte Stelle, an der ein reines neues Level alte Prüfungen ändert: Level 25 änderte 11 alte Zeilen in `fabrik.cjs` und 5 in `spiel3d.cjs` (Kataloglisten zeigen auch gesperrte spätere Gebäude; 92 Waren; Belastungstest Level 25 / 102 × 94 / 837; Kamera-Abstand 190); zweite Läufe wegen vergessener Prüfstellen in v0.29.0, v0.30.0, v0.56.0 (8 Stellen, etwa 50 min), v0.70.0 (3 Stellen, 30 min), v0.72.0. Lücke ⚪: der 3D-Test stellt Häuser nur in Drehung 0 auf | Teil A jetzt; Teil B (Abschnitte aus den Daten, kurzer Zwischenlauf) mit Level 26 |
+| M3 Tests bei GitHub | ✅ keine automatische Prüfung, aber vor jedem Merge laufen die Tests im Chat; öffentliches Repository, Standard-Rechner kostenlos; Ergebnis käme meist erst nach dem Merge; Schreiben von Workflow-Dateien hier nicht geprüft | nicht jetzt (nur `npm test`, falls Tobias ✓/✗ selbst sehen will) |
+| M4 Doku-Tabellen erzeugen | ✅ doppelte Pflege (Level 25: 9 Doku-Dateien, etwa 99 Zeilen); Abgleich der 102 Werte in `WAREN.md`: alle stimmen | später, mit oder nach M5 |
+| M5 Planung unterstützen | ✅ jede Planung rechnet von vorn (Level 25 „neue Rezepte nur im Speicher“, M1-Probe wieder ein Wegwerf-Skript) | jetzt, vor Level 26 – nur rechnen und prüfen |
+| M6 Archiv teilen | ✅ Suche 2 ms; `PLAENE.md` 628 KB (GitHub zeigt sie wohl nicht mehr direkt an 🔶) | nicht nötig: Tobias liest das Archiv nicht selbst |
+| L1 Inhaltsdateien teilen | ✅ `itemArt.js` 2.979 Zeilen, `kenney3d.js` 1.355; Level 25: +186 / +114 / +76 Zeilen; kein Wartungsproblem nachgewiesen | später, zum Start eines neuen Kapitels |
+| L2 Gebäude, 3D, 2D | ✅ Häuser aus einzelnen Kenney-Teilen (`house()` je Himmelsrichtung, sechs Helfer), Farbe je Bereich; Aufwand je Haus von etwa 20 auf 51–74 Zeilen gewachsen; Erkennungszeichen vorn, Rückseiten offen (Chat 27); Katalog zeigt Emoji. Nicht empfohlen: Warenbilder aus den 3D-Formen (15–28 px auf den Schildern, Formen bewusst einfach) | Prüfbilder aus 4 Richtungen ab Level 26; Baukasten schrittweise; Hausbilder im Katalog nach einem Probebild |
+| L3 Simulation, Wirtschaft | ✅ feste Takte, Zufall im Spielstand; gemessen: Spielstand der vollen Fabrik 240–300 KB, ein Takt bei 837 Gebäuden etwa 4,6 ms (`TECHNIK.md` nennt noch 0,2 ms), 8 h Nachholen 0,5 s (Laden-Lager voll, Fabrik steht) | erst, wenn Wirtschaft oder Clans konkret werden |
+| L4 Regeln ohne Oberfläche | ✅ `src/core/` importiert nichts aus Oberfläche oder 3D, kein `document`/`window`/`localStorage`; 32 von 54 Testdateien nur Spielregeln | Wächter-Test später, wenn gewünscht |
+| L5 `main.js`, `controller.js` | ✅ kein Fehler in `VERSIONEN.md`, der auf sie zurückgeht; seit v0.70.0 1 bzw. 5 Änderungen | nicht jetzt (mit einem Optik-Paket wieder ansehen) |
+
+**Tobias' Entscheidungen** (Chat 47, alle in `ENTSCHEIDUNGEN.md`): M2 Teil A zuerst; dann M5 als eigenes kleines Werkzeug (rechnen und auf Regelverstöße hinweisen, nichts vorschlagen oder erzeugen; erst ein Umsetzungsplan); dann Level 26 planen zusammen mit M2 Teil B (nicht nur „Oberfläche zeigt die Daten“, kritische Spielentscheidungen und wichtige Ergebnisse unabhängig geprüft) und den 3D-Prüfbildern (vier Richtungen, einheitliches Licht, Kamera und Hintergrund, Nahansicht bei bewegten Teilen; kein Umbau der 3D-Technik); ein Probebild für Hausbilder im Katalog ab Level 26 (keine Emojis ersetzen). Der volle Browser-Test bleibt vor jedem Merge mit Spielcode Pflicht, ein kurzer Test nur zusätzlich. M3, M4, M6, L1, L3, L4, L5 ruhen bis zu konkretem Bedarf. Nach M2 Teil B ist die Optimierung abgeschlossen, der Schwerpunkt liegt wieder auf der Spielentwicklung.
+
+**Plan M2 Teil A** (angenommen mit zwei Präzisierungen): Die Prüfungen im Browser-Test, die ein neues Level ändern müsste, nach dem Muster von M1 einfrieren – nur Tests und Doku, kein Spielcode, keine datengesteuerten Abschnitte, kein kurzer Test.
+
+**Vorabprüfung zu Tobias' Präzisierungen:**
+- **Kamera (Tobias: „Die gesamte Welt muss im Bild bleiben.“):** Die eigentliche Prüfung ist „ganze Welt im Bild“ (`whole.ok` in `spiel3d.cjs`): Die Kamera stellt sich mit der Spielfunktion `fitRect` auf die Welt ein (wie nach einem Aufstieg); dann rechnet der Test die vier Ecken der Welt mit der echten Kamera (three.js-Projektion, `screenOf`) auf den Bildschirm und verlangt, dass alle vor der Kamera und im Bild liegen. Die Bildgröße ist die echte Größe der Zeichenfläche (`canvas.clientWidth`/`clientHeight` in `view3d.js`); dieselbe Umrechnung benutzen auch alle Taps des Browser-Tests (`tapTile`), die ihr Feld treffen. Diese Prüfung benutzt weder die 1,85 noch die 190. Die Grenze „Abstand höchstens 1,85 × längere Weltseite“ dagegen ist nach dem Code immer erfüllt (`fitRect` sucht nur bis `maxDistance` = höchstens 1,85 × längere Seite, `clamp`): Sie wiederholt die Regel der Kamera und beweist allein nichts – genauso prüfte die alte 190 nur den Wert der Konstante. Sie bleibt als Plausibilität stehen (von Tobias angenommen); der Beweis, dass die Bild-Prüfung trägt, ist die Kamera-Fehlerprobe unten.
+- **Alte Gebäude:** schon durch M1 geschützt – alle sechs Bereiche mit Einträgen, Bereich und Reihenfolge wörtlich bis Level 25 in `tests/bauleiste.test.js` (Zeilen 41–55, `tab25`), dazu in den Level-Tests (u. a. `apotheke`, `badehaus`, `drahtzieherei`, `glashuette`, `kraeutermuehle`, `schleiferei`, `schreibstube`, `stadtrecht`, `toepferei`, `uhrmacherei`, `zauberturm`). Im Browser bleiben die Kataloglisten wörtlich (bis Level 25).
+- **Alte Waren:** M1 hat nur die **Anzahl** eingefroren (`waren3d.test.js`, `stadtrecht.test.js`: 92), der Browser-Test ebenso. Jede der 92 Waren wird zwar in mindestens einer Testdatei beim Namen genannt (zehn nur in einer), eine Stelle mit allen 92 gab es nicht. Ergänzt: die Liste `WAREN25` in `tests/bis25.js` (je Zeile ein Level), verglichen in `waren3d.test.js` (im bestehenden Test, daher weiter 688 Tests) und im Browser-Test.
+- **Austausch-Probe je Ware** (Wegwerf-Kopien, schnelle Tests): jede der 92 alten Waren einzeln in `src/` überall umbenannt (Anzahl bleibt 92). Am Stand vor dem Umbau fiel jeder Austausch schon auf (mindestens 5 rote Tests – Steinblock –, höchstens 73 – Holzplatte; die Level-Tests nennen ihre Waren beim Namen); am neuen Stand bei jeder Ware genau ein roter Test mehr: die neue Liste. Die Identität war also für diese Fehlerart schon indirekt geschützt; neu ist eine Stelle, die alle 92 ausdrücklich nennt, und der Browser-Test prüft die Namen statt nur der Anzahl.
+
+**Zuordnung** (jede geänderte Prüfzeile; alles andere bleibt wörtlich):
+
+| # | Stelle (vorher) | Prüft | Nachher |
+|---|---|---|---|
+| 1 | `fabrik.cjs` Level 1, Bereich Holz | ganze Liste des Bereichs | dieselbe Liste, verglichen bis Level 25 (`catalogTiles25`) |
+| 2 | `fabrik.cjs` Level 1, Bereich Eisen | ganze Liste | bis Level 25 |
+| 3 | `fabrik.cjs` Level 11, Bereich Werkstatt (`werkstatt11`) | ganze Liste + Instrumentenbau gesperrt „Level 19“ | Liste bis Level 25, Sperre unverändert |
+| 4 | `fabrik.cjs` Level 12, Bereich Erde (`erde12`) | ganze Liste | bis Level 25 |
+| 5 | `fabrik.cjs` Level 20, Bereich Zauberei | ganze Liste | bis Level 25 |
+| 6 | `fabrik.cjs` Level 21, Bereich Stein | ganze Liste | bis Level 25 |
+| 7 | `fabrik.cjs` Level 22, Bereich Eisen | ganze Liste | bis Level 25 |
+| 8 | `fabrik.cjs` Level 23, Bereich Erde | ganze Liste | bis Level 25 |
+| 9 | `fabrik.cjs` Level 24, Bereich Eisen | ganze Liste | bis Level 25 |
+| 10 | `fabrik.cjs` Level 24, Bereich Werkstatt | ganze Liste | bis Level 25 |
+| 11 | `fabrik.cjs` Level 25, Bereich Eisen | ganze Liste | bis Level 25 |
+| 12 | `fabrik.cjs` Level 25, Bereich Werkstatt | ganze Liste | bis Level 25 |
+| 13 | `spiel3d.cjs` Waren auf dem Band | alle Waren mit Form, Anzahl 92 | alle Waren mit Form, darunter genau die 92 aus `WAREN25` (Namen) |
+| 14 | `spiel3d.cjs` Belastungstest | Level 25, 102 × 94, ≥ 837 Gebäude, ≥ 1.600 Bänder | mindestens Level 25, mindestens 102 × 94, ≥ 837, ≥ 1.600 (wie `belastungstest.test.js` seit M1) |
+| 15 | `spiel3d.cjs` ganz herausgezoomt | ganze Welt im Bild, Abstand ≤ 190, Zeichenaufrufe | ganze Welt im Bild (unverändert), Abstand ≤ 1,85 × längere Weltseite, Zeichenaufrufe (unverändert) |
+
+Dazu nur Meldungstexte: „bis Level 25“ in den 12 Katalogmeldungen; drei Meldungen „Katalog … mit sechs/sieben Gebäuden passt“ nennen die echte Zahl der Kacheln (die Prüfung zählt wie bisher alle Kacheln, auch neue). Neu: `catalogTiles25` und `bis25` in `helpers.cjs`, `WAREN25` in `tests/bis25.js`.
+
+**Bewusst unverändert:** Spielstand-Format 25 (`fabrik.cjs`, zwei Stellen – ändert sich nur mit dem Format), 6 Bereiche im Katalog (ein neuer Bereich ändert den alten Aufbau, im schnellen Test seit M1 genauso), alle Level-Abschnitte mit ihren eigenen Inhalten, Spielabläufe und 3D-Prüfungen, die Grenzen für Zeichenaufrufe (echte Leistungsgrenzen), Infofenster und Kachel „stellt her“ (zeigen nur freigeschaltete Einstellungen).
+
+**Nachweis:**
+- **Level-26-Probe** (Wegwerf-Kopie: das künstliche Level 26 aus M1, erweitert um je ein neues Gebäude in **allen sechs** Bereichen, neue Einstellungen in fünf alten Maschinen, 13 neue Waren, ein Flächenstreifen – Welt 110 × 102, Belastungstest 1.020 Gebäude –, Kamera bis 205 und Nebel wie bei einem echten Level; `ZAHLEN.md` neu geschrieben; Browser-Test Fabrik und 3D auf dem Tablet): **vorher 15 rote Prüfungen** – genau die 15 der Zuordnung (12 Kataloglisten, Waren „105 statt 92“, Belastungstest, Kamera-Abstand 193 > 190), keine weitere; **nachher 0** (Fabrik 705, 3D 153 bestanden). Die schnellen Tests in der Kopie: 688 grün.
+- **Fehlerproben** (Wegwerf-Kopien, neuer Stand):
+  - **Apotheke im Bereich „Werkstatt“:** 6 rote Browser-Prüfungen (Werkstatt Level 11, Erde Level 12, „Apotheke steht im Bereich Erde“, Erde Level 23, Werkstatt Level 24 und 25).
+  - **Eisen: Schlosserei und Schleiferei vertauscht:** 3 rote Prüfungen (Level 22, 24, 25). Auf Level 1 fällt der Tausch im Browser nicht auf, weil der Katalog gesperrte Gebäude selbst nach ihrem Level sortiert (`buildbar.js`) – das Spiel zeigt dort die richtige Reihenfolge; der schnelle Test (`bauleiste.test.js`, Regel R1) meldet den Tausch in den Daten.
+  - **Alte Ware ausgetauscht, Anzahl bleibt 92** (Vorhängeschloss überall umbenannt): im Browser die Waren-Prüfung („anders als tests/bis25.js: riegelschloss, vorhaengeschloss“); schnell 15 rote Tests (14 schon vorher, dazu die neue Liste).
+  - Die drei Proben liefen in einer Kopie zusammen (28 rote schnelle Tests); jede rote Browser-Prüfung ließ sich über ihren Text einer Probe zuordnen. Dazu einmal Bertas Sprechblase nach dem Brief zu Level 2 – unter Last bekannt (siehe v0.73.0), keine Folge der Proben.
+  - **Level 25 ohne Flächenstreifen** und **Kamera nur bis 120** (zusammen in einer Kopie): schnell 9 rote Tests (die Level-25-Tests zur Fläche, Geschenke-Liste, Flächen-Datentabelle, Belastungstest, `ZAHLEN.md`; die Kamera hat keinen schnellen Test); im Browser (3D, Tablet) genau 2 rote Prüfungen: der Belastungstest („mindestens wie auf Level 25“ – gebaut wurde nur Level 24, 94 × 86, 696 Gebäude) und „ganz herausgezoomt“ mit der Meldung „Abstand 120 ≤ 173.9“. Die Formel-Grenze war also erfüllt; rot wurde die Prüfung, weil die Welt nicht ganz im Bild lag – auf dem Probebild ragt sie oben und unten hinaus. Damit ist gezeigt, dass die Bild-Prüfung selbst trägt und nicht die Formel.
+- **Pflichtprüfung am echten Stand:** `npm test` 688 von 688; voller Browser-Test (alle 5 Teile, höchstens 3 gleichzeitig, 33,7 min): Fabrik Handy 718, Fabrik Tablet 705, 3D Tablet 153, 3D Handy 153, Einführung 174 – zusammen 1.903 bestanden, keine rote Prüfung, kein Wiederholungslauf. Screenshots angesehen (Kataloge, Belastungstest ganz herausgezoomt auf Tablet und Handy): unverändert, die ganze Welt im Bild.
+
+**Einschränkungen:**
+- Die Proben zeigen, dass die gewählten Fehler auffallen – kein Beweis für jede denkbare Fehlerart.
+- Die Level-26-Probe lief nur auf dem Tablet (Fabrik und 3D); Handy, Hochformat, schmales Handy und Einführung nur im vollen Lauf am echten Stand ohne Level 26. Die Kataloglisten laufen auf beiden Geräten durch denselben Code.
+- Ein echtes Level 26 kann anderes bringen als die Probe (etwa einen neuen Bereich); dann ändern sich alte Zeilen weiter – so gewollt.
+- Die Kamera-Prüfung schaut auf die vier Bodenecken der Welt, nicht auf Häuser am Rand oder den Nebel; das Herauszoomen mit den Fingern bis ganz hinaus wird nicht eigens geprüft (der Test nimmt `fitRect` wie nach einem Aufstieg). Die schnellen Tests prüfen die Kamera nicht (kein Test lädt `camera3d.js`); eine zu kleine Kamera-Grenze fällt nur im Browser auf.
+- Die Formel-Grenze für den Abstand ist nach dem Code immer erfüllt (siehe oben); sie zeigt nur, ob Spielregel und Test übereinstimmen.
+- „Im Bild“ heißt: auf der Zeichenfläche. Ob Knöpfe oder der Hinweis oben eine Ecke verdecken, prüft der Test nicht (auf dem Tablet-Bild liegt die untere Ecke knapp hinter der Leiste unten, wie vorher auch).
+- Die Austausch-Probe der Waren benennt eine Ware überall um; eine Ware, die ihren Namen behält, aber Preis oder Rezept ändert, prüfen weiter die Level-Tests und `ZAHLEN.md`, nicht die neue Liste.
+
 ### v0.77.1 Tests entflochten (M1) – umgesetzt (Chat 47; abgeschlossen mit v0.77.2)
 
 **Tobias (Chat 47):** „Ich bin mit der vorgeschlagenen Umsetzung von M1 grundsätzlich einverstanden. Wir möchten die Teststruktur vereinfachen, ohne bestehende Testabdeckung oder konkrete Spielentscheidungen zu verlieren. Bitte setze ausschließlich M1 um. Keine weiteren Optimierungen nebenbei.“ Verbindlich: jede betroffene Prüfzeile vorher einer neuen Prüfstelle zuordnen; jede Spielentscheidung und jeder alte Zahlenwert bleibt geprüft; allgemeine Regeln zentral; Sonderfälle bleiben; nichts löschen ohne Nachweis; Gegenprobe in einer Wegwerf-Kopie (Apotheke in falschen Bereich, alte Ware entfernen, Erfahrung eines alten Levels ändern, Rezepte vertauschen); Level-26-Probelauf; alle 684 schnellen Tests; Abdeckung vorher und nachher vergleichen.
