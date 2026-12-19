@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.77.4 – Abschluss M2 Teil A, Plan M5 (nur Doku) |
+| **Aktuelle Version** | v0.77.5 – Prüfwerkzeug für Level-Entwürfe (M5) |
 | **Phase** | M2 – Produktionsketten: Level 1–25 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, 24 die Hauptstraße, 25 das Stadtrecht, je mit mehr Fläche) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Plan M5 gemeinsam besprechen** (Prüfwerkzeug für Level-Entwürfe; vier Fragen zum Umfang in `PLAENE.md`), dann umsetzen; danach Level 26 (Kapitel-Ende „Die Stadt“) mit M2 Teil B und 3D-Prüfbildern, dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
+| **Nächster Schritt** | **Level 26** (Kapitel-Ende „Die Stadt“): Entwurf mit dem Prüfwerkzeug (`entwuerfe/`), mit M2 Teil B und 3D-Prüfbildern; dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
 
 **Tobias' Fabrik (3D) – probiert Level 23 aus** (Chat 46; Bilder von Level 22 aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
 
@@ -25,7 +25,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
-- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.76.1 (u. a. Level 14–24, Katalog, Zauberturm, Klang, neue Geschichte und neuer Anfang, schneller zeichnen, Lehrstunden); **v0.77.0 Level 25**, **v0.77.1 Tests entflochten**, v0.77.2 Abschluss M1, **v0.77.3 Browser-Test eingefroren**.
+- **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.76.1 (u. a. Level 14–24, Katalog, Zauberturm, Klang, Geschichte und Anfang, schneller zeichnen, Lehrstunden); **v0.77.0 Level 25**, **v0.77.1 Tests entflochten**, **v0.77.3 Browser-Test eingefroren**, **v0.77.5 Prüfwerkzeug für Level-Entwürfe**.
 1. **Nach Level 25** (`PLAENE.md`): Level 26 Hafen mit Hanf (Chat 44), Rezepte nach der **Leitlinie „Hauptstraße“** (Chat 45, Weg A seit v0.76.0, Stahl teuer, Papier in der Webstube); Zauberturm um Ton und Stahl (Chat 46, eigener Schritt); Ton und Stahl bis Level 30, dann Nahrung, am Ende Waffen und Kaserne (Chat 45); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41), die „Raute“ (Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, mehr Gold); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik, für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
@@ -58,15 +58,15 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.77.5 – Prüfwerkzeug für Level-Entwürfe (M5) (19.12.2026, nur Werkzeug)
+
+- **Tobias (Chat 47):** alle fünf Berichtsteile, „nach Regel“ nur ausdrücklich, eigener Ordner; Bericht vor dem Merge prüfen.
+- **Claude:** `node tools/entwurf.mjs entwuerfe/<name>.mjs` → Bericht in `entwuerfe/`; Level 25 wie Chat 46, Handrechnungen, 7 Fehlerproben, Spieldaten und `ZAHLEN.md` gleich.
 ### v0.77.4 – Abschluss M2 Teil A, Plan M5 (19.12.2026, nur Doku)
 
 - **Tobias (Chat 47):** M2 Teil A „erfolgreich abgeschlossen“; Plan für M5, noch keine Umsetzung.
-- **Claude:** Plan in `PLAENE.md`: Entwurf → Kopie im Speicher → Bericht (Fehler, Regel-Abweichungen, Abhängigkeiten, Zahlen); Nachweis an Level 25. **Offen:** Umfang besprechen.
+- **Claude:** Plan in `PLAENE.md` (Entwurf → Kopie im Speicher → Bericht; Nachweis an Level 25).
 ### v0.77.3 – Browser-Test eingefroren (M2 Teil A) (17.12.2026, nur Tests)
 
 - **Tobias (Chat 47):** nach der Analyse M2–L5 Reihenfolge M2a → M5 → Level 26 mit M2 Teil B; „Bitte weiterhin ausschließlich M2 Teil A.“
 - **Claude:** 12 Kataloglisten, Waren (jetzt mit Namen), Belastungstest, Kamera eingefroren (geprüft wird das Bild, nicht die Formel); Level-26-Probe 15 → 0, Fehlerproben erkannt, alles grün.
-### v0.77.2 – Abschluss M1 (16.12.2026, nur Doku)
-
-- **Tobias (Chat 47):** M1 „grundsätzlich erfolgreich“; drei Punkte für die Doku.
-- **Claude:** Abdeckung genauer (`PLAENE.md`), „drei Plätze“ in `CLAUDE.md`, zwei Konventionen.

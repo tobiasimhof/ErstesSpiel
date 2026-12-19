@@ -36,6 +36,10 @@
 
 „Erfahrung“ = was die Aufträge des Levels zusammen geben (nur im Hintergrund; bis v0.55.1 war das die Grenze für den Aufstieg). Ab Level 4 sind die Stückzahlen so gewählt, dass man auf Masse gehen muss; das Kräuter-Kapitel (Level 7) fängt wieder einfach an.
 
+## Ein neues Level planen: das Prüfwerkzeug
+
+Tobias beschreibt das Level im Chat; Claude überträgt es wörtlich in eine Entwurfsdatei unter `entwuerfe/` (nichts ergänzt, Fehlendes bleibt leer) und ruft `node tools/entwurf.mjs entwuerfe/<name>.mjs` auf. Der Bericht daneben (`<name>-bericht.md`) hat fünf Teile: **Übernommen** (der Entwurf als Tabellen; Werte „nach Regel“ mit Rechnung und Regel – nur, wenn Tobias es ausdrücklich so schreibt), **❌ Fehler**, **⚠️ Regeln und Konventionen** (je Regel mit Quelle), **🔗 Abhängigkeiten** (alte Waren mit neuen Abnehmern, freie Einstellungen, Raute, was für den Einbau noch fehlt) und **📊 Zahlen** (Gold, Erfahrung, Rohstoffe, Maschinenzeit, Engpass, Straßen, Baukosten, Fläche und Kamera). Das Werkzeug schlägt nichts vor, ergänzt nichts und ändert keine Spieldaten; eingebaut wird ein Level erst nach Tobias' OK, von Hand (Chat 47). Aufbau eines Entwurfs: `entwuerfe/README.md`; Probe: `entwuerfe/level25-probe.mjs`.
+
 ## Die Geschichte
 
 Der Ort am Fluss ist verlassen, nur Bürgermeisterin Hilde wohnt noch dort. Mit dem Laden des Spielers kommt wieder Leben her: Je Bereich kehrt ein Meister zurück, gibt Aufträge und hilft beim Aufbau. Der Ton ist sachlich, ab und zu mit einem Augenzwinkern (Tobias, Chat 42: „eher sachlicher und der sarkasmus nicht so offensichlich“). Die Figuren, Kapitel und Lehrer stehen in `src/core/data/story.js` und `levels.js` (`teacher`, `giftBy`), die Prüfungen in `tests/geschichte.test.js`.
