@@ -58,3 +58,5 @@ export default {
 Pflicht sind: Level, Name, Waren mit Wert, Rezepte mit Maschine, Zutaten, Menge und Zeit, Gebäude mit Name, Bereich, Baukosten und Eingängen, Aufträge, Aufstieg, Geschenk und Fläche (für „keins“ ausdrücklich `null`). Fehlt etwas, meldet der Bericht ❌ und rechnet das Betroffene nicht.
 
 Gibt es das Level schon im Spiel (wie bei der Probe für Level 25), prüft das Werkzeug gegen den Stand davor. Grenze: Hat ein späteres Level alte Werte geändert, stehen dort die neuen Werte.
+
+**Grenzen bei der Verwendung** (was das Werkzeug nicht kann, worauf wir achten): `docs/inhalte/LEVEL.md`, Abschnitt „Ein neues Level planen“.
