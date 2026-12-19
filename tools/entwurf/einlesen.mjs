@@ -43,7 +43,7 @@ export function entwurfEinlesen(basis, entwurf) {
   const meldungen = [];
   const melde = (art, thema, text, quelle) => meldungen.push({ art, thema, text, ...(quelle ? { quelle } : {}) });
   const fehler = (thema, text, quelle) => melde('fehler', thema, text, quelle);
-  const ergebnis = { daten: d, level: entwurf?.level, meldungen, nachRegel: [], neu: { waren: [], rezepte: [], gebaeude: [], einstellungen: [], quellen: [], beete: [] }, aenderungen: [], ungueltig: new Set() };
+  const ergebnis = { entwurf, daten: d, level: entwurf?.level, meldungen, nachRegel: [], neu: { waren: [], rezepte: [], gebaeude: [], einstellungen: [], quellen: [], beete: [] }, aenderungen: [], ungueltig: new Set() };
 
   // ---------- Level ----------
   const L = entwurf?.level;
@@ -349,7 +349,7 @@ function rechneNachRegel(d, ergebnis, fehler) {
     ergebnis.nachRegel.push({
       ware: id,
       wert: price,
-      rechnung: `${parts.map((p) => `${p.n} ${d.ITEMS[p.item].name} × ${num(p.price)}`).join(' + ')} = ${num(zutaten)}; ${num(zutaten)} × ${num(WERT_REGEL.faktor)}${r.amount !== 1 ? ` ÷ ${r.amount} Stück` : ''} = ${num((zutaten * WERT_REGEL.faktor) / r.amount)} → ${num(price)}`,
+      rechnung: `${parts.map((p) => `${p.n} ${p.n === 1 ? d.ITEMS[p.item].name : d.ITEMS[p.item].plural ?? d.ITEMS[p.item].name} × ${num(p.price)}`).join(' + ')} = ${num(zutaten)}; ${num(zutaten)} × ${num(WERT_REGEL.faktor)}${r.amount !== 1 ? ` ÷ ${r.amount} Stück` : ''} = ${num((zutaten * WERT_REGEL.faktor) / r.amount)} → ${num(price)}`,
       regel: WERT_REGEL.text,
       quelle: WERT_REGEL.quelle,
     });
