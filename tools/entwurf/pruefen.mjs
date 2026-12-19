@@ -49,7 +49,9 @@ export function entwurfPruefen(basis, ergebnis) {
   const d = ergebnis.daten;
   const L = ergebnis.level;
   const meldungen = [...ergebnis.meldungen];
-  const melde = (art, thema, text, quelle) => meldungen.push({ art, thema, text, ...(quelle ? { quelle } : {}) });
+  // regel: Schlüssel in REGELN – dann stehen Regel und Quelle mit im Bericht
+  const melde = (art, thema, text, regel) => meldungen.push({ art, thema, text, ...(regel ? { regel, quelle: REGELN[regel].quelle } : {}) });
+  const gemeldet = (regel) => meldungen.some((m) => m.regel === regel);
   const regelOk = []; // geprüfte Regeln ohne Abweichung
   if (meldungen.some((m) => m.thema === 'Level' && m.art === 'fehler') && !d.LEVELS[L]) return { meldungen, regelOk, zahlen: null };
 
@@ -143,7 +145,7 @@ export function entwurfPruefen(basis, ergebnis) {
     const n = d.BUILDINGS[type].production.recipes.length;
     if (n > MAX_SETTINGS) {
       settingsOk = false;
-      melde('fehler', 'Maschinen', `${d.BUILDINGS[type].name}: ${n} Einstellungen – höchstens ${MAX_SETTINGS}.`, REGELN.einstellungen.quelle);
+      melde('fehler', 'Maschinen', `${d.BUILDINGS[type].name}: ${n} Einstellungen – höchstens ${MAX_SETTINGS}.`, 'einstellungen');
     }
   }
   if (settingsOk && touched.length) regelOk.push('einstellungen');
@@ -152,7 +154,7 @@ export function entwurfPruefen(basis, ergebnis) {
     const n = d.BUILDINGS[type].ports.filter((p) => p.kind === 'in').length;
     if (n > MAX_INPUTS) {
       inputsOk = false;
-      melde('fehler', 'Maschinen', `${d.BUILDINGS[type].name}: ${n} Eingänge – höchstens ${MAX_INPUTS}.`, REGELN.eingaenge.quelle);
+      melde('fehler', 'Maschinen', `${d.BUILDINGS[type].name}: ${n} Eingänge – höchstens ${MAX_INPUTS}.`, 'eingaenge');
     }
   }
   for (const key of neu.rezepte) {
@@ -161,7 +163,7 @@ export function entwurfPruefen(basis, ergebnis) {
     const ports = d.BUILDINGS[rec.building].ports.filter((p) => p.kind === 'in').length;
     if (kinds > MAX_INPUTS || kinds > ports) {
       inputsOk = false;
-      melde('fehler', 'Rezepte', `${nameOf(rec.output)}: ${kinds} verschiedene Zutaten – ${d.BUILDINGS[rec.building].name} hat ${ports} Eingänge, höchstens ${MAX_INPUTS} Zutaten je Rezept.`, REGELN.eingaenge.quelle);
+      melde('fehler', 'Rezepte', `${nameOf(rec.output)}: ${kinds} verschiedene Zutaten – ${d.BUILDINGS[rec.building].name} hat ${ports} Eingänge, höchstens ${MAX_INPUTS} Zutaten je Rezept.`, 'eingaenge');
     }
   }
   if (inputsOk && (neu.gebaeude.length || neu.rezepte.length)) regelOk.push('eingaenge');
@@ -173,36 +175,43 @@ export function entwurfPruefen(basis, ergebnis) {
   }
 
   // ---------- ⚠️ Regeln ----------
-  // Wert = Zutaten + 20 % (für neue Waren mit Rezept und für Waren, deren Rezept sich ändert)
+  // Wert = Zutaten + 20 %: für neue Waren mit Rezept, für alte Waren, deren
+  // Rezept oder Wert sich ändert, und für alte Waren, die eine solche Ware als
+  // Zutat brauchen (bei alten Waren nur, wenn sich ihr Regelwert ändert – alte
+  // Ausnahmen wie die Tränke stehen schon so im Spiel)
   const valueChecked = [];
   const changedOutputs = ergebnis.aenderungen.filter((a) => a.art === 'Rezept').map((a) => d.RECIPES[a.id].output);
   const changedValues = ergebnis.aenderungen.filter((a) => a.art === 'Ware').map((a) => a.id);
-  const ruleValue = (item) => {
-    const way = firstWay(item);
+  const changed = new Set([...changedOutputs, ...changedValues]);
+  const consumers = Object.values(d.RECIPES).filter((rec) => Object.keys(rec.inputs).some((x) => changed.has(x))).map((rec) => rec.output);
+  const ruleValue = (item, data = d, way = firstWay(item)) => {
     if (way?.kind !== 'recipe') return null;
-    const rec = d.RECIPES[way.key];
-    const parts = Object.entries(rec.inputs).map(([x, n]) => [n, d.ITEMS[x]?.price]);
+    const rec = data.RECIPES[way.key];
+    const parts = Object.entries(rec.inputs).map(([x, n]) => [n, data.ITEMS[x]?.price]);
     if (!(rec.amount > 0) || parts.some(([, p]) => !(p > 0))) return null;
     const zutaten = parts.reduce((s, [n, p]) => s + n * p, 0);
     return { zutaten, menge: rec.amount, wert: Math.round((zutaten * WERT_REGEL.faktor) / rec.amount) };
   };
-  for (const item of [...new Set([...neu.waren, ...changedOutputs, ...changedValues])]) {
+  const waysBefore = rb.producers();
+  for (const item of [...new Set([...neu.waren, ...changed, ...consumers])]) {
     const def = d.ITEMS[item];
-    if (def.raw || !(def.price > 0)) continue;
+    if (def.raw || !(def.price > 0) || inCycle.has(item)) continue;
     const rule = ruleValue(item);
     if (!rule) continue;
+    const old = item in basis.ITEMS ? { price: basis.ITEMS[item].price, rule: ruleValue(item, basis, waysBefore[item]?.[0]) } : null;
+    if (old && !changed.has(item) && old.rule?.wert === rule.wert) continue;
     valueChecked.push(item);
     if (def.price !== rule.wert) {
       const pct = (x) => `${x < 0 ? '−' : '+'}${fmt(Math.abs(x * 100), 1)} %`;
       const aufschlag = def.price / (rule.zutaten / rule.menge) - 1;
-      melde('abweichung', 'Werte', `${def.name}: Wert ${fmt(def.price)}, nach der Regel wären es ${fmt(rule.wert)} (${pct(def.price / rule.wert - 1)}). Zutaten ${fmt(rule.zutaten)} Gold${rule.menge !== 1 ? ` für ${rule.menge} Stück` : ''}, Aufschlag ${pct(aufschlag)} statt +20 %.`, REGELN.wert.quelle);
+      const bisher = old ? ` Bisher: Wert ${fmt(old.price)}, nach der Regel ${old.rule ? fmt(old.rule.wert) : '–'}.` : '';
+      melde('abweichung', 'Werte', `${def.name}: Wert ${fmt(def.price)}, nach der Regel wären es ${fmt(rule.wert)} (${pct(def.price / rule.wert - 1)}). Zutaten ${fmt(rule.zutaten)} Gold${rule.menge !== 1 ? ` für ${rule.menge} Stück` : ''}, Aufschlag ${pct(aufschlag)} statt +20 %.${bisher}`, 'wert');
     }
   }
-  if (valueChecked.length && !meldungen.some((m) => m.thema === 'Werte' && m.art === 'abweichung')) regelOk.push('wert');
+  if (valueChecked.length && !gemeldet('wert')) regelOk.push('wert');
 
   // Baukosten
   const limits = baukostenGrenzen(d);
-  let costOk = true;
   const buildingCosts = [...new Set([...neu.gebaeude, ...ergebnis.aenderungen.filter((a) => a.art === 'Gebäude').map((a) => a.id)])];
   for (const type of buildingCosts) {
     const b = d.BUILDINGS[type];
@@ -210,32 +219,30 @@ export function entwurfPruefen(basis, ergebnis) {
     const level = b.level ?? 1;
     const limit = limits.stufe[Math.min(level, 3)];
     if (worth > limit) {
-      costOk = false;
-      melde('abweichung', 'Baukosten', `${b.name}: Baukosten ${fmt(worth)} Gold an Waren – höchstens ${fmt(limit)}.`, REGELN.baukosten.quelle);
+      melde('abweichung', 'Baukosten', `${b.name}: Baukosten ${fmt(worth)} Gold an Waren – höchstens ${fmt(limit)}.`, 'baukosten');
     }
     if (level <= 2 && worth > limits.holzstamm) {
-      costOk = false;
-      melde('abweichung', 'Baukosten', `${b.name}: Baukosten ${fmt(worth)} – am Anfang höchstens ein Holzstamm (${fmt(limits.holzstamm)}).`, REGELN.baukosten.quelle);
+      melde('abweichung', 'Baukosten', `${b.name}: Baukosten ${fmt(worth)} – am Anfang höchstens ein Holzstamm (${fmt(limits.holzstamm)}).`, 'baukosten');
     }
     const tab = d.BUILD_TABS.find((t) => t.buildings.includes(type));
     if (tab?.id === 'kraeuter' && worth > limits.erde) {
-      costOk = false;
-      melde('abweichung', 'Baukosten', `${b.name}: Gebäude im Bereich Erde kostet ${fmt(worth)} – höchstens ${fmt(limits.erde)}.`, REGELN.baukostenErde.quelle);
+      melde('abweichung', 'Baukosten', `${b.name}: Gebäude im Bereich Erde kostet ${fmt(worth)} – höchstens ${fmt(limits.erde)}.`, 'baukostenErde');
     }
   }
-  if (costOk && buildingCosts.length) regelOk.push('baukosten');
+  if (buildingCosts.length && !gemeldet('baukosten')) regelOk.push('baukosten');
+  if (!gemeldet('baukostenErde') && buildingCosts.some((type) => d.BUILD_TABS.find((t) => t.buildings.includes(type))?.id === 'kraeuter')) regelOk.push('baukostenErde');
 
   // Aufträge, Aufstieg, Geschenk
   const quests = d.LEVELS[L].quests.length;
-  if (quests < 2 || quests > 5) melde('abweichung', 'Aufträge', `${quests} Aufträge – sonst 2 bis 5 je Level.`, REGELN.auftraege.quelle);
+  if (quests < 2 || quests > 5) melde('abweichung', 'Aufträge', `${quests} Aufträge – sonst 2 bis 5 je Level.`, 'auftraege');
   else regelOk.push('auftraege');
   const before = d.LEVELS[L - 1]?.cost ?? 0;
   if (d.LEVELS[L].cost !== undefined) {
-    if (d.LEVELS[L].cost <= before) melde('abweichung', 'Aufstieg', `Aufstieg ${fmt(d.LEVELS[L].cost)} Gold – nicht mehr als Level ${L - 1} (${fmt(before)}).`, REGELN.aufstieg.quelle);
+    if (d.LEVELS[L].cost <= before) melde('abweichung', 'Aufstieg', `Aufstieg ${fmt(d.LEVELS[L].cost)} Gold – nicht mehr als Level ${L - 1} (${fmt(before)}).`, 'aufstieg');
     else regelOk.push('aufstieg');
   }
   if (L >= 11) {
-    if (d.LEVELS[L].gift && Object.keys(d.LEVELS[L].gift).length) melde('abweichung', 'Aufstieg', `Geschenk beim Aufstieg – ab Level 11 gibt es keine Geschenke mehr.`, REGELN.geschenk.quelle);
+    if (d.LEVELS[L].gift && Object.keys(d.LEVELS[L].gift).length) melde('abweichung', 'Aufstieg', `Geschenk beim Aufstieg – ab Level 11 gibt es keine Geschenke mehr.`, 'geschenk');
     else regelOk.push('geschenk');
   }
   // Größe: nur, wenn sie im Entwurf steht
@@ -243,9 +250,9 @@ export function entwurfPruefen(basis, ergebnis) {
   for (const type of neu.gebaeude) {
     const size = d.BUILDINGS[type].size;
     if (!size) sizeUnknown.push(d.BUILDINGS[type].name);
-    else if (size[0] !== 2 || size[1] !== 2) melde('abweichung', 'Gebäude', `${d.BUILDINGS[type].name}: ${size.join(' × ')} groß – bisher sind alle Maschinen 2 × 2.`, REGELN.groesse.quelle);
+    else if (size[0] !== 2 || size[1] !== 2) melde('abweichung', 'Gebäude', `${d.BUILDINGS[type].name}: ${size.join(' × ')} groß – bisher sind alle Maschinen 2 × 2.`, 'groesse');
   }
-  if (neu.gebaeude.length && !sizeUnknown.length && !meldungen.some((m) => m.thema === 'Gebäude' && m.text.includes('groß'))) regelOk.push('groesse');
+  if (neu.gebaeude.length && !sizeUnknown.length && !gemeldet('groesse')) regelOk.push('groesse');
 
   // Konventionen
   const order = [];
@@ -255,13 +262,13 @@ export function entwurfPruefen(basis, ergebnis) {
     const list = tab.buildings;
     const pos = list.indexOf(type);
     const later = list.slice(0, pos).filter((t) => r.buildingLevel(t) > r.buildingLevel(type));
-    if (later.length) melde('konvention', 'Katalog', `${d.BUILDINGS[type].name} steht vor Gebäuden späterer Level (${later.map((t) => d.BUILDINGS[t].name).join(', ')}).`, REGELN.katalog.quelle);
+    if (later.length) melde('konvention', 'Katalog', `${d.BUILDINGS[type].name} steht vor Gebäuden späterer Level (${later.map((t) => d.BUILDINGS[t].name).join(', ')}).`, 'katalog');
     else order.push(`${d.BUILDINGS[type].name} im Bereich ${tab.name} hinter ${list[pos - 1] ? d.BUILDINGS[list[pos - 1]].name : '–'}`);
   }
   if (order.length && order.length === neu.gebaeude.length) regelOk.push('katalog');
   const kapitel = ergebnis.entwurf?.kapitelende;
   if (kapitel) {
-    if (!kapitel.meilenstein) melde('konvention', 'Geschichte', 'Das Kapitel endet, aber der Meilenstein-Satz von Hilde fehlt.', REGELN.meilenstein.quelle);
+    if (!kapitel.meilenstein) melde('konvention', 'Geschichte', 'Das Kapitel endet, aber der Meilenstein-Satz von Hilde fehlt.', 'meilenstein');
     else regelOk.push('meilenstein');
   }
 
@@ -310,7 +317,7 @@ export function entwurfPruefen(basis, ergebnis) {
   for (const q of d.LEVELS[L].quests) for (const [item, n] of Object.entries(q.items)) questItems[item] = (questItems[item] ?? 0) + n;
   const offen = Object.keys(questItems).filter((item) => !berechenbar(item) || !(d.ITEMS[item].price > 0));
   const levelZahlen = { waren: questItems, offen, gold: null, xp: null };
-  if (!d.LEVELS[L].quests.some((q) => q.ungueltig) && Object.keys(questItems).every((item) => d.ITEMS[item].price > 0)) {
+  if (Object.keys(questItems).length && !d.LEVELS[L].quests.some((q) => q.ungueltig) && Object.keys(questItems).every((item) => d.ITEMS[item].price > 0)) {
     levelZahlen.gold = d.LEVELS[L].quests.reduce((s, q) => s + r.questReward(q).gold, 0);
     levelZahlen.xp = r.xpOfLevel(L);
   }
@@ -348,7 +355,7 @@ export function entwurfPruefen(basis, ergebnis) {
     regelOk,
     zahlen: {
       level: levelZahlen,
-      vorher: { level: L - 1, gold: vorher.gold, machineSeconds: vorher.machineSeconds, xp: vorher.xp },
+      vorher: { level: L - 1, name: vorher.name, gold: vorher.gold, xp: vorher.xp, cost: vorher.cost, rawGold: vorher.rawGold, plants: vorher.plants, machineSeconds: vorher.machineSeconds, bottleneck: vorher.bottleneck },
       aufstieg: d.LEVELS[L].cost ?? null,
       waren,
       gebaeude,
