@@ -61,6 +61,68 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf M5 Prüfwerkzeug für Level-Entwürfe (Chat 47, v0.77.4 – zur Besprechung, noch nicht umgesetzt)
+
+**Tobias (Chat 47, nach v0.77.3):** „Als Nächstes möchte ich M5 angehen. Bitte erstelle zunächst einen konkreten Umsetzungsplan für das Levelplanungs-Werkzeug. Noch keine Umsetzung.“ Grenzen: rechnet ausschließlich mit seinen Entwürfen; prüft bestehende Regeln, Zahlen und technische Grenzen; zeigt verständlich, wo Werte nicht passen oder Abhängigkeiten problematisch sind; erfindet keine Waren, Gebäude, Rezepte, Geschichten oder Spielmechaniken; trifft keine gestalterischen Entscheidungen; verändert keine echten Spieldaten; überprüfbar an einem bestehenden Level, zuerst Level 25. „Nach dem Plan besprechen wir gemeinsam den Umfang, bevor du etwas implementierst.“
+
+**Ausgangslage (Repository, 19.12.2026):** `tools/zahlen.mjs` rechnet schon je Level und Ware Rohstoffe, Maschinenzeit, Engpass, Gold und Stufe – aber nur mit den echten Datentabellen. Für den Entwurf von Level 25 (v0.76.1) liefen deshalb neue Rezepte „nur im Speicher“ in einem Wegwerf-Skript, die Straßen (Gebäude je Schritt) wurden eigens gerechnet; für die M1-Probe entstand wieder ein eigenes Skript. Die Regeln stehen verstreut in Tests und `docs/inhalte/` (Preise `combo.test.js`/`WAREN.md`, Baukosten `market.test.js`/`GEBAEUDE.md`, höchstens 4 Einstellungen `sternwarte.test.js`, höchstens 2 Eingänge `schreibstube.test.js`, 2–5 Aufträge `levels.test.js`, R1–R4 `regeln.test.js`).
+
+**Ablauf (Vorschlag):**
+1. Tobias beschreibt seinen Entwurf im Chat wie bisher.
+2. Claude überträgt ihn wörtlich in eine Entwurfsdatei (gleiche Form wie die Datentabellen; nichts ergänzt, Fehlendes bleibt leer).
+3. `node tools/entwurf.mjs <Entwurfsdatei>` legt eine Kopie der Datentabellen im Speicher an, trägt den Entwurf ein, rechnet und prüft.
+4. Ein Bericht (Markdown); Claude fasst ihn im Chat zusammen.
+5. Tobias ändert seinen Entwurf → neuer Lauf.
+6. Erst nach Tobias' OK trägt Claude das Level wie bisher von Hand in die echten Datentabellen ein – das Werkzeug tut das nie.
+
+**Eingaben** (Tobias entscheidet, Claude überträgt):
+- *Pflicht:* Level-Nummer; neue Waren (Name, Wert); Rezepte (Maschine, Zutaten mit Menge, Ausbeute, Zeit, ab Level); neue Gebäude (Name, Bereich, Baukosten, Zahl der Eingänge, Rezepte); neue Einstellungen in alten Maschinen; Änderungen an alten Werten (wie Weg A in Level 24); Aufträge (wer, welche Waren, wie viele); Aufstiegspreis, Geschenk, Flächenstreifen (Preis).
+- *Optional:* Kapitelende ja/nein, Lehrmeister – nur, ob sie vorhanden sind; Texte prüft das Werkzeug nicht.
+- *Nicht nötig:* 3D-Aussehen, Warenformen, Bilder, Geschichtstexte, Sprechblasen.
+
+**Bericht** (fünf Teile, ✅ passt, ❌ Fehler, ⚠️ Abweichung, 🔗 Abhängigkeit):
+1. *Übernommen:* der Entwurf noch einmal als Tabelle – so sieht Tobias, ob Claude richtig übertragen hat.
+2. *❌ So würde das Spiel nicht laufen:* unbekannte oder doppelte Namen; Zutat, Maschine oder Auftragsware erst in einem späteren Level; mehr als 4 Einstellungen; mehr Zutatenarten als Eingänge; Kreislauf (eine Ware braucht über Umwege sich selbst); fehlende Angabe (Zeit, Menge) – die betroffene Rechnung bleibt leer, nichts wird angenommen; ein Auftrag passt nicht ins größte Laden-Lager des Levels; Baukosten aus Waren, die man auf dem Level noch nicht herstellen kann.
+3. *⚠️ Abweichung von einer bestehenden Regel* (mit Quelle; Tobias entscheidet, eine begründete Ausnahme bleibt möglich): Wert = Zutaten + 20 % (alte Ausnahmen bekannt: Heil-, Lebens-, Mana- und Traumtrank +22–23 %); Baukosten höchstens so viel, wie ein Rohstoff des Levels als Teile einbringt (ab Eisen 960, Kräuter-Gebäude 480, nur Werkzeug-Waren); Baukosten aus Waren früherer Level; 2–5 Aufträge; jede neue Kombi-Ware in mindestens einem Auftrag; Maschinen 2 × 2; als *Konvention* gekennzeichnet: Katalog-Reihenfolge (R1), Meilenstein-Satz am Kapitelende (R4).
+4. *🔗 Abhängigkeiten:* alte Waren mit neuen Abnehmern (Level 25: Kette vorher 1 Abnehmer – Halsuhr –, danach 3; Landkarte vorher keiner, danach Stadtchronik); Waren, die nichts und niemand braucht; Änderungen an alten Inhalten (betreffen Tobias' laufende Fabrik und die eingefrorenen Tests – drei Plätze); freie Einstellungs-Plätze je Maschine danach; Stufen („Raute“), längste Kette.
+5. *📊 Zahlen* (nur rechnen, nicht bewerten): je Level Gold, Erfahrung, Rohstoffe und ihr Preis, Pflanzen, Maschinenzeit, Engpass, Vergleich mit dem Level davor (×); je neue Ware Stufe, Wert, Rohstoffe, Zeit, Engpass, Gold/h; je neues Gebäude Wert der Baukosten; Straßen (so viele Gebäude je Schritt, dass die letzte Maschine nie wartet); Aufstieg als Anteil am Gold des Levels davor; Fläche: Weltgröße und ob die Kamera-Grenze (heute 190 = 1,85 × längere Seite) noch reicht.
+
+**Was das Werkzeug nicht tut:** keine Vorschläge (keine Ware, kein Rezept, keine Menge, kein „nimm lieber …“); keine fehlenden Werte stillschweigend ergänzen; keine Texte bewerten; nichts in `src/` schreiben – es schreibt nur seinen Bericht; kein Umwandeln des Entwurfs in echte Daten.
+
+**Prüfung gegen bekannte Werte – Level 25:** Level 25 hat nur Neues gebracht (keine alten Werte geändert), deshalb lässt sich „Stand bis Level 24“ aus den echten Tabellen herstellen (alles mit Level 25 im Speicher weglassen). Dann wird der angenommene Entwurf v0.76.1 als Entwurfsdatei durchgerechnet; erwartet:
+
+| Wert | erwartet | Quelle |
+|---|---|---|
+| Aufträge | 90.242 Gold, 27.073 Erfahrung | `ZAHLEN.md`, Entwurf v0.76.1 |
+| Maschinenzeit, Engpass | 18,3 h; 3,9 h am Flachs-Beet | ebenda |
+| Rohstoffe | 40.139 Gold (13,8 Holzstämme, 6,4 Felsbrocken, 10,6 Eisenerz, 7,8 Leinsamen, 1,8 Sand, 5,3 Tonerde, 9,3 Stahlerz), 7,8 Pflanzen | ebenda |
+| Werte und Stufen | Papier 5 (2), Buch 96 (3), Ratsglocke 1.598 (4), Kettenbuch 1.325 (4), Rathausuhr 2.602 (6), Stadtchronik 5.435 (9) | `items.js`, Entwurf |
+| Baukosten | Gießerei 888, Buchbinderei 557 | `ZAHLEN.md` |
+| Raute | 1:13 · 2:20 · 3:23 · 4:13 · 5:11 · 6:8 · 7:2 · 8:1 · 9:1 – 92 Waren | Entwurf v0.76.1 |
+| Straßen | Buch 13 + 9 Beete, Ratsglocke 19, Kettenbuch 26 + 6 Beete, Rathausuhr 48, Stadtchronik 48 + 6 Beete | Entwurf v0.76.1 |
+| freie Plätze | Webstube 1, Meisterwerkstatt 1, Buchbinderei 1, Gießerei 3 | Entwurf, `GEBAEUDE.md` |
+| Aufstieg | 40.000 = 54 % der Aufträge von Level 24 | `ZAHLEN.md` |
+| Prüfungen | kein ❌, kein ⚠️ | – |
+
+Ehrlich dazu: `ZAHLEN.md` entsteht mit denselben Rechenteilen, die das Werkzeug benutzen soll – der Vergleich zeigt dann, dass „Entwurf im Speicher“ dasselbe ergibt wie „Level in den echten Daten“, nicht, dass die Formeln richtig sind. Unabhängiger sind: die Straßen und Stufen aus Chat 46 (vor dem Einbau gerechnet), eine Handrechnung (Buch: Buchbinderei 20 s je Buch; dafür Webstube 10 s → 1, Sägewerk 25 s → 2, Flachsbreche 60 s → 3, Holzfäller 112,5 s → 6, Beet 180 s → 9 Beete; zusammen 13 Gebäude + 9 Beete) und kleine künstliche Beispiele, die im Test von Hand nachgerechnet sind.
+
+**Fehlerproben** (jede muss im Bericht erscheinen, richtig eingeordnet): Ratsglocke mit Wert 1.700 (⚠️ +6 % über der Regel); Gießerei mit 5 Einstellungen (❌); Auftrag verlangt eine Ware, die es nicht gibt (❌); Buchbinderei kostet 4 Hobel + 2 Zeichenbretter (⚠️ über 960); Rezept ohne Zeit (❌ fehlt, Maschinenzeit bleibt leer); Buch braucht Kettenbuch (❌ Kreislauf); neue Ware ohne Verwendung (🔗). Dazu: Die Datentabellen sind nach dem Lauf Zeichen für Zeichen gleich (Prüfsumme).
+
+**Umsetzung (später, nach Tobias' OK):**
+- neu `tools/entwurf.mjs` (Einlesen, Kopie im Speicher, Prüfungen, Bericht);
+- `tools/zahlen.mjs`: Rechenteile so umbauen, dass sie auch mit der Kopie rechnen; Beweis: `ZAHLEN.md` bleibt Zeichen für Zeichen gleich (`zahlen.test.js`);
+- kein Spielcode: Die Ableitung „ab welchem Level gibt es eine Ware“ rechnet das Werkzeug selbst; ein Test vergleicht sie für alle echten Waren mit der Spielfunktion (`src/core/levels.js`);
+- neu `tests/entwurf.test.js` (Level-25-Probe, Handrechnung, Fehlerproben, Daten unverändert) mit der Probe-Entwurfsdatei für Level 25;
+- Doku: `TECHNIK.md`, `LEVEL.md` (Ablauf bei neuen Leveln), Archiv.
+
+**Einschränkungen:** Das Werkzeug kennt nur die Regeln, die heute in Tests und Doku stehen – eine neue Regel kommt erst mit Tobias' OK hinzu. Es rechnet ohne Wege auf den Bändern, ohne Theken-Zufall und ohne Bauzeit (wie `ZAHLEN.md`). 3D-Fragen (passt eine Warenform aufs Band, Zeichenaufrufe) prüfen weiter die Browser-Tests. Ein Entwurf, der alte Werte ändert (wie Level 24), lässt sich gegen ein altes Level nur teilweise nachprüfen, weil die alten Werte dann nicht mehr in den Tabellen stehen.
+
+**Fragen an Tobias:**
+1. Umfang: alle fünf Berichtsteile in einem Schritt, oder zuerst nur Zahlen und ❌/⚠️ (Abhängigkeiten, Straßen und Fläche später)?
+2. Werte: nur prüfen, was Tobias angibt – oder darf er „nach Regel“ schreiben, und das Werkzeug rechnet den Wert nach der bestehenden Regel aus (im Bericht als „nach Regel berechnet“ gekennzeichnet)?
+3. Ablage: Entwürfe und Berichte im Projekt (`docs/entwuerfe/`, nichts geht verloren) oder nur im Chat?
+4. Prüfung vor dem Merge: Kein Spielcode ändert sich – reicht `npm test` (mit dem Nachweis „Datentabellen unverändert“), oder zusätzlich der volle Browser-Test?
+
 ### v0.77.3 Browser-Test eingefroren (M2 Teil A) – umgesetzt (Chat 47)
 
 **Analyse der übrigen Maßnahmen** (Tobias, Chat 47, nach v0.77.2: „die noch offenen Maßnahmen aus deiner ursprünglichen Analyse einmal vollständig und anhand des aktuellen Repository-Zustands überprüfen“; reine Analyse, nichts geändert). Kennzeichnung: ✅ nachgewiesen, 🔶 begründete Vermutung, ⚪ Möglichkeit ohne erkennbaren Bedarf.

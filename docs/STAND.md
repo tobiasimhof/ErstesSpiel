@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.77.3 – Browser-Test eingefroren (M2 Teil A) |
+| **Aktuelle Version** | v0.77.4 – Abschluss M2 Teil A, Plan M5 (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–25 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, 24 die Hauptstraße, 25 das Stadtrecht, je mit mehr Fläche) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | Gemeinsame Durchsicht von v0.77.3, dann **M5 erst planen** (Rechen- und Prüfwerkzeug für Level-Entwürfe, schlägt nichts vor); danach Level 26 (Kapitel-Ende „Die Stadt“) mit M2 Teil B und 3D-Prüfbildern, dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
+| **Nächster Schritt** | **Plan M5 gemeinsam besprechen** (Prüfwerkzeug für Level-Entwürfe; vier Fragen zum Umfang in `PLAENE.md`), dann umsetzen; danach Level 26 (Kapitel-Ende „Die Stadt“) mit M2 Teil B und 3D-Prüfbildern, dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
 
 **Tobias' Fabrik (3D) – probiert Level 23 aus** (Chat 46; Bilder von Level 22 aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
 
@@ -52,21 +52,21 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 13. **Techbaum:** Werkzeuge, Kräuter und Tränke wachsen parallel; höchstens 2 Eingänge und **höchstens 4 Einstellungen je Maschine** (Tobias, Chat 32: „damit wir wissen, ab wann wir neue maschinen einführen müssen“); jedes Produkt entsteht logisch aus seinen Zutaten. Ab Level 19 alles mit allem mischen: mehr neue Produkte je Level, Abwechslung vor Gold (Chat 33).
 14. **Grafik:** entschieden – frei drehbar, Mittelalter, Spiel-Farben, eigene Häuser je Gebäude; von weitem nur Statuslichter (Vorschlag A, Chat 25). Mix aus Modern und Mittelalter: entschieden – Möglichkeit B, Mittelalter mit ein paar Technik-Teilen (Zahnräder in Messing und Stahl, später Glasrohre), sparsam, ohne Greifarm (Chat 26). Offen für später: Rückseiten der Häuser unterscheidbar machen (Chat 27). Oberfläche: Kenneys UI Pack Adventure, Rahmen B mit Eisenbeschlägen, schlicht (Chat 28). Klang: fertig (v0.66.0, leiser in v0.66.2; Tobias, Chat 37: „Alles hört sich sehr gut an“).
 15. **Titel:** Richtung „Factory“; „Flussfactory“, „Zunft-Factory“, „Medieval Factory“ gefallen Tobias nicht – bis dahin Platzhalter „Factory“ auf dem Ladebildschirm.
-16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 190) – die größte Welt (102 × 94, seit v0.77.0) passt aufs Tablet, knapp aufs Handy. **Belastungstest** (546 Gebäude, Chat 44): weit 40, nah 60 Bilder/s. Seit v0.74.0 gleiche Häuser gemeinsam gezeichnet (weit 41 statt 2.260 Zeichenaufrufe); Chat 46: „viel flüssiger“, noch nicht abgelesen (jetzt 837 Gebäude).
+16. **Herauszoomen in 3D:** bis zum 1,85-Fachen der Welt (höchstens 190) – die größte Welt (102 × 94, seit v0.77.0) passt aufs Tablet, knapp aufs Handy; ob Knöpfe sie verdecken, prüft kein Test (Chat 47: Frage für später). **Belastungstest** (546 Gebäude, Chat 44): weit 40, nah 60 Bilder/s. Seit v0.74.0 gleiche Häuser gemeinsam gezeichnet (weit 41 statt 2.260 Zeichenaufrufe); Chat 46: „viel flüssiger“, noch nicht abgelesen (jetzt 837 Gebäude).
 17. **Neue Ausgaben:** seit v0.65.0 der Techbaum des Magiers ab Level 20, bezahlt mit Waren (je Element etwa 41.000 Warenwert; Tabelle in `GEBAEUDE.md`) – Fenster „übersichtlich“, Wirkung passt (Tobias, Chat 36); die Kosten prüft er noch. Weitere Zauber (schneller arbeiten, schnellere Bänder) hinten angestellt.
 18. **App** (Chat 36): vorerst nichts umsetzen (Tobias wollte sich nur informieren; Ziel ist das echte „Spiel aus dem Playstore“-Gefühl, die Web-App „aktuell Quatsch“). Weg ohne Neuschreiben: Android-App (Capacitor), Stores (Google 25 $ und 12 Tester × 14 Tage; Apple 99 $ im Jahr).
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.77.4 – Abschluss M2 Teil A, Plan M5 (19.12.2026, nur Doku)
+
+- **Tobias (Chat 47):** M2 Teil A „erfolgreich abgeschlossen“; Plan für M5, noch keine Umsetzung.
+- **Claude:** Plan in `PLAENE.md`: Entwurf → Kopie im Speicher → Bericht (Fehler, Regel-Abweichungen, Abhängigkeiten, Zahlen); Nachweis an Level 25. **Offen:** Umfang besprechen.
 ### v0.77.3 – Browser-Test eingefroren (M2 Teil A) (17.12.2026, nur Tests)
 
 - **Tobias (Chat 47):** nach der Analyse M2–L5 Reihenfolge M2a → M5 → Level 26 mit M2 Teil B; „Bitte weiterhin ausschließlich M2 Teil A.“
-- **Claude:** 12 Kataloglisten, Waren (jetzt mit Namen), Belastungstest, Kamera eingefroren (geprüft wird das Bild, nicht die Formel); Level-26-Probe 15 → 0, Fehlerproben erkannt, alles grün. **Offen:** gemeinsame Durchsicht, dann M5.
+- **Claude:** 12 Kataloglisten, Waren (jetzt mit Namen), Belastungstest, Kamera eingefroren (geprüft wird das Bild, nicht die Formel); Level-26-Probe 15 → 0, Fehlerproben erkannt, alles grün.
 ### v0.77.2 – Abschluss M1 (16.12.2026, nur Doku)
 
 - **Tobias (Chat 47):** M1 „grundsätzlich erfolgreich“; drei Punkte für die Doku.
 - **Claude:** Abdeckung genauer (`PLAENE.md`), „drei Plätze“ in `CLAUDE.md`, zwei Konventionen.
-### v0.77.1 – Tests entflochten (M1) (16.12.2026, nur Tests)
-
-- **Tobias (Chat 47):** Analyse der Arbeitsweise und der Testdateien; dann „Bitte setze ausschließlich M1 um“, ohne Abdeckung zu verlieren.
-- **Claude:** Alte Tests wörtlich bis Level 25 (`tests/bis25.js`), Regeln für alle Level in `tests/regeln.test.js`; Level-26-Probe 35 → 0 rote Tests, Fehlerproben erkannt, 688 grün.
