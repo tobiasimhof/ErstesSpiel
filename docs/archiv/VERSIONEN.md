@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.4 – Abschluss M2 Teil A, Plan M5 (19.12.2026, nur Doku)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Tobias' Rückmeldung zu v0.77.3 festhalten („M2 Teil A ist für mich erfolgreich abgeschlossen.“) und den Umsetzungsplan für M5 vorlegen („Bitte erstelle zunächst einen konkreten Umsetzungsplan für das Levelplanungs-Werkzeug. Noch keine Umsetzung.“).
+
+**Fragen:** an Tobias, zum Umfang von M5 – vier Fragen am Ende des Entwurfs in `PLAENE.md` (Umfang, Werte „nach Regel“, Ablage der Entwürfe, Prüfung vor dem Merge).
+
+**Gemacht:**
+- `PLAENE.md`: Entwurf M5 – Ablauf, Eingaben, Bericht in fünf Teilen, geprüfte Regeln mit Quelle, was das Werkzeug nicht tut, Prüfung gegen Level 25 mit bekannten Werten, Fehlerproben, Umsetzung, Einschränkungen.
+- `ENTSCHEIDUNGEN.md`: M2 Teil A abgeschlossen und bleibt unverändert; ob Bedienelemente Teile der Welt verdecken, ist eine mögliche spätere Frage zur mobilen Oberfläche, kein Auftrag.
+- `STAND.md` (v0.77.1 fällt weg; Frage 16 um den Hinweis ergänzt), `GESPRAECHE.md`. Version 0.77.4.
+
+**Geprüft:** `npm test` (Größe der Doku, Versionsnummer); kein Spielcode geändert.
+
 ### v0.77.3 – Browser-Test eingefroren (M2 Teil A) (17.12.2026, nur Tests)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
