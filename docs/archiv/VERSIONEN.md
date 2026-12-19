@@ -4,6 +4,21 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.6 – Abschluss M5 (19.12.2026, nur Doku)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Tobias' Freigabe von M5 festhalten („Ich habe den vollständigen Bericht geprüft. M5 ist für mich freigegeben. Die drei größeren Abweichungen vom ursprünglichen Plan akzeptiere ich, da sie anhand der bestehenden Tests und Dokumentation nachvollziehbar begründet sind. Die bekannte Einschränkung beim historischen Datenstand ist ausreichend dokumentiert. Die unabhängigen Handrechnungen, Fehlerproben, unveränderten Spieldaten und die identische ZAHLEN.md-Ausgabe überzeugen mich.“) und, wie er es wünscht, „welche Einschränkungen wir bei seiner zukünftigen Verwendung berücksichtigen müssen“.
+
+**Fragen:** keine.
+
+**Gemacht:**
+- v0.77.5 gemergt (#193), Pages erfolgreich.
+- `LEVEL.md`: „Grenzen bei der Verwendung“ im Abschnitt „Ein neues Level planen“ (zehn Punkte); `entwuerfe/README.md` verweist darauf.
+- `ENTSCHEIDUNGEN.md`: M5 abgeschlossen, Abweichungen akzeptiert; Ort der Grenzen. `PLAENE.md`: Abschluss beim Plan v0.77.5. `STAND.md` (v0.77.3 fällt weg), `GESPRAECHE.md`. Version 0.77.6.
+
+**Geprüft:** `npm test` (Größe der Doku, Versionsnummer, Probe-Bericht unverändert); kein Spielcode und kein Werkzeug-Code geändert.
+
 ### v0.77.5 – Prüfwerkzeug für Level-Entwürfe (M5) (19.12.2026, nur Werkzeug)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).

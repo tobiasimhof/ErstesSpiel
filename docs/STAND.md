@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.77.5 – Prüfwerkzeug für Level-Entwürfe (M5) |
+| **Aktuelle Version** | v0.77.6 – Abschluss M5 (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–25 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, 24 die Hauptstraße, 25 das Stadtrecht, je mit mehr Fläche) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Level 26** (Kapitel-Ende „Die Stadt“): Entwurf mit dem Prüfwerkzeug (`entwuerfe/`), mit M2 Teil B und 3D-Prüfbildern; dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
+| **Nächster Schritt** | **Level 26** (Kapitel-Ende „Die Stadt“): Entwurf mit dem Prüfwerkzeug (`entwuerfe/`; Grenzen in `LEVEL.md`), mit M2 Teil B und 3D-Prüfbildern; dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
 
 **Tobias' Fabrik (3D) – probiert Level 23 aus** (Chat 46; Bilder von Level 22 aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
 
@@ -58,6 +58,10 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.77.6 – Abschluss M5 (19.12.2026, nur Doku)
+
+- **Tobias (Chat 47):** M5 „freigegeben“, die drei Abweichungen akzeptiert; v0.77.5 gemergt.
+- **Claude:** M5 abgeschlossen; Grenzen bei der Verwendung in `LEVEL.md`.
 ### v0.77.5 – Prüfwerkzeug für Level-Entwürfe (M5) (19.12.2026, nur Werkzeug)
 
 - **Tobias (Chat 47):** alle fünf Berichtsteile, „nach Regel“ nur ausdrücklich, eigener Ordner; Bericht vor dem Merge prüfen.
@@ -66,7 +70,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 47):** M2 Teil A „erfolgreich abgeschlossen“; Plan für M5, noch keine Umsetzung.
 - **Claude:** Plan in `PLAENE.md` (Entwurf → Kopie im Speicher → Bericht; Nachweis an Level 25).
-### v0.77.3 – Browser-Test eingefroren (M2 Teil A) (17.12.2026, nur Tests)
-
-- **Tobias (Chat 47):** nach der Analyse M2–L5 Reihenfolge M2a → M5 → Level 26 mit M2 Teil B; „Bitte weiterhin ausschließlich M2 Teil A.“
-- **Claude:** 12 Kataloglisten, Waren (jetzt mit Namen), Belastungstest, Kamera eingefroren (geprüft wird das Bild, nicht die Formel); Level-26-Probe 15 → 0, Fehlerproben erkannt, alles grün.
