@@ -4,6 +4,32 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.5 – Prüfwerkzeug für Level-Entwürfe (M5) (19.12.2026, nur Werkzeug)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** M5 nach Tobias' Entscheidungen zum Plan v0.77.4: alle fünf Berichtsteile, intern in einzeln getesteten Schritten; Werte „nach Regel“ nur ausdrücklich, mit Rechnung und Regel im Bericht, nie etwas ergänzt; Entwürfe und Berichte in eigenem Ordner; Prüfung mit `npm test`, Level-25-Probe, sieben Fehlerproben, unveränderten Spieldaten und gleichem `ZAHLEN.md`, Handrechnungen unabhängig vom Werkzeug.
+
+**Fragen:** keine neuen; drei Plan-Regeln, die die Quellen nicht als feste Regel hergeben, sind nicht als Regel geprüft (in `PLAENE.md` und `ENTSCHEIDUNGEN.md`, zur Durchsicht).
+
+**Gemacht:**
+- `tools/zahlen.mjs`: `rechner(daten)` und `ECHTE_DATEN`; Ausgabe unverändert.
+- Neu: `tools/entwurf.mjs` (Aufruf), `tools/entwurf/stand.mjs`, `einlesen.mjs`, `pruefen.mjs`, `bericht.mjs`; Ordner `entwuerfe/` mit `README.md`, `level25-probe.mjs` und `level25-probe-bericht.md`.
+- Neu: `tests/entwurf.test.js` (19 Tests: Handrechnungen, künstliches Beispiel, Level-25-Probe, „nach Regel“, nichts ergänzt, sieben Fehlerproben, Daten im Speicher und als Dateien unverändert, Bericht aktuell, Level und Belohnungen wie das Spiel, Kamera-Grenze lesbar).
+- Doku: `TECHNIK.md` (neue Dateien und Test; zwei lange Zeilen gekürzt), `LEVEL.md` (Ein neues Level planen), `STAND.md` (v0.77.2 fällt weg), `PLAENE.md`, `ENTSCHEIDUNGEN.md`, `GESPRAECHE.md`. Version 0.77.5.
+
+**Geprüft:**
+- `npm test` 707 von 707 (688 + 19 neue in `tests/entwurf.test.js`).
+- **Level-25-Probe** (Entwurf v0.76.1 aus Chat 46 als `entwuerfe/level25-probe.mjs`, gegen den Stand bis Level 24): 90.242 Gold, 27.073 Erfahrung, 18,3 h Maschinenzeit, Engpass 3,9 h am Beet (Flachspflanze), Rohstoffe 40.139 Gold (13,8 Holzstämme, 6,4 Felsbrocken, 10,6 Eisenerz, 7,8 Leinsamen, 1,8 Sand, 5,3 Tonerde, 9,3 Stahlerz), 7,8 Pflanzen; Werte und Stufen Papier 5 (2), Buch 96 (3), Ratsglocke 1.598 (4), Kettenbuch 1.325 (4), Rathausuhr 2.602 (6), Stadtchronik 5.435 (9); Baukosten Gießerei 888, Buchbinderei 557; Raute 1:13 · 2:20 · 3:23 · 4:13 · 5:11 · 6:8 · 7:2 · 8:1 · 9:1; Straßen Buch 13 + 9 Beete, Ratsglocke 19 (4 Lehmgruben, 4 Schmelzhütten Stahl, 2 Eisen), Kettenbuch 26 + 6, Rathausuhr 48, Stadtchronik 48 + 6 (3 Buchbindereien, 10 Schmelzhütten Eisen, 3 Stahl); freie Einstellungen Webstube 1, Meisterwerkstatt 1, Buchbinderei 1, Gießerei 3; Aufstieg 54 %; kein ❌, kein ⚠️, kein 🔗-Hinweis. Mit allen sechs Werten „nach Regel“: dieselben Werte, Rechnung im Bericht.
+- **Unabhängig von den Rechenfunktionen** (feste Zahlen im Test, Herleitung in den Kommentaren): Buch (Straße 13 + 9 aus den Sekunden je Schritt, Maschinenzeit 20 + 10 + 25 + 60 + 112,5 = 227,5 s, Rohstoffe 54,875 Gold), Level 25 (Gold 4.800 + 13.250 + 23.970 + 15.612 + 32.610 = 90.242, Erfahrung 27.073, Aufstieg 54 %, Baukosten 888 und 557, Ratsglocke (324 + 1.008) × 1,2 → 1.598), künstliches Beispiel mit eigenen Waren (Probe-Erz, Probe-Mine, Probe-Werk: Werte nach Regel 29 und 59, Rohstoffe, Zeiten, Engpass, Straße 9 Gebäude, Level 735 Gold und 221 Erfahrung). Nicht unabhängig, ehrlich so benannt: die Level-25-Zahlen aus `ZAHLEN.md` (dieselben Rechenteile); die Straßen und Stufen aus Chat 46 stammen aus eigenen Skripten vor dem Werkzeug.
+- **Sieben Fehlerproben**, jede richtig eingeordnet: Ratsglocke 1.700 → ⚠️ +6,4 % (Folge: Rathausuhr ⚠️ −4,5 %, weil ihre Zutat teurer wird); Gießerei mit 5 Einstellungen → ❌; Auftrag mit unbekannter Ware → ❌, Gold des Levels nicht gerechnet; Buchbinderei 4 Hobel + 2 Zeichenbretter → ⚠️ 1.114 über 960; Rezept ohne Zeit → ❌, Maschinenzeit leer (Ratsglocke bleibt berechenbar); Buch braucht Kettenbuch → ❌ Kreislauf; neue Ware ohne Verwendung → 🔗.
+- **Gegenprobe am Werkzeug:** acht absichtliche Fehler (Straße gerundet statt aufgerundet, Preisregel 1,25, keine Kopie der Tabellen, Kreislauf nicht gemeldet, Bericht nach `src/`, 5 Einstellungen erlaubt, Engpass ohne Beete, fehlende Zeit ergänzt) – jeder von mindestens einem Test erkannt.
+- **Spieldaten unverändert:** im Speicher (alle Tabellen nach Probe, Änderungs-Entwurf, Kreislauf und künstlichem Beispiel gleich), als Dateien (Prüfsummen aller Projektdateien vor und nach `node tools/entwurf.mjs`: nur der Bericht in `entwuerfe/` wird geschrieben, mit gleichem Inhalt); seit v0.77.4 in `src/` und `index.html` nur die Versionsnummer geändert.
+- **`ZAHLEN.md` Zeichen für Zeichen gleich:** Prüfsumme vorher und nachher gleich (d53115cf…), die Ausgabe des Werkzeugs von v0.77.4 und die neue sind gleich (26.237 Zeichen); Level der Waren und Rezepte, Belohnungen und Erfahrung wie die Spielfunktionen (jetzt als Test).
+- Kein Browser-Test (Tobias: bei dieser reinen Werkzeugänderung nicht erforderlich).
+
+**Einschränkungen:** Rechnet wie `ZAHLEN.md` ohne Wege auf den Bändern, ohne Theken-Zufall und ohne Bauzeit; eine Straße hat je Schritt so viele Gebäude, dass die letzte Maschine nie wartet (Band-Tempo nicht berücksichtigt). Kennt nur die Regeln, die heute in Tests und Doku stehen. Keine Wert-Regel für Waren aus Rohstoff-Gebäuden und Beeten; „nur Werkzeug-Waren“ bei Erde nicht geprüft. Der „Stand bis Level N“ nimmt nur weg, was spätere Level neu gebracht haben – alte Werte, die ein späteres Level geändert hat (Level 24, Weg A), bleiben die neuen. Die Kamera-Grenze wird als Text aus `camera3d.js` gelesen (three.js lässt sich in node nicht laden); ob Knöpfe die Welt verdecken, prüft es nicht. Die Laden-Daten des neuen Levels stehen nicht im Entwurf: Die Lager-Prüfung nimmt den Laden des Levels davor mit allen Ausbauten. Texte, Geschichte, 3D-Aussehen und Warenformen prüft es nicht (nur als „für den Einbau noch nötig“ gelistet). Ein Entwurf ist eine Programmdatei (`.mjs`), die Claude aus Tobias' Beschreibung schreibt.
+
 ### v0.77.4 – Abschluss M2 Teil A, Plan M5 (19.12.2026, nur Doku)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
