@@ -4,6 +4,16 @@
 
 Neuester Chat oben. Was Tobias gesagt hat, was Claude vorgeschlagen hat, was umgesetzt wurde.
 
+### 21.12.2026 – Chat 48: Bestandsaufnahme Level 26 und M2 Teil B (v0.77.7)
+
+**Tobias:** „Wir setzen die Entwicklung meines Browser-Aufbauspiels fort. Bitte arbeite zunächst als kritischer Entwicklungs- und Designpartner, nicht einfach als autonomer Codegenerator.“ – „Ich bin Game Designer und Projektverantwortlicher. […] die Designentscheidungen treffe ich.“ – „Erfinde keine Spielinhalte, Rezepte, Gebäude, Waren oder Regeln, die ich nicht vorgegeben habe. Trenne Fakten, Annahmen und Vorschläge klar voneinander.“ Ziel: „ein zusammenhängender, guter erster Abschnitt mit ungefähr 20–30 Leveln“, Grafik und Audio nachrangig. Ablauf für Level 26: Stand lesen, zusammenfassen, dann entwickeln wir das Level gemeinsam; seinen Entwurf unverändert nach `entwuerfe/` übertragen (Fehlendes bleibt leer), M5 laufen lassen und erklären, korrigieren; Umsetzung erst nach Freigabe. Danach M2 Teil B, zunächst nur eine kurze Vorbereitung; „Bitte nicht eigenmächtig den Umfang erweitern oder weitere Optimierungsprojekte beginnen.“ – „Gib lieber eine begründete Empfehlung als zehn unverbindliche Möglichkeiten.“
+
+**Claude:** Bestandsaufnahme ohne Änderung (Inhalt in `PLAENE.md`): was für Level 26 entschieden ist, was nur Skizze ist, fünf Schwachstellen (falsches „Kapitel-Ende“ in `STAND.md`, Meisterwerkstatt mit nur einem freien Platz, Hanf gegen „Pflanzen am Rand“, unlogische Kompass-Rezepte und Anker, Konrads Ketten statt Seile), Abhängigkeiten, Vorbereitung M2 Teil B. Drei Fragen mit Empfehlung.
+
+**Tobias:** „1. Ja behalten wir so bei. 2. Ja, eine Nebenrolle, die wir späer eventuell noch weiter ausbauen können. 3. Ich bin gerade bei Level 23 und habe gerade viel für die Uni zu tun, deswegen spiele ich aktuell noch nicht weiter, aber ich hab schon einige mission erledigt“
+
+**Claude:** Als v0.77.7 festgehalten (nur Doku). Vorschlag: Level 26 in Ruhe planen, aber erst einbauen, wenn Tobias mindestens Level 24 gespielt hat (das erste Level nach der Leitlinie „Hauptstraße“).
+
 ### 16.–19.12.2026 – Chat 47: Analyse der Arbeitsweise, Analyse der Testdateien, Tests entflochten (v0.77.1), Abschluss M1 (v0.77.2), Analyse M2–L5, Browser-Test eingefroren (v0.77.3), Plan M5 (v0.77.4), Prüfwerkzeug für Level-Entwürfe (v0.77.5), Abschluss M5 (v0.77.6)
 
 **Tobias:** „Strategische Analyse und Optimierung unseres AI-Development-Workflows“ – „Ich möchte unsere Zusammenarbeit bei der Entwicklung des Spiels grundsätzlich analysieren und langfristig effizienter gestalten. Dabei geht es ausdrücklich nicht darum, möglichst viel Code in möglichst kurzer Zeit zu produzieren.“ Untersucht werden sollten Kontextmanagement, Entwicklungsprozess, Automatisierung, Qualitätssicherung, Entwicklung auf dem Tablet, langfristige Entwicklung und die Nutzung verschiedener Modelle („Ungefähr 70 % meiner Claude-Nutzung entfallen auf das Spiel und 30 % auf mein Studium“). „Diese Struktur soll nicht ohne triftigen Grund ersetzt werden.“ „Wichtig: Verändere zunächst keine Dateien und implementiere keine Verbesserungen.“ Gewünscht: ein priorisierter Plan (sofort, mittelfristig, langfristig) und „eine ehrliche Gesamtbewertung unserer bisherigen Arbeitsweise“.

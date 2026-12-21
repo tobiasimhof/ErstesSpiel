@@ -4,12 +4,12 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.77.6 – Abschluss M5 (nur Doku) |
+| **Aktuelle Version** | v0.77.7 – Vorbereitung Level 26 (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–25 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, 24 die Hauptstraße, 25 das Stadtrecht, je mit mehr Fläche) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Level 26** (Kapitel-Ende „Die Stadt“): Entwurf mit dem Prüfwerkzeug (`entwuerfe/`; Grenzen in `LEVEL.md`), mit M2 Teil B und 3D-Prüfbildern; dann wieder Schwerpunkt Spielentwicklung (Chat 47, `ENTSCHEIDUNGEN.md`). **Tobias spielt Level 24 und 25** und meldet sich mit Feedback. Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
+| **Nächster Schritt** | **Level 26 „Der Hafen“** (Anfang von Kapitel 5 „Die Handelsstadt“, Level 26–30): **Tobias gibt seinen Entwurf**, Claude überträgt ihn nach `entwuerfe/` und prüft ihn (Grenzen in `LEVEL.md`; offene Punkte in `PLAENE.md`, v0.77.7). Danach M2 Teil B und 3D-Prüfbilder. Feedback zu Level 24 und 25 steht aus (Tobias spielt Level 23, Uni geht vor). Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
 
-**Tobias' Fabrik (3D) – probiert Level 23 aus** (Chat 46; Bilder von Level 22 aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
+**Tobias' Fabrik (3D) – auf Level 23, einige Aufträge erledigt** (Chat 48; Bilder von Level 22 aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
 
 Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus Chat 27) in `docs/archiv/STAND-LANGFASSUNG.md`.
 
@@ -26,7 +26,7 @@ Frühere Stände der Fabrik (Level 8, 10, 11 mit Zitaten; zuletzt Level 13 aus C
 **Nächste Schritte** (jeder erst nach Tobias' OK):
 
 - **Erledigt seit Chat 25** (Einzelheiten in `PLAENE.md`): v0.39.0–v0.76.1 (u. a. Level 14–24, Katalog, Zauberturm, Klang, Geschichte und Anfang, schneller zeichnen, Lehrstunden); **v0.77.0 Level 25**, **v0.77.1 Tests entflochten**, **v0.77.3 Browser-Test eingefroren**, **v0.77.5 Prüfwerkzeug für Level-Entwürfe**.
-1. **Nach Level 25** (`PLAENE.md`): Level 26 Hafen mit Hanf (Chat 44), Rezepte nach der **Leitlinie „Hauptstraße“** (Chat 45, Weg A seit v0.76.0, Stahl teuer, Papier in der Webstube); Zauberturm um Ton und Stahl (Chat 46, eigener Schritt); Ton und Stahl bis Level 30, dann Nahrung, am Ende Waffen und Kaserne (Chat 45); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41), die „Raute“ (Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, mehr Gold); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
+1. **Nach Level 25** (`PLAENE.md`): Level 26 Hafen, Hanf als Nebenrolle (Chat 48), Rezepte nach der **Leitlinie „Hauptstraße“** (Chat 45, Weg A seit v0.76.0, Stahl teuer, Papier in der Webstube); Zauberturm um Ton und Stahl (Chat 46, eigener Schritt); Ton und Stahl bis Level 30, dann Nahrung, am Ende Waffen und Kaserne (Chat 45); Flächenstreifen 24 und 25 nachjustieren, wenn die Produktion von Level 25 feststeht (Chat 44); Nahrung (Weizen) als späteres Kapitel (Idee); jedes Level verlangt neue Straßen (Chat 41), die „Raute“ (Stufen in `ZAHLEN.md`); Grafik und Oberfläche (Durchsicht v0.65.3) nach hinten geschoben (Chat 42); Tagesauftrag später als Ergänzung (2 Waren, mehr Gold); weitere Zauber hinten angestellt. Leitlinie: alte Maschinen bekommen neue Funktionen, neue nur, wo es Sinn ergibt.
 2. **3D-Grafik, für später – Rückseiten** (Chat 27): Erkennungszeichen sitzen vorn; links und rechts einer Straße sieht man eine Seite von hinten, „und da sieht man z.b. keine Unterschiede“. Eine Stadt um die Fabrik, die mit dem Level wächst (Idee). Statt eigener Figur die Fläche gestalten wie bei CoC (Chat 42, `AUSBLICK.md`).
 3. **Nach hinten verschoben:** **Weiche** (Chat 26: eigene Straßen sind besser, siehe offene Frage 4).
 4. **Später:** Verbesserungen mit Erfahrung, gründliche Durchsicht des Codes.
@@ -58,6 +58,10 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.77.7 – Vorbereitung Level 26 (21.12.2026, nur Doku)
+
+- **Tobias (Chat 48):** Kapitel 5 = Level 26–30; Hanf eine Nebenrolle, später evtl. mehr.
+- **Claude:** Bestandsaufnahme Level 26 und M2 Teil B in `PLAENE.md`; falsches „Kapitel-Ende“ hier berichtigt.
 ### v0.77.6 – Abschluss M5 (19.12.2026, nur Doku)
 
 - **Tobias (Chat 47):** M5 „freigegeben“, die drei Abweichungen akzeptiert; v0.77.5 gemergt.
@@ -66,7 +70,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 47):** alle fünf Berichtsteile, „nach Regel“ nur ausdrücklich, eigener Ordner; Bericht vor dem Merge prüfen.
 - **Claude:** `node tools/entwurf.mjs entwuerfe/<name>.mjs` → Bericht in `entwuerfe/`; Level 25 wie Chat 46, Handrechnungen, 7 Fehlerproben, Spieldaten und `ZAHLEN.md` gleich.
-### v0.77.4 – Abschluss M2 Teil A, Plan M5 (19.12.2026, nur Doku)
-
-- **Tobias (Chat 47):** M2 Teil A „erfolgreich abgeschlossen“; Plan für M5, noch keine Umsetzung.
-- **Claude:** Plan in `PLAENE.md` (Entwurf → Kopie im Speicher → Bericht; Nachweis an Level 25).

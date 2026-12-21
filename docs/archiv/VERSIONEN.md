@@ -4,6 +4,20 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.7 – Vorbereitung Level 26 (21.12.2026, nur Doku)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Bestandsaufnahme für Level 26 und M2 Teil B (Tobias, Chat 48: „Noch keine Dateien ändern und noch keinen Levelentwurf erstellen.“) und danach seine Antworten festhalten.
+
+**Fragen:** Beginnt mit Level 26 Kapitel 5, und reicht es bis Level 30? → Ja. Welche Rolle bekommt Hanf? → Nebenrolle, später evtl. mehr. Level 24 und 25 schon gespielt? → Nein, Tobias ist auf Level 23 und hat gerade viel für die Uni zu tun.
+
+**Gemacht:**
+- `PLAENE.md`: Bestandsaufnahme (was feststeht, was nur Skizze ist, Schwachstellen, Abhängigkeiten) und Vorbereitung M2 Teil B.
+- `STAND.md`: „Kapitel-Ende ‚Die Stadt‘“ für Level 26 berichtigt (Kapitel 4 endet mit Level 25), nächster Schritt, Tobias' Fabrik (v0.77.4 fällt weg). `AUSBLICK.md`: Zeile Level 26 trennt Entschiedenes von Skizzen. `ENTSCHEIDUNGEN.md`, `GESPRAECHE.md`. Version 0.77.7.
+
+**Geprüft:** `npm test`; kein Spielcode und kein Test geändert.
+
 ### v0.77.6 – Abschluss M5 (19.12.2026, nur Doku)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
