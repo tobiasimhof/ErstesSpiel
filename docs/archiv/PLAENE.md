@@ -61,6 +61,34 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Bestandsaufnahme Level 26 „Der Hafen“ und Vorbereitung M2 Teil B (Chat 48, v0.77.7; noch kein Entwurf)
+
+**Tobias (Chat 48):** „1. Ja behalten wir so bei. 2. Ja, eine Nebenrolle, die wir späer eventuell noch weiter ausbauen können.“ Den Entwurf macht Tobias; Claude überträgt ihn und prüft ihn mit M5.
+
+**Entschieden (Tobias):** Thema „Der Hafen“; Kapitel 5 „Die Handelsstadt“, Level 26–30; Hanf als 6. Pflanze in einer Nebenrolle; Kompass erst in Level 26; eine zweite Ware auf Stufe 9 ist in Ordnung; Leitlinie „Hauptstraße“; Stahl bleibt teuer; noch kein Militär.
+
+**Nur Skizze (Claude, Chat 45, nie durchgerechnet):** Anker, Kompassnadel, Kompass, Flusskarte, „Seilerei mit Hanf klein“. Der ältere Entwurf v0.73.1 (Strickleiter, Fischernetz, Angelzeug, 105.526 Gold) stammt aus der Zeit vor der Leitlinie; seine Zahlen sind überholt.
+
+**Schwachstellen der Skizze (beim Entwurf klären):**
+1. Die Meisterwerkstatt hat nur noch eine freie Einstellung, Kompass und Flusskarte bräuchten zwei.
+2. Kompassnadel aus 10 Stahldraht und Kompass aus einem Schmelztiegel sind nicht logisch aus den Zutaten; ein Anker passt schlecht zu „nur kleine Waren“.
+3. Geschichte: In Level 24 ersetzt Konrad gerissene Seile durch Ketten („Ketten aus Stahl halten viel länger“). Der Hafen muss erklären, warum es wieder Seile braucht. Einen Hafen nennt schon Konrads Glocken-Auftrag in Level 25.
+
+**Abhängigkeiten (aus den Spieldaten, v0.77.6):**
+- Freie Einstellungen: Gießerei 3, Kräutermühle 3, Drahtzieherei 2, Sägewerk 2, Buchbinderei 1, Meisterwerkstatt 1, Webstube 1 (für Stoffe vorgemerkt).
+- Abnehmer in Rezepten: Tontopf 4, Stahldraht 3, Klinge 3, Kette 3; nur einen haben u. a. Schmelztiegel, Federwerk, Papier, Buch, Zwirn, Landkarte; keinen Kachel, Ziegel (Baumaterial), Öllampe, Räucherwerk, Halsuhr, Rathausuhr, Stadtchronik und 12 weitere Endprodukte (zusammen 19).
+- Fläche: Streifen waren nur bis Level 25 geplant; ein weiterer (110 × 102) braucht Kameraabstand 203,5, erlaubt sind 190.
+- Kapitel: Jedes Level muss zu einem Kapitel gehören (`story.js`, `geschichte.test.js`), Hildes Satz zum Stadtrecht steht bereit und erscheint im ersten Brief von Level 26.
+- M5 rechnet neue Pflanzen mit, prüft aber nicht Kapitelname und -länge, das Aussehen im Beet und die Regel „Der Lehrmeister gibt mindestens einen Auftrag“ (`geschichte.test.js`) – von Hand mitdenken.
+- Feedback zu Level 24 und 25 fehlt noch (Straßenlänge, Platz, Gold; danach auch die Flächenstreifen nachjustieren). **Vorschlag Claude (offen):** Level 26 jetzt planen, einbauen erst, wenn Tobias mindestens Level 24 gespielt hat – es ist das erste Level nach der Leitlinie „Hauptstraße“.
+
+**Vorbereitung M2 Teil B** (nichts umgesetzt, eigener Plan und OK nötig):
+- **Durch Teil A erledigt:** 15 Prüfstellen bis Level 25 eingefroren, 92 Waren mit Namen, Kamera über das Bild geprüft.
+- **Offen:** (1) Level-Abschnitt aus den Daten ab Level 26 – der wiederkehrende Ablauf (Ankündigung, Aufstieg, Brief, Katalog, Bauen, Infofenster, Herstellung); die Abschnitte für Level 21–25 haben je 136–194 Zeilen und 17–22 Prüfungen mit fast gleichem Aufbau. (2) Kurzer Zwischenlauf, nur zusätzlich; der volle Test bleibt Pflicht. Begleitend beschlossen: Prüfbilder neuer Häuser aus vier Richtungen, ein Probebild für den Katalog.
+- **Betroffen:** `fabrik.cjs`, `helpers.cjs`, `spiel3d.cjs`; beim Zwischenlauf auch `smoke.cjs` und `parallel.cjs`.
+- **Bei Level 26 beachten:** Liest ein Test seine Erwartung aus denselben Daten wie die Oberfläche, fällt ein falscher Preis nicht auf. Preise, Rezepte, Mengen und Aufträge stehen deshalb wörtlich im eigenen Level-26-Test; der Kapitelwechsel mit Hildes Satz wird einzeln geprüft. Empfehlung Claude: Die Abschnitte bis Level 25 bleiben unverändert.
+- **Erst nach Tobias' Freigabe:** alle Änderungen an Tests und Hilfsfunktionen, Zwischenlauf, Prüfbilder, Probebild, jeder Einbau ins Spiel.
+
 ### v0.77.5 Prüfwerkzeug für Level-Entwürfe (M5) – umgesetzt und abgeschlossen (Chat 47; nach Tobias' Durchsicht gemergt, Abschluss in v0.77.6)
 
 **Abschluss (v0.77.6):** Tobias: „M5 ist für mich freigegeben.“ Die drei Abweichungen vom Entwurf sind akzeptiert, die Einschränkung beim historischen Datenstand gilt als ausreichend dokumentiert. Die Grenzen für die künftige Verwendung stehen in `docs/inhalte/LEVEL.md` („Ein neues Level planen“).
