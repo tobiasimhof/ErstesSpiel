@@ -4,6 +4,20 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.8 – Entwurf Level 26 begonnen (21.12.2026, nur Doku)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Tobias' Auswahl der Hafenwaren als Entwurf übertragen und seine Entscheidungen festhalten.
+
+**Fragen:** Leitstraße mit Lotsenbesteck? 2 oder 3 Ketten in der Schiffslaterne? Ton erst ab Level 27? (offen, `PLAENE.md`)
+
+**Gemacht:**
+- Neu: `entwuerfe/level26-hafen.mjs` mit allem, was feststeht (fünf Waren, Zutaten, Maschinen, Seilerei, Hanf); Offenes ausgelassen. Bericht `entwuerfe/level26-hafen-bericht.md`: Die ❌ sind die offenen Angaben.
+- `PLAENE.md`: Vergleich mit der Landkarten-Straße, Varianten, Vorschlag Leitstraße. `STAND.md` (v0.77.5 fällt weg), `AUSBLICK.md`, `ENTSCHEIDUNGEN.md`, `GESPRAECHE.md`. Version 0.77.8.
+
+**Geprüft:** `npm test`; kein Spielcode und kein Test geändert.
+
 ### v0.77.7 – Vorbereitung Level 26 (21.12.2026, nur Doku)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
