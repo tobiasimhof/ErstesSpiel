@@ -61,6 +61,27 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Entwurf Level 26 „Der Hafen“ – Waren und Leitstraße (Chat 48, v0.77.8; in Arbeit)
+
+**Ziel (Tobias):** „ähnliche Produktionsstraßen […], wie im ersten Teil bis zur Landkarte“.
+
+**Steht fest** (`entwuerfe/level26-hafen.mjs`): Seil = 5 Hanffasern und Lot = Gewichtstein + Seil (Seilerei, neu); Schiffslaterne = Laterne + 2 oder 3 Ketten (Gießerei); Kompass = Lupe + Nähnadel (Meisterwerkstatt); Seekarte = Landkarte + Kompass (Buchbinderei). Schiffsglocke gestrichen.
+
+**Wie die Landkarten-Straße gebaut ist:** Scharnier (Level 5, 23 Gebäude, 4 Schritte) → Zirkel (5; 21, 5) → Reißzeug (9; 25, 7) → Reißbrett (12; 28 + 6 Beete, 14) → Messtisch (19; 30 + 4, 18) → Landkarte (20; 36 + 4, 21). Unten ein Kombi-Teil aus 10 + 5; danach nimmt jedes Glied das vorige auf und bekommt genau einen neuen Arm (Holzkohle, Zeichenbrett, Fernrohr, Tinte). Keine Ware der Linie endet blind.
+
+**Schwachstelle des Entwurfs:** Lot und Schiffslaterne enden blind; nur der Kompass geht weiter. Ton kommt seit dem Wegfall der Schiffsglocke in keiner Ware von Level 26 vor (Entscheidung war: Masse aus Ton und Stahl).
+
+**Vorschlag Claude (offen): Leitstraße** – neue Ware Lotsenbesteck = Kompass + Lot, Seekarte = Landkarte + Lotsenbesteck (Himmelsrichtung und Wassertiefe gehören auf eine Seekarte). Das Lotsenbesteck käme in die Meisterwerkstatt (letzter Platz), der Kompass dafür in die Gießerei. Die Schiffslaterne bleibt als Anfang für Level 27 offen; in Level 27–30 bekommt die Linie je Level einen neuen Arm, Ton als nächster.
+
+| Ware (Hanf wie Flachs, Zeiten angenommen) | letzte Maschine | Gebäude + Beete | Schritte |
+|---|---|---|---|
+| Seekarte = Landkarte + Kompass | 90 s | 45 + 4 | 27 |
+| Lotsenbesteck = Kompass + Lot | 45 s | 29 + 4 | 17 |
+| Seekarte = Landkarte + Lotsenbesteck | 90 s | 56 + 6 | 35 |
+| Schiffslaterne mit 1 / 2 / 3 / 5 Ketten | 60 s | 15 / 22 / 30 / 45 | 9 |
+
+Schiffslaterne nach der Preisregel: 2 Ketten 2.678 Gold (Rohstoffe 1.430), 3 Ketten 3.888 Gold (Rohstoffe 2.071). Empfehlung 3 Ketten: 30 Gebäude wie beim Messtisch, und sie bringt den Stahl.
+
 ### Bestandsaufnahme Level 26 „Der Hafen“ und Vorbereitung M2 Teil B (Chat 48, v0.77.7; noch kein Entwurf)
 
 **Tobias (Chat 48):** „1. Ja behalten wir so bei. 2. Ja, eine Nebenrolle, die wir späer eventuell noch weiter ausbauen können.“ Den Entwurf macht Tobias; Claude überträgt ihn und prüft ihn mit M5.
