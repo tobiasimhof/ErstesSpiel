@@ -61,6 +61,39 @@ Claudes Plan aus Chat 8, Teil 3; Tobias: „Die Option von Band leeren finde ich
 
 **Idee für später (offen):** eine **Weiche mit Filter** – ein Band-Feld, das eine bestimmte Ware (z. B. nur Holzplatten) in eine Richtung schickt und alles andere geradeaus. Damit ließen sich gemischte Bänder automatisch sortieren. Ein eigener, größerer Schritt; Tobias hat sich dazu noch nicht geäußert (offene Frage 12).
 
+### Phase 2 überdenken: Level 21–25 nach dem Prinzip von Level 1–20 (Chat 48, v0.77.9; Vorschlag, noch nicht entschieden)
+
+**Tobias:** „Bisher hatte ich das Gefühl, das man eine kleine Fabrik baut und diese dann abreißt, sobald man die Aufträge erledigt hat. […] Ich dachte da auch an, Ton und Stahl evtl. schon ab level 21 zu implementieren, sodass man den ganzen weg bis jetzt nochmal überdenkt“
+
+**Gemessen aus den Spieldaten** (Funktionen aus `tools/zahlen.mjs`):
+
+| | Level 4–6 | Level 19–20 | Level 21 | Level 22 | Level 23 | Level 24 | Level 25 |
+|---|---|---|---|---|---|---|---|
+| Gebäude je Auftragsstraße (Schnitt nach Wert) | 23–30 | 27–33 | 5 | 6 | 11 | 32 | 35 |
+| Stückzahl je Auftragsware (Median) | 5–6 | 3–6 | 150 | 150 | 80 | 12 | 10 |
+| Wert je Stück (Schnitt, Gold) | 119–453 | 744–792 | 23 | 67 | 174 | 683 | 1.037 |
+
+- **Rückkehr:** Alle 49 neuen Waren aus Level 1–18 stecken bis Level 20 wieder in einem Auftrag. Von den 19 neuen Waren aus Level 21–23 bis Level 25 nur 10, von den sechs aus Level 23 keine (Phase 2 ist kürzer, der Vergleich ist deshalb nicht ganz fair).
+- **Theke:** Jeder Kunde kauft 1 Stück zum festen Wert. Die beste neue Ware bringt in Level 21 288, in Level 22 691, in Level 23 1.090 Gold, die Landkarte aus Level 20 3.204 – nach dem Auftrag lohnt sich die neue Straße nicht.
+- **Kein Unterschied:** Der Anteil der Maschinenzeit, den schon das nächste Level wieder braucht, ist in beiden Phasen ähnlich (rund 40 %).
+- **Ursachen:** (1) große Mengen billiger Waren – so entschieden in Chat 38, um den Aufstieg zu drosseln; (2) Kombi-Teile aus 10 + 5 erst drei Level nach Ton (Level 24), in Phase 1 schon ein Level nach dem letzten Rohstoff (Level 4); (3) sieben Waren aus Level 21–23 ohne Abnehmer in einem Rezept: Ziegel, Kachel, Öllampe, Räucherwerk, Rasierzeug, Werkzeugkiste, Badertasche.
+
+**Vorschlag Claude (nur vorhandene Waren, neu verteilt):**
+
+| Level | Phase 1 als Vorbild | Hauptlinie | heute in |
+|---|---|---|---|
+| 21 | 1–3: Rohstoffe und Grundteile | Ton und Stahl: Tontopf, Ziegel, Stahldraht, Klinge | 21, 22 |
+| 22 | 4–5: Kombi-Teile 10 + 5 | Kette, Federwerk, Schmelztiegel (je 24 Gebäude) | 24 |
+| 23 | 6: erste Verbindung 1 + 1 | Taschenuhr (29), Ratsglocke (19) | 24, 25 |
+| 24 | 11–12: Verbindungen | Halsuhr (48), Rathausuhr (48) | 24, 25 |
+| 25 | 19–20: große Endwaren | Buch, Kettenbuch, Stadtchronik (48 + 6 Beete); Stadtrecht bleibt Kapitelende | 25 |
+
+- **Nebenlinie** (13 Waren, wie die Kräuter in Phase 1): Kachel, Öllampe, Räucherwerk, Messer, Hobel, Nähnadeln, Schere, Zwirn, Salbe, Rasierzeug, Nähzeug, Werkzeugkiste, Badertasche – bleiben im Spiel, in kleinen Stückzahlen auf Level 22–25 verteilt; die ohne Abnehmer bekommen nach und nach einen.
+- **Aufträge:** wenige teure Stücke statt vieler billiger; gebremst wird über die Länge der Straße, nicht über die Stückzahl.
+- **Aufwand und Risiken:** Level 21–25 sind in Tests eingefroren (`tests/bis25.js`, eigene Level-Tests, Browser-Abschnitte), dazu Texte und Lehrmeister; mehrere Versionen. Spielstand: Tobias steht in Level 23 mit teils erledigten Aufträgen – Waren, Gebäude und Gold müssen bleiben, die Aufträge von Level 23 werden neu gesetzt.
+- **Vorher billig prüfen:** Tobias hat Level 24 noch nicht gespielt; mit „🧪 Test: Auftrag erledigen“ kommt er schnell hin und merkt, ob sich das Prinzip richtig anfühlt.
+- Der Hafen (Level 26) bleibt gültig und wartet.
+
 ### Entwurf Level 26 „Der Hafen“ – Waren und Leitstraße (Chat 48, v0.77.8; in Arbeit)
 
 **Ziel (Tobias):** „ähnliche Produktionsstraßen […], wie im ersten Teil bis zur Landkarte“.
