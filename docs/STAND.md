@@ -4,10 +4,10 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.77.8 – Entwurf Level 26 begonnen (nur Doku) |
+| **Aktuelle Version** | v0.77.9 – Phase 2 überdenken (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–25 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, 24 die Hauptstraße, 25 das Stadtrecht, je mit mehr Fläche) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
-| **Nächster Schritt** | **Level 26 „Der Hafen“** (Anfang von Kapitel 5 „Die Handelsstadt“, Level 26–30): Waren und Seilerei stehen, `entwuerfe/level26-hafen.mjs`. **Tobias entscheidet** über Leitstraße (Lotsenbesteck), Zahl der Ketten und Ton (`PLAENE.md`, v0.77.8); danach Werte, Zeiten, Aufträge (Grenzen des Werkzeugs in `LEVEL.md`). Danach M2 Teil B und 3D-Prüfbilder. Feedback zu Level 24 und 25 steht aus (Tobias spielt Level 23, Uni geht vor). Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
+| **Nächster Schritt** | **Phase 2 (ab Level 21) überdenken:** nach dem Prinzip von Level 1–20, Ton und Stahl evtl. beide ab Level 21 (Analyse und Vorschlag in `PLAENE.md`, v0.77.9; **Tobias entscheidet**). Solange wartet **Level 26 „Der Hafen“** (Kapitel 5, Level 26–30): Waren und Seilerei stehen (`entwuerfe/level26-hafen.mjs`), offen Leitstraße, Ketten, Ton. Danach M2 Teil B und 3D-Prüfbilder. Feedback zu Level 24 und 25 steht aus (Tobias spielt Level 23, Uni geht vor). Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
 
 **Tobias' Fabrik (3D) – auf Level 23, einige Aufträge erledigt** (Chat 48; Bilder von Level 22 aus Chat 45: `archiv/bilder/fabrik-level22-chat45/`): oben links die große Fabrik aus Level 1–20 mit langer Reihe Rohstoff-Gebäude am Zaun, oben rechts Ton und Stahl als kleine Inseln, unten rechts Kräuter und Tränke, die Mitte leer.
 
@@ -58,6 +58,10 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
+### v0.77.9 – Phase 2 überdenken (22.12.2026, nur Doku)
+
+- **Tobias (Chat 48):** ab Level 21 „kleine Fabrik“, die man nach den Aufträgen abreißt; Prinzip von Level 1–20 übertragen.
+- **Claude:** nachgemessen: Es liegt an Level 21–23, nicht an 24–25; Vorschlag in `PLAENE.md`.
 ### v0.77.8 – Entwurf Level 26 begonnen (21.12.2026, nur Doku)
 
 - **Tobias (Chat 48):** ohne Schiffsglocke, mit Seilerei, Schiffslaterne aus mehreren Ketten; Straßen „wie im ersten Teil bis zur Landkarte“.
@@ -66,7 +70,3 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 - **Tobias (Chat 48):** Kapitel 5 = Level 26–30; Hanf eine Nebenrolle, später evtl. mehr.
 - **Claude:** Bestandsaufnahme Level 26 und M2 Teil B in `PLAENE.md`; falsches „Kapitel-Ende“ hier berichtigt.
-### v0.77.6 – Abschluss M5 (19.12.2026, nur Doku)
-
-- **Tobias (Chat 47):** M5 „freigegeben“, die drei Abweichungen akzeptiert; v0.77.5 gemergt.
-- **Claude:** M5 abgeschlossen; Grenzen bei der Verwendung in `LEVEL.md`.

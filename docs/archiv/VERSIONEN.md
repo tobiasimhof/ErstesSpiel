@@ -4,6 +4,18 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.9 – Phase 2 überdenken (22.12.2026, nur Doku)
+
+Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
+
+**Vorgenommen:** Tobias' Rückmeldung zu Level 21–23 festhalten und mit den Spieldaten prüfen.
+
+**Fragen:** Umbau nur Level 21–23? Was wird aus den kleinen Waren? Vorher Level 24 mit dem Test-Knopf ausprobieren? (offen, `PLAENE.md`)
+
+**Gemacht:** `PLAENE.md` (Messung Level 1–20 gegen 21–25, Vorschlag), `STAND.md` (v0.77.6 fällt weg), `ENTSCHEIDUNGEN.md`, `GESPRAECHE.md`. Version 0.77.9.
+
+**Geprüft:** `npm test`; kein Spielcode und kein Test geändert.
+
 ### v0.77.8 – Entwurf Level 26 begonnen (21.12.2026, nur Doku)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
