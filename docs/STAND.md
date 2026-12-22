@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Aktuelle Version** | v0.77.9 – Phase 2 überdenken (nur Doku) |
+| **Aktuelle Version** | v0.77.10 – Phase 2 überdenken (nur Doku) |
 | **Phase** | M2 – Produktionsketten: Level 1–25 im Spiel (21 Ton, 22 Stahl, 23 längere Straßen, 24 die Hauptstraße, 25 das Stadtrecht, je mit mehr Fläche) |
 | **Spielen (live)** | https://tobiasimhof.github.io/ErstesSpiel/ |
 | **Nächster Schritt** | **Phase 2 (ab Level 21) überdenken:** nach dem Prinzip von Level 1–20, Ton und Stahl evtl. beide ab Level 21 (Analyse und Vorschlag in `PLAENE.md`, v0.77.9; **Tobias entscheidet**). Solange wartet **Level 26 „Der Hafen“** (Kapitel 5, Level 26–30): Waren und Seilerei stehen (`entwuerfe/level26-hafen.mjs`), offen Leitstraße, Ketten, Ton. Danach M2 Teil B und 3D-Prüfbilder. Feedback zu Level 24 und 25 steht aus (Tobias spielt Level 23, Uni geht vor). Zauberturm um Ton und Stahl als eigener Schritt. Militär nur Richtung. |
@@ -58,15 +58,15 @@ Kurzfassung; die ausführlichen Fassungen mit Zitaten bis v0.36.2 stehen in `doc
 
 ## Die letzten 3 Arbeitsschritte
 
-### v0.77.9 – Phase 2 überdenken (22.12.2026, nur Doku)
+### v0.77.9 und v0.77.10 – Phase 2 überdenken (22.12.2026, nur Doku)
 
 - **Tobias (Chat 48):** ab Level 21 „kleine Fabrik“, die man nach den Aufträgen abreißt; Prinzip von Level 1–20 übertragen.
 - **Claude:** nachgemessen: Es liegt an Level 21–23, nicht an 24–25; Vorschlag in `PLAENE.md`.
 ### v0.77.8 – Entwurf Level 26 begonnen (21.12.2026, nur Doku)
 
-- **Tobias (Chat 48):** ohne Schiffsglocke, mit Seilerei, Schiffslaterne aus mehreren Ketten; Straßen „wie im ersten Teil bis zur Landkarte“.
+- **Tobias (Chat 48):** ohne Schiffsglocke, mit Seilerei, Schiffslaterne aus mehreren Ketten.
 - **Claude:** Entwurf mit Seil, Lot, Schiffslaterne, Kompass, Seekarte (Offenes leer); Vorschlag Leitstraße.
 ### v0.77.7 – Vorbereitung Level 26 (21.12.2026, nur Doku)
 
 - **Tobias (Chat 48):** Kapitel 5 = Level 26–30; Hanf eine Nebenrolle, später evtl. mehr.
-- **Claude:** Bestandsaufnahme Level 26 und M2 Teil B in `PLAENE.md`; falsches „Kapitel-Ende“ hier berichtigt.
+- **Claude:** Bestandsaufnahme Level 26 und M2 Teil B in `PLAENE.md`.
