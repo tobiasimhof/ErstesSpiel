@@ -4,6 +4,12 @@
 
 Neueste Version oben. Je Version: vorgenommen, Fragen, gemacht, geprüft.
 
+### v0.77.10 – Korrektur zu v0.77.9 (22.12.2026, nur Doku)
+
+`STAND.md` war in v0.77.9 mit 10.004 Byte über der Grenze von 10.000; `npm test` meldete 706 bestanden, 1 fehlgeschlagen, und die Version wurde trotzdem gemergt (Claudes Fehler: die Befehlskette hielt beim roten Test nicht an). `STAND.md` gekürzt, kein Spielcode geändert. Ab jetzt stoppt ein roter Test den Merge.
+
+**Geprüft:** `npm test` ohne Fehler, vor dem Merge abgefragt.
+
 ### v0.77.9 – Phase 2 überdenken (22.12.2026, nur Doku)
 
 Am Spiel ändert sich nichts (nur die Versionsnummer in `src/version.js` und `index.html`).
